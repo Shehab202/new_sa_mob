@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">سيارتك غير</string>
+    <string name="facebook_app_id">650287955983190</string>
+    <string name="fb_login_protocol_scheme">fb650287955983190</string>
+</resources>

@@ -1,0 +1,197 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect, useState } from 'react';
+import { View, Wrapper, Text, List, Icon, Input } from '../../ui';
+import { connect } from 'react-redux';
+import I18n from 'react-native-i18n';
+import { getSlider } from '../../actions/slider';
+import Header from '../../components/Header';
+import { API_ENDPOINT } from '../../configs';
+import ProductItemGrid from '../../components/ProductItemGrid';
+import ProductItem from '../../components/ProductItem';
+import colors from '../../ui/defaults/colors';
+
+function Search(props) {
+  let { cartPrice, company } = props;
+  const [grid, setGrid] = useState(true);
+  const [name, setName] = useState('');
+  const [minimumPurchase, setMinimumPurchase] = useState(false);
+  const [notFirst, setNotFirst] = useState(false);
+  let timeout = '';
+  let seTimer = '';
+
+  useEffect(() => {
+    if (notFirst) {
+      clearTimeout(timeout);
+      setMinimumPurchase(true);
+      timeout = setTimeout(() => {
+        setMinimumPurchase(false);
+      }, 1000);
+    } else {
+      setNotFirst(true);
+    }
+  }, [cartPrice]);
+
+  return (
+    <Wrapper>
+      <View flex stretch centerX backgroundColor="bg">
+        <Header backgroundColor="white" showCart title={I18n.t('Search')} />
+        {/* {minimumPurchase && notFirst ? (
+          <View stretch mh={5}>
+            <View row spaceBetween stretch>
+              <Text color="green" size={7}>{`${I18n.t('Minimum purchase')} ${
+                company.minimumOrder
+              } ${I18n.t('EG')}`}</Text>
+              <Text color="thirdly">{`+ ${parseFloat(cartPrice).toFixed(
+                2,
+              )} ${I18n.t('EG')}`}</Text>
+            </View>
+            <View
+              row
+              spaceBetween
+              stretch
+              backgroundColor="#DCDCDC"
+              borderRadius={10}
+              mt={5}>
+              <View backgroundColor="red" stretch />
+              <View
+                flex={
+                  cartPrice > company.minimumOrder
+                    ? 1
+                    : cartPrice / company.minimumOrder
+                }
+                backgroundColor="green"
+                stretch
+                pv={7}
+              />
+            </View>
+          </View>
+        ) : null} */}
+        <View stretch row>
+          <View
+            flex={0.3}
+            height={7}
+            row
+            backgroundColor={colors.white}
+            m={5}
+          >
+            <View
+              flex
+              row
+              mv={2}
+              center
+              onPress={() => {
+                setGrid(false);
+              }}>
+              <Icon
+                type={'Foundation'}
+                name={'list'}
+                color={grid ? 'darkgray' : colors.primary}
+                size={10}
+              />
+            </View>
+            <View
+              flex
+              row
+              mv={2}
+              center
+              onPress={() => {
+                setGrid(true);
+              }}>
+              <Icon
+                type={'MaterialCommunityIcons'}
+                name={'grid-large'}
+                color={grid ? colors.primary : 'darkgray'}
+                size={10}
+              />
+            </View>
+          </View>
+        </View>
+
+        <Input
+          pl={8}
+          marginHorizontal={3}
+          placeholder={I18n.t('Search')}
+          stretch
+          height={8}
+          backgroundColor={'white'}
+          placeholderColor={'gray'}
+          size={6}
+          borderWidth={0}
+          eyeColor="secondary"
+          rightItems={
+            <Icon
+              name="search"
+              type="FontAwesome"
+              mh={5}
+              size={9}
+              color="secondary"
+            />
+          }
+          onChange={search1 => {
+            clearTimeout(seTimer);
+            seTimer = setTimeout(() => {
+              setName(search1);
+            }, 1000);
+          }}
+        />
+
+        <List
+          flatlist
+          backgroundColor="transparent"
+          columns={grid ? 2 : undefined}
+          key={grid ? 'gridView' : 'listView'}
+          refreshControl={props.serList}
+          idPathInData={'id'}
+          rowRenderer={(data, index) =>
+            grid ? (
+              <ProductItemGrid data={data} search={true} />
+            ) : (
+                <ProductItem data={data} search={true} />
+              )
+          }
+          apiRequest={{
+            url: `${API_ENDPOINT}/product`,
+            params: {
+              userId: props.user.id,
+              name: name,
+              branch: props.country.id,
+              city: props.city.id,
+              region: props.region.id,
+            },
+            lang: props.lang,
+            responseResolver: response => {
+              return {
+                data: response.data.data,
+                pageCount: response.data.pageCount,
+              };
+            },
+            onError: error => {
+              I18n.t('ui-error-happened');
+            },
+          }}
+          noResultsLabel={I18n.t('No products')}
+        />
+      </View>
+    </Wrapper>
+  );
+}
+
+const mapStateToProps = state => {
+  return {
+    user: state.auth.user,
+    company: state.company.company,
+    token: state.auth.token,
+    rtl: state.lang.rtl,
+    lang: state.lang.lang,
+    serList: state.list.serList,
+    cartPrice: state.cart.price,
+    country: state.auth.country,
+    city: state.auth.city,
+    region: state.auth.region,
+  };
+};
+
+export default connect(
+  mapStateToProps,
+  { getSlider },
+)(Search);

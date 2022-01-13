@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "1070974083078",
+    "project_id": "syartak-9976b",
+    "storage_bucket": "syartak-9976b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1070974083078:android:85b811646080599ffd2387",
+        "android_client_info": {
+          "package_name": "com.syartak"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1070974083078-4m7ff20tmn9qd75evs5a7h4tig4dtd9h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.syartak",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "1070974083078-9d3t9kjhoq93881c3p6f2urpuqhphkej.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.syartak",
+            "certificate_hash": "a72f92037fa6f9bb65a48d258a4d0137a56bbcf1"
+          }
+        },
+        {
+          "client_id": "1070974083078-q87fbdnhs5qqegee4s7s8gvhpg5sb5st.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsQuXnKxeH9t6M86LsOgOXLyuZzJAfPhU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1070974083078-q87fbdnhs5qqegee4s7s8gvhpg5sb5st.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

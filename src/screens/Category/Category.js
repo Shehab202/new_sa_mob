@@ -1,0 +1,376 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect, useState } from 'react';
+import { View, Wrapper, Text, List, Icon, Navigation } from '../../ui';
+import { connect } from 'react-redux';
+import I18n from 'react-native-i18n';
+import { getSlider } from '../../actions/slider';
+import Header from '../../components/Header';
+import { API_ENDPOINT } from '../../configs';
+import ProductItemGrid from '../../components/ProductItemGrid';
+import ProductItem from '../../components/ProductItem';
+import ModalFilter from '../../components/Modal/ModalFilter';
+import ModalArrange from '../../components/Modal/ModalArrange';
+import { Linking } from 'react-native';
+import colors from '../../ui/defaults/colors';
+import { Navigation as RNN } from 'react-native-navigation';
+
+function Category(props) {
+  console.log("***** in category ", props.category)
+  let { cartPrice, company, token } = props;
+  const [grid, setGrid] = useState(true);
+  const [ModalOrderVisible, setModalOrderVisible] = useState(false);
+  const [ModalBrandVisible, setModalBrandVisible] = useState(false);
+  const [sortByPrice, setSortByPrice] = useState(null);
+  const [tradeMark, setTradeMark] = useState('');
+  const [minimumPurchase, setMinimumPurchase] = useState(false);
+  const [notFirst, setNotFirst] = useState(false);
+
+  const [size, setSize] = useState('');
+  const [color, setColor] = useState('');
+
+  const [fromPrice, setFromPrice] = useState('');
+  const [toPrice, setToPrice] = useState('');
+  const [lastProducts, setLastProducts] = useState(null);
+  const [topSelling, setTopSelling] = useState(null);
+
+  const [maxPrice, setMaxPrice] = useState(300);
+  const [minPrice, setMinPrice] = useState(0);
+
+  let OrderFilterVals = [
+    { name: I18n.t('recently arrived'), id: 3 },
+    { name: I18n.t('From the least price'), id: 1 },
+    { name: I18n.t('From the highest price'), id: -1 },
+    { name: I18n.t('Best seller'), id: 2 },
+  ];
+  let timeout = '';
+  useEffect(() => {
+    if (notFirst) {
+      clearTimeout(timeout);
+      setMinimumPurchase(true);
+      timeout = setTimeout(() => {
+        setMinimumPurchase(false);
+      }, 1000);
+    } else {
+      setNotFirst(true);
+    }
+  }, [cartPrice]);
+
+  return (
+    <Wrapper>
+      <View flex stretch centerX backgroundColor="bg">
+        <Header backgroundColor="white" showSearch showCart title={props.name} />
+        <View style={{
+          position: 'absolute', bottom: 10, right: props.rtl ? undefined : 20,
+          left: props.rtl ? 20 : undefined, zIndex: 201
+        }}>
+          <View circleRadius={18} center backgroundColor="#6ED27C" elevation={4} onPress={() => {
+            Linking.openURL('whatsapp://send?phone=' + company.whatsappNumber);
+          }}>
+            <Icon name="whatsapp" type="FontAwesome" size={14} color="white" />
+          </View>
+        </View>
+        {/* {minimumPurchase && notFirst ? (
+          <View stretch mh={5}>
+            <View row spaceBetween stretch>
+              <Text color="green" size={7}>{`${I18n.t('Minimum purchase')} ${
+                company.minimumOrder
+              } ${I18n.t('EG')}`}</Text>
+              <Text color="thirdly">{`+ ${parseFloat(cartPrice).toFixed(
+                2,
+              )} ${I18n.t('EG')}`}</Text>
+            </View>
+            <View
+              row
+              spaceBetween
+              stretch
+              backgroundColor="#DCDCDC"
+              borderRadius={10}
+              mt={5}>
+              <View backgroundColor="red" stretch />
+              <View
+                flex={
+                  cartPrice > company.minimumOrder
+                    ? 1
+                    : cartPrice / company.minimumOrder
+                }
+                backgroundColor="green"
+                stretch
+                pv={7}
+              />
+            </View>
+          </View>
+        ) : null} */}
+        <View stretch row>
+          <View
+            flex={0.3}
+            height={7}
+            row
+            backgroundColor={colors.white}
+            m={5}
+          >
+            <View
+              flex
+              row
+              mv={2}
+              center
+              onPress={() => {
+                setGrid(false);
+              }}>
+              <Icon
+                type={'Foundation'}
+                name={'list'}
+                color={grid ? 'darkgray' : colors.primary}
+                size={10}
+              />
+            </View>
+            <View
+              flex
+              row
+              mv={2}
+              center
+              onPress={() => {
+                setGrid(true);
+              }}>
+              <Icon
+                type={'MaterialCommunityIcons'}
+                name={'grid-large'}
+                color={grid ? colors.primary : 'darkgray'}
+                size={10}
+              />
+            </View>
+          </View>
+          <View
+            flex={0.8}
+            height={7}
+            row
+            backgroundColor={colors.white}
+            m={5}
+          >
+            <View
+              flex
+              row
+              mv={2}
+              center
+              onPress={() => {
+                // RNN.showModal({
+                //   component: {
+                //     name: 'Fliter',
+                //     passProps: {
+                //       title: I18n.t('Filtering'),
+
+                //       hasSizes: props.hasSizes,
+                //       onDone: (tradeMark, size, color, fromPrice, toPrice) => {
+                //         setModalBrandVisible(false);
+                //         setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
+                //         setSize(size.length === 0 ? [] : size);
+                //         setColor(color.length === 0 ? [] : color);
+                //         setFromPrice(fromPrice);
+                //         setToPrice(toPrice);
+                //       },
+                //     },
+                //     options: {
+                //       layout: {
+                //         componentBackgroundColor: 'rgba(0,0,0,0.5)',
+                //       },
+                //       overlay: {
+                //         interceptTouchOutside: false
+                //       }
+                //     }
+                //   }
+                // });
+                // setModalBrandVisible(true);
+                console.log("******************************")
+                Navigation.push({
+                  name: 'Fliter',
+                  passProps: {
+                    title: I18n.t('Filtering'),
+                    minPrice: minPrice,
+                    maxPrice: maxPrice,
+                    categoryId: props.parentId ? props.parentId : props.id,
+                    hasSizes: props.hasSizes,
+                    onDone: (tradeMark, size, color, fromPrice, toPrice) => {
+                      console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
+                      setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
+                      setSize(size.length === 0 ? [] : size);
+                      setColor(color.length === 0 ? [] : color);
+                      setFromPrice(fromPrice);
+                      setToPrice(toPrice);
+                    }
+                  },
+                })
+              }}>
+              <Icon
+                type={'FontAwesome5'}
+                name={'filter'}
+                color={ModalBrandVisible ? 'gray' : 'darkgray'}
+                size={8}
+              />
+              <Text
+                bold
+                mh={2}
+                color={ModalBrandVisible ? 'gray' : 'darkgray'}>{`${I18n.t(
+                  'Filtering',
+                )}...`}</Text>
+            </View>
+            <View stretch bw={1} bc={'darkgray'} mv={4} />
+            <View
+              flex
+              row
+              mv={2}
+              center
+              onPress={() => {
+                setModalOrderVisible(true);
+              }}>
+              <Icon
+                type={'FontAwesome'}
+                name={'sort-amount-asc'}
+                color={ModalOrderVisible ? 'gray' : 'darkgray'}
+                size={8}
+              />
+              <Text
+                bold
+                mh={2}
+                color={ModalOrderVisible ? 'gray' : 'darkgray'}>{`${I18n.t(
+                  'order',
+                )}...`}</Text>
+            </View>
+          </View>
+        </View>
+
+        <List
+          flatlist
+          backgroundColor="transparent"
+          columns={grid ? 2 : undefined}
+          key={grid ? 'gridView' : 'listView'}
+          refreshControl={props.catList}
+          idPathInData={'id'}
+          rowRenderer={(data, index) =>
+            grid ? (
+              <ProductItemGrid data={data} cat={true} />
+            ) : (
+              <ProductItem data={data} cat={true} />
+            )
+          }
+          apiRequest={{
+            url: `${API_ENDPOINT}/product?`,
+            params: {
+              category: props.id,
+              userId: props.user.id,
+              sortByPrice: sortByPrice,
+              tradeMark: tradeMark,
+              branch: props.country.id,
+              city: props.city.id,
+              region: props.region.id,
+              color: color,
+              size: size,
+              fromPrice: fromPrice,
+              toPrice: toPrice,
+              lastProducts: lastProducts,
+              topSelling: topSelling,
+              hasOffer: props.hasOffer,
+            },
+            responseResolver: response => {
+              if (response.data?.data.length > 0) {
+                const min = response.data?.data.reduce((prev, current) => {
+                  return (prev.price < current.price) ? prev : current
+                })
+                const max = response.data?.data.reduce((prev, current) => {
+                  return (prev.price > current.price) ? prev : current
+                })
+                console.log("min ", parseInt(min.price))
+                console.log("max ", parseInt(max.price))
+                setMaxPrice(parseInt(max.price));
+                setMinPrice(parseInt(min.price));
+              }
+              return {
+                data: response.data.data,
+                pageCount: response.data.pageCount,
+              };
+            },
+            onError: error => {
+              I18n.t('ui-error-happened');
+            },
+          }}
+          noResultsLabel={I18n.t('No products')}
+        />
+        <ModalArrange
+          title={I18n.t('order')}
+          visible={ModalOrderVisible}
+          changeState={val => {
+            setModalOrderVisible(val);
+          }}
+          onDone={sortByPrice1 => {
+            setModalOrderVisible(false);
+            if (sortByPrice1 === 3) {
+              setLastProducts(true);
+              setTopSelling(null);
+              setSortByPrice(null);
+            }
+            else if (sortByPrice1 === 2) {
+              setLastProducts(null);
+              setTopSelling(true);
+              setSortByPrice(null);
+            }
+            else if (sortByPrice1 === 1) {
+              setLastProducts(null);
+              setTopSelling(null);
+              setSortByPrice(1)
+            }
+            else if (sortByPrice1 === -1) {
+              setLastProducts(null);
+              setTopSelling(null);
+              setSortByPrice(-1)
+            }
+            else {
+              setLastProducts(null);
+              setTopSelling(null);
+              setSortByPrice(null);
+            }
+          }}
+          filterObjects={OrderFilterVals}
+        />
+
+        {/* <ModalFilter
+          title={I18n.t('Filtering')}
+          visible={ModalBrandVisible}
+          dynamic
+          categoryId={props.id}
+          hasSizes={props.hasSizes}
+          changeState={val => {
+            setModalBrandVisible(val);
+          }}
+          onDone={(tradeMark, size, color, fromPrice, toPrice) => {
+            console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
+
+            setModalBrandVisible(false);
+            setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
+            setSize(size.length === 0 ? [] : size);
+            setColor(color.length === 0 ? [] : color);
+            setFromPrice(fromPrice);
+            setToPrice(toPrice);
+          }}
+        // filterObjects={}
+        /> */}
+      </View>
+    </Wrapper>
+  );
+}
+
+const mapStateToProps = state => {
+  return {
+    user: state.auth.user,
+    company: state.company.company,
+    token: state.auth.token,
+    rtl: state.lang.rtl,
+    catList: state.list.catList,
+    cartPrice: state.cart.price,
+    country: state.auth.country,
+    city: state.auth.city,
+    region: state.auth.region,
+  };
+};
+
+export default connect(
+  mapStateToProps,
+  { getSlider },
+)(Category);
