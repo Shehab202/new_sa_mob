@@ -12,7 +12,7 @@ export default {
   },
   icon: {
     size: 7,
-    color: 'primary',
+    color: 'primaryText',
     type: 'ion',
   },
   button: {

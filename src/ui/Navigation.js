@@ -73,7 +73,7 @@ class Navigation {
         // fontWeight:"bold",
         fontSize: 12,
         iconColor: colors.secondaryText,
-        fontFamily: 'Dubai-Medium',
+        fontFamily: 'Helvetica_Neue_LT_Arabic',
       },
       bottomTabs: {
         titleDisplayMode: 'alwaysShow', //alwaysHide ،showWhenActive, alwaysShow

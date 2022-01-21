@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Wrapper,
@@ -15,34 +15,36 @@ import {
   Button,
   showInfo,
 } from '../../../ui';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import Indicator from '../../../ui/Indicator';
 import I18n from 'react-native-i18n';
-import {getSlider} from '../../../actions/slider';
+import { getSlider } from '../../../actions/slider';
 import Header from '../../../components/Header';
-import {API_ENDPOINT} from '../../../configs';
+import { API_ENDPOINT } from '../../../configs';
 import Row from './Row';
 import RowCategry from '../Categories/Row';
 import ModalLogin from '../../../components/Modal/ModalLogin';
 import ModalAddOrder from '../../../components/Modal/ModalAddOrder';
-import {refreshList} from '../../../actions/list';
+import { refreshList } from '../../../actions/list';
 import ModalDoneSent from '../../../components/Modal/ModalDoneSent';
 import colors from '../../../ui/defaults/colors';
 import ProductItemGrid from '../../../components/ProductItemGrid';
+import ProductItem from '../../../components/ProductItem';
 import SubscribeModal from '../../../components/Modal/SubscribeModal';
 import SplashScreen from 'react-native-splash-screen';
-import {Platform, Linking} from 'react-native';
+import { Platform, Linking } from 'react-native';
 
 import PushNotification from 'react-native-push-notification';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import firebase from '@react-native-firebase/app';
 import AsyncStorage from '@react-native-community/async-storage';
+import Communications from 'react-native-communications';
 
 let _notificationId = '';
 
 function Home(props) {
   SplashScreen.hide();
-  const {rtl, loading, error, sliderData, token, company} = props;
+  const { rtl, loading, error, sliderData, token, company } = props;
   const [visibleModalLogin, setVisibleModalLogin] = useState(false);
   const [visibleModalAddOrder, setVisibleModalAddOrder] = useState(false);
   const [visibleModalDoneSent, setVisibleModalDoneSent] = useState(false);
@@ -90,8 +92,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.data.subjectId},
-              onCancel: () => {},
+              data: { id: notification.data.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (
@@ -101,8 +103,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.data.subjectId},
-              onCancel: () => {},
+              data: { id: notification.data.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (
@@ -137,8 +139,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.subjectId},
-              onCancel: () => {},
+              data: { id: notification.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (
@@ -149,8 +151,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.subjectId},
-              onCancel: () => {},
+              data: { id: notification.subjectId },
+              onCancel: () => { },
             },
           });
         }
@@ -310,7 +312,7 @@ function Home(props) {
             if (data[2] === 'Product') {
               Navigation.push({
                 name: 'ProductDetails',
-                passProps: {id: data[3] + ''},
+                passProps: { id: data[3] + '' },
               });
             }
           }
@@ -330,7 +332,7 @@ function Home(props) {
     if (data[2] === 'Product') {
       Navigation.push({
         name: 'ProductDetails',
-        passProps: {id: data[3]},
+        passProps: { id: data[3] },
       });
     }
   };
@@ -342,17 +344,17 @@ function Home(props) {
     props.refreshList(['first', 'second']);
   };
 
-  useEffect(() => {
-    let Subscription = null;
-    const getSub = async () => {
-      Subscription = await AsyncStorage.getItem('Subscription');
-      console.log('Subscription ------- ', Subscription);
-      if (!token && Subscription === null) {
-        setTimeout(() => setVisibleModalSubscription(true), 5000);
-      }
-    };
-    getSub();
-  }, []);
+  // useEffect(() => {
+  //   let Subscription = null;
+  //   const getSub = async () => {
+  //     Subscription = await AsyncStorage.getItem('Subscription');
+  //     console.log('Subscription ------- ', Subscription);
+  //     if (!token && Subscription === null) {
+  //       setTimeout(() => setVisibleModalSubscription(true), 5000);
+  //     }
+  //   };
+  //   getSub();
+  // }, []);
 
   return (
     // stopWave
@@ -367,16 +369,27 @@ function Home(props) {
             zIndex: 201,
           }}>
           <View
-            circleRadius={18}
+            circleRadius={12}
             center
-            backgroundColor="#6ED27C"
+            backgroundColor="#38C94C"
             elevation={4}
             onPress={() => {
               Linking.openURL(
                 'whatsapp://send?phone=' + company.whatsappNumber,
               );
             }}>
-            <Icon name="whatsapp" type="FontAwesome" size={14} color="white" />
+            <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
+          </View>
+          <View
+            mt={4}
+            circleRadius={12}
+            center
+            backgroundColor="#E30613"
+            elevation={4}
+            onPress={() => {
+              Communications.phonecall(`${company.whatsappNumber}`, true);
+            }}>
+            <Icon name="phone" type="FontAwesome" size={11} color="white" />
           </View>
         </View>
         <Header
@@ -386,8 +399,22 @@ function Home(props) {
           showMenu
           showSearch
           showCart
-          showTakePhoto
+        // showTakePhoto
         />
+        <View stretch center>
+          <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>
+            <View flex stretch backgroundColor='white' />
+            <View flex stretch backgroundColor='bg' />
+          </View>
+          <View borderRadius={10} pv={2} ph={6} elevation={2} center backgroundColor='secondary' onPress={() => {
+
+          }}>
+            <View row stretch>
+              <Image source={require('../../../assets/images/addCar_white.png')} equalSize={7} resizeMode="contain" />
+              <Text color="white" ph={3} center size={6}>{I18n.t('homeRequest')}</Text>
+            </View>
+          </View>
+        </View>
         <ScrollView
           flex
           stretch
@@ -395,15 +422,15 @@ function Home(props) {
             onRefresh();
           }}>
           {sliderData.length !== 0 ? (
-            <View center stretch height={25} mb={10}>
+            <View center stretch height={30} mt={6} mb={4}>
               <Swiper
                 data={sliderData}
-                height={responsiveHeight(25)}
+                height={responsiveHeight(30)}
                 width={responsiveWidth(95)}
-                imageHeight={25}
+                imageHeight={30}
                 imageWidth={95}
                 resizeMode="cover"
-                borderRadius={0}
+                borderRadius={15}
                 press={true}
               />
             </View>
@@ -445,17 +472,17 @@ function Home(props) {
 
           <View flews stretch mh={2}>
             <View flex stretch row spaceBetween>
-              <Text size={9} bold>
-                {I18n.t('recently arrived')}
+              <Text size={7.5}>
+                {I18n.t('newOffers')}
               </Text>
               <Text
-                size={7}
-                color={colors.graytextC}
+                size={6.5}
+                color={colors.secondaryText}
                 onPress={() => {
                   Navigation.push({
                     name: 'TypeShow',
                     passProps: {
-                      name: I18n.t('recently arrived'),
+                      name: I18n.t('newOffers'),
                       // type: 'THIRD_CATEGORY',
                     },
                   });
@@ -468,13 +495,15 @@ function Home(props) {
               backgroundColor="transparent"
               key={'gridView'}
               horizontal
+              pt={2}
+              // style={{ transform: [{ scaleX: -1 }]}}
               refreshControl={loadingFList}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItemGrid data={data} cat={true} />
+                <ProductItem data={data} home={true} />
               )}
               apiRequest={{
-                url: `${API_ENDPOINT}/product`,
+                url: `https://ordersadmin.net/Sayartk-Backend/product`,
                 params: {
                   // type: 'THIRD_CATEGORY',
                   userId: props.user.id,
@@ -577,7 +606,7 @@ function Home(props) {
             )}
             apiRequest={{
               url: `${API_ENDPOINT}/category`,
-              params: {limit: 50},
+              params: { limit: 50 },
               responseResolver: (response) => {
                 setErrorSList(false);
                 setLoadingSList(false);
@@ -613,8 +642,8 @@ function Home(props) {
                       bc={colors.secondary}
                       onPress={() => {
                         Linking.openURL(item.value)
-                          .then(() => {})
-                          .catch(() => {});
+                          .then(() => { })
+                          .catch(() => { });
                       }}>
                       <Icon name="instagram" type="Zocial" size={12} />
                     </View>
@@ -632,8 +661,8 @@ function Home(props) {
                       bc={colors.secondary}
                       onPress={() => {
                         Linking.openURL(item.value)
-                          .then(() => {})
-                          .catch(() => {});
+                          .then(() => { })
+                          .catch(() => { });
                       }}>
                       <Icon name="facebook" type="Fontisto" size={12} />
                     </View>
@@ -651,8 +680,8 @@ function Home(props) {
                       bc={colors.secondary}
                       onPress={() => {
                         Linking.openURL(item.value)
-                          .then(() => {})
-                          .catch(() => {});
+                          .then(() => { })
+                          .catch(() => { });
                       }}>
                       <Icon
                         name="snapchat-ghost"
@@ -677,8 +706,8 @@ function Home(props) {
                         let url =
                           'whatsapp://send?text=' + '' + '&phone=' + item.value;
                         Linking.openURL(url)
-                          .then(() => {})
-                          .catch(() => {});
+                          .then(() => { })
+                          .catch(() => { });
                       }}>
                       <Icon name="whatsapp" type="FontAwesome" size={12} />
                     </View>
@@ -720,24 +749,24 @@ function Home(props) {
         </ScrollView>
       </View>
       {loading ||
-      loadingFList ||
-      loadingSList ||
-      error ||
-      errorFList ||
-      errorSList ? (
+        loadingFList ||
+        loadingSList ||
+        error ||
+        errorFList ||
+        errorSList ? (
         <View
           backgroundColor="white"
           center
           style={{
             position: 'absolute',
             bottom: 0,
-            height: '90%',
+            height: '88%',
             width: '100%',
           }}>
           {loading || loadingSList || loadingSList ? <Indicator /> : null}
           {error || errorFList || errorSList ? (
             <View stretch center>
-              {console.log({error, errorFList, errorSList})}
+              {console.log({ error, errorFList, errorSList })}
               <Text color="red">{I18n.t('ui-error-happened')}</Text>
               <Button
                 backgroundColor={colors.primary}
@@ -781,4 +810,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps, {getSlider, refreshList})(Home);
+export default connect(mapStateToProps, { getSlider, refreshList })(Home);

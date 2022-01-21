@@ -79,11 +79,11 @@ class Text extends PureComponent {
                 textDecorationLine: 'underline',
               }
             : {},
-          this.props.bold
-            ? {
-                fontWeight: "bold"
-              }
-            : {},
+          // this.props.bold
+          //   ? {
+          //       fontWeight: "bold"
+          //     }
+          //   : {},
           style,
         ]}>
         {convertNumbers(children, translateNumbers ? rtl : false)}

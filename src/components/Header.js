@@ -173,7 +173,7 @@ class Header extends Component {
   //
 
   renderLeft = () => {
-    const { showMenu, rtl, onBack, hideBack } = this.props;
+    const { showMenu, rtl, onBack, hideBack, showSearch } = this.props;
     return (
       <View row ml={5}>
         {!hideBack && (
@@ -184,34 +184,45 @@ class Header extends Component {
             name={Platform.OS === 'ios' ? 'ios-arrow-back' : 'md-arrow-back'}
             type={'Ionicons'}
             size={12}
-            color={'secondary'}
+            // color={'secondary'}
             onPress={onBack ? () => onBack() : this.goBack}
           />
         )}
         {showMenu && (
-          <Icon
-            pv={5}
-            ph={2}
-            flip
-            name={'nav-icon-list-a'}
-            type={'Fontisto'}
-            size={10}
-            color={'secondary'}
-            onPress={() => Navigation.openMenu()}
-          />
-          // <Image
-          //   source={
-          //     rtl
-          //       ? require('../assets/images/menuAr.png')
-          //       : require('../assets/images/menuEn.png')
-          //   }
-          //   height={4}
-          //   width={8}
-          //   resizeMode="contain"
-          //   onPress={() => {
-          //     Navigation.openMenu();
-          //   }}
+          // <Icon
+          //   pv={5}
+          //   ph={2}
+          //   flip
+          //   name={'nav-icon-list-a'}
+          //   type={'Fontisto'}
+          //   size={10}
+          //   color={'secondary'}
+          //   onPress={() => Navigation.openMenu()}
           // />
+          <Image
+            source={
+              rtl
+                ? require('../assets/images/menu-left.png')
+                : require('../assets/images/menu-right.png')
+            }
+            equalSize={6}
+            resizeMode="contain"
+            onPress={() => {
+              Navigation.openMenu();
+            }}
+          />
+        )}
+        {showSearch && (
+          <Icon
+            ph={4}
+            name="search"
+            type="Feather"
+            // color="secondary"
+            size={9}
+            onPress={() => {
+              Navigation.push('Search');
+            }}
+          />
         )}
       </View>
     );
@@ -221,7 +232,6 @@ class Header extends Component {
     const {
       rtl,
       cartCount,
-      showSearch,
       showTakePhoto,
       showCart,
       showClose,
@@ -238,12 +248,11 @@ class Header extends Component {
             {/* <Image source={require('../assets/images/Shoppers-icon.png')} width={6} height={5}
               onPress={() => Navigation.push({ name: 'CartProducts', passProps: {} })} /> */}
             <Icon
-              p={2}
-              pv={4}
+              ph={4}
               name="handbag"
               type="SimpleLineIcons"
-              color="secondary"
-              size={10}
+              // color="secondary"
+              size={9}
               center
               onPress={() => {
                 Navigation.push({ name: 'CartProducts', passProps: {} });
@@ -254,16 +263,16 @@ class Header extends Component {
                 style={{
                   textAlign: 'center',
                   position: 'absolute',
-                  right: rtl ? -10 : undefined,
+                  right: rtl ? -3 : undefined,
                   elevation: 3,
-                  left: !rtl ? -10 : undefined,
+                  left: !rtl ? -3 : undefined,
                   top: -8,
                 }}
-                circleRadius={8}
+                circleRadius={5}
                 mh={1}
                 size={5}
                 color={'red'}
-                elevation={5}
+                elevation={2}
                 center
                 backgroundColor={'white'}
                 onPress={() => {
@@ -273,18 +282,6 @@ class Header extends Component {
               </Text>
             ) : null}
           </ReactView>
-        )}
-        {showSearch && (
-          <Icon
-            p={2}
-            name="search"
-            type="Feather"
-            color="secondary"
-            size={10}
-            onPress={() => {
-              Navigation.push('Search');
-            }}
-          />
         )}
         {showClose && (
           <Icon
@@ -405,21 +402,20 @@ class Header extends Component {
                     {homeImage ? (
                       <Image
                         source={require('../assets/images/logo.png')}
-                        flex
                         stretch
                         resizeMode="contain"
-                        height={6}
+                        equalSize={11}
                       />
                     ) : (
                         <View stretch flex center>
                           <Text
                             color={tc ? tc : 'secondary'}
-                            size={size ? size : 8}
+                            size={size ? size : 7}
                             bold
                             numberOfLines={1}>
                             {title}
                           </Text>
-                          {subTitle ? <Text size={7}>{subTitle}</Text> : null}
+                          {subTitle ? <Text size={6}>{subTitle}</Text> : null}
                         </View>
                       )}
                   </View>

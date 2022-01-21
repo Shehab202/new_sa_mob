@@ -245,7 +245,7 @@
   "items": "products",
   "item": "product",
   "Total amount": "Total amount",
-  "EG": "AED",
+  "EG": "SR",
   "Procurement statement": "Purchases Details",
   "The total amount": "The total amount",
   "discount percentage": "Discount percentage",
@@ -365,5 +365,18 @@
   "Get 1 Free": "Get 1 Free",
   "quantity": "Quantity",
   "add to cart": "Add to cart",
-  "Follow up payment": "Follow up payment"
+  "Follow up payment": "Follow up payment",
+  "homeRequest": "Import/Buy/Sell car request",
+  "newOffers": "New offers",
+  "sold": "Sold",
+  "reserved": "Reserved",
+  "included": "Includes",
+  "PLATE": "plates",
+  "TAXES": "taxes",
+  "INSURANCE": "inusrance",
+  "OWNERSHIP": "ownership",
+  "and": "and",
+  "except": "except",
+  "viewsCount": "Views count",
+  "sendOtherOffers": "Send other offers"
 }

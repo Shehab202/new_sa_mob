@@ -200,11 +200,15 @@ export const fontFamilyStyles = props => {
     fontFamily:
       font ||
       (bold ? getFonts().bold : medium ? getFonts().medium : getFonts().normal),
+    // fontWeight:
+    //   getFonts().boldIsStyle && Platform.OS === 'ios'
+    //     ? bold
+    //       ? 'bold'
+    //       : 'normal'
+    //     : null,
     fontWeight:
       getFonts().boldIsStyle && Platform.OS === 'ios'
         ? bold
-          ? 'bold'
-          : 'normal'
         : null,
   };
 };

@@ -238,7 +238,7 @@
   "Total amount": "المبلغ الإجمالي",
   "Address Line 1": "العنوان الأول",
   "Address Line 2": "العنوان الثانى",
-  "EG": "درهم",
+  "EG": "ريال",
   "Procurement statement": "بيان المشتريات",
   "The total amount": "إجمالى المبلغ",
   "discount percentage": "نسبة الخصم",
@@ -364,5 +364,18 @@
   "Added successfully": "تم إضافة المنتج للسلة بنجاح",
   "The product has been modified in the cart": "تم تعديل المنتج فى السلة",
   "add to cart": "أضف الى السلة",
-  "Follow up payment": "متابعة الدفع"
+  "Follow up payment": "متابعة الدفع",
+  "homeRequest": "طلب إستيراد/شراء/بيع سيارة",
+  "newOffers": "أحدث العروض",
+  "sold": "مباع",
+  "reserved": "محجوز",
+  "included": "شامل",
+  "PLATE": "اللوحات",
+  "TAXES": "الضريبة",
+  "INSURANCE": "التأمين",
+  "OWNERSHIP": "نقل الملكية",
+  "and": "و",
+  "except": "ماعدا",
+  "viewsCount": "عدد المشاهدات",
+  "sendOtherOffers": "إرسال عروض أخرى"
 }
