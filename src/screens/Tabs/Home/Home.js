@@ -39,6 +39,7 @@ import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import firebase from '@react-native-firebase/app';
 import AsyncStorage from '@react-native-community/async-storage';
 import Communications from 'react-native-communications';
+import ModalSoon from '../../../components/Modal/ModalSoon';
 
 let _notificationId = '';
 
@@ -48,14 +49,14 @@ function Home(props) {
   const [visibleModalLogin, setVisibleModalLogin] = useState(false);
   const [visibleModalAddOrder, setVisibleModalAddOrder] = useState(false);
   const [visibleModalDoneSent, setVisibleModalDoneSent] = useState(false);
+  const [visibleModalSoon, setVisibleModalSoon] = useState(false);
   const [loadingFList, setLoadingFList] = useState(true);
   const [loadingSList, setLoadingSList] = useState(true);
+  const [loadingTList, setLoadingTList] = useState(true);
   const [errorFList, setErrorFList] = useState(false);
   const [errorSList, setErrorSList] = useState(false);
+  const [errorTList, setErrorTList] = useState(false);
   const [show, setShow] = useState(true);
-  const [visibleModalSubscription, setVisibleModalSubscription] = useState(
-    false,
-  );
 
   const configurePushNotification = async () => {
     PushNotification.configure({
@@ -340,8 +341,9 @@ function Home(props) {
   let onRefresh = () => {
     setLoadingFList(true);
     setLoadingSList(true);
+    setLoadingTList(true);
     setShow(true);
-    props.refreshList(['first', 'second']);
+    props.refreshList(['first', 'second', 'third']);
   };
 
   // useEffect(() => {
@@ -358,7 +360,7 @@ function Home(props) {
 
   return (
     // stopWave
-    <Wrapper loading={loading || loadingSList || loadingFList}>
+    <Wrapper loading={loading || loadingSList || loadingFList || loadingTList}>
       <View flex stretch backgroundColor="bg">
         <View
           style={{
@@ -407,7 +409,7 @@ function Home(props) {
             <View flex stretch backgroundColor='bg' />
           </View>
           <View borderRadius={10} pv={2} ph={6} elevation={2} center backgroundColor='secondary' onPress={() => {
-
+            setVisibleModalAddOrder(true);
           }}>
             <View row stretch>
               <Image source={require('../../../assets/images/addCar_white.png')} equalSize={7} resizeMode="contain" />
@@ -436,41 +438,7 @@ function Home(props) {
             </View>
           ) : null}
 
-          {/* {show ? (
-            <View stretch>
-              <List
-                flatlist
-                mb={8}
-                backgroundColor="transparent"
-                refreshControl={props.first}
-                horizontal
-                idPathInData={'id'}
-                rowRenderer={(data, index) => <Row data={data} index={index} />}
-                apiRequest={{
-                  url: `${API_ENDPOINT}/images?type=HOME_IMAGES`,
-                  params: {
-                    branch: props.country.id,
-                  },
-                  responseResolver: response => {
-                    setErrorFList(false);
-                    setLoadingFList(false);
-                    response.data.data.length === 0 ? setShow(false) : null;
-                    return {
-                      data: response.data.data,
-                      pageCount: response.data.pageCount,
-                    };
-                  },
-                  onError: () => {
-                    setErrorFList(true);
-                    setLoadingFList(false);
-                    I18n.t('ui-error-happened');
-                  },
-                }}
-              />
-            </View>
-          ) : null} */}
-
-          <View flews stretch mh={2}>
+          <View flews stretch mh={3}>
             <View flex stretch row spaceBetween>
               <Text size={7.5}>
                 {I18n.t('newOffers')}
@@ -503,10 +471,11 @@ function Home(props) {
                 <ProductItem data={data} home={true} />
               )}
               apiRequest={{
-                url: `https://ordersadmin.net/Sayartk-Backend/product`,
+                url: `${API_ENDPOINT}/product`,
                 params: {
                   // type: 'THIRD_CATEGORY',
                   userId: props.user.id,
+                  hasOffer: true,
                   // sortByPrice: sortByPrice,
                   // tradeMark: tradeMark,
                   // branch: props.country.id,
@@ -535,41 +504,66 @@ function Home(props) {
             />
           </View>
 
-          <View flews stretch mh={2} mt={5}>
-            <View flex stretch row spaceBetween>
-              <Text size={9} bold>
-                {I18n.t('Discounts')}
-              </Text>
-              <Text
-                size={7}
-                color={colors.graytextC}
-                onPress={() => {
-                  Navigation.push({
-                    name: 'TypeShow',
-                    passProps: {
-                      name: I18n.t('Discounts'),
-                      hasOffer: true,
-                    },
-                  });
-                }}>
-                {I18n.t('seeAll')}
-              </Text>
-            </View>
+          <View flex stretch mh={3}>
+            <Text size={7.5}>{I18n.t('categories')}</Text>
             <List
               flatlist
               backgroundColor="transparent"
               key={'gridView'}
-              horizontal
-              refreshControl={loadingFList}
+              pt={3}
+              // style={{ transform: [{ scaleX: -1 }]}}
+              refreshControl={loadingTList}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItemGrid data={data} cat={true} />
+                <Row data={data} showSoonModal={() => {
+                  setVisibleModalSoon(true);
+                }} />
               )}
               apiRequest={{
-                url: `${API_ENDPOINT}/product?hasOffer=true`,
+                url: `${API_ENDPOINT}/category`,
+                params: {
+
+                },
+                responseResolver: (response) => {
+                  setErrorTList(false);
+                  setLoadingTList(false);
+                  return {
+                    data: response.data.data,
+                    pageCount: response.data.pageCount,
+                  };
+                },
+                onError: (error) => {
+                  setErrorTList(true);
+                  setLoadingTList(false);
+
+                  I18n.t('ui-error-happened');
+                },
+              }}
+              noResultsLabel={I18n.t('noCategories')}
+            />
+          </View>
+
+          <View flews stretch mh={3}>
+            <Text size={7.5}>
+              {I18n.t('mostViews')}
+            </Text>
+            <List
+              flatlist
+              backgroundColor="transparent"
+              pt={3}
+              key={'gridView'}
+              horizontal
+              refreshControl={loadingSList}
+              idPathInData={'id'}
+              rowRenderer={(data, index) => (
+                <ProductItemGrid data={data} home={true} />
+              )}
+              apiRequest={{
+                url: `${API_ENDPOINT}/product`,
                 params: {
                   // type: 'THIRD_CATEGORY',
                   userId: props.user.id,
+                  mostViews: true,
                   // sortByPrice: sortByPrice,
                   // tradeMark: tradeMark,
                   // branch: props.country.id,
@@ -577,149 +571,26 @@ function Home(props) {
                   // region: props.region.id,
                 },
                 responseResolver: (response) => {
-                  setErrorFList(false);
-                  setLoadingFList(false);
+                  setErrorSList(false);
+                  setLoadingSList(false);
                   return {
                     data: response.data.data,
                     pageCount: response.data.pageCount,
                   };
                 },
                 onError: (error) => {
-                  setErrorFList(true);
-                  setLoadingFList(false);
+                  setErrorSList(true);
+                  setLoadingSList(false);
                   I18n.t('ui-error-happened');
                 },
               }}
               noResultsLabel={I18n.t('No products')}
             />
           </View>
-          <View btw={2} bc="#E2E2E2" p={2} stretch mt={8} mh={25} />
-
-          <List
-            flatlist
-            backgroundColor="transparent"
-            // columns={2}
-            refreshControl={props.second}
-            idPathInData={'id'}
-            rowRenderer={(data, index) => (
-              <RowCategry data={data} index={index} parentId={data.id} />
-            )}
-            apiRequest={{
-              url: `${API_ENDPOINT}/category`,
-              params: { limit: 50 },
-              responseResolver: (response) => {
-                setErrorSList(false);
-                setLoadingSList(false);
-                return {
-                  data: response.data.data,
-                  pageCount: response.data.pageCount,
-                };
-              },
-              onError: () => {
-                setErrorSList(true);
-                setLoadingSList(false);
-                I18n.t('ui-error-happened');
-              },
-            }}
-          />
-          <View btw={2} bc="#E2E2E2" p={2} stretch mt={5} mh={25} />
-          <View flex stretch center m={10}>
-            <Text mb={5} size={8}>
-              {I18n.t('contactWith')}
-            </Text>
-            <View flex stretch row spaceAround>
-              {company.socialLinks.map((item) => {
-                if (item.key === 'INSTAGRAM') {
-                  return (
-                    <View
-                      key={item.key}
-                      stretch
-                      ph={5}
-                      mh={5}
-                      flex
-                      center
-                      bw={1}
-                      bc={colors.secondary}
-                      onPress={() => {
-                        Linking.openURL(item.value)
-                          .then(() => { })
-                          .catch(() => { });
-                      }}>
-                      <Icon name="instagram" type="Zocial" size={12} />
-                    </View>
-                  );
-                } else if (item.key === 'FACEBOOK') {
-                  return (
-                    <View
-                      key={item.key}
-                      stretch
-                      ph={5}
-                      mh={5}
-                      flex
-                      center
-                      bw={1}
-                      bc={colors.secondary}
-                      onPress={() => {
-                        Linking.openURL(item.value)
-                          .then(() => { })
-                          .catch(() => { });
-                      }}>
-                      <Icon name="facebook" type="Fontisto" size={12} />
-                    </View>
-                  );
-                } else if (item.key === 'SNAPCHAT') {
-                  return (
-                    <View
-                      stretch
-                      key={item.key}
-                      ph={5}
-                      mh={5}
-                      flex
-                      center
-                      bw={1}
-                      bc={colors.secondary}
-                      onPress={() => {
-                        Linking.openURL(item.value)
-                          .then(() => { })
-                          .catch(() => { });
-                      }}>
-                      <Icon
-                        name="snapchat-ghost"
-                        type="FontAwesome"
-                        size={12}
-                      />
-                    </View>
-                  );
-                } else if (item.key === 'WHATSAPP') {
-                  return (
-                    <View
-                      key={item.key}
-                      stretch
-                      ph={5}
-                      mh={5}
-                      flex
-                      pv={3}
-                      center
-                      bw={1}
-                      bc={colors.secondary}
-                      onPress={() => {
-                        let url =
-                          'whatsapp://send?text=' + '' + '&phone=' + item.value;
-                        Linking.openURL(url)
-                          .then(() => { })
-                          .catch(() => { });
-                      }}>
-                      <Icon name="whatsapp" type="FontAwesome" size={12} />
-                    </View>
-                  );
-                }
-              })}
-            </View>
-          </View>
-          <SubscribeModal
-            visible={visibleModalSubscription}
+          <ModalSoon
+            visible={visibleModalSoon}
             changeState={() => {
-              setVisibleModalSubscription(false);
+              setVisibleModalSoon(false);
             }}
           />
           <ModalLogin
@@ -763,8 +634,8 @@ function Home(props) {
             height: '88%',
             width: '100%',
           }}>
-          {loading || loadingSList || loadingSList ? <Indicator /> : null}
-          {error || errorFList || errorSList ? (
+          {loading || loadingFList || loadingSList || loadingTList ? <Indicator /> : null}
+          {error || errorFList || errorSList || errorTList ? (
             <View stretch center>
               {console.log({ error, errorFList, errorSList })}
               <Text color="red">{I18n.t('ui-error-happened')}</Text>
@@ -784,6 +655,10 @@ function Home(props) {
                     setLoadingSList(true);
                     setErrorSList(false);
                     props.refreshList(['second']);
+                  } else if (setErrorTList) {
+                    setLoadingTList(true);
+                    setErrorTList(false);
+                    props.refreshList(['third']);
                   }
                 }}
               />

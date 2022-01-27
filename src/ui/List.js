@@ -587,6 +587,7 @@ class List extends Network {
                 : [],
           },
           borderStyles(this.props),
+          this.props.viewStyle ? this.props.viewStyle : null,
         ]}
         onLayout={this.handleParentViewLayout}>
         {this.state.layoutReady && this.renderFlatList(this.props)}

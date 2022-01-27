@@ -377,5 +377,14 @@
   "and": "و",
   "except": "ماعدا",
   "viewsCount": "عدد المشاهدات",
-  "sendOtherOffers": "إرسال عروض أخرى"
+  "sendOtherOffers": "إرسال عروض أخرى",
+  "categories": "الأقسام",
+  "mostViews": "الأكثر مشاهدة",
+  "noCategories": "لا يوجد أقسام",
+  "details": "التفاصيل",
+  "writeDetailsHere": "اكتب التفاصيل هنا",
+  "addPhotos": "إرفاق صور",
+  "choiceRequired": "الإختيار مطلوب",
+  "formSentSuccessfully": "تم إرسال النموذج بنجاح",
+  "thisServiceWillBeAvailableSoon": "قريبا ستقدم هذه الخدمة"
 }

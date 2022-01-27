@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import {
   StyleSheet,
@@ -8,7 +8,7 @@ import {
   Platform,
 } from 'react-native';
 import FastImage from 'react-native-fast-image';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
 
 import View from './View';
@@ -16,9 +16,9 @@ import Text from './Text';
 import Icon from './Icon';
 import Indicator from './Indicator';
 
-import {getThemeColor} from './utils/colors';
-import {responsiveWidth} from './utils/responsiveDimensions';
-import {getTheme} from './Theme';
+import { getThemeColor } from './utils/colors';
+import { responsiveWidth } from './utils/responsiveDimensions';
+import { getTheme } from './Theme';
 
 import {
   BasePropTypes,
@@ -26,10 +26,9 @@ import {
   borderRadiusStyles,
   selfLayoutStyles,
 } from './Base';
-import {getColor} from '.';
+import { getColor } from '.';
 import ImageViewer from './ImageViewer';
 import colors from './defaults/colors';
-import {API_ENDPOINT} from '../configs';
 
 const styles = StyleSheet.create({
   fetchingStatusContainer: {
@@ -169,18 +168,22 @@ class Image extends PureComponent {
         ) : null}
         {this.state.error ? (
           <React.Fragment>
-            <Icon
-              name={isConnected ? 'image' : 'wifi-off'}
-              type={isConnected ? 'Entypo' : 'Feather'}
-              size={this.diameter / 2.5}
-              color={errorColor}
-            />
-            <Text color={errorColor} size={this.diameter / 8} center>
-              {!this.props.isConnected
-                ? I18n.t('ui-networkConnectionError')
-                : I18n.t('ui-couldNotLoadImage')}
-            </Text>
+            <FastImage source={this.props.errorCover ? require('../assets/images/logo.png') : require('../assets/images/logo.png')}
+              style={styles.fetchingStatusContainer} resizeMode="stretch" />
           </React.Fragment>
+          // <React.Fragment>
+          //   <Icon
+          //     name={isConnected ? 'image' : 'wifi-off'}
+          //     type={isConnected ? 'Entypo' : 'Feather'}
+          //     size={this.diameter / 2.5}
+          //     color={errorColor}
+          //   />
+          //   <Text color={errorColor} size={this.diameter / 8} center>
+          //     {!this.props.isConnected
+          //       ? I18n.t('ui-networkConnectionError')
+          //       : I18n.t('ui-couldNotLoadImage')}
+          //   </Text>
+          // </React.Fragment>
         ) : null}
       </View>
     );
@@ -214,7 +217,6 @@ class Image extends PureComponent {
       placeholder,
       data,
       style,
-      local,
       ...rest
     } = this.props;
 
@@ -229,7 +231,8 @@ class Image extends PureComponent {
 
     const Container = onPress ? TouchableOpacity : React.Fragment;
 
-    const containerProps = onPress ? {onPress} : {};
+    const containerProps = onPress ? { onPress } : {};
+
     return (
       <View {...rest} onPress={null} pt={0} pb={0} pl={0} pr={0} center>
         {placeholder ? null : this.renderImageFetchingStatus()}
@@ -241,15 +244,7 @@ class Image extends PureComponent {
               selfLayoutStyles(this.props),
               style,
             ]}
-            source={
-              typeof source !== 'object'
-                ? source
-                : local
-                ? source
-                : source.uri.includes('http')
-                ? source
-                : {uri: `${API_ENDPOINT}${source.uri}`}
-            }
+            source={source}
             resizeMode={this.resizeModes[resizeMode]}
             onProgress={e => {
               if (this.props.onProgress) this.props.onProgress(e);

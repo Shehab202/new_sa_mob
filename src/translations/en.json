@@ -378,5 +378,14 @@
   "and": "and",
   "except": "except",
   "viewsCount": "Views count",
-  "sendOtherOffers": "Send other offers"
+  "sendOtherOffers": "Send other offers",
+  "categories": "Categories",
+  "mostViews": "Most views",
+  "noCategories": "No categories",
+  "details": "Details",
+  "writeDetailsHere": "Write details here",
+  "addPhotos": "Attach photos",
+  "choiceRequired": "Choice required",
+  "formSentSuccessfully": "Form sent successfully",
+  "thisServiceWillBeAvailableSoon": "This service will be available soon"
 }
