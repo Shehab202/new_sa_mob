@@ -556,8 +556,8 @@ class List extends Network {
               }
               this.fetch('refreshing', true);
             }}
-            colors={['#F16508']}
-            tintColor={'#F16508'}
+            colors={['#E30613']}
+            tintColor={'#E30613'}
           />
         )
       }

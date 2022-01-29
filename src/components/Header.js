@@ -352,7 +352,7 @@ class Header extends Component {
           row
           spaceBetween
           // ph={5}
-          pv={7}>
+          pv={this.props.small ? 3 : 5}>
           {showSearch ? this.renderAnimatedBackgrounds() : null}
           {this.state.isSearchActive ? (
             <View row stretch spaceBetween flex pv={1}>
@@ -409,9 +409,10 @@ class Header extends Component {
                     ) : (
                         <View stretch flex center>
                           <Text
-                            color={tc ? tc : 'secondary'}
+                            color={tc ? tc : 'primaryText'}
                             size={size ? size : 7}
                             bold
+                            mt={-2}
                             numberOfLines={1}>
                             {title}
                           </Text>

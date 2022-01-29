@@ -149,6 +149,7 @@ class Button extends PureComponent {
               color={c}
               bold={transparent ? false : bold ? true : false}
               center={center}
+              mt={-2}
               style={{
                 textAlign:"center"
               }}

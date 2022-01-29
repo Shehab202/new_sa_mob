@@ -53,7 +53,7 @@ class Navigation {
     NativeNavigation.setDefaultOptions({
       statusBar: {
         visible: true,
-        style: 'light',
+        style: 'dark',
         // drawBehind:true,
         backgroundColor: colors.statusBar,
       },
@@ -250,7 +250,7 @@ class Navigation {
           options: {
             statusBar: {
               backgroundColor: bt ? 'transparent' : 'white',
-              style: 'light',
+              style: 'dark',
               drawBehind: bt,
             },
           },
@@ -265,7 +265,7 @@ class Navigation {
           options: {
             statusBar: {
               backgroundColor: bt ? 'transparent' : colors.statusBar,
-              style: 'light',
+              style: 'dark',
               drawBehind: bt,
             },
           },
@@ -361,7 +361,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'light' },
+              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
             },
           },
         };
@@ -371,7 +371,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'light' },
+              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
             },
           },
         };
@@ -383,7 +383,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'light' },
+              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
             },
           },
         };
@@ -392,7 +392,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'light' },
+              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
             },
           },
         };
@@ -576,7 +576,7 @@ class Navigation {
                 options: {
                   statusBar: {
                     backgroundColor: bt ? 'transparent' : colors.statusBar,
-                    style: 'light',
+                    style: 'dark',
                     drawBehind: bt,
                     hideWithTopBar: bt,
                   },
@@ -611,7 +611,7 @@ class Navigation {
           options: {
             statusBar: {
               backgroundColor: bt ? 'transparent' : colors.statusBar,
-              style: 'light',
+              style: 'dark',
               drawBehind: bt,
               hideWithTopBar: bt,
             },

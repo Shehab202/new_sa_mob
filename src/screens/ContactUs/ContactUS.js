@@ -1,46 +1,52 @@
 import React from 'react';
-import {View, Image, ScrollView, Text, Icon, Wrapper} from '../../ui';
+import { View, Image, ScrollView, Text, Icon, Wrapper } from '../../ui';
 import Header from '../../components/Header';
 import I18n from 'react-native-i18n';
 import colors from '../../ui/defaults/colors';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import Communications from 'react-native-communications';
-import {Linking} from 'react-native';
+import { Linking } from 'react-native';
 
 const ContactUs = (props) => {
-  const {company} = props;
+  const { company } = props;
   console.log(company.socialLinks);
-  const renderItem = (iconName, IconType, phone, onPress) => {
+  const renderItem = (iconName, IconType, phone, onPress, _default = false) => {
     return (
-      <View flex stretch row spaceBetween pv={2}>
-        <View backgroundColor="#6ED27C" p={5} width={15} center>
-          <Icon
+      <View flex stretch row spaceBetween pv={2} mh={5}>
+        <View backgroundColor="secondary" p={2} equalSize={11} borderRadius={5} center>
+          {_default ? <View row center stretch>
+            <Icon name="whatsapp" type="FontAwesome" color="white" size={6.5} />
+            <View mh={1} />
+            <Icon name="mobile-phone" type="FontAwesome" color="white" size={10} />
+          </View> : <Icon
             name={iconName}
             type={IconType}
             color="white"
-            size={12}
+            size={10}
             onPress={() => {
               onPress();
             }}
-          />
+          />}
         </View>
         <View
           stretch
           flex
-          ml={5}
-          p={5}
+          ml={4}
+          ph={5}
           backgroundColor="white"
-          // onPress={() => {
-          //   onPress();
-          // }}
+          borderRadius={4}
+          centerY
+        // onPress={() => {
+        //   onPress();
+        // }}
         >
-          <Text size={8}>{phone}</Text>
+          <Text size={6.5} mt={-2} color="primaryText">{phone}</Text>
         </View>
       </View>
     );
   };
   return (
-   
+
     <Wrapper>
       <View flex stretch backgroundColor="bg">
         <Header backgroundColor="white" title={I18n.t('contactUs')} />
@@ -48,12 +54,20 @@ const ContactUs = (props) => {
           <View flex center stretch ph={5}>
             <Image
               source={require('../../assets/images/logo.png')}
-              width={80}
-              height={15}
+              equalSize={30}
               resizeMode={'contain'}
               mv={10}
             />
-            <Text bold size={8} mb={50}>
+
+            <View
+              mh={25}
+              mb={4}
+              bw={1}
+              bc={'#E2E2E2'}
+              stretch
+            />
+
+            <Text bold size={7} mb={4}>
               {I18n.t('contactUsBy')}
             </Text>
             {/* <View height={0.15} mb={30} mv={10} backgroundColor={colors.grey} stretch /> */}
@@ -63,68 +77,61 @@ const ContactUs = (props) => {
             })
             : null} */}
             {/* landlinePhone */}
-            {company.phone
+            {company.phones.map((item) => (
+              renderItem(
+                'phone-outline',
+                'MaterialCommunityIcons',
+                item,
+                () => {
+                  let url =
+                    'whatsapp://send?text=' +
+                    '' +
+                    '&phone=' +
+                    item;
+                  Linking.openURL(url)
+                    .then(() => { })
+                    .catch(() => { });
+                },
+                true
+              )
+            ))}
+            {company.landlinePhone
               ? renderItem(
-                  'phone-outline',
-                  'MaterialCommunityIcons',
-                  company.landlinePhone,
-                  () => {
-                    Communications.phonecall(company.landlinePhone, true);
-                  },
-                )
-              : null}
-            {company.whatsappNumber
-              ? renderItem(
-                  'logo-whatsapp',
-                  'Ionicons',
-                  company.whatsappNumber,
-                  () => {
-                    let url =
-                      'whatsapp://send?text=' +
-                      '' +
-                      '&phone=' +
-                      company.whatsappNumber;
-                    Linking.openURL(url)
-                      .then(() => {})
-                      .catch(() => {});
-                  },
-                )
+                'phone-classic',
+                'MaterialCommunityIcons',
+                company.landlinePhone,
+                () => {
+                  Communications.phonecall(company.landlinePhone, true);
+                },
+              )
               : null}
           </View>
           <View
-            height={0.15}
-            mh={20}
-            mv={10}
-            backgroundColor={colors.grey}
+            mh={25}
+            mb={2}
+            mt={5}
+            bw={1}
+            bc={'#E2E2E2'}
             stretch
           />
-          <Text bold>{I18n.t('through')}</Text>
+          <Text bold color="priamryText" size={7}>{I18n.t('through')}</Text>
 
           <View flex stretch row mt={5} center pv={2} ph={10}>
             {company.socialLinks.map((item) => {
               if (item.key === 'SNAPCHAT') {
                 return (
-                  // <View width={15}
-                  //   height={8.5} backgroundColor={'#EDD20C'} center
-                  //   mh={4}
-                  //   onPress={() => {
-                  //     Linking.openURL(item.value)
-                  //       .then(() => { })
-                  //       .catch(() => { });
-                  //   }}
-                  // >
-                  //   <Icon name='snapchat-ghost' type='FontAwesome' size={16} color={colors.white} />
-                  // </View>
+
                   <Image
                     source={require('../../assets/images/snap.png')}
-                    width={14.9}
-                    height={9.5}
-                    mh={4}
-                    resizeMode="contain"
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
                     onPress={() => {
                       Linking.openURL(item.value)
-                        .then(() => {})
-                        .catch(() => {});
+                        .then(() => { })
+                        .catch(() => { });
                     }}
                   />
                 );
@@ -132,14 +139,15 @@ const ContactUs = (props) => {
                 return (
                   <Image
                     source={require('../../assets/images/web.png')}
-                    width={13}
-                    height={9.5}
-                    mh={4}
-                    resizeMode="contain"
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
                     onPress={() => {
                       Linking.openURL(item.value)
-                        .then(() => {})
-                        .catch(() => {});
+                        .then(() => { })
+                        .catch(() => { });
                     }}
                   />
                 );
@@ -147,14 +155,15 @@ const ContactUs = (props) => {
                 return (
                   <Image
                     source={require('../../assets/images/inst.png')}
-                    width={14.5}
-                    height={9.5}
-                    mh={4}
-                    resizeMode="contain"
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
                     onPress={() => {
                       Linking.openURL(item.value)
-                        .then(() => {})
-                        .catch(() => {});
+                        .then(() => { })
+                        .catch(() => { });
                     }}
                   />
                 );
@@ -162,14 +171,15 @@ const ContactUs = (props) => {
                 return (
                   <Image
                     source={require('../../assets/images/face.png')}
-                    width={14.3}
-                    height={9.5}
-                    mh={4}
-                    resizeMode="contain"
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
                     onPress={() => {
                       Linking.openURL(item.value)
-                        .then(() => {})
-                        .catch(() => {});
+                        .then(() => { })
+                        .catch(() => { });
                     }}
                   />
                 );
@@ -177,27 +187,48 @@ const ContactUs = (props) => {
                 return (
                   <Image
                     source={require('../../assets/images/twit.png')}
-                    width={13}
-                    height={9.5}
-                    mh={4}
-                    resizeMode="contain"
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
                     onPress={() => {
                       Linking.openURL(item.value)
-                        .then(() => {})
-                        .catch(() => {});
+                        .then(() => { })
+                        .catch(() => { });
                     }}
                   />
                 );
-              } else if (item.key === 'GMAIL') {
+              } else if (item.key === 'YOUTUBE') {
                 return (
                   <Image
-                    source={require('../../assets/images/g.png')}
-                    width={13}
-                    height={9.5}
-                    mh={4}
-                    resizeMode="contain"
+                    source={require('../../assets/images/youtube.png')}
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
                     onPress={() => {
-                      Communications.email([item.value], null, null, null, '');
+                      Linking.openURL(item.value)
+                        .then(() => { })
+                        .catch(() => { });
+                    }}
+                  />
+                );
+              }
+              else if (item.key === 'TIKTOK') {
+                return (
+                  <Image
+                    source={require('../../assets/images/tiktok.png')}
+                    equalSize={9}
+                    borderRadius={8}
+                    elevation={1}
+                    mh={3}
+                    resizeMode="stretch"
+                    onPress={() => {
+                      Linking.openURL(item.value)
+                        .then(() => { })
+                        .catch(() => { });
                     }}
                   />
                 );

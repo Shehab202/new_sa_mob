@@ -1,18 +1,18 @@
-import React, {Component} from 'react';
-import {Alert, Platform} from 'react-native';
-import {connect} from 'react-redux';
+import React, { Component } from 'react';
+import { Alert, Platform } from 'react-native';
+import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
-import {logout} from '../actions/authActions';
-import {View, Text, Icon, Image, Navigation, ScrollView, Button} from '../ui';
+import { logout } from '../actions/authActions';
+import { View, Text, Icon, Image, Navigation, ScrollView, Button } from '../ui';
 import ModalLogin from '../components/Modal/ModalLogin';
 import Share from 'react-native-share';
 import colors from '../ui/defaults/colors';
 import axios from 'axios';
-import {API_ENDPOINT} from '../configs';
-import {setLang} from '../actions/lang';
-import {Navigation as NativeNavigation} from 'react-native-navigation';
-import {Switch} from 'react-native-gesture-handler';
-import {isInCart} from '../actions/cart';
+import { API_ENDPOINT } from '../configs';
+import { setLang } from '../actions/lang';
+import { Navigation as NativeNavigation } from 'react-native-navigation';
+import { Switch } from 'react-native-gesture-handler';
+import { isInCart } from '../actions/cart';
 
 class SideMenu extends Component {
   constructor(props) {
@@ -33,29 +33,29 @@ class SideMenu extends Component {
     name,
     iconName,
     iconType,
-    onPress = () => {},
+    onPress = () => { },
     numOfFruiends,
     num,
     iconSize,
     iconColor,
   ) => (
     <View flex stretch ph={5} row onPress={onPress}>
-      <View flex={0.2} stretch center pv={5}>
+      <View stretch center pv={4}>
         <Icon
           name={iconName}
           type={iconType}
-          color={iconColor ? iconColor : colors.secondary}
+          color={iconColor ? iconColor : colors.primaryText}
           size={iconSize ? iconSize : 10}
         />
       </View>
       <View
-        flex={0.8}
+        flex
         stretch
-        pl={5}
+        pl={4}
         row={numOfFruiends ? true : false}
         centerY={!numOfFruiends}
         centerX={numOfFruiends}>
-        <Text color={iconColor ? iconColor : 'secondary'} bold>
+        <Text color={iconColor ? iconColor : 'primaryText'} bold size={6.5} mt={-1}>
           {name}
         </Text>
         {numOfFruiends && num > 0 && (
@@ -77,122 +77,114 @@ class SideMenu extends Component {
   renderModalLogout() {
     return this.props.rtl
       ? Alert.alert(
-          'تسجيل الخروج',
-          'هل انت متأكد من تسجيل الخروج ؟',
-          [
-            {
-              text: 'الغاء',
-              onPress: () => {},
-              style: 'cancel',
+        'تسجيل الخروج',
+        'هل انت متأكد من تسجيل الخروج ؟',
+        [
+          {
+            text: 'الغاء',
+            onPress: () => { },
+            style: 'cancel',
+          },
+          {
+            text: 'تسجيل الخروج',
+            onPress: () => {
+              this.props.logout();
             },
-            {
-              text: 'تسجيل الخروج',
-              onPress: () => {
-                this.props.logout();
-              },
-            },
-          ],
-          {cancelable: false},
-        )
+          },
+        ],
+        { cancelable: false },
+      )
       : Alert.alert(
-          'Logout',
-          'Are you sure you want to sign out ?',
-          [
-            {
-              text: 'cancel',
-              onPress: () => {},
-              style: 'cancel',
+        'Logout',
+        'Are you sure you want to sign out ?',
+        [
+          {
+            text: 'cancel',
+            onPress: () => { },
+            style: 'cancel',
+          },
+          {
+            text: 'logout',
+            onPress: () => {
+              this.props.logout();
             },
-            {
-              text: 'logout',
-              onPress: () => {
-                this.props.logout();
-              },
-            },
-          ],
-          {cancelable: false},
-        );
+          },
+        ],
+        { cancelable: false },
+      );
   }
 
   render() {
-    let {token, user} = this.props;
-    let {visibleModalLogin} = this.state;
+    let { token, user, rtl } = this.props;
+    let { visibleModalLogin } = this.state;
     let shareOptions = {
       title: '',
       message: this.props.rtl
         ? 'انا ادعوك لإستخدام تطبيق الاسكافى' +
-          '\n' +
-          'android : ' +
-          '\n' +
-          this.props.company.androidUrl +
-          '\n' +
-          'ios : ' +
-          '\n' +
-          this.props.company.iosUrl
+        '\n' +
+        'android : ' +
+        '\n' +
+        this.props.company.androidUrl +
+        '\n' +
+        'ios : ' +
+        '\n' +
+        this.props.company.iosUrl
         : 'I invite you to use Aliscafi Application' +
-          '\n' +
-          'android : ' +
-          '\n' +
-          this.props.company.androidUrl +
-          '\n' +
-          'ios : ' +
-          '\n' +
-          this.props.company.iosUrl,
+        '\n' +
+        'android : ' +
+        '\n' +
+        this.props.company.androidUrl +
+        '\n' +
+        'ios : ' +
+        '\n' +
+        this.props.company.iosUrl,
       url: '',
       subject: 'Share Link', //  for email
     };
     return (
-      <View flex stretch backgroundColor="white">
+      <View flex stretch backgroundColor="bg">
         <ScrollView flex stretch>
-          <View stretch m={10} center mt={20} bbw={2}>
+          <View stretch center mb={6} mt={8}>
             <Image
               source={
                 user.image_with_base
-                  ? {uri: user.image_with_base}
+                  ? { uri: user.image_with_base }
                   : require('../assets/images/logo.png')
               }
-              stretch
-              height={8}
+              equalSize={30}
               resizeMode={'contain'}
             />
             <View
-              mt={10}
-              reverse={!this.props.rtl}
+              mt={8}
               stretch
-              backgroundColor={colors.secondary}
               row
               spaceBetween
-              ph={4}
-              pv={2}>
-              <Text color="white">{'عربي'}</Text>
-              <View stretch center>
-                <Switch
-                  trackColor={{false: '#767577', true: '#767577'}}
-                  thumbColor={'white'}
-                  ios_backgroundColor="transparent"
-                  onValueChange={(value) => {
-                    this.setState({isEnabled: value}, () => {
-                      if (value) {
-                        this.props.setLang('ar', true);
-                      } else {
-                        this.props.setLang('en', false);
-                      }
-                    });
-                  }}
-                  value={this.state.isEnabled}
-                />
+              mh={5}>
+              <View stretch flex pv={2} ph={6} center onPress={() => {
+                if (!rtl) {
+                  this.props.setLang('ar', true);
+                }
+              }} backgroundColor={rtl ? 'thirdly' : '#D8D8D8'} borderRadius={8}>
+                <Text color={rtl ? "white" : "secondaryText"} size={6.5} mt={-2}>{'عربي'}</Text>
               </View>
-              <Text color="white">{'English'}</Text>
+              <View mh={2} />
+              <View stretch flex pv={2} ph={6} center onPress={() => {
+                if (rtl) {
+                  this.props.setLang('en', false);
+                }
+              }} backgroundColor={!rtl ? 'thirdly' : '#D8D8D8'} borderRadius={8}>
+                <Text color={!rtl ? "white" : "secondaryText"} size={6.5} mt={-2}>{'English'}</Text>
+              </View>
             </View>
           </View>
-          <View stretch height={1} backgroundColor={colors.primary} mb={10} />
+          <View stretch height={1} backgroundColor={colors.thirdly} mb={5} />
           {!token ? (
             <Button
               stretch
               title={I18n.t('sign in')}
               backgroundColor={colors.primary}
+              size={6.5}
               mh={15}
-              bold
               onPress={() => Navigation.push('Login')}
             />
           ) : null}
@@ -209,12 +201,15 @@ class SideMenu extends Component {
               });
               Navigation.closeMenu();
             },
+            false,
+            0,
+            12,
           )}
 
           {this.renderItem(
-            I18n.t('department'),
-            'nav-icon-grid',
-            'Fontisto',
+            I18n.t('whoAreWe'),
+            'alert-circle',
+            'Feather',
             () => {
               NativeNavigation.mergeOptions('bottomTabs', {
                 bottomTabs: {
@@ -230,74 +225,88 @@ class SideMenu extends Component {
           )}
 
           {this.renderItem(
+            I18n.t('ourService'),
+            'text-subject',
+            'MaterialCommunityIcons',
+            () => {
+              NativeNavigation.mergeOptions('bottomTabs', {
+                bottomTabs: {
+                  currentTabIndex: this.props.rtl ? 3 : 1,
+                  // drawBehind: true,
+                },
+              });
+              Navigation.closeMenu();
+            },
+            true,
+            0,
+            11,
+          )}
+
+          {this.renderItem(
+            I18n.t('importSteps'),
+            'touch-app',
+            'MaterialIcons',
+            () => {
+              NativeNavigation.mergeOptions('bottomTabs', {
+                bottomTabs: {
+                  currentTabIndex: this.props.rtl ? 3 : 1,
+                  // drawBehind: true,
+                },
+              });
+              Navigation.closeMenu();
+            },
+            true,
+            0,
+            11,
+          )}
+
+          {this.renderItem(
+            I18n.t('commonQuestions'),
+            'help-circle-outline',
+            'MaterialCommunityIcons',
+            () => {
+              NativeNavigation.mergeOptions('bottomTabs', {
+                bottomTabs: {
+                  currentTabIndex: this.props.rtl ? 3 : 1,
+                  // drawBehind: true,
+                },
+              });
+              Navigation.closeMenu();
+            },
+            true,
+            0,
+            11,
+          )}
+
+          {this.renderItem(
+            I18n.t('clientOpinions'),
+            'chat',
+            'MaterialIcons',
+            () => {
+              NativeNavigation.mergeOptions('bottomTabs', {
+                bottomTabs: {
+                  currentTabIndex: this.props.rtl ? 3 : 1,
+                  // drawBehind: true,
+                },
+              });
+              Navigation.closeMenu();
+            },
+            true,
+            0,
+            11,
+          )}
+
+          {this.renderItem(
             I18n.t('Our branches'),
             'map-marked-alt',
             'FontAwesome5',
             () => {
               Navigation.push('MyBranches');
             },
+            true,
+            0,
+            9,
           )}
-
-          {token
-            ? this.renderItem(
-                I18n.t('shopping basket'),
-                'handbag',
-                'SimpleLineIcons',
-                () => {
-                  Navigation.push('CartProducts');
-                  Navigation.closeMenu();
-                },
-              )
-            : null}
-
-          {token
-            ? this.renderItem(
-                I18n.t('Notifications'),
-                'notifications-none',
-                'MaterialIcons',
-                () => {
-                  Navigation.push('Notifications');
-                  Navigation.closeMenu();
-                },
-                true,
-                this.props.NotificationsCount,
-              )
-            : null}
-
-          {token
-            ? this.renderItem(
-                I18n.t('chat'),
-                'chat',
-                'Entypo',
-                () => {
-                  Navigation.push('Chat');
-                  Navigation.closeMenu();
-                },
-                true,
-                this.props.messageCount,
-              )
-            : null}
-
-          {token
-            ? this.renderItem(
-                I18n.t('Edit profile'),
-                'user-circle-o',
-                'FontAwesome',
-                () => {
-                  Navigation.push('EditProfile');
-                  Navigation.closeMenu();
-                },
-              )
-            : null}
-
-          {/* {this.renderItem(
-            I18n.t('Settings'),
-            'settings',
-            'Feather',
-            () => {
-              Navigation.push('Settings')
-            },
-          )} */}
 
           {this.renderItem(
             I18n.t('contactUs'),
@@ -312,32 +321,38 @@ class SideMenu extends Component {
           {this.renderItem(I18n.t('shareApp'), 'share-2', 'Feather', () => {
             axios
               .post(`${API_ENDPOINT}/companies/share`)
-              .then((res) => {})
-              .catch((error) => {});
+              .then((res) => { })
+              .catch((error) => { });
             Share.open(shareOptions);
             // Navigation.closeMenu();
           })}
 
           {token
             ? this.renderItem(
-                I18n.t('sign out'),
-                'log-out',
-                'Feather',
-                () => {
-                  this.renderModalLogout();
-                  Navigation.closeMenu();
-                },
-                true,
-                0,
-                12,
-                '#CE2323',
-              )
+              I18n.t('sign out'),
+              'log-out',
+              'Feather',
+              () => {
+                this.renderModalLogout();
+                Navigation.closeMenu();
+              },
+              true,
+              0,
+              12,
+              'thirdly',
+            )
             : null}
+
+            <View stretch style={{ justifyContent: 'flex-end' }} mt={2}>
+              <View stretch center backgroundColor="#D8D8D8" pv={3} ph={4}>
+                <Text color="primary" size={5.5}>{`${I18n.t('appRegister')} ${I18n.t('appRegisterNumber')}`}</Text>
+              </View>
+            </View>
         </ScrollView>
         <ModalLogin
           visible={visibleModalLogin}
           changeState={() => {
-            this.setState({visibleModalLogin: false});
+            this.setState({ visibleModalLogin: false });
           }}
         />
       </View>
@@ -361,4 +376,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps, {logout, setLang, isInCart})(SideMenu);
+export default connect(mapStateToProps, { logout, setLang, isInCart })(SideMenu);

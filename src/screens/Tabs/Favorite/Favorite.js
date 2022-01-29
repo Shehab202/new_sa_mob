@@ -34,35 +34,9 @@ function Favorite(props) {
           showSearch
           showCart
         />
-        <View
-          style={{
-            position: 'absolute',
-            bottom: 10,
-            right: props.rtl ? undefined : 20,
-            left: props.rtl ? 20 : undefined,
-            zIndex: 201,
-          }}>
-          <View
-            circleRadius={18}
-            center
-            backgroundColor="#6ED27C"
-            elevation={4}
-            onPress={() => {
-              Linking.openURL(
-                'whatsapp://send?phone=' + props.company.whatsappNumber,
-              );
-            }}>
-            <Icon
-              name="whatsapp"
-              type="FontAwesome"
-              size={14}
-              color="white"
-            />
-          </View>
-        </View>
         {!props.token ? (
           <View flex stretch center>
-            <View elevation={5} center ph={5} mb={5}>
+            <View center ph={5} mb={5}>
               <Image
                 source={require('../../../assets/images/logo.png')}
                 width={50}
@@ -70,9 +44,9 @@ function Favorite(props) {
                 resizeMode={'contain'}
               />
             </View>
-            <Text color={'secondary'}>{I18n.t('loginFirst')}</Text>
+            <Text color={'secondaryText'}>{I18n.t('loginFirst')}</Text>
             <Text
-              color={'primary'}
+              color={'primaryText'}
               style={{ textDecorationLine: 'underline' }}
               onPress={() => {
                 Navigation.push('Login');

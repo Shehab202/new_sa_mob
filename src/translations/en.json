@@ -387,5 +387,13 @@
   "addPhotos": "Attach photos",
   "choiceRequired": "Choice required",
   "formSentSuccessfully": "Form sent successfully",
-  "thisServiceWillBeAvailableSoon": "This service will be available soon"
+  "thisServiceWillBeAvailableSoon": "This service will be available soon",
+  "whoAreWe": "Who are we",
+  "ourService": "Our services",
+  "importSteps": "Car import steps",
+  "commonQuestions": "Common questions",
+  "clientOpinions": "Clients opinion",
+  "usage": "Instructions for use",
+  "appRegister": "Syartak unlimited company is registered in the Ministry of Commerce with a commercial registration number",
+  "appRegisterNumber": "1010309803"
 }

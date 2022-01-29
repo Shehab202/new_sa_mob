@@ -18,6 +18,7 @@ const MyBranches = () => {
             <List
                 flatlist
                 backgroundColor="transparent"
+                pb={5}
                 idPathInData={'id'}
                 rowRenderer={(data, index) =>
                     <Row

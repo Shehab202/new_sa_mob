@@ -1,4 +1,4 @@
-import React, {PureComponent} from 'react';
+import React, { PureComponent } from 'react';
 import PropTypes from 'prop-types';
 import {
   ScrollView as NativeScrollView,
@@ -8,7 +8,7 @@ import {
   RefreshControl,
   Dimensions,
 } from 'react-native';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 
 import {
   BasePropTypes,
@@ -23,7 +23,7 @@ import {
 
 const styles = StyleSheet.create({
   rtl: {
-    transform: [{scaleX: -1}],
+    transform: [{ scaleX: -1 }],
   },
 });
 
@@ -47,7 +47,7 @@ class ScrollView extends PureComponent {
 
   componentWillReceiveProps(nextProps) {
     if (nextProps.topScroll) {
-      this.refs._scrollView.scrollTo({x: 1, y: 1, animated: true});
+      this.refs._scrollView.scrollTo({ x: 1, y: 1, animated: true });
     }
   }
 
@@ -68,7 +68,7 @@ class ScrollView extends PureComponent {
       decelerationRate,
       ...rest
     } = this.props;
-    let {children} = this.props;
+    let { children } = this.props;
     if (children && !Array.isArray(children)) {
       children = [children];
     }
@@ -104,11 +104,11 @@ class ScrollView extends PureComponent {
         contentInset={
           decelerationRate
             ? {
-                top: 0,
-                left: 0,
-                bottom: 0,
-                right: 0,
-              }
+              top: 0,
+              left: 0,
+              bottom: 0,
+              right: 0,
+            }
             : undefined
         }
         style={[
@@ -116,21 +116,21 @@ class ScrollView extends PureComponent {
           selfLayoutStyles(rest),
           backgroundColorStyles(rest),
           borderStyles(rest),
-          marginStyles({...rest, row: h}),
+          marginStyles({ ...rest, row: h }),
           rtl && h ? styles.rtl : null,
           style,
         ]}
         contentContainerStyle={[
           !horizontal && childrenLayoutStyles(rest),
-          paddingStyles({...rest, row: h}),
-          flexGrow && {flexGrow: 1},
+          paddingStyles({ ...rest, row: h }),
+          flexGrow && { flexGrow: 1 },
           contentStyle,
         ]}
         onScroll={
           onScroll
             ? (event) => {
-                onScroll(event.nativeEvent);
-              }
+              onScroll(event.nativeEvent);
+            }
             : undefined
         }
         refreshControl={
@@ -140,17 +140,19 @@ class ScrollView extends PureComponent {
               onRefresh={() => {
                 onRefresh();
               }}
+              colors={['#E30613']}
+              tintColor={'#E30613'}
             />
           ) : undefined
         }>
         {React.Children.map(children, (child) =>
           child
             ? React.cloneElement(child, {
-                style: [
-                  Object.getDeepProp(child, 'props.style'),
-                  rtl && h ? styles.rtl : {},
-                ],
-              })
+              style: [
+                Object.getDeepProp(child, 'props.style'),
+                rtl && h ? styles.rtl : {},
+              ],
+            })
             : child,
         )}
       </NativeScrollView>
@@ -159,7 +161,7 @@ class ScrollView extends PureComponent {
     if (Platform.OS === 'ios' && !h) {
       return (
         <KeyboardAvoidingView
-          style={{alignSelf: 'stretch', flex: 1}}
+          style={{ alignSelf: 'stretch', flex: 1 }}
           behavior="padding"
           enabled>
           {main_node}
@@ -169,7 +171,7 @@ class ScrollView extends PureComponent {
 
     return (
       <KeyboardAvoidingView
-        style={{alignSelf: 'stretch', flex: 1, paddingBottom: avoidPadding}}
+        style={{ alignSelf: 'stretch', flex: 1, paddingBottom: avoidPadding }}
         behavior={null}
         enabled>
         {main_node}

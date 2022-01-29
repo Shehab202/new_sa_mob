@@ -12,42 +12,27 @@ import {
 } from '../../../ui';
 import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
-import Row from './Row';
 import { API_ENDPOINT } from '../../../configs';
 import Header from '../../../components/Header';
 import RowFilter from './RowFilter';
 import { Linking } from 'react-native';
 import { refreshList } from '../../../actions/list';
-import RowCategry from '../Categories/Row';
+import Row from '../Home/Row';
+import ModalSoon from '../../../components/Modal/ModalSoon';
+import Communications from 'react-native-communications';
 
 function Categories(props) {
-  const { sliderData } = props;
+  const { sliderData, company, token } = props;
   console.log("sliderData", sliderData)
-  const [select, setSelect] = useState({});
-  const [sliderChange, setSliderChange] = useState(false);
-  const [first, setFirst] = useState(true);
-  useEffect(() => {
-    setSliderChange(true);
-  }, [select]);
+  const [visibleModalSoon, setVisibleModalSoon] = useState(false);
 
   let onRefresh = () => {
-    setSelect({});
-    setSliderChange(false);
-    setFirst(true);
-    props.refreshList(['cate', 'subCate']);
+    props.refreshList(['cate']);
   };
 
   return (
     <Wrapper>
       <View flex stretch backgroundColor="bg">
-        <Header
-          title={I18n.t('Categories')}
-          hideBack
-          showMenu
-          showSearch
-          showCart
-          backgroundColor="white"
-        />
         <View
           style={{
             position: 'absolute',
@@ -57,129 +42,99 @@ function Categories(props) {
             zIndex: 201,
           }}>
           <View
-            circleRadius={18}
+            circleRadius={12}
             center
-            backgroundColor="#6ED27C"
+            backgroundColor="#38C94C"
             elevation={4}
             onPress={() => {
               Linking.openURL(
-                'whatsapp://send?phone=' + props.company.whatsappNumber,
+                'whatsapp://send?phone=' + company.whatsappNumber,
               );
             }}>
-            <Icon
-              name="whatsapp"
-              type="FontAwesome"
-              size={14}
-              color="white"
-            />
+            <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
+          </View>
+          <View
+            mt={4}
+            circleRadius={12}
+            center
+            backgroundColor="#E30613"
+            elevation={4}
+            onPress={() => {
+              Communications.phonecall(`${company.whatsappNumber}`, true);
+            }}>
+            <Icon name="phone" type="FontAwesome" size={11} color="white" />
           </View>
         </View>
-        <View flex stretch>
-          <ScrollView
-            flex
-            stretch
-            centerX
-            onRefresh={() => {
-              onRefresh();
-            }}>
-            {/* <View stretch mt={10}>
-              <List
-                flatlist
-                noLottie={true}
-                backgroundColor="transparent"
-                // columns={2}
-                refreshControl={props.cate}
-                idPathInData={'id'}
-                horizontal
-                rowRenderer={(data, index) => (
-                  <RowFilter
-                    data={data}
-                    index={index}
-                    select={select}
-                    selectDone={id => {
-                      setSelect(id);
-                      setSliderChange(false);
-                    }}
-                  />
-                )}
-                apiRequest={{
-                  url: `${API_ENDPOINT}/category`,
-                  params: {},
-
-                  responseResolver: response => {
-                    first && response.data.data !== 0
-                      ? (setSelect(response.data.data[0]), setFirst(false))
-                      : null;
-                    return {
-                      data: response.data.data,
-                      pageCount: response.data.pageCount,
-                    };
-                  },
-                  onError: () => {
-                    I18n.t('ui-error-happened');
-                  },
-                }}
-                noResultsLabel={I18n.t('No categories')}
+        <Header
+          hideBack
+          showMenu
+          showSearch
+          homeImage
+          showCart
+          backgroundColor="white"
+        />
+        <ScrollView
+          flex
+          stretch
+          centerX
+          onRefresh={() => {
+            onRefresh();
+          }}>
+          {sliderData.length !== 0 ? (
+            <View center stretch height={30} mt={6} mb={4}>
+              <Swiper
+                data={sliderData}
+                height={responsiveHeight(30)}
+                width={responsiveWidth(95)}
+                imageHeight={30}
+                imageWidth={95}
+                resizeMode="cover"
+                borderRadius={15}
+                press={true}
               />
-            </View> */}
-            {sliderData.length !== 0 ? (
-              <View center stretch height={25} mb={10}>
-                <Swiper
-                  data={sliderData}
-                  height={responsiveHeight(25)}
-                  width={responsiveWidth(90)}
-                  imageHeight={25}
-                  imageWidth={90}
-                  resizeMode="cover"
-                  borderRadius={0}
-                  press={true}
-                />
-              </View>
-            ) : null}
+            </View>
+          ) : null}
 
-            <List
-              flatlist
-              backgroundColor="transparent"
-              // columns={2}
-              refreshControl={props.subCate}
-              idPathInData={'id'}
-              rowRenderer={(data, index) => (
-                <RowCategry
-                  data={data}
-                  index={index}
-                  inCat={true}
-                  parentId={data.id}
-                  select={select}
-                  selectDone={id => {
-                    setSelect(id);
-                    setSliderChange(false);
-                  }}
-                />
-              )}
-              apiRequest={{
-                url: `${API_ENDPOINT}/category`,
-                params: {
-                  parent: select.id,
-                },
-                responseResolver: response => {
-                  response.data.data !== 0
-                    ? (setSelect(response.data.data[0]))
-                    : null;
-                  return {
-                    data: response.data.data,
-                    pageCount: response.data.pageCount,
-                  };
-                },
-                onError: () => {
-                  I18n.t('ui-error-happened');
-                },
-              }}
-              noResultsLabel={I18n.t('No categories')}
-            />
+          {token ? <View stretch mh={25} btw={1} bc="#E2E2E2" mt={8} mb={4} /> : null}
 
-          </ScrollView>
-        </View>
+          <List
+            flatlist
+            backgroundColor="transparent"
+            // columns={2}
+            ph={5}
+            pt={!token ? 4 : 0}
+            refreshControl={props.cate}
+            idPathInData={'id'}
+            rowRenderer={(data, index) => (
+              <Row data={data} showSoonModal={() => {
+                setVisibleModalSoon(true);
+              }} />
+            )}
+            apiRequest={{
+              url: `${API_ENDPOINT}/category`,
+              params: {
+              },
+              responseResolver: response => {
+                return {
+                  data: response.data.data,
+                  pageCount: response.data.pageCount,
+                };
+              },
+              onError: () => {
+                I18n.t('ui-error-happened');
+              },
+            }}
+            noResultsLabel={I18n.t('noCategories')}
+          />
+
+        </ScrollView>
       </View>
+      <ModalSoon
+        visible={visibleModalSoon}
+        changeState={() => {
+          setVisibleModalSoon(false);
+        }}
+      />
     </Wrapper>
   );
 }

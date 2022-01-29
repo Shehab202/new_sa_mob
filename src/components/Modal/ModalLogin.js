@@ -1,8 +1,8 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 import Modal from 'react-native-modal';
 import I18n from 'react-native-i18n';
-import {View, Text, Button, Navigation, Image, Icon} from '../../ui';
-import {connect} from 'react-redux';
+import { View, Text, Button, Navigation, Image, Icon } from '../../ui';
+import { connect } from 'react-redux';
 import { Platform } from 'react-native';
 
 class ModalLogin extends Component {
@@ -28,51 +28,49 @@ class ModalLogin extends Component {
         <View
           stretch
           center
-          style={{alignSelf: 'center'}}
-          width={90}
+          style={{ alignSelf: 'center' }}
+          width={85}
           backgroundColor="transparent">
           <View
             stretch
             backgroundColor="white"
             center
             mt={2}
-            width={90}>
+            width={85}>
             <Icon
-              type={'AntDesign'}
-              name={'close'}
+              type={'MaterialCommunityIcons'}
+              name={'close-thick'}
+              size={6.5}
+              circleRadius={6}
+              color="secondaryText"
               pt={Platform.OS === 'ios' ? 3 : undefined}
-              size={7}
-              circleRadius={8}
-              backgroundColor="#DCDCDC"
-              m={7}
+              backgroundColor="rgba(114,124,142,0.2)"
+              m={4}
               style={{
                 position: 'absolute',
                 top: 0,
-                left: this.props.rtl ? 0 : undefined,
-                right: !this.props.rtl ? 0 : undefined,
+                left: 0,
               }}
               onPress={() => {
                 this.props.changeState(false);
               }}
             />
             <Image
-              source={require('../../assets/images/should.png')}
-              width={14}
-              height={7}
+              source={require('../../assets/images/warning.png')}
+              equalSize={20}
               resizeMode={'contain'}
-              mv={5}
-              mt={10}
+              mt={6}
             />
-            <Text pt={5} color="#2D2D2D" bold stretch center>
+            <Text pt={4} pb={2} color="primaryText" bold size={7}>
               {I18n.t('loginFirst')}
             </Text>
             <Button
               title={I18n.t('Login')}
-              backgroundColor="secondary"
-              width={75}
+              stretch
+              mh={5}
               height={7}
               touchableOpacity
-              mv={5}
+              mb={6} mt={5}
               bw={0}
               onPress={() => {
                 Navigation.push('Login');

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import MapView, { Marker } from "react-native-maps";
 
 import { StyleSheet, Linking, Alert, Platform } from 'react-native';
-import { Icon, showError, View } from '../../ui';
+import { Icon, showError, View, Text } from '../../ui';
 import colors from '../../ui/defaults/colors';
 import { PERMISSIONS, request } from 'react-native-permissions';
 import Geolocation from '@react-native-community/geolocation';
@@ -11,19 +11,27 @@ const Map = props => {
     const [initialRegion, setInitialRegion] = useState({
         latitude: 30.0540657,
         longitude: 31.2055333,
-        latitudeDelta: 0.0922,
-        longitudeDelta: 0.0421,
+        latitudeDelta: 0.0122,
+        longitudeDelta: 0.0011,
     });
     const [userLocation, setUserLocation] = useState(null);
     const ref = useRef();
     useEffect(() => {
         if (props.data && props.data.length > 0) {
-            setInitialRegion({
-                latitude: props.data[0].lat,
-                longitude: props.data[0].long,
-                latitudeDelta: 0.0922,
-                longitudeDelta: 0.0421,
-            })
+            if (ref.current) {
+                let coords = [];
+                props.data.map((item) => {
+                    coords.push({ latitude: item.lat, longitude: item.long });
+                })
+                ref.current.fitToCoordinates(coords, {
+                    edgePadding: {
+                        top: 250,
+                        bottom: 100,
+                        right: 100,
+                        left: 100
+                    },
+                });
+            }
         }
         else {
             _requestPermission();
@@ -31,7 +39,7 @@ const Map = props => {
     }, [props.data]);
 
     const openGoogleMaps = () => {
-        const url = `https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&origin=${userLocation.latitude},${userLocation.longitude}&destination=${props.goMap.lat},${props.goMap.long}`;
+        const url = `https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=${props.goMap.lat},${props.goMap.long}`;
         Linking.openURL(url).catch((err) => { showError(I18n.t('error')) });
     }
 
@@ -42,13 +50,14 @@ const Map = props => {
         }
     }, [props.goMap])
     useEffect(() => {
-        if (props.selected)
+        if (props.selected) {
             setInitialRegion({
                 latitude: props.selected.lat,
                 longitude: props.selected.long,
-                latitudeDelta: 0.0922,
-                longitudeDelta: 0.0421,
+                latitudeDelta: 0.0122,
+                longitudeDelta: 0.0011,
             })
+        }
     }, [props.selected]);
 
     const getLatLng = () => {
@@ -59,16 +68,16 @@ const Map = props => {
                 setInitialRegion({
                     latitude: latitude,
                     longitude: longitude,
-                    latitudeDelta: 0.0922,
-                    longitudeDelta: 0.0421,
+                    latitudeDelta: 0.0122,
+                    longitudeDelta: 0.0011,
                 })
 
                 setUserLocation(
                     {
                         latitude: latitude,
                         longitude: longitude,
-                        latitudeDelta: 0.0922,
-                        longitudeDelta: 0.0421,
+                        latitudeDelta: 0.0122,
+                        longitudeDelta: 0.0011,
                     }
                 )
                 // mapRef.animateToRegion({
@@ -112,12 +121,15 @@ const Map = props => {
         >
             {props.data && props.data.length > 0 &&
                 props.data.map((item, index) =>
-                    <Marker coordinate={{ latitude: item.lat, longitude: item.long }} >
+                    <Marker coordinate={{ latitude: item.lat, longitude: item.long }}>
                         <View center>
+                            <View center elevation={6} borderRadius={10} pv={1} ph={6} mb={2}>
+                                <Text color="priamryText" size={5.5} mt={-2}>{item.name}</Text>
+                            </View>
                             <Icon
                                 name="location-on"
                                 type="MaterialIcons"
-                                color={colors.primary}
+                                color={colors.thirdly}
                                 size={20}
                             />
                         </View>
@@ -127,8 +139,7 @@ const Map = props => {
         </MapView >
     );
     return (
-        <View height={35} stretch backgroundColor={colors.secondary}
-            mv={10} mh={5} elevation={5}>
+        <View height={38} stretch backgroundColor={colors.secondary} mt={10} mh={4} mb={2}>
             {renderMap()}
         </View>
     );

@@ -3,48 +3,68 @@ import { Icon, List, Text, View } from '../../ui';
 import I18n from 'react-native-i18n';
 import colors from '../../ui/defaults/colors';
 import Communications from 'react-native-communications';
+import { Linking } from 'react-native';
 
 const Row = (props) => {
     const data = props.data;
     return (
-        <View flex stretch backgroundColor={colors.white} p={5} mh={5} mv={3}>
-            <View flex stretch row mb={3}>
-                <View flex stretch>
-                    <Text size={10}>{data.name}</Text>
-                </View>
-                <View onPress={() => { props.goMap(data) }}>
-                    <Icon
-                        name="location-on"
-                        type="MaterialIcons"
-                        color={colors.white}
-                        ml={3} backgroundColor={colors.secondary}
-                        size={12} pv={0.5}
-                    />
-                </View>
+        <View flex stretch backgroundColor={colors.white} pv={3} ph={2} mh={4} mt={3} onPress={() => {
+            props.onSelected(data)
+        }}>
+            <View flex stretch ph={1}>
+                <Text size={8.5} bold color="primaryText">{data.name}</Text>
             </View>
-            <View stretch row mv={2} onPress={() => {
-                Communications.phonecall(data.phone, true);
+            {data.phone1 ? <View stretch row mv={1} onPress={() => {
+                Communications.phonecall(data.phone1, true);
             }}>
                 <Icon
                     name="phone-iphone"
                     type="MaterialIcons"
-                    color={colors.primary}
-                    mr={3}
-                    size={12}
+                    color={colors.thirdly}
+                    mr={1}
+                    size={9}
                 />
-                <Text size={7}>{data.phone}</Text>
-            </View>
-            <View flex stretch row
-                onPress={() => { props.onSelected(data) }}>
+                <Text size={6.5}>{data.phone1}</Text>
+            </View> : null}
+            {data.phone2 ? <View stretch row mv={1} onPress={() => {
+                Communications.phonecall(data.phone2, true);
+            }}>
                 <Icon
-                    name="location-on"
+                    name="phone-iphone"
                     type="MaterialIcons"
-                    color={colors.primary}
-                    mr={2}
-                    size={12}
+                    color={colors.thirdly}
+                    mr={1}
+                    size={9}
                 />
+                <Text size={6.5}>{data.phone2}</Text>
+            </View> : null}
+            {data.landlinePhone ? <View stretch row mv={1} onPress={() => {
+                Communications.phonecall(data.landlinePhone, true);
+            }}>
+                <Icon
+                    name="phone-classic"
+                    type="MaterialCommunityIcons"
+                    color={colors.thirdly}
+                    mr={2}
+                    size={9}
+                />
+                <Text size={6.5}>{data.landlinePhone}</Text>
+            </View> : null}
+            <View flex stretch row
+                onPress={() => { props.goMap(data) }}>
+                <View stretch style={{ justifyContent: 'flex-start' }}>
+                    <Icon
+                        name="location-on"
+                        type="MaterialIcons"
+                        color={colors.thirdly}
+                        mr={2}
+                        pt={1}
+                        size={10}
+                    />
+                </View>
                 <View flex stretch>
-                    <Text size={7}>{data.address}</Text>
+                    <Text size={6.5} mt={-1}>{data.address}</Text>
+                    {data.link ? <Text color="thirdly" size={6.5} line numberOfLines={1}>{data.link}</Text> : null}
                 </View>
             </View>
         </View>

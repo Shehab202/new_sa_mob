@@ -23,46 +23,39 @@ function MyAccount(props) {
     <Wrapper>
       <View flex stretch backgroundColor="bg">
         <Header hideBack showMenu showSearch showCart backgroundColor="white" />
-        <View style={{
-          position: 'absolute', bottom: 10, right: props.rtl ? undefined : 20,
-          left: props.rtl ? 20 : undefined, zIndex: 201
-        }}>
-          <View circleRadius={18} center backgroundColor="#6ED27C" elevation={4} onPress={() => {
-            Linking.openURL('whatsapp://send?phone=' + company.whatsappNumber);
-          }}>
-            <Icon name="whatsapp" type="FontAwesome" size={14} color="white" />
-          </View>
-        </View>
         <ScrollView flex stretch>
           <View stretch center>
-            <View stretch center pv={10} backgroundColor="white">
+            <View stretch center pb={8} backgroundColor="white">
               <Image
                 source={ require('../../../assets/images/logo.png')}
-                height={14}
+                height={18}
                 width={80}
                 resizeMode="contain"
               />
             </View>
           </View>
           {token ? (
-            <View stretch mh={5} center  pv={4} mt={5}>
-              <Text color="#2D2D2D" bold size={8}>
+            <View stretch mh={5} center pv={4}>
+              <Text color="primary" bold size={7}>
                 {user.name}
               </Text>
-              <Text color="grey" size={8}>
+              <Text color="secondaryText" size={6}>
                 {user.email}
               </Text>
             </View>
           ) : null}
 
+          {token ? <View stretch mh={25} btw={1} bc="#E2E2E2" mt={2} mb={4} /> : null}
 
-          <View stretch mv={10} mh={5}>
+
+          <View stretch mb={5} mh={4} mt={!token ? 4 : 0}>
             <View
               row
               spaceBetween
               backgroundColor="white"
-              p={5}
-              mv={5}
+              ph={5}
+              pv={3}
+              mv={1}
               stretch
               flex
               onPress={() => {
@@ -70,7 +63,7 @@ function MyAccount(props) {
                   ? Navigation.push('AddressesList')
                   : setVisibleModalLogin(true);
               }}>
-              <Text color="secondary"  bold>{`${I18n.t(
+              <Text color="primaryText" bold size={7} mt={-1}>{`${I18n.t(
                 'Address list',
               )}`}</Text>
               <Icon
@@ -84,36 +77,16 @@ function MyAccount(props) {
               row
               spaceBetween
               backgroundColor="white"
-              p={5}
-              mv={5}
+              ph={5}
+              pv={3}
+              mv={2}
               stretch
               flex
               onPress={() => {
-                Navigation.push('HowToUse');
+                token ? Navigation.push('EditProfile') : setVisibleModalLogin(true);
               }}>
-              <Text color="secondary"  bold>{`${I18n.t(
-                'Instructions for use',
-              )}`}</Text>
-              <Icon
-                type={'MaterialIcons'}
-                name={'keyboard-arrow-right'}
-                flip
-                size={12}
-              />
-            </View>
-            <View
-              row
-              spaceBetween
-              p={5}
-              backgroundColor="white"
-              mv={5}
-              stretch
-              flex
-              onPress={() => {
-                Navigation.push('TermsAndConditions');
-              }}>
-              <Text color="secondary"  bold>{`${I18n.t(
-                'Privacy policy',
+              <Text color="primaryText" bold size={7} mt={-1}>{`${I18n.t(
+                'Edit profile',
               )}`}</Text>
               <Icon
                 type={'MaterialIcons'}

@@ -386,5 +386,13 @@
   "addPhotos": "إرفاق صور",
   "choiceRequired": "الإختيار مطلوب",
   "formSentSuccessfully": "تم إرسال النموذج بنجاح",
-  "thisServiceWillBeAvailableSoon": "قريبا ستقدم هذه الخدمة"
+  "thisServiceWillBeAvailableSoon": "قريبا ستقدم هذه الخدمة",
+  "whoAreWe": "من نحن",
+  "ourService": "خدماتنا",
+  "importSteps": "خطوات إستيراد سيارة",
+  "commonQuestions": "الأسئلة الشائعة",
+  "clientOpinions": "اراء العملاء",
+  "usage": "تعليمات الإستخدام",
+  "appRegister": "شركة سيارتك غير المحدودة مسجلة في وزارة التجارة برقم سجل تجاري",
+  "appRegisterNumber": "1010309803"
 }

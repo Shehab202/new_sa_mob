@@ -38,7 +38,7 @@
       android:requestLegacyExternalStorage="true">
         <meta-data
           android:name="com.google.android.geo.API_KEY"
-          android:value="AIzaSyCbwPcCLJzjLblWlDQrYrupPjQ2EgMClSs"/>
+          android:value="AIzaSyAa3oqtTtt67gr448ItAwNUtub2FJkekr8"/>
         <meta-data
           android:name="com.google.firebase.messaging.default_notification_icon"
           android:resource="@drawable/ic_notification" />
