@@ -8,6 +8,7 @@ import {
   Navigation,
   Icon,
   List,
+  Image,
   responsiveHeight,
 } from '../../ui';
 import { connect } from 'react-redux';
@@ -24,7 +25,7 @@ function AddressesList(props) {
   return (
     <Wrapper>
       <View flex stretch backgroundColor="bg">
-        <Header backgroundColor="white" title={I18n.t('Address list')} />
+        <Header backgroundColor="white" small title={I18n.t('Address list')} />
         <View flex stretch >
           <ScrollView flex stretch centerX pb={10} flexGrow>
             <View stretch center>
@@ -41,11 +42,11 @@ function AddressesList(props) {
                 <View flex={0.5} backgroundColor="bg" stretch />
               </View>
               <View
-                mh={8}
+                mh={15}
                 elevation={5}
-                backgroundColor="secondary"
+                backgroundColor="primary"
                 center
-                p={5}
+                p={4}
                 stretch
                 mv={5}
                 onPress={() => {
@@ -58,7 +59,7 @@ function AddressesList(props) {
                     color="white"
                     size={12}
                   />
-                  <Text color="white" bold>{I18n.t('Add a new address')}</Text>
+                  <Text color="white" bold mt={-2} mh={1}>{I18n.t('Add a new address')}</Text>
                 </View>
               </View>
             </View>
@@ -97,7 +98,8 @@ function AddressesList(props) {
                 }}
                 noResultListHeight={responsiveHeight(60)}
                 noResultsComponent={<View stretch center>
-                  <Text bold color={colors.text} >{I18n.t('You have not added any title yet')}</Text>
+                  <Image source={require('../../assets/images/no.png')} equalSize={8} resizeMode="stretch" />
+                  <Text bold size={7} color={colors.secondaryText} >{I18n.t('You have not added any title yet')}</Text>
                 </View>}
               />
             </View>

@@ -57,37 +57,40 @@ class ChangePassword extends Component {
   };
 
   renderForm = ({ injectFormProps, handleSubmit }) => (
-    <View flex stretch center ph={1} mt={5} mh={1}>
+    <View flex stretch center mt={5} mh={4}>
       <Input
         {...injectFormProps('currentPassword')}
-        placeholder={I18n.t('Current password')}
-        backgroundColor="white"
+        label={I18n.t('Current password')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9"
         secure
         // bold
         showSecureEye
       />
       <Input
         {...injectFormProps('newPassword')}
-        placeholder={I18n.t('newPassword')}
-        backgroundColor="white"
+        label={I18n.t('newPassword')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         secure
         showSecureEye
       />
       <Input
         {...injectFormProps('confirmedNewPassword')}
-        placeholder={I18n.t('confirmPassword')}
-        backgroundColor="white"
+        label={I18n.t('confirmPassword')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         secure
         showSecureEye
       />
 
       <View flex stretch center style={{ justifyContent: 'flex-end' }}>
         <Button
-          backgroundColor={colors.secondary}
+          backgroundColor={colors.primary}
           mt={5}
           title={I18n.t('Save')}
           ph={5}
-          size={8}
+          size={7}
           elevation={5}
           stretch
           onPress={this.state.loading ? null : handleSubmit}

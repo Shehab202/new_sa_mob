@@ -146,88 +146,94 @@ class Login extends Component {
   };
 
   renderForm = ({ injectFormProps, handleSubmit }) => (
-    <View stretch ph={1} mt={10} mh={5}>
+    <View stretch mt={6} mh={4}>
       <Input
         {...injectFormProps('phone')}
-        placeholder={I18n.t('mobile')}
         phone
-        backgroundColor="white"
+        label={I18n.t('mobile')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9"
         rightItems={
           <Icon
             name="mobile-alt"
             type={'FontAwesome5'}
-            size={10}
+            size={8}
             pr={5}
-            color={colors.grey}
+            color={colors.secondaryText}
           />
         }
       />
       <Input
         {...injectFormProps('password')}
-        placeholder={I18n.t('password')}
-        backgroundColor="white"
+        label={I18n.t('password')} marginTop={6}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9"
         secure
         showSecureEye
       />
       <View flex stretch row spaceBetween>
-        <View  row stretch>
+        <View row stretch>
           <Checkbox
             status={this.state.remember ? true : false}
-            color={"secondary"}
+            color={"primaryText"}
             onPress={() => {
               this.setState({ remember: !this.state.remember });
             }}
           />
           <Text
-            color={colors.secondary}
-            pv={3}
+            color={colors.primaryText}
+            pb={2}
+            bold size={6}
             onPress={() => {
               this.setState({ remember: !this.state.remember });
             }}>
             {I18n.t('Remember me')}
           </Text>
         </View>
-          <Text
-            color={colors.primary}
-            size={this.props.rtl ? 7 : 6}
-            mv={5}
-            bold
-            stretch
-            center
-            onPress={() => {
-              Navigation.push({
-                name: 'ForgetPassword',
-                passProps: {
-                  onDone: () => {
-                    Navigation.pop();
-                  },
-                },
-              });
-            }}>
-            {I18n.t('Forgot your password ?')}
-          </Text>
       </View>
 
       <Button
-        linearBackgroundGradient={true}
         mt={5}
         title={I18n.t('enter')}
         ph={5}
-        size={8}
+        size={7}
         elevation={5}
         stretch
-        backgroundColor={colors.secondary}
+        backgroundColor={colors.primary}
         onPress={this.state.loading ? null : handleSubmit}
         processing={this.state.loading}
         center
       />
 
+      <View stretch center mv={5}>
+        <Text
+          color={colors.thirdly}
+          size={6.5}
+          mt={-1}
+          // mv={5}
+          bold
+          center
+          onPress={() => {
+            Navigation.push({
+              name: 'ForgetPassword',
+              passProps: {
+                onDone: () => {
+                  Navigation.pop();
+                },
+              },
+            });
+          }}>
+          {I18n.t('Forgot your password ?')}
+        </Text>
+      </View>
+
       <Button
-        mt={10}
         title={I18n.t('noAccount')}
+        color={"primary"}
+        bw={1} bc="primary"
         ph={5}
         size={7}
-        backgroundColor={colors.primary}
+        backgroundColor={"white"}
         stretch
         onPress={() =>
           Navigation.push({
@@ -258,18 +264,17 @@ class Login extends Component {
           this.state.loading || loadingFacebook || loadingGoogle || loadingApple
         }>
         <View flex stretch backgroundColor="bg">
-          <Header backgroundColor="white" />
+          <Header backgroundColor="white" small />
           <ScrollView stretch center backgroundColor={'bg'} pb={5}>
             <View center stretch backgroundColor="white" pb={10}>
               <Image
                 source={require('../../assets/images/logo.png')}
-                stretch
-                height={10}
-                resizeMode={'contain'}
-                mv={5} mh={10}
+                equalSize={30}
+                resizeMode={'stretch'}
+                mb={5} mh={10}
               />
             </View>
-            <Text bold color="secondary" mt={5}>
+            <Text bold color="thirdly" mt={5}>
               {I18n.t('sign in')}
             </Text>
             <Form
@@ -281,13 +286,13 @@ class Login extends Component {
               render={this.renderForm}
               validationSchema={validationSchema}
             />
-            <View stretch centerX mt={10} p={10}>
+            <View stretch centerX ph={10} pv={8}>
               <View row stretch center>
-                <View btw={3} bc={'#F2F2F2'} stretch mt={5} p={1} flex />
-                <Text size={8} mh={8} bold>
+                <View btw={3} bc={'#E3E3E3'} stretch mt={5} p={1} flex />
+                <Text size={7} mh={8} mt={-2} bold>
                   {I18n.t('through')}
                 </Text>
-                <View btw={3} bc={'#F2F2F2'} stretch mt={5} p={1} flex />
+                <View btw={3} bc={'#E3E3E3'} stretch mt={5} p={1} flex />
               </View>
               {Platform.OS === 'ios' && isEmulator ? (
                 <View stretch row mv={10} center>
@@ -300,60 +305,58 @@ class Login extends Component {
                       onPress={() => this.signIn()}
                     />
                   ) : (
-                      <Indicator />
-                    )}
+                    <Indicator />
+                  )}
                 </View>
               ) : null}
-              <View row spaceBetween={false} stretch mv={10} center>
-                <View ml={5}>
+              <View row spaceBetween={false} stretch mv={8} center>
+                <View mr={6} backgroundColor='white' stretch ph={13} pv={3} borderRadius={8} bw={1} bc="#E3E3E3" center>
                   {loadingFacebook ? (
                     <Indicator size={12} />
                   ) : (
-                      <Image
-                        source={require('../../assets/images/facebook.png')}
-                        width={30}
-                        height={12}
-                        resizeMode={'contain'}
-                        onPress={() => {
-                          facebookLogin(
-                            data => {
-                              this.setState({ loadingFacebook: true });
-                              this.onSubmitSocialMedia({
-                                ...data,
-                              });
-                            },
-                            error => {
-                              showError(I18n.t('error'));
-                            },
-                          );
-                        }}
-                      />
-                    )}
+                    <Image
+                      source={require('../../assets/images/faceIcon.png')}
+                      equalSize={6}
+                      resizeMode={'contain'}
+                      onPress={() => {
+                        facebookLogin(
+                          data => {
+                            this.setState({ loadingFacebook: true });
+                            this.onSubmitSocialMedia({
+                              ...data,
+                            });
+                          },
+                          error => {
+                            showError(I18n.t('error'));
+                          },
+                        );
+                      }}
+                    />
+                  )}
                 </View>
-                <View>
+                <View backgroundColor='white' stretch ph={13} pv={3} borderRadius={8} bw={1} bc="#E3E3E3" center>
                   {loadingGoogle ? (
                     <Indicator size={12} />
                   ) : (
-                      <Image
-                        source={require('../../assets/images/google.png')}
-                        width={30}
-                        height={12}
-                        resizeMode={'contain'}
-                        onPress={() => {
-                          googleLogin(
-                            data => {
-                              this.setState({ loadingGoogle: true });
-                              this.onSubmitSocialMedia({
-                                ...data,
-                              });
-                            },
-                            error => {
-                              showError(I18n.t('error'));
-                            },
-                          );
-                        }}
-                      />
-                    )}
+                    <Image
+                      source={require('../../assets/images/gmailIcon.png')}
+                      equalSize={6}
+                      resizeMode={'contain'}
+                      onPress={() => {
+                        googleLogin(
+                          data => {
+                            this.setState({ loadingGoogle: true });
+                            this.onSubmitSocialMedia({
+                              ...data,
+                            });
+                          },
+                          error => {
+                            showError(I18n.t('error'));
+                          },
+                        );
+                      }}
+                    />
+                  )}
                 </View>
               </View>
             </View>

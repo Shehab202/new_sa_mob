@@ -35,11 +35,11 @@ function MyAccount(props) {
             </View>
           </View>
           {token ? (
-            <View stretch mh={5} center pv={4}>
+            <View stretch mh={5} center pv={3}>
               <Text color="primary" bold size={7}>
                 {user.name}
               </Text>
-              <Text color="secondaryText" size={6}>
+              <Text color="secondaryText" size={6} mt={-2}>
                 {user.email}
               </Text>
             </View>

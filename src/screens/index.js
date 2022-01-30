@@ -33,6 +33,7 @@ import MyBranches from './MyBranches/MyBranches';
 import ContactUS from './ContactUs/ContactUS';
 import Fliter from './Filter/Fliter';
 import PaymentVisa from './PaymentVisa/PaymentVisa';
+import OurServices from './OurServices/OurServices';
 
 export default function () {
   Navigation.registerScreen('SideMenu', SideMenu);
@@ -68,5 +69,5 @@ export default function () {
   Navigation.registerScreen('MyBranches', MyBranches);
   Navigation.registerScreen('Fliter', Fliter);
   Navigation.registerScreen('PaymentVisa', PaymentVisa);
-
+  Navigation.registerScreen('OurServices', OurServices);
 }

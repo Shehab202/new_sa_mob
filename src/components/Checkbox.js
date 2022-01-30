@@ -54,7 +54,7 @@ export default class Checkbox extends Component {
         center
         mh={3}
         touchableOpacity>
-        <Icon name="square-o" type="FontAwesome" color={this.props.color ? this.props.color : 'primary'} size={10} />
+        <Icon name="checkbox-blank-outline" type="MaterialCommunityIcons" color={this.props.color ? this.props.color : 'primary'} size={10} />
       </View>
     ) : (
       <View
@@ -66,10 +66,10 @@ export default class Checkbox extends Component {
         mh={3}
         touchableOpacity>
         <Icon
-          name="checksquareo"
-          type="AntDesign"
+          name="check-box-outline"
+          type="MaterialCommunityIcons"
           color={this.props.color ? this.props.color : 'primary'}
-          size={11}
+          size={10}
         />
       </View>
     );

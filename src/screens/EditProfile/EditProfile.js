@@ -58,100 +58,107 @@ class EditProfile extends Component {
   };
 
   renderForm = ({ injectFormProps, handleSubmit, errors, setFieldValue }) => (
-    <View stretch ph={1} mt={10} mh={1}>
+    <View flex stretch mt={6} mh={4}>
       <Input
         {...injectFormProps('name')}
-        placeholder={I18n.t('fullName')}
-        backgroundColor="white"
-        // rightItems={
-        //   <Icon
-        //     name="person-outline"
-        //     type={'MaterialIcons'}
-        //     size={10}
-        //     pr={5}
-        //     color={colors.grey}
-        //   />
-        // }
+        label={I18n.t('fullName')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" requiredIcon
+        rightItems={
+          <Icon
+            name="person-outline"
+            type={'MaterialIcons'}
+            size={10}
+            pr={5}
+            color={colors.secondaryText}
+          />
+        }
       />
       <Input
         {...injectFormProps('email')}
-        placeholder={I18n.t('email')}
-        backgroundColor="white"
+        label={I18n.t('email')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         email
-        // rightItems={
-        //   <Icon
-        //     name="email-outline"
-        //     type={'MaterialCommunityIcons'}
-        //     size={10}
-        //     pr={5}
-        //     color={colors.grey}
-        //   />
-        // }
+        rightItems={
+          <Icon
+            name="email-outline"
+            type={'MaterialCommunityIcons'}
+            size={10}
+            pr={5}
+            color={colors.secondaryText}
+          />
+        }
       />
       <Input
         {...injectFormProps('phone')}
-        placeholder={I18n.t('mobile')}
-        backgroundColor="white"
+        label={I18n.t('mobile')}
+        height={7} borderRadius={0} size={6.5} requiredIcon
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         phone
-        // rightItems={
-        //   <Icon
-        //     name="mobile-alt"
-        //     type={'FontAwesome5'}
-        //     size={10}
-        //     pr={5}
-        //     color={colors.grey}
-        //   />
-        // }
+        rightItems={
+          <Icon
+            name="mobile-alt"
+            type={'FontAwesome5'}
+            size={8}
+            pr={5}
+            color={colors.secondaryText}
+          />
+        }
       />
       {this.props.user.socialMediaType === 'NORMAL' ? (
-        <View flex stretch row spaceBetween pv={2} mv={10}>
+        <View stretch row spaceBetween mt={3} mb={6}>
           <View
-            backgroundColor={colors.secondary}
-            p={5}
-            mr={5}
+            backgroundColor={colors.primary}
+            p={3}
+            mr={4}
             elevation={4}
-            width={15}
+            equalSize={12}
             center
-            >
+          >
             <Icon
               name={'lock-open-outline'}
               type={'MaterialCommunityIcons'}
               color="white"
-              size={12}
+              size={10}
             />
           </View>
           <View
             stretch
             flex
             ph={5}
+            elevation={1}
             row
             spaceBetween
             backgroundColor="white"
             onPress={() => Navigation.push('ChangePassword')}>
-            <Text size={8} bold color={colors.secondary}>
+            <Text size={6.5} color={colors.primaryText}>
               {I18n.t('Password modification')}
             </Text>
             <Icon
               name={this.props.rtl ? 'keyboard-arrow-left' : 'keyboard-arrow-right'}
               type={'MaterialIcons'}
               size={12}
+              color="primaryText"
             />
           </View>
         </View>
       ) : null}
 
-      <Button
-        backgroundColor={colors.secondary}
-        mt={5}
-        title={I18n.t('Save')}
-        ph={5}
-        size={8}
-        elevation={5}
-        stretch
-        onPress={this.state.loading ? null : handleSubmit}
-        processing={this.state.loading}
-        center
-      />
+      <View flex stretch style={{ justifyContent: 'flex-end' }}>
+        <Button
+          backgroundColor={colors.primary}
+          mt={5}
+          title={I18n.t('Save')}
+          ph={5}
+          size={7}
+          elevation={5}
+          stretch
+          onPress={this.state.loading ? null : handleSubmit}
+          processing={this.state.loading}
+          center
+        />
+      </View>
     </View>
   );
 
@@ -161,15 +168,14 @@ class EditProfile extends Component {
       <Wrapper loading={this.state.loading}>
         <View flex stretch backgroundColor="bg">
           <Header backgroundColor="white" title={I18n.t('Edit profile')} />
-          <ScrollView stretch center backgroundColor={'bg'} pb={5}>
+          <ScrollView flex stretch center flexGrow backgroundColor={'bg'} pb={5}>
             <Image
               source={require('../../assets/images/logo.png')}
-              width={80}
-              height={15}
-              resizeMode={'contain'}
-              mv={15}
+              equalSize={30}
+              resizeMode={'stretch'}
+              mv={6}
             />
-            <View btw={2} bc="#E2E2E2" p={2} stretch mh={20} />
+            <View btw={1} bc="#E2E2E2" pt={3} stretch mh={25} />
             <Form
               schema={{
                 name: user.name ? user.name : '',

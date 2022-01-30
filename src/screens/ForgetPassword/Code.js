@@ -1,7 +1,7 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { Component } from 'react';
 import { Keyboard } from 'react-native';
-import { Text, View, showError, Button, moderateScale } from '../../ui';
+import { Text, View, showError, Button, moderateScale, responsiveWidth, responsiveHeight } from '../../ui';
 import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
 import { API_ENDPOINT } from '../../configs';
@@ -110,14 +110,7 @@ class CodeSent extends Component {
       <View flex stretch>
         <View flex stretch centerX mb={5}>
           <Text
-            stretch
-            center
-            mv={10}
-            size={8}
-            pv={5}
-            ph={10}
-            bold
-            color="secondary">
+            center mb={10} size={7} bold>
             {I18n.t('codeMobile')}
           </Text>
           {/* {this.state.loadingReSend ? (
@@ -139,20 +132,23 @@ class CodeSent extends Component {
             )} */}
           <CodeInput
             keyboardType="decimal-pad"
-            activeColor={"black"}
-            inactiveColor={'gray'}
+            activeColor={colors.primaryText}
+            inactiveColor={colors.primaryText}
             // eslint-disable-next-line react/no-string-refs
             ref="codeInputRef1"
-            secureTextEntry
+            // secureTextEntry
             className={'border-box'}
-            space={15}
+            space={10}
             codeInputStyle={{
-              backgroundColor: "white",
-              marginHorizontal: moderateScale(5),
-              borderWidth: 0,
+              backgroundColor: "transparent",
+              borderWidth: 1,
+              borderColor: '#DBDBDB',
+              marginHorizontal: moderateScale(3),
+              width: responsiveWidth(16),
+              height: responsiveHeight(6)
             }}
             codeLength={4}
-            size={moderateScale(20)}
+            // size={moderateScale(20)}
             inputPosition="left"
             onFulfill={code => {
               this.setState({ code });
@@ -165,10 +161,11 @@ class CodeSent extends Component {
 
         <Button
           mv={5}
+          mh={4}
           mt={20}
           elevation={5}
           title={I18n.t('next one')}
-          backgroundColor={colors.secondary}
+          backgroundColor={colors.primary}
           stretch
           onPress={() => {
             this.onSubmit();

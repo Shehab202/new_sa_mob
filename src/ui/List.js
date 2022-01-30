@@ -248,12 +248,11 @@ class List extends Network {
           </Text> */}
           <Image
             source={require('../assets/images/no-wifi.png')}
-            width={70}
-            height={35}
+            equalSize={30}
             resizeMode="contain"
           />
           <Text color="primary" size={6.5}>
-            {I18n.t('noInternetMessage')}
+            {I18n.t('ui-networkConnectionError')}
           </Text>
           <Text
             size={6.5}

@@ -229,13 +229,7 @@ class SideMenu extends Component {
             'text-subject',
             'MaterialCommunityIcons',
             () => {
-              NativeNavigation.mergeOptions('bottomTabs', {
-                bottomTabs: {
-                  currentTabIndex: this.props.rtl ? 3 : 1,
-                  // drawBehind: true,
-                },
-              });
-              Navigation.closeMenu();
+              Navigation.push('OurServices');
             },
             true,
             0,
@@ -309,6 +303,18 @@ class SideMenu extends Component {
           )}
 
           {this.renderItem(
+            I18n.t('Instructions for use'),
+            'file-text',
+            'Feather',
+            () => {
+              Navigation.push('HowToUse');
+            },
+            true,
+            0,
+            9,
+          )}
+
+          {this.renderItem(
             I18n.t('contactUs'),
             'headset',
             'MaterialCommunityIcons',
@@ -338,16 +344,16 @@ class SideMenu extends Component {
               },
               true,
               0,
-              12,
+              10,
               'thirdly',
             )
             : null}
 
-            <View stretch style={{ justifyContent: 'flex-end' }} mt={2}>
-              <View stretch center backgroundColor="#D8D8D8" pv={3} ph={4}>
-                <Text color="primary" size={5.5}>{`${I18n.t('appRegister')} ${I18n.t('appRegisterNumber')}`}</Text>
-              </View>
+          <View stretch style={{ justifyContent: 'flex-end' }} mt={2}>
+            <View stretch center backgroundColor="#D8D8D8" pv={3} ph={4}>
+              <Text color="primary" size={5.5}>{`${I18n.t('appRegister')} ${I18n.t('appRegisterNumber')}`}</Text>
             </View>
+          </View>
         </ScrollView>
         <ModalLogin
           visible={visibleModalLogin}

@@ -62,71 +62,76 @@ class SignUp extends Component {
   };
 
   renderForm = ({ injectFormProps, handleSubmit, errors, setFieldValue }) => (
-    <View stretch ph={1} mh={1}>
+    <View stretch ph={4} mh={1}>
       <Input
         {...injectFormProps('name')}
-        placeholder={I18n.t('fullName')}
-        backgroundColor="white"
+        label={I18n.t('name')} 
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" requiredIcon
         rightItems={
           <Icon
             name="person-outline"
             type={'MaterialIcons'}
-            size={10}
+            size={9}
             pr={5}
-            color={colors.grey}
+            color={colors.secondaryText}
           />
         }
       />
       <Input
         {...injectFormProps('email')}
-        placeholder={I18n.t('email')}
-        backgroundColor="white"
+        label={I18n.t('email')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         email
         rightItems={
           <Icon
             name="email-outline"
             type={'MaterialCommunityIcons'}
-            size={10}
+            size={9}
             pr={5}
-            color={colors.grey}
+            color={colors.secondaryText}
           />
         }
       />
       <Input
         {...injectFormProps('phone')}
-        placeholder={I18n.t('mobile')}
-        backgroundColor="white"
-        phone
+        label={I18n.t('mobile')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
+        phone requiredIcon
         rightItems={
           <Icon
             name="mobile-alt"
             type={'FontAwesome5'}
-            size={10}
+            size={8}
             pr={5}
-            color={colors.grey}
+            color={colors.secondaryText}
           />
         }
       />
       <Input
         {...injectFormProps('password')}
-        placeholder={I18n.t('password')}
-        backgroundColor="white"
-        secure
+        label={I18n.t('password')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
+        secure requiredIcon
         showSecureEye
       />
       <Input
         {...injectFormProps('r_password')}
-        placeholder={I18n.t('confirmPassword')}
-        backgroundColor="white"
-        secure
+        label={I18n.t('confirmPassword')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
+        secure requiredIcon
         showSecureEye
       />
       <Button
-        backgroundColor={colors.secondary}
+        backgroundColor={colors.primary}
         mt={5}
         title={I18n.t('registration')}
         ph={5}
-        size={8}
+        size={7}
         elevation={5}
         stretch
         onPress={this.state.loading ? null : handleSubmit}
@@ -140,18 +145,17 @@ class SignUp extends Component {
     return (
       <Wrapper loading={this.state.loading}>
         <View flex stretch backgroundColor="bg">
-          <Header backgroundColor="white" />
+          <Header backgroundColor="white" small />
           <ScrollView stretch center backgroundColor={'bg'} pb={5}>
             <View stretch center backgroundColor={"white"} pb={10}>
               <Image
                 source={require('../../assets/images/logo.png')}
-                stretch
-                height={10}
-                resizeMode={'contain'}
+                equalSize={30}
+                resizeMode={'stretch'}
                 mv={5} mh={10} 
               />
             </View>
-            <Text size={10}bold color="secondary" mv={5}>
+            <Text size={7.5} bold mt={5} mb={8} color="thirdly">
               {I18n.t('new registration')}
             </Text>
             <Form

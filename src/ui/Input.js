@@ -34,6 +34,7 @@ import {
 } from './utils/responsiveDimensions';
 
 import {showError} from './utils/localNotifications';
+import colors from './defaults/colors';
 
 class Input extends PureComponent {
   static propTypes = {
@@ -270,10 +271,10 @@ class Input extends PureComponent {
         })}>
         <Icon
           size={this.props.size * 1.1}
-          paddingHorizontal={2}
+          paddingHorizontal={4}
           type="Entypo"
           name={!this.state.secure ? 'eye' : 'eye-with-line'}
-          color={this.props.secureColor ? this.props.secureColor : 'white'}
+          color={this.props.secureColor ? this.props.secureColor : 'secondaryText'}
         />
       </RNView>
     </TouchableOpacity>
@@ -398,6 +399,7 @@ class Input extends PureComponent {
       number,
       label,
       labelColor,
+      requiredIcon,
       errorTextMarginHorizontal,
       noBorder,
       maxLength,
@@ -427,7 +429,8 @@ class Input extends PureComponent {
         // top: responsiveHeight(height) / 5,
         // bottom: responsiveHeight(height) / 5,
         // borderRadius: moderateScale(2),
-        backgroundColor: 'white',
+        backgroundColor: colors.bg,
+        flexDirection: 'row',
         justifyContent: 'center',
         alignItems: rtl ? 'flex-end' : 'flex-start',
         padding: paddingText,
@@ -522,10 +525,11 @@ class Input extends PureComponent {
           <View flex stretch>
             {label && (
               <Animated.View pointerEvents="none" style={labelStyle}>
+                {requiredIcon ? <Text size={size} ph={1} bold color="thirdly">{"*"}</Text> : null}
                 <Text
                   pointerEvents="none"
-                  color={labelColor ? labelColor : 'primary'}
-                  size={size}>
+                  color={labelColor ? labelColor : 'primaryText'}
+                  size={size} bold>
                   {label}
                 </Text>
               </Animated.View>

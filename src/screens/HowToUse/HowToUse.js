@@ -13,25 +13,22 @@ const HowToUse = (props) => {
           backgroundColor="white"
           title={I18n.t('Instructions for use')}
         />
-        <ScrollView flex stretch center ph={10}>
+        <ScrollView flex stretch center ph={8}>
           <Image
             source={require('../../assets/images/logo.png')}
-            width={80}
-            height={15}
-            resizeMode={'contain'}
-            mv={15}
+            equalSize={30}
+            resizeMode={'stretch'}
+            mv={8}
           />
-          <Text bold size={8} stretch center color="secondary">
+          <Text bold size={7} center color="primaryText">
             {I18n.t('How to use the application')}
           </Text>
           <View
-            height={0.15}
-            m={10}
-            backgroundColor={colors.grey}
+            btw={1} bc="#E2E2E2"
+            mh={15} mt={8} pb={6}
             stretch
-            center
           />
-          <Text color={'#959595'} stretch size={7}>
+          <Text color={'secondaryText'} bold stretch size={6.5}>
             {company.instructionsForUse
               ? company.instructionsForUse.ar
                 ? rtl

@@ -25,14 +25,13 @@ class ForgetPassword extends Component {
     return (
       <Wrapper loading={this.state.loading}>
         <View flex stretch backgroundColor="bg">
-          <Header backgroundColor="white" title={I18n.t('Forgot your password ?')} />
-          <ScrollView stretch center backgroundColor="bg">
+          <Header backgroundColor="white" title={I18n.t('Forgot your password ?')} small />
+          <ScrollView stretch center backgroundColor="bg" flexGrow={1}>
             <View stretch backgroundColor={"white"} center>
               <Image
                 source={require('../../assets/images/lock.png')}
-                height={20}
-                width={25}
-                resizeMode="stretch"
+                equalSize={35}
+                resizeMode="contain"
                 mv={20}
               />
             </View>

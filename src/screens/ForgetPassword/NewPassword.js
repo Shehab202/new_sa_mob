@@ -49,40 +49,44 @@ class NewPassword extends Component {
   };
 
   renderForm = ({ injectFormProps, handleSubmit }) => (
-    <View stretch centerX flex >
+    <View stretch centerX flex mh={4}>
       <Input
         {...injectFormProps('password')}
-        placeholder={I18n.t('password')}
-        backgroundColor="white"
+        label={I18n.t('password')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9"
         secure
         showSecureEye
       />
 
       <Input
         {...injectFormProps('r_password')}
-        placeholder={I18n.t('confirmPassword')}
-        backgroundColor="white"
+        label={I18n.t('confirmPassword')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         secure
         showSecureEye
       />
 
-      <Button
-        mv={5}
-        mt={15}
-        elevation={5}
-        title={I18n.t('Save')}
-        backgroundColor={colors.secondary}
-        stretch
-        onPress={this.state.loading ? null : handleSubmit}
-        processing={this.state.loading}
-      />
+      <View flex stretch style={{ justifyContent: 'flex-end' }}>
+        <Button
+          mv={5}
+          mt={15}
+          elevation={5}
+          title={I18n.t('Save')}
+          backgroundColor={colors.primary}
+          stretch
+          onPress={this.state.loading ? null : handleSubmit}
+          processing={this.state.loading}
+        />
+      </View>
     </View>
   );
 
   render() {
     return (
-      <View flex stretch>
-        <Text stretch center size={8} pv={5} mb={10} bold color="secondary">
+      <View flex stretch center>
+        <Text center mb={10} size={7} bold>
           {I18n.t('Enter the new password')}
         </Text>
         <Form
