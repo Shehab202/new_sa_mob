@@ -28,7 +28,6 @@ const OurServices = (props) => {
                         mh={15} mt={3} pb={2}
                         stretch
                     />
-                    {console.log("COMPANY::: ", company)}
                     {company.ourServices.length > 0 ? (
                         company.ourServices.map((item, index) => (
                             <View stretch mt={4} row>

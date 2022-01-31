@@ -4,8 +4,8 @@ const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2
 
 export const validationSchema = values => {
   return yup.object().shape({
-    firstName: yup.string().required(`${I18n.t('required')}`),
-    lastName: yup.string().required(`${I18n.t('required')}`),
+    address: yup.string().required(`${I18n.t('required')}`),
+    street: yup.string().required(`${I18n.t('required')}`),
     phone: values.phone
       ? yup
         .string()
@@ -16,9 +16,6 @@ export const validationSchema = values => {
       : yup
         .string()
         .required(`${I18n.t('Telephone number')} ${I18n.t('required')}`),
-    addressLine_1: yup.string().required(`${I18n.t('required')}`),
-    state: yup.string().required(`${I18n.t('required')}`),
-    // addressLine_2: yup.string().required(`${I18n.t('required')}`),
     country: yup.string().required(`${I18n.t('required')}`),
     city: yup.string().required(`${I18n.t('required')}`),
   });

@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Wrapper,
@@ -26,227 +26,260 @@ import axios from 'axios';
 import { refreshList } from '../../actions/list';
 import colors from '../../ui/defaults/colors';
 import { lang } from 'moment';
+import MapView, { Marker } from 'react-native-maps';
+import { StyleSheet, Linking, Platform } from 'react-native';
+import { PERMISSIONS, request } from 'react-native-permissions';
+import Geolocation from '@react-native-community/geolocation';
 
 function AddAddress(props) {
-  const [province, setProvince] = useState(props.country);
-  const [city, setCity] = useState(props.city);
-  const [neighborhood, setNeighborhood] = useState(props.city);
+  const { rtl, user, edit, data } = props;
+  const [country, setCountry] = useState(edit ? data.city.country ? data.city.country : {} : {});
+  const [city, setCity] = useState(edit ? data.city : {});
   const [mapPoint, setMapPoint] = useState('');
   const [loading, setLoading] = useState(false);
+  const [lat, setLat] = useState(edit ? data.lat : null);
+  const [long, setLong] = useState(edit ? data.long : null);
   const lang = useSelector(state => state.lang.lang);
+  const mapRef = useRef(null);
 
-  useEffect(() => { }, []);
+  useEffect(() => {
+    if (!edit) {
+      _requestPermission();
+    }
+  }, []);
+
+  const _requestPermission = () => {
+    let permission =
+      Platform.OS === 'ios'
+        ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
+        : PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION;
+    request(permission).then(result => {
+      if (result === 'granted') {
+        getLatLng();
+      } else {
+        Platform.OS === 'ios'
+          ? Linking.openURL('app-settings://Photos')
+          : _requestPermission();
+      }
+    });
+  }
+
+  const getLatLng = () => {
+    Geolocation.getCurrentPosition(
+      position => {
+        const { latitude, longitude } = position.coords;
+
+        setLat(latitude);
+        setLong(longitude);
+
+        if (mapRef.current) {
+          mapRef.current.animateToRegion({
+            latitude: latitude,
+            longitude: longitude,
+            latitudeDelta: 0.01,
+            longitudeDelta: 0.01,
+          });
+        }
+      },
+      error => {
+        console.log("***** ", error)
+        // getLatLng();
+      },
+      { timeout: 10000 }
+    );
+  }
 
   let onSubmit = values => {
-    // if (!mapPoint) {
-    //   showInfo(I18n.t('The place must be located on the map'));
-    //   return;
-    // }
-    if (mapPoint) {
-      console.log("mapPoint ", mapPoint)
-      values.lat = mapPoint.lat;
-      values.long = mapPoint.long;
-      values.address = mapPoint.address
+    if (!lat || !long) {
+      showInfo(I18n.t('The place must be located on the map'));
+      return;
     }
-    // if (!values.details) {
-    //   values = { street: values.street, city: values.city, country: values.country, address: values.address };
-    // }
-    if (values.zipCode === '') {
-      delete values.zipCode
-    }
-    if (values.addressLine_2 === '') {
-      delete values.addressLine_2
+    let _data = {
+      countryCode: user.countryCode,
+      countryKey: user.countryKey,
+    };
+    if (lat && long) {
+      _data.lat = lat;
+      _data.long = long;
     }
 
+    _data.city = values.city;
+    _data.street = values.street;
+    _data.address = values.address;
+    _data.phone = values.phone;
+
     setLoading(true);
-    axios
-      .post(`${API_ENDPOINT}/address`, values)
-      .then(res => {
-        setLoading(false);
-        props.refreshList(['addrList']);
-        Navigation.pop();
-        showSuccess(I18n.t('Done add address successfully'));
-      })
-      .catch(error => {
-        setLoading(false);
-        if (!error.response) {
-          showError(I18n.t('ui-networkConnectionError'));
-          return;
-        }
-        else if (Array.isArray(error.response.data.errors)) {
-          showError(error.response.data.errors[0].msg);
-        } else {
-          showError(error.response.data.errors);
-        }
-      });
+    console.log("DATA:::: ", _data);
+    if (edit) {
+      axios
+        .put(`${API_ENDPOINT}/address/${data.id}`, _data)
+        .then(res => {
+          setLoading(false);
+          props.onDone(res.data);
+          showSuccess(I18n.t('Done edit address successfully'));
+        })
+        .catch(error => {
+          setLoading(false);
+          if (!error.response) {
+            showError(I18n.t('ui-networkConnectionError'));
+            return;
+          }
+          else if (Array.isArray(error.response.data.errors)) {
+            showError(error.response.data.errors[0].msg);
+          } else {
+            showError(error.response.data.errors);
+          }
+        });
+    }
+    else {
+      axios
+        .post(`${API_ENDPOINT}/address`, _data)
+        .then(res => {
+          setLoading(false);
+          props.refreshList(['addrList']);
+          Navigation.pop();
+          showSuccess(I18n.t('Done add address successfully'));
+        })
+        .catch(error => {
+          setLoading(false);
+          if (!error.response) {
+            showError(I18n.t('ui-networkConnectionError'));
+            return;
+          }
+          else if (Array.isArray(error.response.data.errors)) {
+            showError(error.response.data.errors[0].msg);
+          } else {
+            showError(error.response.data.errors);
+          }
+        });
+    }
   };
 
   let renderForm = ({ injectFormProps, handleSubmit, errors, setFieldValue }) => (
-    <View stretch ph={1} mt={10} mh={2}>
-      <View mb={10} btw={1} bc="#DCDCDC" mh={10} stretch />
+    <View stretch mt={5} mh={4}>
       <Input
-        {...injectFormProps('firstName')}
-        backgroundColor="white"
-        placeholder={'First Name*'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        }
+        {...injectFormProps('address')}
+        label={I18n.t('addressName')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9"
       />
+
+      <View stretch pt={3}>
+        <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
+          backgroundColor='bg' center>
+          <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('country')}</Text>
+        </View>
+        <Picker
+          setInitialValueAfterFetch={country.id}
+          backgroundColor="bg"
+          stretch
+          flex
+          //bw={0}
+          //bc="#858F96"
+          ph={5}
+          size={6.5}
+          height={7}
+          color="primaryText"
+          farArrow
+          bw={1} bc="#D9D9D9" borderRadius={0}
+          // backgroundColor="primary"
+          onChange={value => {
+            setFieldValue('country', value.id);
+            if (!country || country.id !== value.id) {
+              setFieldValue('city', '');
+              setCity({});
+            }
+            setCountry(value);
+          }}
+          error={errors.country}
+          showSearchFilter
+          isObject
+          apiRequest={{
+            url: `${API_ENDPOINT}/country`,
+            headers: {
+              'Accept-Language': lang,
+            },
+            params: {},
+            responseResolver: response => {
+              return {
+                data: response.data.data,
+              };
+            },
+            transformData: item => ({
+              label: item.name,
+              value: item,
+            }),
+          }}
+        />
+      </View>
+
+      <View stretch pt={3}>
+        <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
+          backgroundColor='bg' center>
+          <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('city')}</Text>
+        </View>
+        <Picker
+          setInitialValueAfterFetch={city.id}
+          backgroundColor="bg"
+          stretch
+          flex
+          //bw={0}
+          //bc="#858F96"
+          ph={5}
+          size={6.5}
+          height={7}
+          color="primaryText"
+          farArrow
+          bw={1} bc="#D9D9D9" borderRadius={0}
+          // backgroundColor="primary"
+          onChange={value => {
+            setFieldValue('city', value.id);
+            setCity(value);
+          }}
+          error={errors.city}
+          showSearchFilter
+          isObject
+          apiRequest={{
+            url: `${API_ENDPOINT}/city`,
+            headers: {
+              'Accept-Language': lang,
+            },
+            params: {
+              country: country ? country.id : undefined,
+            },
+            responseResolver: response => {
+              return {
+                data: response.data.data,
+              };
+            },
+            transformData: item => ({
+              label: item.name,
+              value: item,
+            }),
+          }}
+        />
+      </View>
+
       <Input
-        {...injectFormProps('lastName')}
-        backgroundColor="white"
-        placeholder={'Last Name*'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        } />
+        {...injectFormProps('street')}
+        label={I18n.t('street')}
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
+      />
       <Input
         {...injectFormProps('phone')}
-        backgroundColor="white"
-        placeholder={'Contact Number*'}
+        label={I18n.t('Telephone number')}
         phone
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        }
+        height={7} borderRadius={0} size={6.5}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
       />
-      <Input
-        {...injectFormProps('addressLine_1')}
-        backgroundColor="white"
-        translateNumbers={false}
-        placeholder={'Address Line 1*'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        }
-      />
-      <Input
-        {...injectFormProps('addressLine_2')}
-        backgroundColor="white"
-        translateNumbers={false}
-        placeholder={'Address Line 2'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        }
-      />
-
-      <Picker
-        setInitialValueAfterFetch={province.id}
-        backgroundColor="white"
-        stretch
-        flex
-        //bw={0}
-        //bc="#858F96"
-        ph={5}
-        size={7}
-        placeholder={'Choose Country'}
-        color="secondary"
-        farArrow
-        // backgroundColor="primary"
-        mv={5}
-        onChange={value => {
-          setFieldValue('country', value.id);
-          // if (province.id !== value.id) {
-          //   setFieldValue('city', '');
-          //   setProvince(value);
-          //   setNeighborhood({});
-          // }
-        }}
-        error={errors.country}
-        showSearchFilter
-        isObject
-        apiRequest={{
-          url: `${API_ENDPOINT}/country`,
-          headers: {
-            'Accept-Language': lang,
-          },
-          params: {},
-          responseResolver: response => {
-            return {
-              data: response.data.data,
-            };
-          },
-          transformData: item => ({
-            label: item.name,
-            value: item,
-          }),
-        }}
-      />
-      <Input
-        {...injectFormProps('state')}
-        backgroundColor="white"
-        placeholder={'State*'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        } />
-      <Input
-        {...injectFormProps('city')}
-        placeholder={'City*'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        }
-      />
-      <Input
-        {...injectFormProps('zipCode')}
-        backgroundColor="white"
-        placeholder={'Zip / Postal Code'}
-        style={
-          {
-            textAlignVertical: 'center',
-            writingDirection: 'ltr',
-            textAlign: 'left',
-          }
-        } phone
-      />
-      {/* <TextArea
-        {...injectFormProps('details')}
-        pl={8}
-        mt={5}
-        backgroundColor="white"
-        placeholder={I18n.t('Additional address information')}
-        placeholderColor={'gray'}
-        // onChangeText={text => {
-        //   setFieldValue('details', text);
-        // }}
-        borderRadius={15}
-        bw={0}
-        bc={errors.details ? 'red' : '#858F96'}
-        size={7}
-        noValidation
-      />
-      {errors.details ? <InputError error={errors.details} size={5} /> : null} */}
 
       <Button
-        backgroundColor="secondary"
-        mt={8}
+        backgroundColor="primary"
+        mt={5}
         title={I18n.t('save')}
         ph={5}
-        size={9}
+        size={7}
         bold
         elevation={5}
         stretch
@@ -261,69 +294,33 @@ function AddAddress(props) {
     <Wrapper loading={loading}>
       <View flex stretch backgroundColor="bg" center spaceBetween>
         <Header backgroundColor="white" title={I18n.t('Add a new address')} />
-        <ScrollView flex stretch pb={10}>
-          <View stretch center>
-            <View
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
+        <ScrollView flex stretch pb={6}>
+          <View height={45} mt={5} stretch mh={4}>
+            <MapView
+              style={{ ...StyleSheet.absoluteFillObject }}
+              provider="google"
+              rotateEnabled={false}
+              initialRegion={{
+                latitude: lat ? lat : 30.044384,
+                longitude: long ? long : 31.235618,
+                latitudeDelta: 0.01,
+                longitudeDelta: 0.01,
               }}
-              width={100}>
-              <View flex={0.5} backgroundColor="white" stretch />
-              <View flex={0.5} backgroundColor="bg" stretch />
-            </View>
-            <View
-              mh={5}
-              elevation={5}
-              backgroundColor="secondary"
-              center
-              p={5}
-              stretch
-              mv={5}
-              onPress={() => {
-                Navigation.push({
-                  name: 'MapLocation',
-                  passProps: {
-                    point: mapPoint,
-                    onDone: point => {
-                      setMapPoint(point);
-                    },
-                  },
-                });
-              }}>
-              <View row center>
-                <Icon
-                  name="map-marker-outline" bbw={2} bc={colors.primary}
-                  type="MaterialCommunityIcons"
-                  color={colors.primary} size={12}
-                />
-                <Text color="white" ml={3}>
-                  {I18n.t('Address on the map')}
-                </Text>
-              </View>
-            </View>
-            {mapPoint ?
-              <Text color="black" ml={3}>
-                {mapPoint.address}
-              </Text>
-              : null
-            }
+              onLongPress={(e) => {
+                setLat(e.nativeEvent.coordinate.latitude);
+                setLong(e.nativeEvent.coordinate.longitude);
+              }}
+              ref={mapRef}>
+              {lat && long ? <Marker coordinate={{ latitude: lat, longitude: long }} pinColor={colors.thirdly} /> : null}
+            </MapView>
           </View>
           <Form
             schema={{
-              firstName: '',
-              lastName: '',
-              phone: '',
-              state: '',
-              addressLine_1: '',
-              addressLine_2: '',
-              zipCode: '',
-              state: '',
-              country: '',
-              city: '',
+              address: edit ? data.address : '',
+              street: edit ? data.street : '',
+              phone: edit ? data.phone : '',
+              city: edit ? data.city.id : '',
+              country: edit ? data.city.country ? data.city.country.id : '' : '',
             }}
             onSubmit={onSubmit}
             render={renderForm}
@@ -340,6 +337,8 @@ const mapStateToProps = state => {
     country: state.auth.country,
     city: state.auth.city,
     region: state.auth.region,
+    rtl: state.lang.rtl,
+    user: state.auth.user,
   };
 };
 

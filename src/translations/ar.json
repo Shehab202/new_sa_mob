@@ -395,5 +395,12 @@
   "usage": "تعليمات الإستخدام",
   "appRegister": "شركة سيارتك غير المحدودة مسجلة في وزارة التجارة برقم سجل تجاري",
   "appRegisterNumber": "1010309803",
-  "name": "الإسم"
+  "name": "الإسم",
+  "writeYourOpinion": "اكتب رأيك",
+  "writeHere": "اكتب هنا",
+  "opinionSentSuccessfully": "تم إرسال رأيك بنجاح",
+  "addressName": "اسم العنوان",
+  "country": "الدولة",
+  "city": "المدينة",
+  "street": "الشارع"
 }

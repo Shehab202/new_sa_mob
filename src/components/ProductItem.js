@@ -2,7 +2,7 @@
 /* eslint-disable radix */
 /* eslint-disable react-native/no-inline-styles */
 import React, { useEffect, useState } from 'react';
-import { View, Text, Navigation, Icon, Image, showInfo, SoundEffect, responsiveWidth } from '../ui';
+import { View, Text, Navigation, Icon, Image, showInfo, SoundEffect, responsiveWidth, showError, showSuccess } from '../ui';
 import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
 import ModalLogin from './Modal/ModalLogin';
@@ -13,15 +13,61 @@ import { refreshList } from '../actions/list';
 import ModalDelete from './Modal/ModalDelete';
 import colors from '../ui/defaults/colors';
 import ModalSelectSizeColor from './Modal/ModalSelectSizeColor';
+import Indicator from '../ui/Indicator';
+import axios from 'axios';
 
 const ProductItem = props => {
   const { home, rtl, data } = props;
-  
-  const [fav, setFav] = useState(data.favorite);
+
+  const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
+  const [loadingFav, setLoadingFav] = useState(false);
 
   useEffect(() => {
-    setFav(data.favorite);
+    setFav(props.fav ? props.fav : data.favorite);
   }, [data]);
+
+  let addRemoveFav = (isFav = false) => {
+    setLoadingFav(true);
+    if (isFav) {
+      axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
+        setLoadingFav(false);
+        showSuccess(I18n.t('Done add to favorite successfully'));
+        props.refreshList(['favList', 'second', 'first']);
+      }).catch(error => {
+        console.log("ERROR::: ", error);
+        setLoadingFav(false);
+        if (!error.response) {
+          showError(I18n.t('ui-networkConnectionError'));
+          return;
+        }
+        else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
+        } else {
+          showError(error.response.data.errors);
+        }
+      })
+    }
+    else {
+      axios.post(`${API_ENDPOINT}/favorites`, { product: data.id }).then(res => {
+        setLoadingFav(false);
+        setFav(res.data.favorite);
+        props.refreshList(['favList']);
+        showSuccess(I18n.t('Done add to favorite successfully'));
+      }).catch(error => {
+        console.log("ERROR::: ", error);
+        setLoadingFav(false);
+        if (!error.response) {
+          showError(I18n.t('ui-networkConnectionError'));
+          return;
+        }
+        else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
+        } else {
+          showError(error.response.data.errors);
+        }
+      })
+    }
+  }
 
   let renderOffer = () => {
     if (data.offer) {
@@ -79,9 +125,10 @@ const ProductItem = props => {
   let renderFav = () => {
     return (
       <View center onPress={() => {
-        setFav(!fav);
+        addRemoveFav(props.fav);
       }}>
-        {fav ? <Icon name="heart" type="FontAwesome" color="thirdly" size={9} /> : <Icon name="heart-o" type="FontAwesome" color="primary" size={9} />}
+        {loadingFav ? <Indicator /> : null}
+        {loadingFav ? null : fav ? <Icon name="heart" type="FontAwesome" color="thirdly" size={9} /> : <Icon name="heart-o" type="FontAwesome" color="primary" size={9} />}
       </View>
     );
   }
@@ -107,7 +154,7 @@ const ProductItem = props => {
   }
 
   return (
-    <View stretch ml={home ? 3 : 0} style={home && rtl ? { transform: [{ scaleX: -1 }] } : undefined}
+    <View stretch ml={home ? 3 : props.fav ? 4 : 0} mr={props.fav ? 4 : 0} style={home && rtl ? { transform: [{ scaleX: -1 }] } : undefined}
       backgroundColor='white' borderRadius={10} mb={4} pb={3} onPress={() => {
 
       }}>

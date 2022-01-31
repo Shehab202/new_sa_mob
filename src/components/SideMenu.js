@@ -241,13 +241,7 @@ class SideMenu extends Component {
             'touch-app',
             'MaterialIcons',
             () => {
-              NativeNavigation.mergeOptions('bottomTabs', {
-                bottomTabs: {
-                  currentTabIndex: this.props.rtl ? 3 : 1,
-                  // drawBehind: true,
-                },
-              });
-              Navigation.closeMenu();
+              Navigation.push('Steps');
             },
             true,
             0,
@@ -259,13 +253,7 @@ class SideMenu extends Component {
             'help-circle-outline',
             'MaterialCommunityIcons',
             () => {
-              NativeNavigation.mergeOptions('bottomTabs', {
-                bottomTabs: {
-                  currentTabIndex: this.props.rtl ? 3 : 1,
-                  // drawBehind: true,
-                },
-              });
-              Navigation.closeMenu();
+              Navigation.push('FAQ');
             },
             true,
             0,
@@ -277,13 +265,7 @@ class SideMenu extends Component {
             'chat',
             'MaterialIcons',
             () => {
-              NativeNavigation.mergeOptions('bottomTabs', {
-                bottomTabs: {
-                  currentTabIndex: this.props.rtl ? 3 : 1,
-                  // drawBehind: true,
-                },
-              });
-              Navigation.closeMenu();
+              Navigation.push('ClientOpinion');
             },
             true,
             0,

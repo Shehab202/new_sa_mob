@@ -45,7 +45,7 @@ let _notificationId = '';
 
 function Home(props) {
   SplashScreen.hide();
-  const { rtl, loading, error, sliderData, token, company } = props;
+  const { rtl, loading, error, sliderData, token, company, first, second, third } = props;
   const [visibleModalLogin, setVisibleModalLogin] = useState(false);
   const [visibleModalAddOrder, setVisibleModalAddOrder] = useState(false);
   const [visibleModalDoneSent, setVisibleModalDoneSent] = useState(false);
@@ -465,7 +465,7 @@ function Home(props) {
               horizontal
               pt={2}
               // style={{ transform: [{ scaleX: -1 }]}}
-              refreshControl={loadingFList}
+              refreshControl={first}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
                 <ProductItem data={data} home={true} />
@@ -512,7 +512,7 @@ function Home(props) {
               key={'gridView'}
               pt={3}
               // style={{ transform: [{ scaleX: -1 }]}}
-              refreshControl={loadingTList}
+              refreshControl={third}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
                 <Row data={data} showSoonModal={() => {
@@ -553,7 +553,7 @@ function Home(props) {
               pt={3}
               key={'gridView'}
               horizontal
-              refreshControl={loadingSList}
+              refreshControl={second}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
                 <ProductItemGrid data={data} home={true} />
@@ -681,6 +681,7 @@ const mapStateToProps = (state) => {
     company: state.company.company,
     first: state.list.first,
     second: state.list.second,
+    third: state.list.third,
     country: state.auth.country,
   };
 };

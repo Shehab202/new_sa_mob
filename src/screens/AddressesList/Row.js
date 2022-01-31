@@ -11,7 +11,8 @@ function Row(props) {
   const [visibleModalDelete, setVisibleModalDelete] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => { }, []);
+  useEffect(() => {
+   }, []);
 
   let onSubmit = () => {
     axios
@@ -30,6 +31,9 @@ function Row(props) {
         if (!error.response) {
           showError(I18n.t('ui-networkConnectionError'));
           return;
+        }
+        else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
         } else {
           showError(error.response.data.errors);
         }
@@ -40,53 +44,42 @@ function Row(props) {
     <View
       stretch
       backgroundColor="white"
-      p={5}
-      mh={1}
+      ph={5}
+      pv={4}
       row
       spaceBetween
-      elevation={5}
-      mv={5}
+      mt={4}
       onPress={props.selectAddress ? () => props.selectAddress(data) : null}>
-      <View flex>
-        <Text color="secondary" bold>
-          {`${data.addressLine_1} ${data.city} ${data.country.name}`}
+      <View flex stretch>
+        <Text color="thirdly" size={7}>
+          {data.address}
+        </Text>
+        <Text color="primaryText" size={7} bold>
+          {data.street}
+        </Text>
+        <Text color="secondaryText" size={7} bold>
+          {`${data.countryCode} ${data.phone}`}
         </Text>
       </View>
       <View ml={5}>
         <View
           backgroundColor="thirdly"
-          p={3}
+          p={2.5}
           onPress={() => {
             setVisibleModalDelete(true);
           }}>
-          <Icon name="delete" type="AntDesign" color="white" />
+          <Icon name="delete-outline" type="MaterialIcons" color="white" size={10} />
         </View>
-        {data.lat ? (
-          <View
-            backgroundColor="secondary"
-            p={3}
-            mv={5}
-            onPress={() => {
-              Navigation.push({
-                name: 'MapLocation',
-                passProps: {
-                  point: { lat: data.lat, long: data.long },
-                  dataView: true,
-                },
-              });
-            }}>
-            <Icon name="location-pin" type="Entypo" color="white" />
-          </View>
-        ) : null}
         <View
-          backgroundColor="#6ED27C"
-          p={3}
-          mt={data.lat ? 0 : 5}
+          backgroundColor="primary"
+          p={2.5}
+          mt={4}
           onPress={() => {
             Navigation.push({
-              name: 'EditAddress',
+              name: 'AddAddress',
               passProps: {
                 data: data,
+                edit: true,
                 onDone: data1 => {
                   if (props.payment) {
                     props.onUpdate(data1);
@@ -97,7 +90,7 @@ function Row(props) {
               },
             });
           }}>
-          <Icon name="edit" type="Entypo" color="white" />
+          <Icon name="edit" type="MaterialIcons" color="white" size={10} />
         </View>
         <ModalDelete
           visible={visibleModalDelete}

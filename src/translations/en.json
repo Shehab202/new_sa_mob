@@ -396,5 +396,12 @@
   "usage": "Instructions for use",
   "appRegister": "Syartak unlimited company is registered in the Ministry of Commerce with a commercial registration number",
   "appRegisterNumber": "1010309803",
-  "name": "Name"
+  "name": "Name",
+  "writeYourOpinion": "Write your opinion",
+  "writeHere": "Write here",
+  "opinionSentSuccessfully": "Opinion sent successfully",
+  "addressName": "Address name",
+  "country": "Country",
+  "city": "City",
+  "street": "Street"
 }

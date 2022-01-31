@@ -34,6 +34,9 @@ import ContactUS from './ContactUs/ContactUS';
 import Fliter from './Filter/Fliter';
 import PaymentVisa from './PaymentVisa/PaymentVisa';
 import OurServices from './OurServices/OurServices';
+import Steps from './Steps/Steps';
+import FAQ from './FAQ/FAQ';
+import ClientOpinion from './ClientOpinion/ClientOpinion';
 
 export default function () {
   Navigation.registerScreen('SideMenu', SideMenu);
@@ -70,4 +73,7 @@ export default function () {
   Navigation.registerScreen('Fliter', Fliter);
   Navigation.registerScreen('PaymentVisa', PaymentVisa);
   Navigation.registerScreen('OurServices', OurServices);
+  Navigation.registerScreen('Steps', Steps);
+  Navigation.registerScreen('FAQ', FAQ);
+  Navigation.registerScreen('ClientOpinion', ClientOpinion);
 }

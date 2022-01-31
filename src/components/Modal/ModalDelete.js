@@ -2,7 +2,7 @@
 import React from 'react';
 import Modal from 'react-native-modal';
 import I18n from 'react-native-i18n';
-import {View, Text, Button, Icon, Image} from '../../ui';
+import { View, Text, Button, Icon, Image } from '../../ui';
 import { useSelector } from 'react-redux';
 import { Platform } from 'react-native';
 
@@ -26,55 +26,54 @@ export default function ModalDelete(props) {
       }}>
       <View
         stretch
-        style={{alignSelf: 'center'}}
+        style={{ alignSelf: 'center' }}
         center
-        width={90}
+        width={85}
         backgroundColor="white"
         touchableOpacity
         disabled
-        onPress={() => {}}>
-        <View stretch center mt={15}>
+        onPress={() => { }}>
+        <View stretch center mt={6}>
           {props.noImage ? null : (
             <Image
-              source={require('../../assets/images/del.png')}
-              height={8}
-              width={16}
-              resizeMode="contain"
+              source={require('../../assets/images/warning.png')}
+              equalSize={20}
+              resizeMode="stretch"
             />
           )}
-          <Text size={9} mv={7} stretch center>
+          <Text size={7} mv={4} bold>
             {props.title}
           </Text>
         </View>
         <Icon
-          type={'AntDesign'}
-          name={'close'}
+          type={'MaterialCommunityIcons'}
+          name={'close-thick'}
+          size={6.5}
+          circleRadius={6}
+          color="secondaryText"
           pt={Platform.OS === 'ios' ? 3 : undefined}
-          color="gray"
-          backgroundColor="#DCDCDC"
-          circleRadius={8}
-          size={7}
-          m={7}
+          backgroundColor="rgba(114,124,142,0.2)"
+          m={4}
           style={{
             position: 'absolute',
             top: 0,
-            left: rtl ? 0 : undefined,
-            right: rtl ? undefined : 0,
+            left: 0,
           }}
           onPress={() => {
-            props.changeState(false);
+            this.props.changeState(false);
           }}
         />
 
         <Button
           stretch
-          mh={10}
-          mb={10}
-          backgroundColor={'secondary'}
+          mh={5}
+          mb={6}
+          size={7}
+          backgroundColor={'primary'}
           title={I18n.t(props.noImage ? 'Cancel' : 'Delete')}
           color={'white'}
           touchableOpacity
-          elevation={9}
+          elevation={4}
           onPress={() => {
             props.onDone();
           }}

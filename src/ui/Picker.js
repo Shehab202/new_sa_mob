@@ -405,12 +405,8 @@ class Picker extends Network {
                       <Icon
                         name="keyboard-arrow-down"
                         type="MaterialIcons"
-                        size={size * 1.3}
-                        color={
-                          this.props.placeholder === this.state.label
-                            ? placeholderColor
-                            : color
-                        }
+                        size={size * 1.8}
+                        color={color}
                         mr={2}
                       />
                     </View>

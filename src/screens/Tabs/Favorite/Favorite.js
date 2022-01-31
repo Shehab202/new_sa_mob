@@ -55,78 +55,81 @@ function Favorite(props) {
             </Text>
           </View>
         ) : (
-            <View flex stretch>
-              <View stretch>
-                <View row backgroundColor={colors.white} m={5} >
-                  <View
-                    p={5}
-                    center
-                    onPress={() => {
-                      setGrid(false);
-                    }}>
-                    <Icon
-                      type={'Foundation'}
-                      name={'list'}
-                      color={grid ? 'darkgray' : colors.primary}
-                      size={10}
-                    />
-                  </View>
-                  <View
-                    p={5}
-                    center
-                    onPress={() => {
-                      setGrid(true);
-                    }}>
-                    <Icon
-                      type={'MaterialCommunityIcons'}
-                      name={'grid-large'}
-                      color={grid ? colors.primary : 'darkgray'}
-                      size={10}
-                    />
-                  </View>
+          <View flex stretch>
+            <View stretch>
+              <View row backgroundColor={colors.white} mv={4} ph={3} mh={4}>
+                <View
+                  pv={4}
+                  ph={3}
+                  center
+                  onPress={() => {
+                    setGrid(false);
+                  }}>
+                  <Icon
+                    type={'Foundation'}
+                    name={'list'}
+                    color={grid ? 'secondaryText' : colors.thirdly}
+                    size={11}
+                  />
+                </View>
+                <View
+                  pv={4}
+                  ph={3}
+                  center
+                  onPress={() => {
+                    setGrid(true);
+                  }}>
+                  <Icon
+                    type={'MaterialCommunityIcons'}
+                    name={'grid-large'}
+                    color={grid ? colors.thirdly : 'secondaryText'}
+                    size={11}
+                  />
                 </View>
               </View>
-              <List
-                flatlist
-                backgroundColor="transparent"
-                refreshControl={props.favList}
-                columns={grid ? 2 : undefined}
-                key={grid ? 'gridView' : 'listView'}
-                idPathInData={'id'}
-                rowRenderer={(data, index) =>
-                  grid ? (
-                    <ProductItemGrid
-                      data={data.product}
-                      fav={true}
-                      removeID={data.id}
-                    />
-                  ) : (
-                      <ProductItem
-                        data={data.product}
-                        fav={true}
-                        removeID={data.id}
-                      />
-                    )
-                }
-                apiRequest={{
-                  url: `${API_ENDPOINT}/favorites`,
-                  params: {
-                    user: props.user.id,
-                  },
-                  responseResolver: response => {
-                    return {
-                      data: response.data.data,
-                      pageCount: response.data.pageCount,
-                    };
-                  },
-                  onError: error => {
-                    I18n.t('ui-error-happened');
-                  },
-                }}
-                noResultsLabel={I18n.t('No product in favorite')}
-              />
             </View>
-          )}
+            <List
+              flatlist
+              backgroundColor="transparent"
+              refreshControl={props.favList}
+              pt={1}
+              columns={grid ? 2 : undefined}
+              key={grid ? 'gridView' : 'listView'}
+              idPathInData={'id'}
+              rowRenderer={(data, index) =>
+                grid ? (
+                  <ProductItemGrid
+                    data={data.product}
+                    id={data.id}
+                    fav={true}
+                  />
+                ) : (
+                  <ProductItem
+                    data={data.product}
+                    fav={true}
+                    id={data.id}
+                  />
+                )
+              }
+              apiRequest={{
+                url: `${API_ENDPOINT}/favorites`,
+                params: {
+                  user: props.user.id,
+                },
+                responseResolver: response => {
+                  return {
+                    data: response.data.data,
+                    pageCount: response.data.pageCount,
+                  };
+                },
+                onError: error => {
+                  I18n.t('ui-error-happened');
+                },
+              }}
+              noResultsLabel={I18n.t('No product in favorite')}
+            />
+          </View>
+        )}
       </View>
     </Wrapper>
   );
