@@ -12,6 +12,7 @@ import ModalFilter from '../../components/Modal/ModalFilter';
 import ModalArrange from '../../components/Modal/ModalArrange';
 import { Linking } from 'react-native';
 import colors from '../../ui/defaults/colors';
+import Communications from 'react-native-communications';
 import { Navigation as RNN } from 'react-native-navigation';
 
 function Category(props) {
@@ -58,15 +59,37 @@ function Category(props) {
   return (
     <Wrapper>
       <View flex stretch centerX backgroundColor="bg">
-        <Header backgroundColor="white" showSearch showCart title={props.name} />
-        <View style={{
-          position: 'absolute', bottom: 10, right: props.rtl ? undefined : 20,
-          left: props.rtl ? 20 : undefined, zIndex: 201
-        }}>
-          <View circleRadius={18} center backgroundColor="#6ED27C" elevation={4} onPress={() => {
-            Linking.openURL('whatsapp://send?phone=' + company.whatsappNumber);
+        <Header backgroundColor="white" showSearch showCart title={props.name} longTitle />
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 10,
+            right: props.rtl ? undefined : 20,
+            left: props.rtl ? 20 : undefined,
+            zIndex: 201,
           }}>
-            <Icon name="whatsapp" type="FontAwesome" size={14} color="white" />
+          <View
+            circleRadius={12}
+            center
+            backgroundColor="#38C94C"
+            elevation={4}
+            onPress={() => {
+              Linking.openURL(
+                'whatsapp://send?phone=' + company.whatsappNumber,
+              );
+            }}>
+            <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
+          </View>
+          <View
+            mt={4}
+            circleRadius={12}
+            center
+            backgroundColor="#E30613"
+            elevation={4}
+            onPress={() => {
+              Communications.phonecall(`${company.whatsappNumber}`, true);
+            }}>
+            <Icon name="phone" type="FontAwesome" size={11} color="white" />
           </View>
         </View>
         {/* {minimumPurchase && notFirst ? (
@@ -100,13 +123,13 @@ function Category(props) {
             </View>
           </View>
         ) : null} */}
-        <View stretch row>
+        <View stretch row mh={4}>
           <View
-            flex={0.3}
+            flex={0.2}
             height={7}
             row
             backgroundColor={colors.white}
-            m={5}
+            mv={4}
           >
             <View
               flex
@@ -119,8 +142,8 @@ function Category(props) {
               <Icon
                 type={'Foundation'}
                 name={'list'}
-                color={grid ? 'darkgray' : colors.primary}
-                size={10}
+                color={grid ? 'secondaryText' : colors.thirdly}
+                size={11}
               />
             </View>
             <View
@@ -134,17 +157,18 @@ function Category(props) {
               <Icon
                 type={'MaterialCommunityIcons'}
                 name={'grid-large'}
-                color={grid ? colors.primary : 'darkgray'}
+                color={grid ? colors.thirdly : 'secondaryText'}
                 size={10}
               />
             </View>
           </View>
+          <View mh={2} stretch />
           <View
             flex={0.8}
             height={7}
             row
             backgroundColor={colors.white}
-            m={5}
+            mv={4}
           >
             <View
               flex
@@ -202,17 +226,15 @@ function Category(props) {
               <Icon
                 type={'FontAwesome5'}
                 name={'filter'}
-                color={ModalBrandVisible ? 'gray' : 'darkgray'}
+                color={ModalBrandVisible ? 'secondaryText' : 'secondaryText'}
                 size={8}
               />
               <Text
                 bold
                 mh={2}
-                color={ModalBrandVisible ? 'gray' : 'darkgray'}>{`${I18n.t(
-                  'Filtering',
-                )}...`}</Text>
+                color={ModalBrandVisible ? 'secondaryText' : 'secondaryText'}>{`${I18n.t('search')}`}</Text>
             </View>
-            <View stretch bw={1} bc={'darkgray'} mv={4} />
+            <View stretch bw={1} bc={'secondaryText'} mv={4} />
             <View
               flex
               row
@@ -224,21 +246,20 @@ function Category(props) {
               <Icon
                 type={'FontAwesome'}
                 name={'sort-amount-asc'}
-                color={ModalOrderVisible ? 'gray' : 'darkgray'}
+                color={ModalOrderVisible ? 'secondaryText' : 'secondaryText'}
                 size={8}
               />
               <Text
                 bold
                 mh={2}
-                color={ModalOrderVisible ? 'gray' : 'darkgray'}>{`${I18n.t(
-                  'order',
-                )}...`}</Text>
+                color={ModalOrderVisible ? 'secondaryText' : 'secondaryText'}>{`${I18n.t('order')}`}</Text>
             </View>
           </View>
         </View>
 
         <List
           flatlist
+          ph={4}
           backgroundColor="transparent"
           columns={grid ? 2 : undefined}
           key={grid ? 'gridView' : 'listView'}
@@ -246,28 +267,28 @@ function Category(props) {
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} cat={true} />
+              <ProductItemGrid data={data} cat={true} home={true} />
             ) : (
               <ProductItem data={data} cat={true} />
             )
           }
           apiRequest={{
-            url: `${API_ENDPOINT}/product?`,
+            url: `${API_ENDPOINT}/product`,
             params: {
               category: props.id,
-              userId: props.user.id,
-              sortByPrice: sortByPrice,
-              tradeMark: tradeMark,
-              branch: props.country.id,
-              city: props.city.id,
-              region: props.region.id,
-              color: color,
-              size: size,
-              fromPrice: fromPrice,
-              toPrice: toPrice,
-              lastProducts: lastProducts,
-              topSelling: topSelling,
-              hasOffer: props.hasOffer,
+              // userId: props.user.id,
+              // sortByPrice: sortByPrice,
+              // tradeMark: tradeMark,
+              // branch: props.country.id,
+              // city: props.city.id,
+              // region: props.region.id,
+              // color: color,
+              // size: size,
+              // fromPrice: fromPrice,
+              // toPrice: toPrice,
+              // lastProducts: lastProducts,
+              // topSelling: topSelling,
+              // hasOffer: props.hasOffer,
             },
             responseResolver: response => {
               if (response.data?.data.length > 0) {

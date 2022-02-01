@@ -25,14 +25,14 @@ export const FilterRow = props => {
         status={checked}
         value={checked}
         square
-        color={checked ? 'secondary' : 'gray'}
+        color={checked ? 'primary' : 'secondaryText'}
       />
-      <Text size={8} color={checked ? 'secondary' : 'gray'}>
+      <Text size={7} bold color={checked ? 'primaryText' : 'secondaryText'}>
         {item.name}
       </Text>
       {item.id === 3 &&
         <Text mh={3} color={colors.white} borderRadius={5}
-          bold ph={1} size={6} backgroundColor={'#C11623'}>NEW</Text>
+          bold ph={1} size={5} backgroundColor={'thirdly'}>NEW</Text>
       }
     </View>
   );
@@ -66,26 +66,26 @@ export default function ModalArrange(props) {
         disabled
         onPress={() => { }}>
         <View stretch center>
-          <Text bold size={9} mv={3} color="secondary">
+          <Text bold size={7} mt={3} mb={5} color="primaryText">
             {props.title}
           </Text>
         </View>
         <Icon
-          type={'AntDesign'}
-          name={'close'}
-          size={7}
-          circleRadius={8}
+          type={'MaterialCommunityIcons'}
+          name={'close-thick'}
+          size={6.5}
+          circleRadius={6}
+          color="secondaryText"
           pt={Platform.OS === 'ios' ? 3 : undefined}
-          backgroundColor="#DCDCDC"
-          m={7}
+          backgroundColor="rgba(114,124,142,0.2)"
+          m={4}
           style={{
             position: 'absolute',
             top: 0,
-            left: rtl ? 0 : undefined,
-            right: rtl ? undefined : 0,
+            left: 0,
           }}
           onPress={() => {
-            props.changeState(false);
+            this.props.changeState(false);
           }}
         />
 
@@ -106,12 +106,13 @@ export default function ModalArrange(props) {
         })}
         <Button
           stretch
-          m={10}
-          backgroundColor={'secondary'}
-          title={I18n.t('apply')}
+          mh={5}
+          mv={6}
+          backgroundColor={'primary'}
+          title={I18n.t('search')}
           color={'white'}
           touchableOpacity
-          elevation={9}
+          elevation={4}
           onPress={() => {
             props.onDone(checkedId);
           }}

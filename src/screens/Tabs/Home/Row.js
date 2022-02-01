@@ -9,7 +9,9 @@ import {API_ENDPOINT} from '../../../configs';
 function Row(props) {
   const {data, rtl} = props;
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    // console.log("DATA:::: ", data);
+  }, []);
 
   return (
     <View stretch center mv={2} pv={3} borderRadius={8} backgroundColor='secondary' onPress={() => {
@@ -17,7 +19,7 @@ function Row(props) {
         props.showSoonModal();
       }
       else {
-        // go to category page
+        Navigation.push({ name: 'Category', passProps: { id: data.id, name: data.name } });
       }
     }}>
       <Text color="white" size={6} mt={-2}>{data.name}</Text>

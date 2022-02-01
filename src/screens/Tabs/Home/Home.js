@@ -452,6 +452,7 @@ function Home(props) {
                     passProps: {
                       name: I18n.t('newOffers'),
                       // type: 'THIRD_CATEGORY',
+                      hasOffer: true,
                     },
                   });
                 }}>

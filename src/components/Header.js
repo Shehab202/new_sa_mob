@@ -413,7 +413,9 @@ class Header extends Component {
                             size={size ? size : 7}
                             bold
                             mt={-2}
-                            numberOfLines={1}>
+                            center
+                            alignCenter
+                            numberOfLines={this.props.longTitle ? 2 : 1}>
                             {title}
                           </Text>
                           {subTitle ? <Text size={6}>{subTitle}</Text> : null}

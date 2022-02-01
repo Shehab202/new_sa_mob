@@ -154,12 +154,13 @@ const ProductItemGrid = props => {
   }
 
   return (
-    <View stretch ml={home ? 3 : props.fav ? 2 : 0} mr={props.fav ? 4 : 0} style={(home && rtl) || props.fav ? { transform: [{ scaleX: -1 }] } : undefined}
-      backgroundColor='white' borderRadius={10} mb={3} pb={4} width={props.fav ? undefined : 40} onPress={() => {
+    <View flex stretch ml={home ? 4 : props.fav || props.cat ? 2 : 0} mr={props.fav || props.cat ? 4 : 0}
+      style={(home && rtl) || props.fav ? { transform: [{ scaleX: -1 }] } : undefined}
+      backgroundColor='white' borderRadius={10} mb={3} pb={4} width={props.fav || props.cat ? undefined : 40} onPress={() => {
 
       }}>
-      <View width={40} height={20} style={{ borderRadius: 10, overflow: 'hidden', alignSelf: 'flex-start' }}>
-        <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ borderRadius: 10, overflow: 'hidden' }} width={40} height={20} resizeMode="stretch" />
+      <View flex={props.fav || props.cat ? 1 : undefined} width={props.fav || props.cat ? 45 : 40} height={20} style={{ borderRadius: 10, overflow: 'hidden', alignSelf: 'flex-start' }}>
+        <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ borderRadius: 10, overflow: 'hidden' }} flex stretch height={20} resizeMode="stretch" />
         {renderOffer()}
         {renderState()}
       </View>
