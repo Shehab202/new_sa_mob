@@ -402,5 +402,15 @@
   "addressName": "اسم العنوان",
   "country": "الدولة",
   "city": "المدينة",
-  "street": "الشارع"
+  "street": "الشارع",
+  "carType": "النوع",
+  "class": "الفئة",
+  "structureType": "نوع الهيكل",
+  "status": "الحالة",
+  "extColor": "اللون الخارجي",
+  "inColor": "اللون الداخلي",
+  "carLocation": "موقع وجود السيارة",
+  "from": "من",
+  "to": "إلى",
+  "new": "جديدة"
 }

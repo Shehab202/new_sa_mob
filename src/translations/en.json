@@ -403,5 +403,15 @@
   "addressName": "Address name",
   "country": "Country",
   "city": "City",
-  "street": "Street"
+  "street": "Street",
+  "carType": "Car type",
+  "class": "Class",
+  "structureType": "Structure type",
+  "status": "Status",
+  "extColor": "External color",
+  "inColor": "Internal color",
+  "carLocation": "Car location",
+  "from": "From",
+  "to": "To",
+  "new": "New"
 }

@@ -13,6 +13,7 @@ export default class Checkbox extends Component {
   render() {
     const {status} = this.state;
     const status1 = this.props.status;
+    const noMargin = this.props.noMargin;
     return this.props.question ? (
       !status1 ? (
         <View
@@ -20,7 +21,7 @@ export default class Checkbox extends Component {
             this.props.onPress && this.props.onPress(true, this.props.value);
           }}
           center
-          mh={3}
+          mh={noMargin ? 0 : 3}
           touchableOpacity>
           <Icon
             name="square-o"
@@ -35,7 +36,7 @@ export default class Checkbox extends Component {
             this.props.onPress && this.props.onPress(false, this.props.value);
           }}
           center
-          mh={3}
+          mh={noMargin ? 0 : 3}
           touchableOpacity>
           <Icon
             name="check-square-o"
@@ -52,7 +53,7 @@ export default class Checkbox extends Component {
           this.setState({status: true});
         }}
         center
-        mh={3}
+        mh={noMargin ? 0 : 3}
         touchableOpacity>
         <Icon name="checkbox-blank-outline" type="MaterialCommunityIcons" color={this.props.color ? this.props.color : 'primary'} size={10} />
       </View>
@@ -63,7 +64,7 @@ export default class Checkbox extends Component {
           this.setState({status: false});
         }}
         center
-        mh={3}
+        mh={noMargin ? 0 : 3}
         touchableOpacity>
         <Icon
           name="check-box-outline"

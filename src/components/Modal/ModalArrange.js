@@ -85,7 +85,7 @@ export default function ModalArrange(props) {
             left: 0,
           }}
           onPress={() => {
-            this.props.changeState(false);
+            props.changeState(false);
           }}
         />
 

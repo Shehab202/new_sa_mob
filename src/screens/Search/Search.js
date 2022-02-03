@@ -66,13 +66,13 @@ function Search(props) {
             </View>
           </View>
         ) : null} */}
-        <View stretch row>
+        <View stretch row mh={4}>
           <View
-            flex={0.3}
+            flex={0.2}
             height={7}
             row
             backgroundColor={colors.white}
-            m={5}
+            mv={4}
           >
             <View
               flex
@@ -85,8 +85,8 @@ function Search(props) {
               <Icon
                 type={'Foundation'}
                 name={'list'}
-                color={grid ? 'darkgray' : colors.primary}
-                size={10}
+                color={grid ? 'secondaryText' : colors.thirdly}
+                size={11}
               />
             </View>
             <View
@@ -100,7 +100,7 @@ function Search(props) {
               <Icon
                 type={'MaterialCommunityIcons'}
                 name={'grid-large'}
-                color={grid ? colors.primary : 'darkgray'}
+                color={grid ? colors.thirdly : 'secondaryText'}
                 size={10}
               />
             </View>
@@ -109,22 +109,23 @@ function Search(props) {
 
         <Input
           pl={8}
-          marginHorizontal={3}
+          marginHorizontal={4}
           placeholder={I18n.t('Search')}
           stretch
-          height={8}
+          height={7}
           backgroundColor={'white'}
-          placeholderColor={'gray'}
+          placeholderColor={'secondaryText'}
           size={6}
           borderWidth={0}
-          eyeColor="secondary"
+          borderRadius={0}
+          eyeColor="secondaryText"
           rightItems={
             <Icon
               name="search"
               type="FontAwesome"
               mh={5}
               size={9}
-              color="secondary"
+              color="secondaryText"
             />
           }
           onChange={search1 => {
@@ -144,9 +145,9 @@ function Search(props) {
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} search={true} />
+              <ProductItemGrid data={data} cat={true} home={true} />
             ) : (
-                <ProductItem data={data} search={true} />
+                <ProductItem data={data} />
               )
           }
           apiRequest={{

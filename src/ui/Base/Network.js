@@ -115,8 +115,8 @@ class Network extends PureComponent {
 
     this.loading = true;
 
-    // console.log("urlurlurlurl ",url);
-    // console.log("++++++++++",params)
+    console.log("urlurlurlurl ",url);
+    console.log("++++++++++",params)
     try {
       const response = await axios.get(`${url}`, {
         cancelToken: this.source.token,

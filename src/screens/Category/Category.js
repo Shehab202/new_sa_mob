@@ -20,22 +20,26 @@ function Category(props) {
   let { cartPrice, company, token } = props;
   const [grid, setGrid] = useState(true);
   const [ModalOrderVisible, setModalOrderVisible] = useState(false);
-  const [ModalBrandVisible, setModalBrandVisible] = useState(false);
+  const [modalFilterVisible, setModalFilterVisible] = useState(false);
   const [sortByPrice, setSortByPrice] = useState(null);
-  const [tradeMark, setTradeMark] = useState('');
   const [minimumPurchase, setMinimumPurchase] = useState(false);
   const [notFirst, setNotFirst] = useState(false);
 
-  const [size, setSize] = useState('');
-  const [color, setColor] = useState('');
-
-  const [fromPrice, setFromPrice] = useState('');
-  const [toPrice, setToPrice] = useState('');
   const [lastProducts, setLastProducts] = useState(null);
   const [topSelling, setTopSelling] = useState(null);
 
   const [maxPrice, setMaxPrice] = useState(300);
   const [minPrice, setMinPrice] = useState(0);
+
+  const [type, setType] = useState(null);
+  const [classId, setClassId] = useState(null);
+  const [brandId, setBrandId] = useState(null);
+  const [strTypeId, setStrTypeId] = useState(null);
+  const [status, setStatus] = useState(null);
+  const [inColorId, setInColorId] = useState(null);
+  const [extColorId, setExtColorId] = useState(null);
+  const [cityId, setCityId] = useState(null);
+  const [range, setRange] = useState({ from: 0, to: 10000000 });
 
   let OrderFilterVals = [
     { name: I18n.t('recently arrived'), id: 3 },
@@ -184,7 +188,7 @@ function Category(props) {
 
                 //       hasSizes: props.hasSizes,
                 //       onDone: (tradeMark, size, color, fromPrice, toPrice) => {
-                //         setModalBrandVisible(false);
+                //         setModalFilterVisible(false);
                 //         setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
                 //         setSize(size.length === 0 ? [] : size);
                 //         setColor(color.length === 0 ? [] : color);
@@ -202,37 +206,38 @@ function Category(props) {
                 //     }
                 //   }
                 // });
-                // setModalBrandVisible(true);
-                console.log("******************************")
-                Navigation.push({
-                  name: 'Fliter',
-                  passProps: {
-                    title: I18n.t('Filtering'),
-                    minPrice: minPrice,
-                    maxPrice: maxPrice,
-                    categoryId: props.parentId ? props.parentId : props.id,
-                    hasSizes: props.hasSizes,
-                    onDone: (tradeMark, size, color, fromPrice, toPrice) => {
-                      console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
-                      setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
-                      setSize(size.length === 0 ? [] : size);
-                      setColor(color.length === 0 ? [] : color);
-                      setFromPrice(fromPrice);
-                      setToPrice(toPrice);
-                    }
-                  },
-                })
+                // setModalFilterVisible(true);
+                setModalFilterVisible(true);
+                // console.log("******************************")
+                // Navigation.push({
+                //   name: 'Fliter',
+                //   passProps: {
+                //     title: I18n.t('Filtering'),
+                //     minPrice: minPrice,
+                //     maxPrice: maxPrice,
+                //     categoryId: props.parentId ? props.parentId : props.id,
+                //     hasSizes: props.hasSizes,
+                //     onDone: (tradeMark, size, color, fromPrice, toPrice) => {
+                //       console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
+                //       setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
+                //       setSize(size.length === 0 ? [] : size);
+                //       setColor(color.length === 0 ? [] : color);
+                //       setFromPrice(fromPrice);
+                //       setToPrice(toPrice);
+                //     }
+                //   },
+                // })
               }}>
               <Icon
                 type={'FontAwesome5'}
                 name={'filter'}
-                color={ModalBrandVisible ? 'secondaryText' : 'secondaryText'}
+                color={modalFilterVisible ? 'secondaryText' : 'secondaryText'}
                 size={8}
               />
               <Text
                 bold
                 mh={2}
-                color={ModalBrandVisible ? 'secondaryText' : 'secondaryText'}>{`${I18n.t('search')}`}</Text>
+                color={modalFilterVisible ? 'secondaryText' : 'secondaryText'}>{`${I18n.t('search')}`}</Text>
             </View>
             <View stretch bw={1} bc={'secondaryText'} mv={4} />
             <View
@@ -277,17 +282,25 @@ function Category(props) {
             params: {
               category: props.id,
               // userId: props.user.id,
-              // sortByPrice: sortByPrice,
+              status: status,
+              brand: brandId,
+              class: classId,
+              carType: type,
+              structureType: strTypeId,
+              sortByPrice: sortByPrice,
+              city: cityId,
+              interiorColor: inColorId,
+              exteriorColor: extColorId,
               // tradeMark: tradeMark,
               // branch: props.country.id,
               // city: props.city.id,
               // region: props.region.id,
               // color: color,
               // size: size,
-              // fromPrice: fromPrice,
-              // toPrice: toPrice,
-              // lastProducts: lastProducts,
-              // topSelling: topSelling,
+              fromPrice: range.from,
+              toPrice: range.to,
+              lastProducts: lastProducts,
+              topSelling: topSelling,
               // hasOffer: props.hasOffer,
             },
             responseResolver: response => {
@@ -351,27 +364,63 @@ function Category(props) {
           filterObjects={OrderFilterVals}
         />
 
-        {/* <ModalFilter
-          title={I18n.t('Filtering')}
-          visible={ModalBrandVisible}
-          dynamic
-          categoryId={props.id}
-          hasSizes={props.hasSizes}
+        <ModalFilter
+          visible={modalFilterVisible}
           changeState={val => {
-            setModalBrandVisible(val);
+            setModalFilterVisible(val);
           }}
-          onDone={(tradeMark, size, color, fromPrice, toPrice) => {
-            console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
-
-            setModalBrandVisible(false);
-            setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
-            setSize(size.length === 0 ? [] : size);
-            setColor(color.length === 0 ? [] : color);
-            setFromPrice(fromPrice);
-            setToPrice(toPrice);
+          onDone={(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId, range) => {
+            if (type) {
+              setType(type.id);
+            }
+            else if (!type) {
+              setType(null);
+            }
+            if (brandId) {
+              setBrandId(brandId.id);
+            }
+            else if (!brandId) {
+              setBrandId(null);
+            }
+            if (classId) {
+              setClassId(classId.id);
+            }
+            else if (!classId) {
+              setClassId(null);
+            }
+            if (strTypeId) {
+              setStrTypeId(strTypeId.id);
+            }
+            else if (!strTypeId) {
+              setStrTypeId(null);
+            }
+            if (status) {
+              setStatus(status.id);
+            }
+            if (extColorId) {
+              setExtColorId(extColorId.id);
+            } 
+            else if (!extColorId) {
+              setExtColorId(null);
+            }
+            if (inColorId) {
+              setInColorId(inColorId.id);
+            }
+            else if (!inColorId) {
+              setInColorId(null);
+            }
+            if (cityId) {
+              setCityId(cityId.id);
+            }
+            else if (!cityId) {
+              setCityId(null);
+            }
+            if (range && range.from && range.to) {
+              setRange(range);
+            }
+            setModalFilterVisible(false);
           }}
-        // filterObjects={}
-        /> */}
+        />
       </View>
     </Wrapper>
   );
