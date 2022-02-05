@@ -19,6 +19,8 @@ import {
   Navigation,
   Button,
   SoundEffect,
+  showSuccess,
+  showError,
 } from '../../ui';
 import { connect, useSelector } from 'react-redux';
 import I18n from 'react-native-i18n';
@@ -37,880 +39,448 @@ import colors from '../../ui/defaults/colors';
 import { Linking } from 'react-native';
 import { isInCart } from '../../actions/cart';
 import RNSwiper from 'react-native-swiper'
-import ColorRow from './ColorRow';
-import SizeRow from './SizeRow';
 import { FlatList } from 'react-native';
 import GetOneFree from '../../components/Modal/GetOneFree';
+import { useQuery, useQueryClient } from 'react-query';
+import { refreshList } from '../../actions/list';
+import ModalSendOffer from '../../components/Modal/ModalSendOffer';
+import Row from './VideoRow';
 
 
 function productDetails(props) {
-  let { cartProducts, cartPrice, modifyCart, token, company, color = null, size } = props;
-  const [isFav, setFav] = useState(props.isFav);
+  const { id, user, token, rtl } = props;
+
+  var details = "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ";
+
+  const { data, isLoading, error } = useQuery(['getProduct', id], () => fetch(id));
+  const queryClient = useQueryClient();
+
+  const [fav, setFav] = useState(data ? data.favorite : false);
+  const [loadingFav, setLoadingFav] = useState(false);
+  const [modalLoginVisible, setModalLoginVisible] = useState(false);
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+  const [tab, setTab] = useState('warranty');
   const [count, setCount] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [data, setData] = useState({});
-  const [loadingShare, setLoadingShare] = useState(false);
-  const [notInStock, setNotInStock] = useState(false);
-  const [visibleModalLogin, setVisibleModalLogin] = useState(false);
-  const [visibleModalRate, setVisibleModalRate] = useState(false);
-  const [visibleModalGetOneFree, setVisibleModalGetOneFree] = useState(false);
 
-  const [shareOptions, setShareOptions] = useState({
-    title: '',
-    message: '',
-    url: '',
-    subject: 'Share Link',
-  });
-  const colorRef = useRef();
-  const [colorIndex, setColorIndex] = useState(0);
-
-  const [selectedColor, setSelectedColor] = useState();
-  const [sizes, setSizes] = useState();
-
-  const sizeRef = useRef();
-  const [sizeIndex, setSizeIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState(null);
-  const rtl = useSelector(state => state.lang.rtl);
-  const [press, setPress] = useState('');
-  const [sliderData, setSliderData] = useState(selectedColor ? selectedColor.images : [data.image]);
-  const [refreshSlider, setRefreshSlider] = useState(true);
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  useEffect(() => {
-    if (data.favorite) {
-      setFav(true);
-    } else {
-      setFav(false);
+  async function fetch(id) {
+    try {
+      let response = await axios.get(`${API_ENDPOINT}/product/${id}${user.id ? `?userId=${user.id}` : ''}`);
+      incViews();
+      if (user.id) {
+        setFav(response.data[0].favorite);
+        return response.data[0];
+      }
+      setFav(response.data.favorite);
+      return response.data
     }
-
-    let _prods = cartProducts.slice();
-    let productCountInCart = _prods.filter(x => selectedSize ?
-      (x.product.id === data.id && x.color._id === selectedColor._id && x.size._id === selectedSize._id)
-      : (x.product.id === data.id && x.color._id === selectedColor._id));
-    const sum = productCountInCart.reduce((a, b) => a + b.quantity, 0);
-    let index = _prods.findIndex(x => selectedSize ?
-      (x.product.id === data.id && x.color._id === selectedColor._id && x.size._id === selectedSize._id)
-      : (x.product.id === data.id && x.color._id === selectedColor._id));
-    if (index !== -1) {
-
-      setCount(sum);
-    } else {
-      setCount(0);
+    catch (error) {
+      throw new Error(error);
     }
-  }, [data, cartProducts, selectedColor, selectedSize]);
+  }
 
+  let incViews = () => {
+    axios.put(`${API_ENDPOINT}/product/${id}/increaseViews`);
+  }
 
-  let fetchData = () => {
-    setLoading(true);
-    setError(false);
-    setData({});
-    axios
-      .get(`${API_ENDPOINT}/product/${props.id}`, {
-        params: {
-          userId: props.user.id,
-        },
+  let addRemoveFav = () => {
+    setLoadingFav(true);
+    if (fav) {
+      axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
+        setLoadingFav(false);
+        showSuccess(I18n.t('Done add to favorite successfully'));
+        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
+      }).catch(error => {
+        console.log("ERROR::: ", error);
+        setLoadingFav(false);
+        if (!error.response) {
+          showError(I18n.t('ui-networkConnectionError'));
+          return;
+        }
+        else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
+        } else {
+          showError(error.response.data.errors);
+        }
       })
-      .then(res => {
-        if (color) {
-          console.log('+++++++ res', color)
-          const colors = res.data[0] ? res.data[0].colors : res.data.colors
-          // console.log("color ", color)
-          const selected = colors.filter((item, index) => item.color.id === color.id);
-          // console.log("selected color ", selected[0])
-          // console.log(" selected sizes ", selected[0].sizes)
-          setSelectedColor(selected[0])
-          setSizes(selected[0].sizes)
-          // console.log("size ",size)
-          setSelectedSize(size ? selected[0].sizes.filter((item, index) => item.size.id === size.id)[0] : null)
+    }
+    else {
+      axios.post(`${API_ENDPOINT}/favorites`, { product: data.id }).then(res => {
+        setLoadingFav(false);
+        setFav(res.data.favorite);
+        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
+        showSuccess(I18n.t('Done add to favorite successfully'));
+      }).catch(error => {
+        console.log("ERROR::: ", error);
+        setLoadingFav(false);
+        if (!error.response) {
+          showError(I18n.t('ui-networkConnectionError'));
+          return;
+        }
+        else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
+        } else {
+          showError(error.response.data.errors);
+        }
+      })
+    }
+  }
+
+  let renderFav = () => {
+    return (
+      <View center onPress={() => {
+        if (!token) {
+          setModalLoginVisible(true);
         }
         else {
-          setSelectedColor(res.data[0] ? res.data[0].colors[0] : res.data.colors[0])
-          setSizes(res.data[0] ? res.data[0].colors[0].sizes : res.data.colors[0].sizes)
-          setSelectedSize(res.data[0] ?
-            (res.data[0].colors[0].sizes.length > 0 ? res.data[0].colors[0].sizes[0] : null)
-            : (res.data.colors[0].sizes.length > 0 ? res.data.colors[0].sizes[0] : null))
-
+          addRemoveFav();
         }
-        setShareOptions({
-          title: '',
-          message:
-            rtl ?
-              `انا انصحك بشراء هذا المنتج ${res.data[0] ? res.data[0].name : res.data.name
-              } من خلال تطبيق الاسكافى` +
-              '\n' +
-              `https://www.aliscafi.net/Aliscafi/Product/${props.id}`
-              :
-              `I advise you to buy this product ${res.data[0] ? res.data[0].name : res.data.name
-              } from Aliscafi Application` +
-              '\n' +
-              `https://www.aliscafi.net/Aliscafi/Product/${props.id}`,
-          url: '',
-          subject: 'Share Link',
-        });
-        setData(res.data[0] ? res.data[0] : res.data);
-        setLoading(false);
-        setError(false);
-        setNotInStock(
-          res.data[0]
-            ? res.data[0].quantity === 0
-              ? true
-              : false
-            : res.data.quantity === 0
-              ? true
-              : false,
-        );
-      })
-      .catch(error => {
-        console.log(error);
-        console.log(error.response);
-        setError(true);
-        setLoading(false);
-        setData({});
-      });
-  };
+      }}>
+        {loadingFav ? <Indicator /> : null}
+        {loadingFav ? null : fav ? <Icon name="heart" type="FontAwesome" color="thirdly" size={9} /> : <Icon name="heart-o" type="FontAwesome" color="secondaryText" size={9} />}
+      </View>
+    );
+  }
 
-  let share = async () => {
-    setLoadingShare(true);
-    let filePath = null;
-    const configOptions = { fileCache: true };
-    RNFetchBlob.config(configOptions)
-      .fetch('GET', `${API_ENDPOINT}${data.image}`)
-      .then(resp => {
-        setLoadingShare(false);
-        filePath = resp.path();
-        RNFetchBlob.fs
-          .readFile(filePath, 'base64')
-          .then(async newData => {
-            let base64Data = `data:image/png;base64,` + newData;
-            await Share.open({
-              ...shareOptions,
-              url: base64Data,
-            }).catch(error => {
-              // user didn't share
-            });
-          })
-          .catch(error => {
-            setLoadingShare(false);
-          });
-      })
-      .catch(error => {
-        setLoadingShare(false);
-      });
-  };
+  let renderIncExMessage = () => {
+    return (
+      <View row stretch mt={-2}>
+        <Text color="primaryText" size={5}>{I18n.t('included')}</Text>
+        {data.category.included && data.category.included.map((item, index) => (
+          <Text color="primaryText" size={5}>{` ${I18n.t(`${item}`)} ${data.category.included.length - 1 === index ? '' : I18n.t('and')}`}</Text>
+        ))}
+        {data.category.excluded && data.category.excluded.length > 0 ? <Text color="primaryText" size={5}>{I18n.t('except')}</Text> : null}
+        {data.category.excluded && data.category.excluded.map((item, index) => (
+          <Text color="primaryText" size={5}>{` ${I18n.t(`${item}`)} ${data.category.excluded.length - 1 === index ? '' : I18n.t('and')}`}</Text>
+        ))}
+      </View>
+    );
+  }
 
-  useEffect(() => {
-    setRefreshSlider(false);
-    setTimeout(() => {
-      setSliderData(selectedColor ? selectedColor.images : []);
-      setRefreshSlider(true)
-    }, 100);
-  }, [selectedColor])
-  return (
-    <Wrapper loading={loading}>
-      <View flex stretch centerX backgroundColor="bg">
-        <Header showCart backgroundColor="white" />
-        <View
-          style={{
-            position: 'absolute',
-            bottom: 10,
-            right: props.rtl ? undefined : 20,
-            left: props.rtl ? 20 : undefined,
-            zIndex: 201,
+  let renderButton = () => {
+    return (
+      <View ph={4} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
+        setModalSendOfferVisible({ visible: true, brand: data.brand.id, classId: data.class.id, carType: data.carType.id, model: data.model.id, phone: user.phone, prodId: data.id });
+      }}>
+        <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
+      </View>
+    );
+  }
+
+  let renderOffer = () => {
+    if (data.offer) {
+      return (
+        <View style={{ position: 'absolute', top: 1, right: rtl ? undefined : 10, left: rtl ? 10 : undefined, zIndex: 201 }}
+          backgroundColor='thirdly' center borderRadius={10} ph={5} pv={2} m={1}>
+          <Text color="white" size={5.5} bold pb={1} mt={-1}>{`${data.offer}%`}</Text>
+        </View>
+      );
+    }
+  }
+
+  let renderState = () => {
+    if (data.status !== 'NEW') {
+      return (
+        <View style={{ position: 'absolute', bottom: 6, right: rtl ? undefined : 15, left: rtl ? 15 : undefined, zIndex: 201 }}
+          backgroundColor='thirdly' center borderRadius={8} ph={6} m={1}>
+          <Text color="white" size={5.5} pb={1} mt={-1} bold>{data.status === 'SOLD' ? I18n.t('sold') : I18n.t('reserved')}</Text>
+        </View>
+      );
+    }
+  }
+
+  let renderBasicData = () => {
+    console.log("DATA::: ", data);
+    return (
+      <View mh={4} stretch>
+        <View row stretch spaceBetween>
+          <Text color="primaryText" bold size={7} mt={-2}>{data.name}</Text>
+          {renderFav()}
+        </View>
+        <Text color="secondaryText" size={6.5} mt={-2}>{data.brand.name}</Text>
+        <Text color="thirdly" size={6.5} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+        {renderIncExMessage()}
+        <View stretch row spaceBetween>
+          <View flex stretch>
+            <Text color="secondaryText" size={5.5} mt={-2}>{`${I18n.t('adNo')}: ${data.advNumber}`}</Text>
+            <Text color="secondaryText" mt={-2} size={5}>{`${I18n.t('viewsCount')}: ${data.numberOfViews}`}</Text>
+          </View>
+          {renderButton()}
+        </View>
+        <View mt={3} btw={1} bc="#E2E2E2" mb={2} stretch mh={1} />
+      </View>
+    );
+  }
+
+  let renderCarDetails = () => {
+    return (
+      <View stretch mh={4} mb={3} mt={1}>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('brand')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('carType')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.class.name}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('class')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.carType.name}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('model')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.model.name}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('structureType')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.structureType.name}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('status')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.carStatus === 'NEW' ? I18n.t('new') : I18n.t('used')}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('speedometer')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.counter}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('fuelType')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.fuelType}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('cylinders')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.cylindersNumber}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('transmission')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.transmission}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('inColor')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.interiorColor.name}</Text>
+        </View>
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('extColor')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.exteriorColor.name}</Text>
+        </View>
+        {data.cameraType ? <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('camera')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.cameraType}</Text>
+        </View> : null}
+        {data.sunroof ? <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('sunroof')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.sunroof}</Text>
+        </View> : null}
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('carLocation')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.city.name}</Text>
+        </View>
+        {false ? <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('brand')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
+        </View> : null}
+        <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('carWarranty')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.insurancePeriod}</Text>
+        </View>
+      </View>
+    );
+  }
+
+  let renderAdditional = () => {
+    return (
+      <>
+        <View stretch btw={1} bc="#E2E2E2" mh={5} />
+        <View stretch row mh={5} pt={2}>
+          <View flex={0.35} stretch onPress={() => {
+            setTab('warranty');
           }}>
-          <View
-            circleRadius={18}
-            center
-            backgroundColor="#6ED27C"
-            elevation={4}
-            onPress={() => {
-              Linking.openURL(
-                'whatsapp://send?phone=' + company.whatsappNumber,
-              );
-            }}>
-            <Icon name="whatsapp" type="FontAwesome" size={14} color="white" />
+            <Text color={tab === 'warranty' ? "thirdly" : "secondaryText"} size={6.5} bold>{I18n.t('warrantyCoverage')}</Text>
+          </View>
+          <View flex={0.65} stretch onPress={() => {
+            setTab('specs');
+          }}>
+            <Text color={tab === 'specs' ? "thirdly" : "secondaryText"} size={6.5} bold>{I18n.t('additionalSpecs')}</Text>
           </View>
         </View>
-        {loading || error ? (
-          <View flex stretch center>
-            {loading ? (
-              <Indicator size={10} />
-            ) : (
-              <View stretch center>
-                <Text color="red">{I18n.t('ui-error-happened')}</Text>
-                <Button
-                  backgroundColor="secondary"
-                  width={80}
-                  mt={5}
-                  title={I18n.t('ui-retry')}
-                  onPress={() => {
-                    fetchData();
-                  }}
-                />
-              </View>
-            )}
+
+        <View stretch row mh={5} pt={3}>
+          <View flex={0.35} stretch>
+            <View backgroundColor={tab === 'warranty' ? 'thirdly' : 'transparent'} stretch height={0.3} mr={20} ml={6} />
           </View>
-        ) : (
-          <ScrollView flex stretch>
-            <View flex stretch centerX>
-              <View stretch center>
-                <View
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                  }}
-                  width={100}>
-                  <View flex={0.4} backgroundColor="white" stretch />
-                  <View flex={0.5} backgroundColor="transparent" stretch />
-                </View>
+          <View flex={0.65} stretch>
+            <View backgroundColor={tab === 'specs' ? 'thirdly' : 'transparent'} stretch height={0.3} mr={50} ml={10} />
+          </View>
+        </View>
+        <View stretch btw={1} bc="#E2E2E2" mh={5} />
+      </>
+    );
+  }
 
-                <View
-                  height={33}
-                  stretch
-                  mh={3} mt={2}
-                  elevation={5}
-                  style={{ paddingHorizontal: 1 }}
-                  center>
-                  {refreshSlider && sliderData &&
-                    <Swiper
-                      data={
-                        // selectedColor ?
-                        sliderData
-                        // :
-                        // data.slider
-                        //   ? data.slider.length === 0
-                        //     ? [data.image]
-                        //     : data.slider
-                        //   : [data.image]
-                      }
-                      height={responsiveHeight(25)}
-                      width={responsiveWidth(98)}
-                      // imageHeight={25}
-                      // imageWidth={80}
-                      backgroundColor={'white'}
-                      resizeMode="contain"
-                    />
-                  }
-                  <View
-                    m={5}
-                    style={{
-                      position: 'absolute', zIndex: 1, top: 0, right: rtl ? 0 : undefined,
-                      left: rtl ? undefined : 0,
-                    }}>
-                    <Icon
-                      name={isFav ? 'heart' : 'heart-o'}
-                      type={'FontAwesome'}
-                      mv={2}
-                      size={12}
-                      color={'thirdly'}
-                      onPress={() => {
-                        SoundEffect.pse('favorite');
-                        if (!token) {
-                          setVisibleModalLogin(true);
-                        } else {
-                          // fav, cart,cat, orderDetails,related, search
-                          // favList , catList,serList
-                          if (isFav) {
-                            setFav(false);
-                            Favourite(
-                              data.id,
-                              () => {
-                                props.onFav ? props.onFav(false) : null;
-                              },
-                              false,
-                              () => {
-                                setFav(true);
-                              },
-                            );
-                          } else {
-                            setFav(true);
-                            Favourite(
-                              data.id,
-                              () => {
-                                props.onFav ? props.onFav(true) : null;
-                              },
-                              true,
-                              () => {
-                                setFav(false);
-                              },
-                            );
-                          }
-                        }
-                      }}
-                    />
-                    {loadingShare ? (
-                      <View stretch center>
-                        <Indicator size={8} color="#39B54A" />
-                      </View>
-                    ) : (
-                      <Icon
-                        name={'share'}
-                        type={'Entypo'}
-                        mv={2}
-                        size={12}
-                        color={'#39B54A'}
-                        onPress={() => {
-                          share();
-                        }}
-                      />
-                    )}
-                  </View>
+  let renderAdditionalText = () => {
+    return (
+      <View mh={5} stretch pv={3} onPress={() => {
+        Navigation.push({
+          name: 'AdditionalDetails', passProps: {
+            title: tab === 'warranty' ? I18n.t('warrantyCoverage') : I18n.t('additionalSpecs'),
+            details: tab === 'warranty' ? details : details
+          }
+        });
+      }}>
+        {tab === 'warranty' ? <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{details}</Text> : null}
+        {tab === 'specs' ? <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{details}</Text> : null}
+      </View>
+    );
+  }
 
-                  {data.buyOneGetOne ? (
-                    <View
-                      center
-                      style={{
-                        position: 'absolute', top: 0, left: rtl ? 0 : undefined,
-                        right: rtl ? undefined : 0, zIndex: 1000
-                      }}
-                    >
-                      <Text size={5} pb={1} mv={2} ph={2} color={'white'} backgroundColor={notInStock ? 'grey' : '#EFA510'} bold>
-                        {`${I18n.t('Buy 1 - Get 1 Free')}`}
-                      </Text>
-                    </View>
-                  ) : null}
+  let renderVideos = () => {
+    if (data.videos && data.videos.length > 0) {
+      return (
+        <>
+          <View stretch btw={1} bc="#E2E2E2" mh={5} />
+          <View stretch mh={4} mt={2}>
+            <Text color="thirdly" size={7} bold mt={-2}>{I18n.t('videos')}</Text>
+            <List
+              flatlist
+              flex stretch
+              backgroundColor="transparent"
+              horizontal
+              pt={3}
+              pb={3}
+              // noLottie
+              rowRenderer={(data, index) => (
+                <Row data={data} index={index} />
+              )} data={[...data.videos]} />
+          </View>
+        </>
+      );
+    }
+  }
 
-                  {data.offer && !data.buyOneGetOne ? (
-                    <View
-                      center
-                      backgroundColor={'thirdly'}
-                      style={{
-                        position: 'absolute',
-                        zIndex: 1,
-                        top: 0,
-                        left: 0,
-                      }}>
-                      <Text size={6} mv={3} mh={4} color={'white'} bold>
-                        {`${data.offer}%`}
-                      </Text>
-                    </View>
-                  ) : null}
-                </View>
-              </View>
-              {notInStock ? (
-                <View stretch mv={10} center backgroundColor={'thirdly'}>
-                  <Text size={8} color={'white'} mv={4} bold>{`${I18n.t(
-                    'notInStock',
-                  )}`}</Text>
-                </View>
-              ) : null}
-              <View stretch row spaceBetween mh={3} mt={5}>
-                <View stretch flex>
-                  <Text size={9} color={notInStock ? 'grey' : 'black'} bold>
-                    {data.name}
-                  </Text>
-                </View>
-                <Text size={8} color={notInStock ? 'grey' : 'thirdly'} bold>
-                  {`${data.buyOneGetOne ?
-                    data.price
-                    : data.offer
-                      ? data.price - parseInt(data.offer * data.price) / 100
-                      : data.price
-                    } ${I18n.t('EG')}`}
-                </Text>
-              </View>
-              <View stretch row mh={3} mv={5}>
-                <View
-                  flex
-                  style={{ alignItems: props.rtl ? 'flex-end' : 'flex-start' }}>
-                  <View row>
-                    <View>
-                      <Text size={7} color={notInStock ? 'grey' : 'gray'}>
-                        {`${data.unit}`}
-                      </Text>
-                    </View>
-                    <View ph={8}>
-                      <Text size={7} color={notInStock ? 'grey' : 'gray'}>
-                        {`${data.tradeMark.name}`}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-                <View style={{ alignItems: 'flex-start' }}>
-                  {data.offer && !data.buyOneGetOne ? (
-                    <Text
-                      size={8}
-                      color={notInStock ? 'grey' : 'gray'}
-                      style={{ textDecorationLine: 'line-through' }}
-                      bold>
-                      {`${data.price} ${I18n.t('EG')}`}
-                    </Text>
-                  ) : null}
-                </View>
-              </View>
+  let renderBuy = () => {
+    return (
+      <View stretch mh={5} btw={1} bbw={1} bc="#E2E2E2" pv={4} row>
+        <View stretch flex={0.7} backgroundColor='white' center pv={4} row>
+          <View center circleRadius={6} backgroundColor='primary' onPress={() => {
+            setCount(count + 1);
+          }}>
+            <Icon name="plus" type="Entypo" color="white" size={8} />
+          </View>
 
-              <View flex stretch mh={3}>
+          <Text color="secondaryText" size={7} bold mt={-2} ph={8}>{count}</Text>
 
-                <Text bold size={8}>{I18n.t('color')}</Text>
-                <View flex stretch row >
-                  <Icon
-                    type={'MaterialIcons'}
-                    name={'keyboard-arrow-left'}
-                    flip
-                    size={14}
-                    onPress={notInStock ? undefined : () => {
-                      // if (press === 'right') {
-                      //   setPress('left')
-                      //   setColorIndex(colorIndex + 1)
-                      // }
-                      if ((data.colors.length - 1) > colorIndex && colorIndex >= 0) {
-                        colorRef.current.scrollToIndex({ index: colorIndex + 1, animated: true })
-                        setSelectedColor(data.colors[colorIndex + 1])
+          <View center circleRadius={6} backgroundColor='primary' onPress={() => {
+            setCount(count - 1);
+          }}>
+            <Icon name="minus" type="Entypo" color="white" size={8} />
+          </View>
+        </View>
+        <View flex={0.3} stretch center backgroundColor='primary' onPress={() => {
 
-                        setSizes(data.colors[colorIndex + 1].sizes)
-                        setSelectedSize(data.colors[colorIndex + 1].sizes.length > 0 ?
-                          data.colors[colorIndex + 1].sizes[0] : null)
-                        if (colorIndex === data.colors.length - 1) { }
-                        // setColorIndex(colorIndex - 1)
-                        else
-                          setColorIndex(colorIndex + 1)
-                      }
-                    }}
-                  />
-                  <FlatList
-                    backgroundColor="transparent"
-                    horizontal
-                    inverted={rtl}
-                    keyExtractor={item => item.color}
-                    getItemLayout={(data, index) => {
-                      return (
-                        { length: responsiveWidth(15), offset: responsiveWidth(15) * index, index }
-                      )
-                    }}
-                    renderItem={(data, index) => <ColorRow
-                      data={data}
-                      index={index}
-                      selected={selectedColor}
-                      notInStock={notInStock}
-                      onSeleted={(color, index) => {
-                        if (color) {
-                          setSelectedColor(color)
+        }}>
+          <Text color="white" size={6.5} mt={-2}>{I18n.t('reserve')}</Text>
+        </View>
+      </View>
+    );
+  }
 
-                          setSizes(color.sizes)
-                          setSelectedSize(color.sizes.length > 0 ? color.sizes[0] : null)
-                        }
-                      }}
-                    />
-                    }
-                    data={data.colors}
-                    ref={colorRef}
-                  />
-                  <Icon
-                    type={'MaterialIcons'}
-                    name={'keyboard-arrow-right'}
-                    flip
-                    size={14}
-                    onPress={notInStock ? undefined : () => {
-                      // if (press === 'left') {
-                      //   setPress('right')
-                      //   setColorIndex(colorIndex - 1)
-                      // }
-                      if ((data.colors.length) >= colorIndex && colorIndex >= 1) {
-                        if (colorIndex !== 0)
-                          setColorIndex(colorIndex - 1)
-                        else {
-                          // setColorIndex(colorIndex + 1)
-                        }
-                        colorRef.current.scrollToIndex({ index: colorIndex - 1, animated: true })
-                        setSelectedColor(data.colors[colorIndex - 1])
-                        setSizes(data.colors[colorIndex - 1].sizes)
-                        setSelectedSize(data.colors[colorIndex - 1].sizes.length > 0 ? data.colors[colorIndex - 1].sizes[0] : null)
-                      }
-                    }}
-                  />
-                </View>
-              </View>
-
-
-              {(data.tradeMark?.category?.hasSizes && sizes.length > 0) ?
-                <View flex stretch mh={3}>
-                  <Text bold size={8}>{I18n.t('size')}</Text>
-                  <View flex stretch row >
-                    <Icon
-                      type={'MaterialIcons'}
-                      name={'keyboard-arrow-left'}
-                      flip
-                      size={14}
-                      onPress={notInStock ? undefined : () => {
-                        if ((sizes.length - 1) > sizeIndex && sizeIndex >= 0) {
-                          sizeRef.current.scrollToIndex({ index: sizeIndex + 1, animated: true })
-                          setSelectedSize(sizes[sizeIndex + 1])
-                          if (sizeIndex === sizes.length - 1) {
-                            // setSizeIndex(sizeIndex - 1)
-                            return
-                          }
-                          else
-                            setSizeIndex(sizeIndex + 1)
-                        }
-                      }}
-                    />
-                    <FlatList
-                      backgroundColor="transparent"
-                      horizontal
-                      inverted={rtl}
-                      keyExtractor={item => item.color}
-                      getItemLayout={(data, index) => (
-                        { length: responsiveWidth(12), offset: responsiveWidth(12) * index, index }
-                      )}
-                      renderItem={(data, index) => <SizeRow
-                        data={data}
-                        index={index}
-                        selected={selectedSize}
-                        notInStock={notInStock}
-                        onSeleted={(size, index) => {
-                          if (size)
-                            setSelectedSize(size)
-                        }}
-                      />
-                      }
-                      data={sizes}
-                      ref={sizeRef}
-                    />
-                    <Icon
-                      type={'MaterialIcons'}
-                      name={'keyboard-arrow-right'}
-                      flip
-                      size={14}
-                      onPress={notInStock ? undefined : () => {
-                        if ((sizes.length) > sizeIndex && sizeIndex >= 1) {
-                          if (sizeIndex === 0) { }
-                          // setSizeIndex(sizeIndex + 1)
-                          else {
-                            setSizeIndex(sizeIndex - 1)
-                          }
-                          sizeRef.current.scrollToIndex({ index: sizeIndex - 1, animated: true })
-                          setSelectedSize(sizes[sizeIndex - 1])
-                        }
-                      }}
-                    />
-                  </View>
-                </View>
-
-                : null}
-
-              <View
-                stretch
-                mh={3}
-                mv={10}
-                row
-                backgroundColor={'white'}
-              >
-                <View flex stretch row center>
-                  {/* <Text color={colors.black} onPress={
-                      notInStock && selectedSize.quantity > 0 && selectedSize.quantity >= count
-                        ? null
-                        : () => {
-                          SoundEffect.pse('click');
-                          CartPlus();
-                        }
-                    }>{I18n.t('add to cart')}</Text> */}
-                  <View
-                    flex={0.4}
-                    style={{
-                      justifyContent: 'center',
-                      alignItems: 'flex-start',
-                    }}>
-                    <Icon
-                      type={'Entypo'}
-                      m={5}
-                      name={'circle-with-plus'}
-                      size={14}
-                      color={notInStock ? 'grey' : 'secondary'}
-                      onPress={
-                        notInStock
-                          ? null
-                          : () => {
-                            SoundEffect.pse('click');
-                            if (selectedSize) {
-                              if (selectedSize.quantity > count) {
-                                setCount(count + 1)
-                              }
-                              if (selectedSize.quantity === count) {
-                                showInfo(
-                                  `${I18n.t('Available quantity now')} ${selectedSize.quantity} ${I18n.t(
-                                    'from this size',
-                                  )}`,
-                                );
-                              }
-                            }
-                            else {
-                              if (selectedColor.quantity > count) {
-                                setCount(count + 1)
-                              }
-                              if (selectedColor.quantity === count) {
-                                showInfo(
-                                  `${I18n.t('Available quantity now')} ${selectedColor.quantity} ${I18n.t(
-                                    'from this color',
-                                  )}`,
-                                );
-                              }
-                            }
-
-                          }
-                      }
-                    />
-                  </View>
-                  <View flex={0.2} center>
-                    <Text
-                      mh={2}
-                      mv={5}
-                      numberOfLines={1}
-                      bold
-                      color={'#959595'}>
-                      {count}
-                    </Text>
-                  </View>
-                  <View
-                    flex={0.4}
-                    style={{ justifyContent: 'center', alignItems: 'flex-end' }}>
-                    <Icon
-                      type={'Entypo'}
-                      m={5}
-                      name={'circle-with-minus'}
-                      size={14}
-                      color={notInStock ? 'grey' : 'secondary'}
-                      onPress={
-                        notInStock
-                          ? null
-                          : () => {
-                            SoundEffect.pse('click');
-                            if (count > 0) {
-                              // CartMinus();
-                              setCount(count - 1)
-                            }
-                          }
-                      }
-                    />
-                  </View>
-                </View>
-                <View
-                  stretch
-                  style={{ justifyContent: 'center' }}
-                  touchableOpacity
-                  backgroundColor={notInStock ? 'grey' : colors.secondary}
-                  onPress={
-                    notInStock || count === 0
-                      ? null
-                      : () => {
-                        // Navigation.push('CartProducts');
-                        // props.isInCart(true);
-                        let _prods = cartProducts.slice();
-                        let buyOneGetOneArray = _prods.filter(x => x.buyOneGetOne === true);
-                        console.log("buyOneGetOneArray ", buyOneGetOneArray)
-                        let price = data.buyOneGetOne ?
-                          data.price
-                          :
-                          data.offer
-                            ? data.price - parseInt(data.offer * data.price) / 100
-                            : data.price;
-                        let index = _prods.findIndex(x => selectedSize ?
-                          (x.product.id === data.id && x.color._id === selectedColor._id && x.size._id === selectedSize._id)
-                          : (x.product.id === data.id && x.color._id === selectedColor._id));
-
-                        if (index !== -1 && !data.buyOneGetOne) {
-                          let oldPrice = _prods[index].quantity * price;
-                          let newPrice = cartPrice - oldPrice;
-                          _prods[index].quantity = count;
-                          modifyCart(_prods, newPrice + (price * count));
-                          showInfo(I18n.t('The product has been modified in the cart'))
-                        } else {
-                          _prods.push({
-                            product: data,
-                            quantity: data.buyOneGetOne ? 1 : count,
-                            color: selectedColor,
-                            size: selectedSize,
-                            image: selectedColor.images[0],
-                            buyOneGetOne: data.buyOneGetOne,
-                            price: price,
-                            free: false,
-                          });
-                          modifyCart(_prods, cartPrice + (price * count));
-                          showInfo(I18n.t('Added successfully'))
-                        }
-                        let buyOneGetOneArr = _prods.filter(x => x.buyOneGetOne === true);
-                        // console.log("buyOneGetOneArr ", buyOneGetOneArr);
-                        const sum = buyOneGetOneArr.reduce((a, b) => a + b.quantity, 0);
-                        console.log("sum ", sum);
-
-                        if (sum % 2 === 0) {
-
-                        }
-                        // else if (buyOneGetOneArr.length % 2 === 0) {
-
-                        // }
-                        else {
-                          if (data.buyOneGetOne) {
-                            setVisibleModalGetOneFree(true);
-                          }
-                        }
-                      }
-                  }>
-                  <Icon
-                    name="handbag"
-                    type="SimpleLineIcons"
-                    mh={14}
-                    size={12}
-                    color={'white'}
-                  />
-                </View>
-              </View>
-
-              <View width={70} bw={0.5} bc={'grey'} mv={5} />
-
-              <View
-                stretch
-                mh={3}
-                mv={5}
-                backgroundColor={notInStock ? 'bg' : 'white'}
-                pb={3}
-              >
-                <View stretch center backgroundColor={'#E1E1E1'}>
-                  <Text
-                    size={8}
-                    mv={3}
-                    bold
-                    numberOfLines={1}
-                    color={notInStock ? 'grey' : 'secondary'}>{`${I18n.t(
-                      'productDetails',
-                    )}`}</Text>
-                </View>
-                <View m={4} stretch>
-                  <Text size={7} bold color={'#959595'}>
-                    {data.description}
-                  </Text>
-                </View>
-              </View>
-
-              <View
-                stretch
-                mh={3}
-                mv={10}
-                row
-                backgroundColor={'white'}
-              >
-                <View flex center mv={5}>
-                  <StarRating
-                    disabled={true}
-                    emptyStar={'md-star'}
-                    fullStar={'md-star'}
-                    halfStar={'md-star-half'}
-                    iconSet={'Ionicons'}
-                    maxStars={5}
-                    rate={data.totalRate}
-                    size={14}
-                    selectedStar={rating => { }}
-                    fullStarColor={notInStock ? colors.graytextC : colors.star}
-                    halfStarColor={notInStock ? colors.graytextC : colors.star}
-                    emptyStarColor={'lightgray'}
-                    reversed={false}
-                  />
-                </View>
-                <View
-                  stretch
-                  style={{ justifyContent: 'center' }}
-                  touchableOpacity
-                  backgroundColor={notInStock ? colors.graytextC : 'star'}
-                  onPress={() => {
-                    token
-                      ? setVisibleModalRate(true)
-                      : setVisibleModalLogin(true);
-                  }}>
-                  {/* <Text color="white" size={7} mh={7}>
-                    {I18n.t('Rate now')}
-                  </Text> */}
-                  <Icon
-                    type={'AntDesign'}
-                    mh={14}
-                    name={'check'}
-                    size={12}
-                    color={'white'}
-                  />
-                </View>
-              </View>
-              <View width={70} bw={0.5} bc={'grey'} mv={5} />
-              <Text
-                size={8}
-                mb={5}
-                bold
-                numberOfLines={1}
-                color={'black'}>{`${I18n.t('related')}`}</Text>
-              <View stretch flex center>
-                <List
-                  flatlist
-                  mb={12}
-                  center
-                  stretch
-                  horizontal
-                  backgroundColor="transparent"
-                  //   idPathInData={'id'}
-                  rowRenderer={(data, index) => (
-                    <ProductItemGrid data={data} related={true} />
-                  )}
-                  apiRequest={{
-                    url: `${API_ENDPOINT}/product?similar=${props.id}`,
-                    params: {
-                      userId: props.user.id,
-                      branch: props.country.id,
-                      city: props.city.id,
-                      region: props.region.id,
-                    },
-                    responseResolver: response => {
-                      return {
-                        data: response.data.data,
-                        pageCount: response.data.pageCount,
-                      };
-                    },
-                    onError: error => {
-                      I18n.t('ui-error-happened');
-                    },
-                  }}
-                  noResultsLabel={I18n.t('No product related')}
-                />
-              </View>
-            </View>
-          </ScrollView>
-        )}
-        <ModalLogin
-          visible={visibleModalLogin}
-          changeState={() => {
-            setVisibleModalLogin(false);
+  let similarProducts = () => {
+    return (
+      <View stretch center>
+        <Text color="primaryText" bold size={6.5} pt={3} pb={4} mt={-1}>{I18n.t('related')}</Text>
+        <List
+          flatlist
+          center
+          stretch
+          horizontal
+          backgroundColor="transparent"
+          //   idPathInData={'id'}
+          rowRenderer={(data, index) => (
+            <ProductItemGrid data={data} cat={true} home={true} />
+          )}
+          apiRequest={{
+            url: `${API_ENDPOINT}/product?similar=${id}`,
+            params: {
+              userId: user.id,
+            },
+            responseResolver: response => {
+              return {
+                data: response.data.data,
+                pageCount: response.data.pageCount,
+              };
+            },
+            onError: error => {
+              I18n.t('ui-error-happened');
+            },
           }}
-        />
-        <ModalRate
-          visible={visibleModalRate}
-          changeState={() => {
-            setVisibleModalRate(false);
-          }}
-          productId={props.id}
-          onDone={data1 => {
-            setData({ ...data, ...data1 });
-          }}
-        />
-        <GetOneFree
-          visible={visibleModalGetOneFree}
-          changeState={() => {
-            console.log("........................")
-            // setVisibleModalGetOneFree(true);
-          }}
-          onDone={() => {
-            setVisibleModalGetOneFree(false);
-            Navigation.push({
-              name: 'TypeShow', passProps: {
-                name: I18n.t('Get 1 Free'),
-                buyOneGetOne: true,
-              }
-            })
-          }}
+          noResultsLabel={I18n.t('No product related')}
         />
       </View>
+    );
+  }
+
+  return (
+    <Wrapper>
+      <Header share showCart small />
+      {isLoading ? <View flex stretch center>
+        <Indicator />
+      </View> : error ? <View flex stretch center>
+        <Text color="primaryText" size={6.5}>{I18n.t('error')}</Text>
+        <Text color="thirdly" size={6.5} line onPress={() => {
+          queryClient.invalidateQueries('getProduct');
+        }}>{I18n.t('ui-retry')}</Text>
+      </View> : null}
+      {data ? <View flex stretch backgroundColor='bg'>
+        <ScrollView flex stretch pb={4}>
+          <View center stretch height={30} mb={4}>
+            <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, zIndex: -100 }}>
+              <View flex={0.35} stretch backgroundColor='white' />
+              <View flex={0.65} stretch backgroundColor='bg' />
+            </View>
+            {renderOffer()}
+            {renderState()}
+            <Swiper
+              data={data.slider}
+              height={responsiveHeight(30)}
+              width={responsiveWidth(95)}
+              imageHeight={30}
+              imageWidth={95}
+              resizeMode="cover"
+              borderRadius={15}
+              press={true}
+            />
+          </View>
+
+          {renderBasicData()}
+          {renderCarDetails()}
+          {renderAdditional()}
+          {renderAdditionalText()}
+          {renderVideos()}
+          {renderBuy()}
+          {similarProducts()}
+        </ScrollView>
+      </View> : null}
+      <ModalLogin
+        visible={modalLoginVisible}
+        changeState={() => {
+          setModalLoginVisible(false);
+        }} />
+      <ModalSendOffer
+        visible={modalSendOfferVisible.visible}
+        brand={modalSendOfferVisible.brand}
+        classId={modalSendOfferVisible.classId}
+        carType={modalSendOfferVisible.carType}
+        model={modalSendOfferVisible.model}
+        phone={modalSendOfferVisible.phone}
+        prodId={modalSendOfferVisible.prodId}
+        changeState={() => {
+          setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+        }}
+        onDone={() => {
+          setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+        }}
+      />
     </Wrapper>
-  );
+  )
 }
 
 const mapStateToProps = state => {
@@ -930,5 +500,5 @@ const mapStateToProps = state => {
 
 export default connect(
   mapStateToProps,
-  { modifyCart, isInCart },
+  { modifyCart, isInCart, refreshList },
 )(productDetails);

@@ -17,10 +17,11 @@ import Indicator from '../ui/Indicator';
 import axios from 'axios';
 
 const ProductItemGrid = props => {
-  const { home, rtl, data } = props;
+  const { home, rtl, data, openOfferModal, user, token } = props;
 
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
   const [loadingFav, setLoadingFav] = useState(false);
+  const [modalLoginVisible, setModalLoginVisible] = useState(false);
 
   useEffect(() => {
     setFav(props.fav ? props.fav : data.favorite);
@@ -31,7 +32,7 @@ const ProductItemGrid = props => {
     if (isFav) {
       axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
         setLoadingFav(false);
-        props.refreshList(['favList', 'second', 'first']);
+        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
         showSuccess(I18n.t('Done remove to favorite successfully'));
       }).catch(error => {
         console.log("ERROR::: ", error);
@@ -51,7 +52,7 @@ const ProductItemGrid = props => {
       axios.post(`${API_ENDPOINT}/favorites`, { product: data.id }).then(res => {
         setLoadingFav(false);
         setFav(res.data.favorite);
-        props.refreshList(['favList']);
+        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
         showSuccess(I18n.t('Done add to favorite successfully'));
       }).catch(error => {
         console.log("ERROR::: ", error);
@@ -115,7 +116,9 @@ const ProductItemGrid = props => {
   let renderButton = () => {
     return (
       <View ph={3} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
-
+        if (openOfferModal) {
+          openOfferModal(user.phone, data.brand.id, data.class.id, data.carType.id, data.model.id, data.id);
+        }
       }}>
         <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
       </View>
@@ -125,7 +128,12 @@ const ProductItemGrid = props => {
   let renderFav = () => {
     return (
       <View center onPress={() => {
-        addRemoveFav(props.fav);
+        if (!token) {
+          setModalLoginVisible(true);
+        }
+        else {
+          addRemoveFav(props.fav);
+        }
       }}>
         {loadingFav ? <Indicator /> : null}
         {loadingFav ? null : fav ? <Icon name="heart" type="FontAwesome" color="thirdly" size={9} /> : <Icon name="heart-o" type="FontAwesome" color="primary" size={9} />}
@@ -154,29 +162,37 @@ const ProductItemGrid = props => {
   }
 
   return (
-    <View flex stretch ml={home ? 4 : props.fav || props.cat ? 2 : 0} mr={props.fav || props.cat ? 4 : 0}
-      style={(home && rtl) || props.fav ? { transform: [{ scaleX: -1 }] } : undefined}
-      backgroundColor='white' borderRadius={10} mb={3} pb={4} width={props.fav || props.cat ? undefined : 40} onPress={() => {
-
-      }}>
-      <View flex={props.fav || props.cat ? 1 : undefined} width={props.fav || props.cat ? 45 : 40} height={20} style={{ borderRadius: 10, overflow: 'hidden', alignSelf: 'flex-start' }}>
-        <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ borderRadius: 10, overflow: 'hidden' }} flex stretch height={20} resizeMode="stretch" />
-        {renderOffer()}
-        {renderState()}
-      </View>
-      <View flex stretch ph={3}>
-        <Text bold size={6.5}>{data.name}</Text>
-        <Text size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
-        <Text color="thirdly" size={6} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
-        {renderIncExMessage()}
-        {renderViews()}
-        <View row center mv={1}>
-          {renderFav()}
-          {renderCart()}
-          {renderShare()}
+    <View flex stretch center>
+      <View stretch ml={home ? 4 : props.fav || props.cat ? 2 : 0} mr={props.fav || props.cat ? 4 : 0}
+        style={(home && rtl) || props.fav ? { transform: [{ scaleX: -1 }] } : undefined}
+        backgroundColor='white' borderRadius={10} mb={3} pb={4} width={props.fav || props.cat ? 45 : 40} onPress={() => {
+          Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
+        }}>
+        <View flex={props.fav || props.cat ? 1 : undefined} width={props.fav || props.cat ? 45 : 40} height={20} style={{ borderRadius: 10, overflow: 'hidden', alignSelf: 'flex-start' }}>
+          <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ borderRadius: 10, overflow: 'hidden' }} flex stretch height={20} resizeMode="stretch" />
+          {renderOffer()}
+          {renderState()}
         </View>
-        {renderButton()}
+        <View flex stretch ph={3}>
+          <Text bold size={6.5}>{data.name}</Text>
+          <Text size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
+          <Text color="thirdly" size={6} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+          {renderIncExMessage()}
+          {renderViews()}
+          <View row center mv={1}>
+            {renderFav()}
+            {renderCart()}
+            {renderShare()}
+          </View>
+          {renderButton()}
+        </View>
       </View>
+      <ModalLogin
+        visible={modalLoginVisible}
+        changeState={() => {
+          setModalLoginVisible(false);
+        }}
+      />
     </View>
   );
 };

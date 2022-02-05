@@ -17,10 +17,11 @@ import Indicator from '../ui/Indicator';
 import axios from 'axios';
 
 const ProductItem = props => {
-  const { home, rtl, data } = props;
+  const { home, rtl, data, openOfferModal, user, token } = props;
 
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
   const [loadingFav, setLoadingFav] = useState(false);
+  const [modalLoginVisible, setModalLoginVisible] = useState(false);
 
   useEffect(() => {
     setFav(props.fav ? props.fav : data.favorite);
@@ -32,7 +33,7 @@ const ProductItem = props => {
       axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
         setLoadingFav(false);
         showSuccess(I18n.t('Done add to favorite successfully'));
-        props.refreshList(['favList', 'second', 'first']);
+        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
       }).catch(error => {
         console.log("ERROR::: ", error);
         setLoadingFav(false);
@@ -51,7 +52,7 @@ const ProductItem = props => {
       axios.post(`${API_ENDPOINT}/favorites`, { product: data.id }).then(res => {
         setLoadingFav(false);
         setFav(res.data.favorite);
-        props.refreshList(['favList']);
+        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
         showSuccess(I18n.t('Done add to favorite successfully'));
       }).catch(error => {
         console.log("ERROR::: ", error);
@@ -115,7 +116,9 @@ const ProductItem = props => {
   let renderButton = () => {
     return (
       <View ph={3} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
-
+        if (openOfferModal) {
+          openOfferModal(user.phone, data.brand.id, data.class.id, data.carType.id, data.model.id, data.id);
+        }
       }}>
         <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
       </View>
@@ -125,7 +128,12 @@ const ProductItem = props => {
   let renderFav = () => {
     return (
       <View center onPress={() => {
-        addRemoveFav(props.fav);
+        if (!token) {
+          setModalLoginVisible(true);
+        }
+        else {
+          addRemoveFav(props.fav);
+        }
       }}>
         {loadingFav ? <Indicator /> : null}
         {loadingFav ? null : fav ? <Icon name="heart" type="FontAwesome" color="thirdly" size={9} /> : <Icon name="heart-o" type="FontAwesome" color="primary" size={9} />}
@@ -156,7 +164,7 @@ const ProductItem = props => {
   return (
     <View stretch ml={home ? 3 : props.fav ? 4 : 0} mr={props.fav ? 4 : 0} style={home && rtl ? { transform: [{ scaleX: -1 }] } : undefined}
       backgroundColor='white' borderRadius={10} mb={4} pb={3} onPress={() => {
-
+        Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
       }}>
       <View stretch row spaceBetween>
         <View equalSize={28} style={{ borderRadius: 10, borderBottomLeftRadius: 0, overflow: 'hidden', alignSelf: 'flex-start' }}>
@@ -178,6 +186,12 @@ const ProductItem = props => {
           {renderShare()}
         </View>
       </View>
+      <ModalLogin
+        visible={modalLoginVisible}
+        changeState={() => {
+          setModalLoginVisible(false);
+        }}
+      />
     </View>
   );
 };

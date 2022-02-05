@@ -235,6 +235,7 @@ class Header extends Component {
       showTakePhoto,
       showCart,
       showClose,
+      showShare,
     } = this.props;
     return (
       <View
@@ -347,7 +348,7 @@ class Header extends Component {
               ? 'secondary'
               : backgroundColor
                 ? backgroundColor
-                : 'primary'
+                : 'white'
           }
           row
           spaceBetween

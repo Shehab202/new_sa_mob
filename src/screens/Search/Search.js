@@ -9,6 +9,7 @@ import { API_ENDPOINT } from '../../configs';
 import ProductItemGrid from '../../components/ProductItemGrid';
 import ProductItem from '../../components/ProductItem';
 import colors from '../../ui/defaults/colors';
+import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 
 function Search(props) {
   let { cartPrice, company } = props;
@@ -18,6 +19,9 @@ function Search(props) {
   const [notFirst, setNotFirst] = useState(false);
   let timeout = '';
   let seTimer = '';
+
+  // send offer modal states
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
 
   useEffect(() => {
     if (notFirst) {
@@ -140,15 +144,20 @@ function Search(props) {
           flatlist
           backgroundColor="transparent"
           columns={grid ? 2 : undefined}
+          ph={4}
           key={grid ? 'gridView' : 'listView'}
           refreshControl={props.serList}
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} cat={true} home={true} />
+              <ProductItemGrid data={data} cat={true} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+              }} />
             ) : (
-                <ProductItem data={data} />
-              )
+              <ProductItem data={data} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+              }} />
+            )
           }
           apiRequest={{
             url: `${API_ENDPOINT}/product`,
@@ -173,6 +182,21 @@ function Search(props) {
           noResultsLabel={I18n.t('No products')}
         />
       </View>
+      <ModalSendOffer
+        visible={modalSendOfferVisible.visible}
+        brand={modalSendOfferVisible.brand}
+        classId={modalSendOfferVisible.classId}
+        carType={modalSendOfferVisible.carType}
+        model={modalSendOfferVisible.model}
+        phone={modalSendOfferVisible.phone}
+        prodId={modalSendOfferVisible.prodId}
+        changeState={() => {
+          setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+        }}
+        onDone={() => {
+          setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+        }}
+      />
     </Wrapper>
   );
 }

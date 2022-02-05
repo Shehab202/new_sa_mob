@@ -37,6 +37,7 @@ import OurServices from './OurServices/OurServices';
 import Steps from './Steps/Steps';
 import FAQ from './FAQ/FAQ';
 import ClientOpinion from './ClientOpinion/ClientOpinion';
+import AdditionalDetails from './ProductDetails/AdditionalDetails';
 
 export default function () {
   Navigation.registerScreen('SideMenu', SideMenu);
@@ -76,4 +77,6 @@ export default function () {
   Navigation.registerScreen('Steps', Steps);
   Navigation.registerScreen('FAQ', FAQ);
   Navigation.registerScreen('ClientOpinion', ClientOpinion);
+  Navigation.registerScreen('ClientOpinion', ClientOpinion);
+  Navigation.registerScreen('AdditionalDetails', AdditionalDetails);
 }

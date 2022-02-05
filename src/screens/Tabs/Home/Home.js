@@ -40,6 +40,7 @@ import firebase from '@react-native-firebase/app';
 import AsyncStorage from '@react-native-community/async-storage';
 import Communications from 'react-native-communications';
 import ModalSoon from '../../../components/Modal/ModalSoon';
+import ModalSendOffer from '../../../components/Modal/ModalSendOffer';
 
 let _notificationId = '';
 
@@ -57,6 +58,9 @@ function Home(props) {
   const [errorSList, setErrorSList] = useState(false);
   const [errorTList, setErrorTList] = useState(false);
   const [show, setShow] = useState(true);
+
+  // send offer modal states
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
 
   const configurePushNotification = async () => {
     PushNotification.configure({
@@ -469,7 +473,9 @@ function Home(props) {
               refreshControl={first}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItem data={data} home={true} />
+                <ProductItem data={data} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                  setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+                }} />
               )}
               apiRequest={{
                 url: `${API_ENDPOINT}/product`,
@@ -557,7 +563,9 @@ function Home(props) {
               refreshControl={second}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItemGrid data={data} home={true} />
+                <ProductItemGrid data={data} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                  setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+                }} />
               )}
               apiRequest={{
                 url: `${API_ENDPOINT}/product`,
@@ -616,6 +624,21 @@ function Home(props) {
             visible={visibleModalDoneSent}
             changeState={() => {
               setVisibleModalDoneSent(false);
+            }}
+          />
+          <ModalSendOffer
+            visible={modalSendOfferVisible.visible}
+            brand={modalSendOfferVisible.brand}
+            classId={modalSendOfferVisible.classId}
+            carType={modalSendOfferVisible.carType}
+            model={modalSendOfferVisible.model}
+            phone={modalSendOfferVisible.phone}
+            prodId={modalSendOfferVisible.prodId}
+            changeState={() => {
+              setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+            }}
+            onDone={() => {
+              setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
             }}
           />
         </ScrollView>

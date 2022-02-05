@@ -429,7 +429,7 @@ class Input extends PureComponent {
         // top: responsiveHeight(height) / 5,
         // bottom: responsiveHeight(height) / 5,
         // borderRadius: moderateScale(2),
-        backgroundColor: colors.bg,
+        backgroundColor: this.props.labelBGC ? this.props.labelBGC : colors.bg,
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: rtl ? 'flex-end' : 'flex-start',

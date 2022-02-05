@@ -1,4 +1,5 @@
 /* eslint-disable prettier/prettier */
+import React from 'react';
 import { BackHandler, Platform, Dimensions, Keyboard } from 'react-native';
 import { Navigation as NativeNavigation } from 'react-native-navigation';
 import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
@@ -6,10 +7,12 @@ import store from '../store';
 import { Provider } from 'react-redux';
 import colors from './defaults/colors';
 import { showInfo, showSuccess } from './utils/localNotifications';
+import { QueryClient, QueryClientProvider } from 'react-query';
 // import I18n from 'react-native-i18n';
 // import {CHANGE_MENU_STATUS} from '../actions/types';
 
 const { width } = Dimensions.get('window');
+const client = new QueryClient();
 
 class Navigation {
   static MAIN_STACK = 'MAIN_STACK';
@@ -123,15 +126,29 @@ class Navigation {
   }
 
   // register screen with  gesturHandler
-  static registerScreen(name, component, noWrap) {
-    NativeNavigation.registerComponentWithRedux(
-      name,
-      !noWrap ? () => gestureHandlerRootHOC(component) : () => component,
-      Provider,
-      store,
-    );
-  }
+  static registerScreen(name, MyScreen, noWrap) {
+    // NativeNavigation.registerComponentWithRedux(
+    //   name,
+    //   !noWrap ? () => gestureHandlerRootHOC(() => (
+    //     <QueryClientProvider client={client}>
+    //       <MyScreen />
+    //     </QueryClientProvider>
+    //   )) : () => MyScreen,
+    //   Provider,
+    //   store,
+    // );
 
+    NativeNavigation.registerComponent(`${name}`, () => (props) => {
+      const Hoc = gestureHandlerRootHOC(() => (
+        <Provider store={store}>
+          <QueryClientProvider client={client}>
+            <MyScreen {...props} />
+          </QueryClientProvider>
+        </Provider>
+      ));
+      return <Hoc />;
+    })
+  }
   // static registerComponent(name, component) {
   //   NativeNavigation.registerComponent(
   //     name,

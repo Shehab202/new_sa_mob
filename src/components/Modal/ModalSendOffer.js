@@ -1,0 +1,345 @@
+/* eslint-disable react-native/no-inline-styles */
+import React, { useState, useEffect } from 'react';
+import Modal from 'react-native-modal';
+import I18n from 'react-native-i18n';
+import { View, Text, Button, Icon, Form, Input, Picker, showSuccess, showError } from '../../ui';
+import RadioButton from '../RadioButton';
+import colors from '../../ui/defaults/colors';
+import { useSelector } from 'react-redux';
+import { Platform } from 'react-native';
+import { validationSchema } from './validationSendOffer';
+import { API_ENDPOINT } from '../../configs';
+import axios from 'axios';
+
+export default function ModalSendOffer(props) {
+    const { brand, classId, model, phone, carType, prodId } = props;
+    const [loading, setLoading] = useState(false);
+    const [brandSt, setBrandSt] = useState(brand ? brand : null);
+    const [classSt, setClassSt] = useState(classId ? classId : null);
+    const [carTypeSt, setCarTypeSt] = useState(carType ? carType : null);
+    const [modelSt, setModelSt] = useState(model ? model : null);
+
+    const { rtl, lang } = useSelector(state => state.lang);
+
+    let onSubmit = (values) => {
+        console.log("VALUES:::: ", { ...values, product: prodId });
+        setLoading(true);
+        axios.post(`${API_ENDPOINT}/subscription`, { ...values, product: prodId }).then(res => {
+            setLoading(false);
+            showSuccess(I18n.t('doneSentSuccessfully'));
+            setTimeout(() => {
+                props.onDone();
+            }, 500);
+        }).catch(error => {
+            console.log("ERROR::: ", error);
+            setLoading(false);
+            if (!error.response) {
+                showError(I18n.t('ui-networkConnectionError'));
+                return;
+            }
+            else if (Array.isArray(error.response.data.errors)) {
+                showError(error.response.data.errors[0].msg);
+            } else {
+                showError(error.response.data.errors);
+            }
+        })
+    }
+
+    const renderForm = ({ injectFormProps, handleSubmit, errors, setFieldValue }) => (
+        <View stretch mt={4} mh={4}>
+            <Input
+                {...injectFormProps('phone')}
+                label={I18n.t('Telephone number')}
+                phone height={7} borderRadius={0} size={6.5}
+                borderWidth={0.5} bc="#D9D9D9" labelBGC={"white"}
+            />
+
+            <View stretch pt={3}>
+                <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
+                    backgroundColor='white' center>
+                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('brand')}</Text>
+                </View>
+                <Picker
+                    setInitialValueAfterFetch={brandSt ? brandSt : brand}
+                    backgroundColor="white"
+                    stretch
+                    // flex
+                    //bw={0}
+                    //bc="#858F96"
+                    ph={5}
+                    size={6.5}
+                    height={7}
+                    color="primaryText"
+                    farArrow
+                    bw={1} bc="#D9D9D9" borderRadius={0}
+                    // backgroundColor="primary"
+                    onChange={async (value) => {
+                        setFieldValue('brand', value.id);
+                        if (brandSt !== value.id) {
+                            await setFieldValue('class', '');
+                            await setFieldValue('carType', '');
+                            setCarTypeSt(null);
+                            setClassSt(null);
+                        }
+                        setBrandSt(value.id);
+                    }}
+                    error={errors.brand}
+                    showSearchFilter
+                    isObject
+                    apiRequest={{
+                        url: `${API_ENDPOINT}/brand`,
+                        headers: {
+                            'Accept-Language': lang,
+                        },
+                        params: {},
+                        responseResolver: response => {
+                            return {
+                                data: response.data.data,
+                            };
+                        },
+                        transformData: item => ({
+                            label: item.name,
+                            value: item,
+                        }),
+                    }}
+                />
+            </View>
+
+            <View stretch pt={3}>
+                <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
+                    backgroundColor='white' center>
+                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('carType')}</Text>
+                </View>
+                <Picker
+                    setInitialValueAfterFetch={classSt ? classSt : classId}
+                    backgroundColor="white"
+                    stretch
+                    // flex
+                    //bw={0}
+                    //bc="#858F96"
+                    ph={5}
+                    size={6.5}
+                    height={7}
+                    color="primaryText"
+                    farArrow
+                    bw={1} bc="#D9D9D9" borderRadius={0}
+                    // backgroundColor="primary"
+                    onChange={value => {
+                        setFieldValue('class', value.id);
+                        if (classSt !== value.id) {
+                            setFieldValue('carType', '');
+                            setCarTypeSt(null);
+                        }
+                        setClassSt(value.id);
+                    }}
+                    error={errors.class}
+                    showSearchFilter
+                    isObject
+                    apiRequest={{
+                        url: `${API_ENDPOINT}/class`,
+                        headers: {
+                            'Accept-Language': lang,
+                        },
+                        params: {
+                            brand: brandSt ? brandSt : brand,
+                        },
+                        responseResolver: response => {
+                            return {
+                                data: response.data.data,
+                            };
+                        },
+                        transformData: item => ({
+                            label: item.name,
+                            value: item,
+                        }),
+                    }}
+                />
+            </View>
+
+            <View stretch pt={3}>
+                <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
+                    backgroundColor='white' center>
+                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('class')}</Text>
+                </View>
+                <Picker
+                    setInitialValueAfterFetch={carTypeSt ? carTypeSt : carType}
+                    backgroundColor="white"
+                    stretch
+                    // flex
+                    //bw={0}
+                    //bc="#858F96"
+                    ph={5}
+                    size={6.5}
+                    height={7}
+                    color="primaryText"
+                    farArrow
+                    bw={1} bc="#D9D9D9" borderRadius={0}
+                    // backgroundColor="primary"
+                    onChange={value => {
+                        setFieldValue('carType', value.id);
+                        setCarTypeSt(value.id);
+                    }}
+                    error={errors.carType}
+                    showSearchFilter
+                    isObject
+                    apiRequest={{
+                        url: `${API_ENDPOINT}/carType`,
+                        headers: {
+                            'Accept-Language': lang,
+                        },
+                        params: {
+                            classId: classSt ? classSt : classId
+                        },
+                        responseResolver: response => {
+                            return {
+                                data: response.data.data,
+                            };
+                        },
+                        transformData: item => ({
+                            label: item.name,
+                            value: item,
+                        }),
+                    }}
+                />
+            </View>
+
+            <View stretch pt={3}>
+                <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
+                    backgroundColor='white' center>
+                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('model')}</Text>
+                </View>
+                <Picker
+                    setInitialValueAfterFetch={modelSt ? modelSt : model}
+                    backgroundColor="white"
+                    stretch
+                    // flex
+                    //bw={0}
+                    //bc="#858F96"
+                    ph={5}
+                    size={6.5}
+                    height={7}
+                    color="primaryText"
+                    farArrow
+                    bw={1} bc="#D9D9D9" borderRadius={0}
+                    // backgroundColor="primary"
+                    onChange={value => {
+                        setFieldValue('model', value.id);
+                        setModelSt(value.id);
+                    }}
+                    error={errors.model}
+                    showSearchFilter
+                    isObject
+                    apiRequest={{
+                        url: `${API_ENDPOINT}/model`,
+                        headers: {
+                            'Accept-Language': lang,
+                        },
+                        params: {},
+                        responseResolver: response => {
+                            return {
+                                data: response.data.data,
+                            };
+                        },
+                        transformData: item => ({
+                            label: item.name,
+                            value: item,
+                        }),
+                    }}
+                />
+            </View>
+
+            <Button
+                title={I18n.t('Send')}
+                backgroundColor="primary"
+                stretch
+                touchableOpacity
+                pv={2}
+                mv={5}
+                bw={0}
+                elevation={4}
+                onPress={loading ? null : handleSubmit}
+                processing={loading}
+            />
+        </View>
+    );
+
+    return (
+        <Modal
+            isVisible={props.visible}
+            transparent
+            onRequestClose={() => {
+                props.changeState(false);
+            }}
+            useNativeDriver
+            onBackdropPress={() => props.changeState(false)}
+            onBackButtonPress={() => props.changeState(false)}
+            style={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: 0,
+            }}>
+            <View
+                stretch
+                style={{ alignSelf: 'center' }}
+                center
+                width={90}
+                backgroundColor="white"
+                touchableOpacity
+                disabled
+                onPress={() => { }}>
+                <View stretch center>
+                    <Text bold size={7} mt={3} mb={5} color="primaryText">
+                        {I18n.t('sendOffers')}
+                    </Text>
+
+                    <Text color="thirdly" alignCenter bold size={6.5}>{I18n.t('sendOfferMessage')}</Text>
+                </View>
+                <Icon
+                    type={'MaterialCommunityIcons'}
+                    name={'close-thick'}
+                    size={6.5}
+                    circleRadius={6}
+                    color="secondaryText"
+                    pt={Platform.OS === 'ios' ? 3 : undefined}
+                    backgroundColor="rgba(114,124,142,0.2)"
+                    m={4}
+                    style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                    }}
+                    onPress={() => {
+                        props.changeState(false);
+                    }}
+                />
+
+                <Form
+                    schema={{
+                        class: classId ? classId : '',
+                        brand: brand ? brand : '',
+                        phone: phone ? `${phone}` : '',
+                        model: model ? model : '',
+                        carType: carType ? carType : '',
+                    }}
+                    onSubmit={onSubmit}
+                    render={renderForm}
+                    validationSchema={validationSchema}
+                />
+
+                {/* <Button
+                    stretch
+                    mh={5}
+                    mv={6}
+                    backgroundColor={'primary'}
+                    title={I18n.t('send')}
+                    color={'white'}
+                    touchableOpacity
+                    elevation={4}
+                    onPress={() => {
+                        props.onDone();
+                    }}
+                /> */}
+            </View>
+        </Modal>
+    );
+}

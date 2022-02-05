@@ -18,9 +18,13 @@ import ProductItem from '../../../components/ProductItem';
 import { API_ENDPOINT } from '../../../configs';
 import { Linking } from 'react-native';
 import colors from '../../../ui/defaults/colors';
+import ModalSendOffer from '../../../components/Modal/ModalSendOffer';
 
 function Favorite(props) {
   const [grid, setGrid] = useState(true);
+
+  // send offer modal states
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
   useEffect(() => { }, []);
   return (
     // stopWave
@@ -102,12 +106,18 @@ function Favorite(props) {
                     data={data.product}
                     id={data.id}
                     fav={true}
+                    openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                      setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+                    }}
                   />
                 ) : (
                   <ProductItem
                     data={data.product}
                     fav={true}
                     id={data.id}
+                    openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                      setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+                    }}
                   />
                 )
               }
@@ -131,6 +141,21 @@ function Favorite(props) {
           </View>
         )}
       </View>
+      <ModalSendOffer
+        visible={modalSendOfferVisible.visible}
+        brand={modalSendOfferVisible.brand}
+        classId={modalSendOfferVisible.classId}
+        carType={modalSendOfferVisible.carType}
+        model={modalSendOfferVisible.model}
+        phone={modalSendOfferVisible.phone}
+        prodId={modalSendOfferVisible.prodId}
+        changeState={() => {
+          setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+        }}
+        onDone={() => {
+          setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+        }}
+      />
     </Wrapper>
   );
 }

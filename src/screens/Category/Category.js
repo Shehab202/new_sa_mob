@@ -14,6 +14,7 @@ import { Linking } from 'react-native';
 import colors from '../../ui/defaults/colors';
 import Communications from 'react-native-communications';
 import { Navigation as RNN } from 'react-native-navigation';
+import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 
 function Category(props) {
   console.log("***** in category ", props.category)
@@ -40,6 +41,9 @@ function Category(props) {
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
   const [range, setRange] = useState({ from: 0, to: 10000000 });
+
+  // send offer modal states
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
 
   let OrderFilterVals = [
     { name: I18n.t('recently arrived'), id: 3 },
@@ -272,17 +276,21 @@ function Category(props) {
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} cat={true} home={true} />
+              <ProductItemGrid data={data} cat={true} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+              }} />
             ) : (
-              <ProductItem data={data} cat={true} />
+              <ProductItem data={data} cat={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+              }} />
             )
           }
           apiRequest={{
             url: `${API_ENDPOINT}/product`,
             params: {
               category: props.id,
-              // userId: props.user.id,
-              status: status,
+              userId: props.user.id,
+              carStatus: status,
               brand: brandId,
               class: classId,
               carType: type,
@@ -399,7 +407,7 @@ function Category(props) {
             }
             if (extColorId) {
               setExtColorId(extColorId.id);
-            } 
+            }
             else if (!extColorId) {
               setExtColorId(null);
             }
@@ -419,6 +427,21 @@ function Category(props) {
               setRange(range);
             }
             setModalFilterVisible(false);
+          }}
+        />
+        <ModalSendOffer 
+          visible={modalSendOfferVisible.visible}
+          brand={modalSendOfferVisible.brand}
+          classId={modalSendOfferVisible.classId}
+          carType={modalSendOfferVisible.carType}
+          model={modalSendOfferVisible.model}
+          phone={modalSendOfferVisible.phone}
+          prodId={modalSendOfferVisible.prodId}
+          changeState={() => {
+            setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+          }}
+          onDone={() => {
+            setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
           }}
         />
       </View>

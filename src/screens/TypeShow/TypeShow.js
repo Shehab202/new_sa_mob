@@ -13,6 +13,7 @@ import ModalArrange from '../../components/Modal/ModalArrange';
 import colors from '../../ui/defaults/colors';
 import { Linking } from 'react-native';
 import Communications from 'react-native-communications';
+import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 // import { Navigation } from 'react-native-navigation';
 
 function TypeShow(props) {
@@ -21,6 +22,7 @@ function TypeShow(props) {
   const [minimumPurchase, setMinimumPurchase] = useState(false);
   const [ModalOrderVisible, setModalOrderVisible] = useState(false);
   const [ModalBrandVisible, setModalBrandVisible] = useState(false);
+  const [modalFilterVisible, setModalFilterVisible] = useState(false);
   const [sortByPrice, setSortByPrice] = useState(null);
   const [tradeMark, setTradeMark] = useState('');
 
@@ -34,6 +36,19 @@ function TypeShow(props) {
 
   const [maxPrice, setMaxPrice] = useState(300);
   const [minPrice, setMinPrice] = useState(0);
+
+  const [type, setType] = useState(null);
+  const [classId, setClassId] = useState(null);
+  const [brandId, setBrandId] = useState(null);
+  const [strTypeId, setStrTypeId] = useState(null);
+  const [status, setStatus] = useState(null);
+  const [inColorId, setInColorId] = useState(null);
+  const [extColorId, setExtColorId] = useState(null);
+  const [cityId, setCityId] = useState(null);
+  const [range, setRange] = useState({ from: 0, to: 10000000 });
+
+  // send offer modal states
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
 
   let OrderFilterVals = [
     { name: I18n.t('recently arrived'), id: 3 },
@@ -196,24 +211,7 @@ function TypeShow(props) {
                 //     }
                 //   }
                 // });
-                console.log("******************************")
-                Navigation.push({
-                  name: 'Fliter',
-                  passProps: {
-                    title: I18n.t('Filtering'),
-                    minPrice: minPrice,
-                    maxPrice: maxPrice,
-                    hasSizes: true,
-                    onDone: (tradeMark, size, color, fromPrice, toPrice) => {
-                      console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
-                      setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
-                      setSize(size.length === 0 ? [] : size);
-                      setColor(color.length === 0 ? [] : color);
-                      setFromPrice(fromPrice);
-                      setToPrice(toPrice);
-                    }
-                  },
-                })
+                setModalFilterVisible(true);
               }}>
               <Icon
                 type={'FontAwesome5'}
@@ -263,9 +261,13 @@ function TypeShow(props) {
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} cat={true} home={true} />
+              <ProductItemGrid data={data} cat={true} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+              }} />
             ) : (
-              <ProductItem data={data} />
+              <ProductItem data={data} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
+              }} />
             )
           }
           apiRequest={{
@@ -273,17 +275,26 @@ function TypeShow(props) {
             params: {
               type: props.type,
               userId: props.user.id,
+              carStatus: status,
+              brand: brandId,
+              class: classId,
+              carType: type,
+              structureType: strTypeId,
               sortByPrice: sortByPrice,
-              tradeMark: tradeMark,
-              branch: props.country.id,
-              city: props.city.id,
-              region: props.region.id,
-              color: color,
-              size: size,
-              fromPrice: fromPrice,
-              toPrice: toPrice,
+              city: cityId,
+              interiorColor: inColorId,
+              exteriorColor: extColorId,
+              // tradeMark: tradeMark,
+              // branch: props.country.id,
+              // city: props.city.id,
+              // region: props.region.id,
+              // color: color,
+              // size: size,
+              fromPrice: range.from,
+              toPrice: range.to,
               lastProducts: lastProducts,
               topSelling: topSelling,
+              // hasOffer: props.hasOffer,
               hasOffer: props.hasOffer,
               buyOneGetOne: props.buyOneGetOne,
             },
@@ -348,27 +359,81 @@ function TypeShow(props) {
           filterObjects={OrderFilterVals}
         />
 
-        {/* <ModalFilter
-          title={I18n.t('Filtering')}
-          visible={ModalBrandVisible}
-          dynamic
+        <ModalFilter
+          visible={modalFilterVisible}
           changeState={val => {
-            setModalBrandVisible(val);
+            setModalFilterVisible(val);
           }}
-          hasSizes
-          onDone={(tradeMark, size, color, fromPrice, toPrice) => {
-            console.log('tradeMark, size, color, fromPrice, toPrice,', tradeMark, size, color, fromPrice, toPrice)
-            setModalBrandVisible(false);
-            setTradeMark(tradeMark.length === 0 ? [] : tradeMark);
-            setSize(size.length === 0 ? [] : size);
-            setColor(color.length === 0 ? [] : color);
-            setFromPrice(fromPrice);
-            setToPrice(toPrice);
+          onDone={(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId, range) => {
+            if (type) {
+              setType(type.id);
+            }
+            else if (!type) {
+              setType(null);
+            }
+            if (brandId) {
+              setBrandId(brandId.id);
+            }
+            else if (!brandId) {
+              setBrandId(null);
+            }
+            if (classId) {
+              setClassId(classId.id);
+            }
+            else if (!classId) {
+              setClassId(null);
+            }
+            if (strTypeId) {
+              setStrTypeId(strTypeId.id);
+            }
+            else if (!strTypeId) {
+              setStrTypeId(null);
+            }
+            if (status) {
+              setStatus(status.id);
+            }
+            if (extColorId) {
+              setExtColorId(extColorId.id);
+            }
+            else if (!extColorId) {
+              setExtColorId(null);
+            }
+            if (inColorId) {
+              setInColorId(inColorId.id);
+            }
+            else if (!inColorId) {
+              setInColorId(null);
+            }
+            if (cityId) {
+              setCityId(cityId.id);
+            }
+            else if (!cityId) {
+              setCityId(null);
+            }
+            if (range && range.from && range.to) {
+              setRange(range);
+            }
+            setModalFilterVisible(false);
           }}
-        // filterObjects={}
-        /> */}
+        />
+
+        <ModalSendOffer
+          visible={modalSendOfferVisible.visible}
+          brand={modalSendOfferVisible.brand}
+          classId={modalSendOfferVisible.classId}
+          carType={modalSendOfferVisible.carType}
+          model={modalSendOfferVisible.model}
+          phone={modalSendOfferVisible.phone}
+          prodId={modalSendOfferVisible.prodId}
+          changeState={() => {
+            setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+          }}
+          onDone={() => {
+            setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+          }}
+        />
       </View>
-    </Wrapper >
+    </Wrapper>
   );
 }
 
