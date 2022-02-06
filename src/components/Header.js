@@ -17,6 +17,7 @@ import ModalLogin from './Modal/ModalLogin';
 import ModalAddOrder from './Modal/ModalAddOrder';
 import ModalDoneSent from './Modal/ModalDoneSent';
 import SubscribeModal from './Modal/SubscribeModal';
+import Indicator from '../ui/Indicator';
 
 class Header extends Component {
   static propTypes = {
@@ -236,6 +237,7 @@ class Header extends Component {
       showCart,
       showClose,
       showShare,
+      loadingShare,
     } = this.props;
     return (
       <View
@@ -312,6 +314,9 @@ class Header extends Component {
             }}
           />
         )}
+        {showShare ? loadingShare ? <Indicator /> : <Icon name="share-variant" type="MaterialCommunityIcons" size={10} onPress={() => {
+          this.props.share();
+        }} /> : null}
       </View>
     );
   };

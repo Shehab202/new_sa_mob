@@ -211,13 +211,7 @@ class SideMenu extends Component {
             'alert-circle',
             'Feather',
             () => {
-              NativeNavigation.mergeOptions('bottomTabs', {
-                bottomTabs: {
-                  currentTabIndex: this.props.rtl ? 3 : 1,
-                  // drawBehind: true,
-                },
-              });
-              Navigation.closeMenu();
+              Navigation.push('WhoAreWe');
             },
             true,
             0,

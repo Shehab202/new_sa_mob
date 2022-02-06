@@ -64,35 +64,10 @@ function MyOrders(props) {
             </View>
           ) : (
               <View flex stretch centerX>
-                <Input
-                  marginHorizontal={5}
-                  placeholder={`${I18n.t('orderNum')}...`}
-                  stretch
-                  height={7}
-                  backgroundColor={'white'}
-                  placeholderColor={'gray'}
-                  size={6}
-                  borderWidth={0}
-                  eyeColor="secondary"
-                  rightItems={
-                    <Icon
-                      name="search"
-                      type="FontAwesome"
-                      mh={5}
-                      size={9}
-                      color="gray"
-                    />
-                  }
-                  onChange={search1 => {
-                    clearTimeout(seTimer);
-                    seTimer = setTimeout(() => {
-                      setOrderNumber(search1);
-                    }, 1000);
-                  }}
-                />
                 <List
                   flatlist
                   backgroundColor="transparent"
+                  pt={4}
                   // refreshControl={props.auction}
                   idPathInData={'id'}
                   rowRenderer={(data, index) => <Row data={data} index={index} />}

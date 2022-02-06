@@ -61,11 +61,22 @@ function productDetails(props) {
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
   const [tab, setTab] = useState('warranty');
   const [count, setCount] = useState(0);
+  const [loadingShare, setLoadingShare] = useState(false);
+  const [shareOptions, setShareOptions] = useState({});
 
   async function fetch(id) {
     try {
       let response = await axios.get(`${API_ENDPOINT}/product/${id}${user.id ? `?userId=${user.id}` : ''}`);
       incViews();
+      setShareOptions({
+        title: '',
+        message:
+          `انا انصحك بشراء هذه السياره "${response.data[0] ? response.data[0].name : response.data.name}" من خلال تطبيق سيارتك غير` +
+          '\n' +
+          `https://www.syartkadmin.net/Syartk/Product/${id}`,
+        url: '',
+        subject: 'Share Link',
+      });
       if (user.id) {
         setFav(response.data[0].favorite);
         return response.data[0];
@@ -123,6 +134,35 @@ function productDetails(props) {
         }
       })
     }
+  }
+
+  let share = async () => {
+    setLoadingShare(true);
+    let filePath = null;
+    const configOptions = { fileCache: true };
+    RNFetchBlob.config(configOptions)
+      .fetch('GET', `${API_ENDPOINT}${data.image}`)
+      .then(resp => {
+        setLoadingShare(false);
+        filePath = resp.path();
+        RNFetchBlob.fs
+          .readFile(filePath, 'base64')
+          .then(async newData => {
+            let base64Data = `data:image/png;base64,` + newData;
+            await Share.open({
+              ...shareOptions,
+              url: base64Data,
+            }).catch(error => {
+              // user didn't share
+            });
+          })
+          .catch(error => {
+            setLoadingShare(false);
+          });
+      })
+      .catch(error => {
+        setLoadingShare(false);
+      });
   }
 
   let renderFav = () => {
@@ -274,14 +314,14 @@ function productDetails(props) {
           <Text bold size={6} mt={-2}>{I18n.t('carLocation')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.city.name}</Text>
         </View>
-        {false ? <View stretch row spaceBetween>
-          <Text bold size={6} mt={-2}>{I18n.t('brand')}</Text>
-          <Text bold size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
+        {data.supplyPeriod ? <View stretch row spaceBetween>
+          <Text bold size={6} mt={-2}>{I18n.t('carImportTime')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.supplyPeriod}</Text>
         </View> : null}
-        <View stretch row spaceBetween>
+        {data.insurancePeriod ? <View stretch row spaceBetween>
           <Text bold size={6} mt={-2}>{I18n.t('carWarranty')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.insurancePeriod}</Text>
-        </View>
+        </View> : null}
       </View>
     );
   }
@@ -392,6 +432,7 @@ function productDetails(props) {
           center
           stretch
           horizontal
+          refreshControl={props.catList}
           backgroundColor="transparent"
           //   idPathInData={'id'}
           rowRenderer={(data, index) => (
@@ -420,7 +461,9 @@ function productDetails(props) {
 
   return (
     <Wrapper>
-      <Header share showCart small />
+      <Header showShare showCart small loadingShare={loadingShare} share={() => {
+        share();
+      }} />
       {isLoading ? <View flex stretch center>
         <Indicator />
       </View> : error ? <View flex stretch center>
@@ -495,6 +538,7 @@ const mapStateToProps = state => {
     city: state.auth.city,
     region: state.auth.region,
     company: state.company.company,
+    catList: state.list.catList,
   };
 };
 
