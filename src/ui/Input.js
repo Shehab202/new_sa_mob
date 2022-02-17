@@ -525,13 +525,14 @@ class Input extends PureComponent {
           <View flex stretch>
             {label && (
               <Animated.View pointerEvents="none" style={labelStyle}>
-                {requiredIcon ? <Text size={size} ph={1} bold color="thirdly">{"*"}</Text> : null}
+                {requiredIcon && rtl ? <Text size={size} ph={1} bold color="thirdly">{"*"}</Text> : null}
                 <Text
                   pointerEvents="none"
                   color={labelColor ? labelColor : 'primaryText'}
                   size={size} bold>
                   {label}
                 </Text>
+                {requiredIcon && !rtl ? <Text size={size} ph={1} bold color="thirdly">{"*"}</Text> : null}
               </Animated.View>
             )}
             {!secure ? null : this.renderCover()}

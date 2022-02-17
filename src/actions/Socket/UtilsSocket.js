@@ -29,6 +29,7 @@ export function openUtilsSocket() {
 
     socketUtils.on('Company', data => {
       dispatch({type: Company, payload: data.company});
+      console.log("COMPANY::::::: ", data);
       AsyncStorage.setItem('company', JSON.stringify(data.company));
     });
 

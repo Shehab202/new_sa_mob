@@ -508,6 +508,7 @@ class List extends Network {
       showsVerticalScrollIndicator={false}
       initialNumToRender={27}
       maxToRenderPerBatch={30}
+      nestedScrollEnabled={this.props.nestedScrollEnabled}
       contentContainerStyle={
         this.props.columns > 1
           ? [

@@ -35,6 +35,13 @@ const Row = (props) => {
 const FAQ = (props) => {
     const { company, rtl } = props;
     const [fId, setFId] = useState(null);
+
+    useEffect(() => {
+        if (company.commonQuestions && company.commonQuestions.length > 0) {
+            setFId(company.commonQuestions[0]._id);
+        }
+    }, [company]);
+
     return (
         <Wrapper>
             <View flex stretch backgroundColor="bg">

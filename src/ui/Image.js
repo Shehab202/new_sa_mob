@@ -168,7 +168,7 @@ class Image extends PureComponent {
         ) : null}
         {this.state.error ? (
           <React.Fragment>
-            <FastImage source={this.props.errorCover ? require('../assets/images/logo.png') : require('../assets/images/logo.png')}
+            <FastImage source={this.props.errorCover ? require('../assets/images/logo_error.png') : require('../assets/images/logo_error.png')}
               style={styles.fetchingStatusContainer} resizeMode="stretch" />
           </React.Fragment>
           // <React.Fragment>

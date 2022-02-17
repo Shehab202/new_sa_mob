@@ -25,7 +25,7 @@ const Row = (props) => {
       setChoice(data);
     }}>
       <View flex stretch ph={2}>
-        <Text color={active ? 'thirdly' : 'primaryText'} mt={-2} size={6} numberOfLines={1}>{data.name}</Text>
+        <Text color={active ? 'thirdly' : 'primaryText'} mt={-2} size={6} bold>{data.name}</Text>
       </View>
       <Icon name={active ? "radio-button-checked" : "radio-button-off"} type="MaterialIcons" color={active ? "thirdly" : "secondaryText"} size={10} />
     </View>

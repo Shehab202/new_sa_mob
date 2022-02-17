@@ -287,7 +287,7 @@ export default function ModalSendOffer(props) {
                 touchableOpacity
                 disabled
                 onPress={() => { }}>
-                <View stretch center>
+                <View stretch center mh={5}>
                     <Text bold size={7} mt={3} mb={5} color="primaryText">
                         {I18n.t('sendOffers')}
                     </Text>

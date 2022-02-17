@@ -19,6 +19,7 @@ class Email extends Component {
   onSubmit = values => {
     Keyboard.dismiss();
     this.setState({ loading: true });
+    values.countryCode = '20';
     // this.props.onLoading(true);
     axios
       .post(`${API_ENDPOINT}/phoneForgetPassword`, values)

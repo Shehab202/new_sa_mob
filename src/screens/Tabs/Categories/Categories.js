@@ -95,7 +95,7 @@ function Categories(props) {
             </View>
           ) : null}
 
-          {token ? <View stretch mh={25} btw={1} bc="#E2E2E2" mt={8} mb={4} /> : null}
+          {token ? <View stretch mh={25} btw={1} bc="#E2E2E2" mt={4} mb={4} /> : null}
 
           <List
             flatlist
@@ -146,7 +146,7 @@ const mapStateToProps = state => {
     company: state.company.company,
     subCate: state.list.subCate,
     cate: state.list.cate,
-    sliderData: state.slider.sliderDataCategory,
+    sliderData: state.slider.sliderData,
     loading: state.slider.loadingCategory,
     error: state.slider.errorCategory,
   };

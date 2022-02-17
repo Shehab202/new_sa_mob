@@ -51,7 +51,7 @@ function Row(props) {
       mt={4}
       onPress={props.selectAddress ? () => props.selectAddress(data) : null}>
       <View flex stretch>
-        <Text color="thirdly" size={7}>
+        <Text color="thirdly" bold size={7}>
           {data.address}
         </Text>
         <Text color="primaryText" size={7} bold>

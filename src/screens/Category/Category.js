@@ -40,7 +40,7 @@ function Category(props) {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 0, to: 10000000 });
+  const [range, setRange] = useState({ from: 0, to: 15000000 });
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });

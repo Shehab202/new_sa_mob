@@ -444,7 +444,7 @@ function Home(props) {
 
           <View flews stretch mh={3}>
             <View flex stretch row spaceBetween>
-              <Text size={7.5}>
+              <Text size={7.5} bold>
                 {I18n.t('newOffers')}
               </Text>
               <Text
@@ -512,7 +512,7 @@ function Home(props) {
           </View>
 
           <View flex stretch mh={3}>
-            <Text size={7.5}>{I18n.t('categories')}</Text>
+            <Text size={7.5} bold>{I18n.t('categories')}</Text>
             <List
               flatlist
               backgroundColor="transparent"
@@ -551,7 +551,7 @@ function Home(props) {
           </View>
 
           <View flews stretch mh={3}>
-            <Text size={7.5}>
+            <Text size={7.5} bold>
               {I18n.t('mostViews')}
             </Text>
             <List
@@ -655,10 +655,10 @@ function Home(props) {
           style={{
             position: 'absolute',
             bottom: 0,
-            height: '88%',
+            height: '100%',
             width: '100%',
           }}>
-          {loading || loadingFList || loadingSList || loadingTList ? <Indicator /> : null}
+          {loading || loadingFList || loadingSList || loadingTList ? null : null}
           {error || errorFList || errorSList || errorTList ? (
             <View stretch center>
               {console.log({ error, errorFList, errorSList })}

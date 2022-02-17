@@ -78,7 +78,7 @@ class CodeSent extends Component {
     Keyboard.dismiss();
     this.setState({ loadingReSend: true });
     this.props.onLoading(true);
-    let body = { phone: this.props.email, type: 'CLIENT' };
+    let body = { phone: this.props.email, type: 'CLIENT', countryCode: '20' };
     axios
       .post(`${API_ENDPOINT}/phoneForgetPassword`, body)
       .then(response => {

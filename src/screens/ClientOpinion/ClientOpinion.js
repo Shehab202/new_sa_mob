@@ -12,8 +12,8 @@ import ModalLogin from '../../components/Modal/ModalLogin';
 const Row = (props) => {
     return (
         <View stretch mb={4} mh={4} backgroundColor='white' ph={5} pv={4}>
-            <Text color="thirdly" size={7} mt={-1}>{props.data.user.name}</Text>
-            <Text color="secondaryText" size={6.5} mt={-1}>{moment(props.data.createdAt).format('DD/MM/YYYY - hh:mm A')}</Text>
+            <Text color="thirdly" size={7} mt={-1} bold>{props.data.user.name}</Text>
+            <Text color="secondaryText" size={6} mt={-1}>{moment(props.data.createdAt).format('DD/MM/YYYY - hh:mm A')}</Text>
             <Text color="secondaryText" size={6.5}>{props.data.opinion}</Text>
         </View>
     );

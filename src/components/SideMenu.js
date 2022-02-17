@@ -120,7 +120,7 @@ class SideMenu extends Component {
     let shareOptions = {
       title: '',
       message: this.props.rtl
-        ? 'انا ادعوك لإستخدام تطبيق الاسكافى' +
+        ? 'انا ادعوك لإستخدام تطبيق سيارتك غير' +
         '\n' +
         'android : ' +
         '\n' +
@@ -129,7 +129,7 @@ class SideMenu extends Component {
         'ios : ' +
         '\n' +
         this.props.company.iosUrl
-        : 'I invite you to use Aliscafi Application' +
+        : 'I invite you to use Syartak Application' +
         '\n' +
         'android : ' +
         '\n' +
@@ -143,7 +143,7 @@ class SideMenu extends Component {
     };
     return (
       <View flex stretch backgroundColor="bg">
-        <ScrollView flex stretch>
+        <ScrollView flex stretch mb={0}>
           <View stretch center mb={6} mt={8}>
             <Image
               source={

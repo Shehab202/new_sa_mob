@@ -47,7 +47,7 @@ const ModalFilter = (props) => {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 0, to: 10000000 });
+  const [range, setRange] = useState({ from: 0, to: 15000000 });
   const [brandOpen, setBrandOpen] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
   const [typeOpen, setTypeOpen] = useState(false);
@@ -57,6 +57,7 @@ const ModalFilter = (props) => {
   const [extColorOpen, setExtColorOpen] = useState(false);
   const [cityOpen, setCityOpen] = useState(false);
   const [rangeOpen, setRangeOpen] = useState(false);
+  const [scrollEnabled, setScrollEnabled] = useState(true);
 
   const brand = useQuery(['getBrand'], getBrandFn);
   const carType = useQuery(['getType', classId], () => getCarTypeFn(classId));
@@ -154,6 +155,8 @@ const ModalFilter = (props) => {
           <List flatlist
             backgroundColor="transparent"
             // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -188,6 +191,8 @@ const ModalFilter = (props) => {
           <List flatlist
             backgroundColor="transparent"
             // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -218,6 +223,8 @@ const ModalFilter = (props) => {
           <List flatlist
             backgroundColor="transparent"
             // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -247,6 +254,8 @@ const ModalFilter = (props) => {
           <List flatlist
             backgroundColor="transparent"
             // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -304,6 +313,8 @@ const ModalFilter = (props) => {
           <List flatlist
             backgroundColor="transparent"
             // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -333,6 +344,8 @@ const ModalFilter = (props) => {
           <List flatlist
             backgroundColor="transparent"
             // noLottie
+            noFlex
+            style={{ maxHeight: responsiveHeight(25) }}
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -361,7 +374,10 @@ const ModalFilter = (props) => {
         {!cityOpen ? null : city.isFetching ? <View stretch center><Indicator /></View> : city.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
@@ -388,15 +404,19 @@ const ModalFilter = (props) => {
           </View>
         </View>
         {rangeOpen ? <View stretch center mb={2}>
+          <View stretch spaceBetween row mt={1}>
+            <Text color="thirdly" size={6} bold>{range.from}</Text>
+            <Text color="thirdly" size={6} bold>{range.to}</Text>
+          </View>
           <RangeSlider
             style={{ alignSelf: 'stretch', marginHorizontal: moderateScale(4) }}
             min={0}
             renderThumb={() => <View circleRadius={5} backgroundColor='white' bw={2} bc="thirdly" />}
             renderRail={() => <View flex backgroundColor='#C5C5C5' height={0.8} />}
             renderRailSelected={() => <View stretch backgroundColor='thirdly' height={0.8} />}
-            renderLabel={(val) => <View stretch>
-              <Text color="thirdly" size={5.5} bold>{`${val} ${I18n.t('EG')}`}</Text>
-            </View>}
+            // renderLabel={(val) => <View stretch>
+            //   <Text color="thirdly" size={5.5} bold>{`${val} ${I18n.t('EG')}`}</Text>
+            // </View>}
             onValueChanged={(low, high, fromUser) => {
               if (fromUser) {
                 setRange({ from: low, to: high });
@@ -405,7 +425,7 @@ const ModalFilter = (props) => {
             low={range.from}
             high={range.to}
             step={10000}
-            max={10000000} />
+            max={15000000} />
         </View> : null}
       </View>
     );
@@ -452,7 +472,7 @@ const ModalFilter = (props) => {
         />
         <View flex stretch center>
           <Text color="primaryText" size={7.5} bold mv={4}>{I18n.t('search')}</Text>
-          <ScrollView flex stretch flexGrow>
+          <ScrollView flex stretch flexGrow nestedScrollEnabled={true}>
             {renderBrands()}
             {renderClass()}
             {renderType()}

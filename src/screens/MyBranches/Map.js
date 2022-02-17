@@ -15,7 +15,8 @@ const Map = props => {
         longitudeDelta: 0.0011,
     });
     const [userLocation, setUserLocation] = useState(null);
-    const ref = useRef();
+    const [mapReady, setMapReady] = useState(false);
+    const ref = useRef(null);
     useEffect(() => {
         if (props.data && props.data.length > 0) {
             if (ref.current) {
@@ -23,20 +24,22 @@ const Map = props => {
                 props.data.map((item) => {
                     coords.push({ latitude: item.lat, longitude: item.long });
                 })
-                ref.current.fitToCoordinates(coords, {
-                    edgePadding: {
-                        top: 250,
-                        bottom: 100,
-                        right: 100,
-                        left: 100
-                    },
-                });
+                setTimeout(() => {
+                    ref.current.fitToCoordinates(coords, {
+                        edgePadding: {
+                            top: 250,
+                            bottom: 100,
+                            right: 100,
+                            left: 100
+                        },
+                    });
+                }, 500);
             }
         }
         else {
             _requestPermission();
         }
-    }, [props.data]);
+    }, [props.data, ref.current, mapReady]);
 
     const openGoogleMaps = () => {
         const url = `https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination=${props.goMap.lat},${props.goMap.long}`;
@@ -118,6 +121,9 @@ const Map = props => {
             rotateEnabled={false}
             region={initialRegion}
             ref={ref}
+            onMapReady={() => {
+                setMapReady(true);
+            }}
         >
             {props.data && props.data.length > 0 &&
                 props.data.map((item, index) =>

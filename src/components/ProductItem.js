@@ -15,6 +15,8 @@ import colors from '../ui/defaults/colors';
 import ModalSelectSizeColor from './Modal/ModalSelectSizeColor';
 import Indicator from '../ui/Indicator';
 import axios from 'axios';
+import Share from 'react-native-share';
+import RNFetchBlob from 'react-native-fetch-blob';
 
 const ProductItem = props => {
   const { home, rtl, data, openOfferModal, user, token } = props;
@@ -22,10 +24,50 @@ const ProductItem = props => {
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
   const [loadingFav, setLoadingFav] = useState(false);
   const [modalLoginVisible, setModalLoginVisible] = useState(false);
+  const [loadingShare, setLoadingShare] = useState(false);
+  const [shareOptions, setShareOptions] = useState({});
 
   useEffect(() => {
     setFav(props.fav ? props.fav : data.favorite);
+    setShareOptions({
+      title: '',
+      message:
+        `انا انصحك بشراء هذه السياره "${data ? data.name : data.name}" من خلال تطبيق سيارتك غير` +
+        '\n' +
+        `https://www.syartkadmin.net/Syartk/Product/${data.id}`,
+      url: '',
+      subject: 'Share Link',
+    });
   }, [data]);
+
+  let share = async () => {
+    setLoadingShare(true);
+    let filePath = null;
+    const configOptions = { fileCache: true };
+    RNFetchBlob.config(configOptions)
+      .fetch('GET', `${API_ENDPOINT}${data.image}`)
+      .then(resp => {
+        setLoadingShare(false);
+        filePath = resp.path();
+        RNFetchBlob.fs
+          .readFile(filePath, 'base64')
+          .then(async newData => {
+            let base64Data = `data:image/png;base64,` + newData;
+            await Share.open({
+              ...shareOptions,
+              url: base64Data,
+            }).catch(error => {
+              // user didn't share
+            });
+          })
+          .catch(error => {
+            setLoadingShare(false);
+          });
+      })
+      .catch(error => {
+        setLoadingShare(false);
+      });
+  }
 
   let addRemoveFav = (isFav = false) => {
     setLoadingFav(true);
@@ -154,9 +196,9 @@ const ProductItem = props => {
   let renderShare = () => {
     return (
       <View center onPress={() => {
-
+        share();
       }}>
-        <Icon name="share" type="Entypo" color="primary" size={9} />
+        {loadingShare ? <Indicator /> : <Icon name="share" type="Entypo" color="primary" size={9} />}
       </View>
     );
   }
