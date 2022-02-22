@@ -182,16 +182,23 @@ function productDetails(props) {
   }
 
   let renderIncExMessage = () => {
+    // return (
+    //   <View row stretch mt={-2}>
+    //     <Text color="primaryText" size={5}>{I18n.t('included')}</Text>
+    //     {data.category.included && data.category.included.map((item, index) => (
+    //       <Text color="primaryText" size={5}>{` ${I18n.t(`${item}`)} ${data.category.included.length - 1 === index ? '' : I18n.t('and')}`}</Text>
+    //     ))}
+    //     {data.category.excluded && data.category.excluded.length > 0 ? <Text color="primaryText" size={5}>{I18n.t('except')}</Text> : null}
+    //     {data.category.excluded && data.category.excluded.map((item, index) => (
+    //       <Text color="primaryText" size={5}>{` ${I18n.t(`${item}`)} ${data.category.excluded.length - 1 === index ? '' : I18n.t('and')}`}</Text>
+    //     ))}
+    //   </View>
+    // );
     return (
-      <View row stretch mt={-2}>
-        <Text color="primaryText" size={5}>{I18n.t('included')}</Text>
-        {data.category.included && data.category.included.map((item, index) => (
-          <Text color="primaryText" size={5}>{` ${I18n.t(`${item}`)} ${data.category.included.length - 1 === index ? '' : I18n.t('and')}`}</Text>
-        ))}
-        {data.category.excluded && data.category.excluded.length > 0 ? <Text color="primaryText" size={5}>{I18n.t('except')}</Text> : null}
-        {data.category.excluded && data.category.excluded.map((item, index) => (
-          <Text color="primaryText" size={5}>{` ${I18n.t(`${item}`)} ${data.category.excluded.length - 1 === index ? '' : I18n.t('and')}`}</Text>
-        ))}
+      <View stretch>
+        {data.includingTaxesAndPlatesExceptInsurance ? <Text color="primaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTaxAndPlateExInsurance')}</Text> : null}
+        {data.includingTransferAndOwnershipExceptInsurance ? <Text color="primaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTransferAndOwnerExInsurance')}</Text> : null}
+        {data.includingAndExceptCustomsAndTaxes ? <Text color="primaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incAndExCustomsAndTaxes')}</Text> : null}
       </View>
     );
   }
@@ -237,7 +244,7 @@ function productDetails(props) {
           {renderFav()}
         </View>
         <Text color="secondaryText" size={6.5} mt={-2}>{data.brand.name}</Text>
-        <Text color="thirdly" size={6.5} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+        <Text color="secondary" size={6.5} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
         {renderIncExMessage()}
         <View stretch row spaceBetween>
           <View flex stretch>
@@ -357,19 +364,40 @@ function productDetails(props) {
   }
 
   let renderAdditionalText = () => {
-    return (
-      <View mh={5} stretch pv={3} onPress={() => {
-        Navigation.push({
-          name: 'AdditionalDetails', passProps: {
-            title: tab === 'warranty' ? I18n.t('warrantyCoverage') : I18n.t('additionalSpecs'),
-            details: tab === 'warranty' ? details : details
-          }
-        });
-      }}>
-        {tab === 'warranty' ? <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{details}</Text> : null}
-        {tab === 'specs' ? <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{details}</Text> : null}
-      </View>
-    );
+    if (tab === 'specs') {
+      return (
+        <View mh={5} stretch pv={3} onPress={() => {
+          Navigation.push({
+            name: 'AdditionalDetails', passProps: {
+              title: I18n.t('additionalSpecs'),
+              details: data.additionalSpecifications,
+              type: 'specs'
+            }
+          });
+        }}>
+          <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{data.additionalSpecifications && data.additionalSpecifications.length > 0 ? data.additionalSpecifications[0].name : I18n.t('NA')}</Text>
+          {data.additionalSpecifications && data.additionalSpecifications.length > 1 ? <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{data.additionalSpecifications[1].name}</Text> : null}
+          {data.additionalSpecifications && data.additionalSpecifications.length > 2 ? <Text color="secondary" size={6}>{`${I18n.t('showAll')}...`}</Text> : null}
+        </View>
+      );
+    }
+    else {
+      return (
+        <View mh={5} stretch pv={3} onPress={() => {
+          Navigation.push({
+            name: 'AdditionalDetails', passProps: {
+              title: I18n.t('warrantyCoverage'),
+              details: data.warrantyCoverage,
+              type: 'warranty'
+            }
+          });
+        }}>
+          <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{data.warrantyCoverage && data.warrantyCoverage.length > 0 ? data.warrantyCoverage[0] : I18n.t('NA')}</Text>
+          {data.warrantyCoverage && data.warrantyCoverage.length > 1 ? <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>{data.warrantyCoverage[1]}</Text> : null}
+          {data.warrantyCoverage && data.warrantyCoverage.length > 2 ? <Text color="secondary" size={6}>{`${I18n.t('showAll')}...`}</Text> : null}
+        </View>
+      );
+    }
   }
 
   let renderVideos = () => {

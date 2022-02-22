@@ -433,5 +433,13 @@
   "warrantyCoverage": "Warranty coverage",
   "additionalSpecs": "Additional specs",
   "videos": "Videos",
-  "reserve": "Reserve"
+  "reserve": "Reserve",
+  "carFromOutsideKSA": "Request to import a car from outside Saudi Arabia",
+  "carFromInisdeKSA": "Request to buy a car from our Saudi showrooms",
+  "carSell": "Car sell request",
+  "incTaxAndPlateExInsurance": "Including taxes and plates except insurance",
+  "incTransferAndOwnerExInsurance": "Including transfer of ownership except insurance",
+  "incAndExCustomsAndTaxes": "Inclusive except customs and taxes",
+  "NA": "N/A",
+  "showAll": "Show all"
 }

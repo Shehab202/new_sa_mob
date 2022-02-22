@@ -390,7 +390,7 @@ function Home(props) {
             mt={4}
             circleRadius={12}
             center
-            backgroundColor="#E30613"
+            backgroundColor="secondary"
             elevation={4}
             onPress={() => {
               Communications.phonecall(`${company.whatsappNumber}`, true);

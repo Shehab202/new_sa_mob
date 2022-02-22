@@ -70,8 +70,8 @@ class Navigation {
         orientation: ['portrait'],
       },
       bottomTab: {
-        selectedIconColor: colors.thirdly,
-        selectedTextColor: colors.thirdly,
+        selectedIconColor: colors.secondary,
+        selectedTextColor: colors.secondary,
         textColor: colors.secondaryText,
         // fontWeight:"bold",
         fontSize: 12,

@@ -158,33 +158,36 @@ class SideMenu extends Component {
               mt={8}
               stretch
               row
+              center
               spaceBetween
               mh={5}>
-              <View stretch flex pv={2} ph={6} center onPress={() => {
+              <View stretch flex pv={2} mh={5} center onPress={() => {
                 if (!rtl) {
                   this.props.setLang('ar', true);
                 }
-              }} backgroundColor={rtl ? 'thirdly' : '#D8D8D8'} borderRadius={8}>
+              }} backgroundColor={rtl ? 'secondary' : '#D8D8D8'} borderRadius={8}>
                 <Text color={rtl ? "white" : "secondaryText"} size={6.5} mt={-2}>{'عربي'}</Text>
               </View>
               <View mh={2} />
-              <View stretch flex pv={2} ph={6} center onPress={() => {
+              <View stretch flex pv={2} mh={5} center onPress={() => {
                 if (rtl) {
                   this.props.setLang('en', false);
                 }
-              }} backgroundColor={!rtl ? 'thirdly' : '#D8D8D8'} borderRadius={8}>
+              }} backgroundColor={!rtl ? 'secondary' : '#D8D8D8'} borderRadius={8}>
                 <Text color={!rtl ? "white" : "secondaryText"} size={6.5} mt={-2}>{'English'}</Text>
               </View>
             </View>
           </View>
-          <View stretch height={1} backgroundColor={colors.thirdly} mb={5} />
+          <View stretch height={1} backgroundColor={colors.secondary} mb={5} />
           {!token ? (
             <Button
               stretch
               title={I18n.t('sign in')}
-              backgroundColor={colors.primary}
-              size={6.5}
-              mh={15}
+              backgroundColor={colors.secondary}
+              borderRadius={10}
+              pv={1}
+              size={6}
+              mh={30}
               onPress={() => Navigation.push('Login')}
             />
           ) : null}

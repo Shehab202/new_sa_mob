@@ -6,11 +6,48 @@ import colors from '../../ui/defaults/colors';
 import { connect } from 'react-redux';
 
 const AdditionalDetails = (props) => {
+
+    let showWarranty = () => {
+        if (props.details && props.details.length > 0) {
+            let all = props.details.map((item, index) => {
+                return (
+                    <View stretch>
+                        <Text color="secondaryText" size={6.5}>{item}</Text>
+                    </View>
+                );
+            });
+            return (
+                <>
+                    {all}
+                </>
+            );
+        }
+        return;
+    }
+
+    let showTabs = () => {
+        if (props.details && props.details.length > 0) {
+            let all = props.details.map((item, index) => {
+                return (
+                    <View stretch>
+                        <Text color="secondaryText" size={6.5}>{item.name}</Text>
+                    </View>
+                );
+            });
+            return (
+                <>
+                    {all}
+                </>
+            );
+        }
+        return;
+    }
+
     return (
         <Wrapper>
             <Header title={props.title} />
             <ScrollView flex stretch backgroundColor='bg' pt={4} ph={5}>
-                <Text color="secondaryText" size={6.5}>{props.details}</Text>
+                {props.type === 'warranty' ? showWarranty() : showTabs()}
             </ScrollView>
         </Wrapper>
     );

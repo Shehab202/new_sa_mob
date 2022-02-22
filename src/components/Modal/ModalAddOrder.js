@@ -115,7 +115,7 @@ class ModalAddOrder extends Component {
     this.state.images.map((item, index) => {
       formData.append('images', item);
     })
-    formData.append('category', this.state.choice.id);
+    formData.append('type', this.state.choice.id);
     formData.append('details', this.state.text);
     console.log("FORMDATA:::: ", formData);
     this.setState({ loading: true });
@@ -200,21 +200,22 @@ class ModalAddOrder extends Component {
                 this.setState({ choice: c });
               }} />
             )}
-            apiRequest={{
-              url: `${API_ENDPOINT}/category`,
-              params: {
-                active: true
-              },
-              responseResolver: (response) => {
-                return {
-                  data: response.data.data,
-                  pageCount: response.data.pageCount,
-                };
-              },
-              onError: (error) => {
-                I18n.t('ui-error-happened');
-              },
-            }}
+            // apiRequest={{
+            //   url: `${API_ENDPOINT}/category`,
+            //   params: {
+            //     active: true
+            //   },
+            //   responseResolver: (response) => {
+            //     return {
+            //       data: response.data.data,
+            //       pageCount: response.data.pageCount,
+            //     };
+            //   },
+            //   onError: (error) => {
+            //     I18n.t('ui-error-happened');
+            //   },
+            // }}
+            data={[{ id: 'IMPORT', name: I18n.t('carFromOutsideKSA') }, { id: 'BUY', name: I18n.t('carFromInisdeKSA') }, { id: 'SELL', name: I18n.t('carSell') }]}
             noResultsLabel={I18n.t('noCategories')}
           />
           <View stretch pt={5}>

@@ -20,7 +20,7 @@ const Row = (props) => {
                 <Icon
                     name="phone-iphone"
                     type="MaterialIcons"
-                    color={colors.thirdly}
+                    color={colors.secondary}
                     mr={1}
                     size={9}
                 />
@@ -32,7 +32,7 @@ const Row = (props) => {
                 <Icon
                     name="phone-iphone"
                     type="MaterialIcons"
-                    color={colors.thirdly}
+                    color={colors.secondary}
                     mr={1}
                     size={9}
                 />
@@ -44,7 +44,7 @@ const Row = (props) => {
                 <Icon
                     name="phone-classic"
                     type="MaterialCommunityIcons"
-                    color={colors.thirdly}
+                    color={colors.secondary}
                     mr={2}
                     size={9}
                 />
@@ -56,7 +56,7 @@ const Row = (props) => {
                     <Icon
                         name="location-on"
                         type="MaterialIcons"
-                        color={colors.thirdly}
+                        color={colors.secondary}
                         mr={2}
                         pt={1}
                         size={10}
@@ -64,7 +64,7 @@ const Row = (props) => {
                 </View>
                 <View flex stretch>
                     <Text size={6.5} mt={-1}>{data.address}</Text>
-                    {data.link ? <Text color="thirdly" size={6.5} line numberOfLines={1}>{data.link}</Text> : null}
+                    {data.link ? <Text color="secondary" size={6.5} line numberOfLines={1}>{data.link}</Text> : null}
                 </View>
             </View>
         </View>

@@ -135,18 +135,33 @@ const ProductItemGrid = props => {
   }
 
   let renderIncExMessage = () => {
-    return (
-      <View row stretch mt={-2} flex>
-        <Text color="secondaryText" size={3.5}>{I18n.t('included')}</Text>
-        {data.category.included && data.category.included.map((item, index) => (
-          <Text color="secondaryText" size={3.5}>{` ${I18n.t(`${item}`)} ${data.category.included.length - 1 === index ? '' : I18n.t('and')}`}</Text>
-        ))}
-        {data.category.excluded && data.category.excluded.length > 0 ? <Text color="secondaryText" size={3.5}>{I18n.t('except')}</Text> : null}
-        {data.category.excluded && data.category.excluded.map((item, index) => (
-          <Text color="secondaryText" size={3.5}>{` ${I18n.t(`${item}`)} ${data.category.excluded.length - 1 === index ? '' : I18n.t('and')}`}</Text>
-        ))}
-      </View>
-    );
+    // return (
+    //   <View row stretch mt={-2} flex>
+    //     <Text color="secondaryText" size={3.5}>{I18n.t('included')}</Text>
+    //     {data.category.included && data.category.included.map((item, index) => (
+    //       <Text color="secondaryText" size={3.5}>{` ${I18n.t(`${item}`)} ${data.category.included.length - 1 === index ? '' : I18n.t('and')}`}</Text>
+    //     ))}
+    //     {data.category.excluded && data.category.excluded.length > 0 ? <Text color="secondaryText" size={3.5}>{I18n.t('except')}</Text> : null}
+    //     {data.category.excluded && data.category.excluded.map((item, index) => (
+    //       <Text color="secondaryText" size={3.5}>{` ${I18n.t(`${item}`)} ${data.category.excluded.length - 1 === index ? '' : I18n.t('and')}`}</Text>
+    //     ))}
+    //   </View>
+    // );
+    if (data.includingTaxesAndPlatesExceptInsurance) {
+      return (
+        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>{I18n.t('incTaxAndPlateExInsurance')}</Text>
+      );
+    }
+    if (data.includingTransferAndOwnershipExceptInsurance) {
+      return (
+        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>{I18n.t('incTransferAndOwnerExInsurance')}</Text>
+      );
+    }
+    if (data.includingAndExceptCustomsAndTaxes) {
+      return (
+        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>{I18n.t('incAndExCustomsAndTaxes')}</Text>
+      );
+    }
   }
 
   let renderViews = () => {
@@ -218,7 +233,7 @@ const ProductItemGrid = props => {
         <View flex stretch ph={3}>
           <Text bold size={6.5}>{data.name}</Text>
           <Text size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
-          <Text color="thirdly" size={6} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+          <Text color="secondary" size={6} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
           {renderIncExMessage()}
           {renderViews()}
           <View row center mv={1}>

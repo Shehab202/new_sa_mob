@@ -432,5 +432,13 @@
   "warrantyCoverage": "تغطية الضمان",
   "additionalSpecs": "المواصفات الإضافية",
   "videos": "الفيديوهات",
-  "reserve": "حجز"
+  "reserve": "حجز",
+  "carFromOutsideKSA": "طلب إستيراد سيارة من خارج السعودية",
+  "carFromInisdeKSA": "طلب شراء سيارة من معارضنا السعودية",
+  "carSell": "طلب بيع سيارة",
+  "incTaxAndPlateExInsurance": "شامل الضريبة واللوحات ماعدا التأمين",
+  "incTransferAndOwnerExInsurance": "شامل نقل الملكية ماعدا التأمين",
+  "incAndExCustomsAndTaxes": "شامل ماعدا الجمرك والضريبة",
+  "NA": "لا يوجد",
+  "showAll": "عرض الكل"
 }
