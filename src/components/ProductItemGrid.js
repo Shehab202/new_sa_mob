@@ -11,6 +11,7 @@ import { modifyCart } from '../actions/cart';
 import { Favourite } from './Favourite';
 import { refreshList } from '../actions/list';
 import ModalDelete from './Modal/ModalDelete';
+import ModalWarning from './Modal/ModalWarning';
 import colors from '../ui/defaults/colors';
 import ModalSelectSizeColor from './Modal/ModalSelectSizeColor';
 import Indicator from '../ui/Indicator';
@@ -19,13 +20,16 @@ import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 
 const ProductItemGrid = props => {
-  const { home, rtl, data, openOfferModal, user, token } = props;
+  const { home, rtl, data, openOfferModal, user, token, cartProducts, modifyCart } = props;
 
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
   const [loadingFav, setLoadingFav] = useState(false);
   const [modalLoginVisible, setModalLoginVisible] = useState(false);
   const [loadingShare, setLoadingShare] = useState(false);
   const [shareOptions, setShareOptions] = useState({});
+  const [inCart, setInCart] = useState(false);
+  const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
+  const [modalWarningVisible, setModalWarningVisible] = useState(false);
 
   useEffect(() => {
     setFav(props.fav ? props.fav : data.favorite);
@@ -39,6 +43,15 @@ const ProductItemGrid = props => {
       subject: 'Share Link',
     });
   }, [data]);
+
+  useEffect(() => {
+    if (cartProducts.findIndex(x => x.id === data.id) !== -1) {
+      setInCart(true);
+    }
+    else {
+      setInCart(false);
+    }
+  }, [cartProducts]);
 
   let share = async () => {
     setLoadingShare(true);
@@ -67,6 +80,23 @@ const ProductItemGrid = props => {
       .catch(error => {
         setLoadingShare(false);
       });
+  }
+
+  let addToCart = (add = false) => {
+    if (!add) {
+      let prods = cartProducts.slice();
+      let index = prods.findIndex(x => x.id === data.id);
+      if (index !== -1) {
+        prods.splice(index, 1);
+        modifyCart(prods, 0);
+      }
+    }
+    else {
+      let prods = cartProducts.slice();
+      prods.push({ id: data.id, product: data, quantity: 1, price: data.priceAfterOffer * 1 });
+      modifyCart(prods, 0);
+      showSuccess(I18n.t('Added successfully'));
+    }
   }
 
   let addRemoveFav = (isFav = false) => {
@@ -201,9 +231,18 @@ const ProductItemGrid = props => {
   let renderCart = () => {
     return (
       <View center mh={2} onPress={() => {
-
+        if (data.status !== 'NEW') {
+          setModalWarningVisible(true);
+          return;
+        }
+        if (inCart) {
+          setModalRemoveFromCart(true);
+        }
+        else {
+          addToCart(true);
+        }
       }}>
-        <Icon name="handbag" type="SimpleLineIcons" color="primary" size={8} />
+        <Icon name={inCart ? "shopping-bag" : "handbag"} type={inCart ? "FontAwesome" : "SimpleLineIcons"} color="primary" size={8} />
       </View>
     );
   }
@@ -249,6 +288,25 @@ const ProductItemGrid = props => {
         changeState={() => {
           setModalLoginVisible(false);
         }}
+      />
+      <ModalDelete
+        visible={modalRemoveFromCart}
+        changeState={() => {
+          setModalRemoveFromCart(false);
+        }}
+        title={I18n.t('sureRemoveFromCart')}
+        onDone={() => {
+          setModalRemoveFromCart(false);
+          addToCart(false);
+        }}
+      />
+      <ModalWarning
+        visible={modalWarningVisible}
+        changeState={() => {
+          setModalWarningVisible(false);
+        }}
+        title={data.status === 'SOLD' ? I18n.t('sorryCarSold') : I18n.t('sorryCarReserved')}
+        subtitle={I18n.t('cantAddToCart')}
       />
     </View>
   );

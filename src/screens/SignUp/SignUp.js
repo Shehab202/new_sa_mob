@@ -23,29 +23,37 @@ import axios from 'axios';
 import Header from '../../components/Header';
 import { SetCountry } from '../../actions/authActions';
 import colors from '../../ui/defaults/colors';
+import CountryPicker from 'react-native-country-picker-modal';
 
 class SignUp extends Component {
   constructor(props) {
     super(props);
     this.state = {
       loading: false,
+      countryModalVisible: false,
+      countryCode: '966',
+      countryKey: 'SA',
     };
   }
 
   onSubmit = values => {
     this.setState({ loading: true });
+    let data = { ...values };
+    data.countryCode = this.state.countryCode;
+    data.countryKey = this.state.countryKey;
     axios
-      .post(`${API_ENDPOINT}/signup`, values)
+      .post(`${API_ENDPOINT}/signup`, data)
       .then(res => {
         this.props.UserData(res.data, true);
         this.setState({ loading: false });
         Navigation.pop();
-        
+
         setTimeout(() => {
-          if(this.props.onDone){
+          if (this.props.onDone) {
             this.props.onDone();
-          }else{
-          Navigation.pop();}
+          } else {
+            Navigation.pop();
+          }
         }, 500);
       })
       .catch(error => {
@@ -65,7 +73,7 @@ class SignUp extends Component {
     <View stretch ph={4} mh={1}>
       <Input
         {...injectFormProps('name')}
-        label={I18n.t('name')} 
+        label={I18n.t('name')}
         height={7} borderRadius={0} size={6.5}
         borderWidth={0.5} bc="#D9D9D9" requiredIcon
         rightItems={
@@ -101,13 +109,20 @@ class SignUp extends Component {
         borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         phone requiredIcon
         rightItems={
-          <Icon
-            name="mobile-alt"
-            type={'FontAwesome5'}
-            size={8}
-            pr={5}
-            color={colors.secondaryText}
-          />
+          // <Icon
+          //   name="mobile-alt"
+          //   type={'FontAwesome5'}
+          //   size={8}
+          //   pr={5}
+          //   color={colors.secondaryText}
+          // />
+          <View row mh={3} onPress={() => {
+            this.setState({ countryModalVisible: true });
+          }}>
+            <Icon name="keyboard-arrow-down" type="MaterialIcons" color="thirdly" size={10} pt={1} />
+            <View mh={0.5} />
+            <Text color="thirdly" size={6}>{this.state.countryCode}</Text>
+          </View>
         }
       />
       <Input
@@ -152,7 +167,7 @@ class SignUp extends Component {
                 source={require('../../assets/images/logo.png')}
                 equalSize={30}
                 resizeMode={'stretch'}
-                mv={5} mh={10} 
+                mv={5} mh={10}
               />
             </View>
             <Text size={7.5} bold mt={5} mb={8} color="thirdly">
@@ -174,6 +189,21 @@ class SignUp extends Component {
             />
           </ScrollView>
         </View>
+        {this.state.countryModalVisible && (
+          <CountryPicker
+            visible={this.state.countryModalVisible}
+            withFilter
+            withCallingCode
+            excludeCountries={['IL']}
+            preferredCountries={['SA', 'EG']}
+            onSelect={country => {
+              this.setState({ countryCode: `${country.callingCode}`, countryKey: `${country.cca2}` });
+            }}
+            onClose={() => {
+              this.setState({ countryModalVisible: false });
+            }}
+          />
+        )}
       </Wrapper>
     );
   }

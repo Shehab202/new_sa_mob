@@ -60,7 +60,7 @@ export default function ModalDelete(props) {
             left: 0,
           }}
           onPress={() => {
-            this.props.changeState(false);
+            props.changeState(false);
           }}
         />
 

@@ -30,6 +30,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { StyleSheet, Linking, Platform } from 'react-native';
 import { PERMISSIONS, request } from 'react-native-permissions';
 import Geolocation from '@react-native-community/geolocation';
+import CountryPicker from 'react-native-country-picker-modal';
 
 function AddAddress(props) {
   const { rtl, user, edit, data } = props;
@@ -40,6 +41,9 @@ function AddAddress(props) {
   const [lat, setLat] = useState(edit ? data.lat : null);
   const [long, setLong] = useState(edit ? data.long : null);
   const lang = useSelector(state => state.lang.lang);
+  const [countryCode, setCountryCode] = useState('966');
+  const [countryKey, setCountryKey] = useState('SA');
+  const [countryModalVisible, setCountryModalVisible] = useState(false);
   const mapRef = useRef(null);
 
   useEffect(() => {
@@ -95,8 +99,8 @@ function AddAddress(props) {
       return;
     }
     let _data = {
-      countryCode: user.countryCode,
-      countryKey: user.countryKey,
+      countryCode: countryCode,
+      countryKey: countryKey,
     };
     if (lat && long) {
       _data.lat = lat;
@@ -272,6 +276,15 @@ function AddAddress(props) {
         phone
         height={7} borderRadius={0} size={6.5}
         borderWidth={0.5} bc="#D9D9D9" marginTop={6}
+        rightItems={
+          <View row mh={3} onPress={() => {
+            setCountryModalVisible(true);
+          }}>
+            <Icon name="keyboard-arrow-down" type="MaterialIcons" color="thirdly" size={10} pt={1} />
+            <View mh={0.5} />
+            <Text color="thirdly" size={6}>{countryCode}</Text>
+          </View>
+        }
       />
 
       <Button
@@ -328,6 +341,23 @@ function AddAddress(props) {
           />
         </ScrollView>
       </View>
+      {countryModalVisible && (
+        <CountryPicker
+          visible={countryModalVisible}
+          withFilter
+          withCallingCode
+          excludeCountries={['IL']}
+          preferredCountries={['SA', 'EG']}
+          onSelect={country => {
+            // this.setState({ countryCode: `${country.callingCode}`, countryKey: `${country.cca2}` });
+            setCountryCode(`${country.callingCode}`);
+            setCountryKey(`${country.cca2}`);
+          }}
+          onClose={() => {
+            setCountryModalVisible(false);
+          }}
+        />
+      )}
     </Wrapper>
   );
 }

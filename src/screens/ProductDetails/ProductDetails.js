@@ -45,12 +45,11 @@ import { useQuery, useQueryClient } from 'react-query';
 import { refreshList } from '../../actions/list';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 import Row from './VideoRow';
+import ModalWarning from '../../components/Modal/ModalWarning';
 
 
 function productDetails(props) {
-  const { id, user, token, rtl } = props;
-
-  var details = "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ";
+  const { id, user, token, rtl, cartProducts, modifyCart } = props;
 
   const { data, isLoading, error } = useQuery(['getProduct', id], () => fetch(id));
   const queryClient = useQueryClient();
@@ -63,6 +62,17 @@ function productDetails(props) {
   const [count, setCount] = useState(0);
   const [loadingShare, setLoadingShare] = useState(false);
   const [shareOptions, setShareOptions] = useState({});
+  const [modalWarningVisible, setModalWarningVisible] = useState(false);
+
+  useEffect(() => {
+    let index = cartProducts.findIndex(x => x.id === id);
+    if (index !== -1) {
+      setCount(cartProducts[index].quantity);
+    }
+    else {
+      setCount(0);
+    }
+  }, [data]);
 
   async function fetch(id) {
     try {
@@ -90,6 +100,7 @@ function productDetails(props) {
   }
 
   let incViews = () => {
+    console.log("INCREASING VIEWS::: ");
     axios.put(`${API_ENDPOINT}/product/${id}/increaseViews`);
   }
 
@@ -163,6 +174,24 @@ function productDetails(props) {
       .catch(error => {
         setLoadingShare(false);
       });
+  }
+
+  let modifyQuantity = (quantity) => {
+    let index = cartProducts.findIndex(x => x.id === id);
+    let prods = cartProducts.slice();
+    if (index === -1 && quantity === 0) {
+      return;
+    }
+    if (index === -1) {
+      prods.push({ id: id, product: data, quantity: quantity });
+    }
+    else if (quantity > 0) {
+      prods[index] = { ...prods[index], quantity: quantity };
+    }
+    else {
+      prods.splice(index, 1);
+    }
+    modifyCart(prods, 0);
   }
 
   let renderFav = () => {
@@ -437,13 +466,20 @@ function productDetails(props) {
           <Text color="secondaryText" size={7} bold mt={-2} ph={8}>{count}</Text>
 
           <View center circleRadius={6} backgroundColor='primary' onPress={() => {
-            setCount(count - 1);
+            if (count > 0) {
+              setCount(count - 1);
+            }
           }}>
             <Icon name="minus" type="Entypo" color="white" size={8} />
           </View>
         </View>
         <View flex={0.3} stretch center backgroundColor='primary' onPress={() => {
-
+          if (data.status === 'NEW') {
+            modifyQuantity(count);
+          }
+          else {
+            setModalWarningVisible(true);
+          }
         }}>
           <Text color="white" size={6.5} mt={-2}>{I18n.t('reserve')}</Text>
         </View>
@@ -550,6 +586,14 @@ function productDetails(props) {
           setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
         }}
       />
+      {data ? <ModalWarning
+        visible={modalWarningVisible}
+        changeState={() => {
+          setModalWarningVisible(false);
+        }}
+        title={data.status === 'SOLD' ? I18n.t('sorryCarSold') : I18n.t('sorryCarReserved')}
+        subtitle={I18n.t('cantAddToCart')}
+      /> : null}
     </Wrapper>
   )
 }

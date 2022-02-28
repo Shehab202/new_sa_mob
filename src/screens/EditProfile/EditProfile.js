@@ -21,17 +21,21 @@ import { API_ENDPOINT } from '../../configs';
 import axios from 'axios';
 import Header from '../../components/Header';
 import colors from '../../ui/defaults/colors';
+import CountryPicker from 'react-native-country-picker-modal';
 
 class EditProfile extends Component {
   constructor(props) {
     super(props);
     this.state = {
       loading: false,
+      countryModalVisible: false,
+      countryCode: this.props.user.countryCode,
+      countryKey: this.props.user.countryKey
     };
   }
 
   onSubmit = values => {
-    let data = { name: values.name, phone: values.phone };
+    let data = { name: values.name, phone: values.phone, countryCode: this.state.countryCode, countryKey: this.state.countryKey };
     if (values.email.toLowerCase() !== this.props.user.email.toLowerCase()) {
       data.email = values.email;
     }
@@ -97,13 +101,20 @@ class EditProfile extends Component {
         borderWidth={0.5} bc="#D9D9D9" marginTop={6}
         phone
         rightItems={
-          <Icon
-            name="mobile-alt"
-            type={'FontAwesome5'}
-            size={8}
-            pr={5}
-            color={colors.secondaryText}
-          />
+          // <Icon
+          //   name="mobile-alt"
+          //   type={'FontAwesome5'}
+          //   size={8}
+          //   pr={5}
+          //   color={colors.secondaryText}
+          // />
+          <View row mh={3} onPress={() => {
+            this.setState({ countryModalVisible: true });
+          }}>
+            <Icon name="keyboard-arrow-down" type="MaterialIcons" color="thirdly" size={10} pt={1} />
+            <View mh={0.5} />
+            <Text color="thirdly" size={6}>{this.state.countryCode}</Text>
+          </View>
         }
       />
       {this.props.user.socialMediaType === 'NORMAL' ? (
@@ -188,6 +199,21 @@ class EditProfile extends Component {
             />
           </ScrollView>
         </View>
+        {this.state.countryModalVisible && (
+          <CountryPicker
+            visible={this.state.countryModalVisible}
+            withFilter
+            withCallingCode
+            excludeCountries={['IL']}
+            preferredCountries={['SA', 'EG']}
+            onSelect={country => {
+              this.setState({ countryCode: `${country.callingCode}`, countryKey: `${country.cca2}` });
+            }}
+            onClose={() => {
+              this.setState({ countryModalVisible: false });
+            }}
+          />
+        )}
       </Wrapper>
     );
   }

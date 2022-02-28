@@ -7,19 +7,23 @@ import { API_ENDPOINT } from '../../configs';
 import axios from 'axios';
 import { validationSchema } from './validationEmail';
 import colors from '../../ui/defaults/colors';
+import CountryPicker from 'react-native-country-picker-modal';
 
 class Email extends Component {
   constructor(props) {
     super(props);
     this.state = {
       loading: false,
+      countryCode: '966',
+      countryKey: 'SA',
+      countryModalVisible: false
     };
   }
 
   onSubmit = values => {
     Keyboard.dismiss();
     this.setState({ loading: true });
-    values.countryCode = '20';
+    values.countryCode = this.state.countryCode;
     // this.props.onLoading(true);
     axios
       .post(`${API_ENDPOINT}/phoneForgetPassword`, values)
@@ -27,7 +31,7 @@ class Email extends Component {
         this.setState({ loading: false });
         if (this.props.onDone) {
           this.props.onLoading(false);
-          this.props.onDone(values.phone);
+          this.props.onDone(values.phone, this.state.countryCode, this.state.countryKey);
         }
       })
       .catch(error => {
@@ -53,13 +57,20 @@ class Email extends Component {
         borderWidth={0.5} bc="#D9D9D9"
         phone
         rightItems={
-          <Icon
-            name="mobile-alt"
-            type={'FontAwesome5'}
-            size={8}
-            pr={5}
-            color={colors.secondaryText}
-          />
+          // <Icon
+          //   name="mobile-alt"
+          //   type={'FontAwesome5'}
+          //   size={8}
+          //   pr={5}
+          //   color={colors.secondaryText}
+          // />
+          <View row mh={3} onPress={() => {
+            this.setState({ countryModalVisible: true });
+          }}>
+            <Icon name="keyboard-arrow-down" type="MaterialIcons" color="thirdly" size={10} pt={1} />
+            <View mh={0.5} />
+            <Text color="thirdly" size={6}>{this.state.countryCode}</Text>
+          </View>
         }
       />
       <View flex stretch style={{ justifyContent: 'flex-end' }}>
@@ -93,6 +104,21 @@ class Email extends Component {
           render={this.renderForm}
           validationSchema={validationSchema}
         />
+        {this.state.countryModalVisible && (
+          <CountryPicker
+            visible={this.state.countryModalVisible}
+            withFilter
+            withCallingCode
+            excludeCountries={['IL']}
+            preferredCountries={['SA', 'EG']}
+            onSelect={country => {
+              this.setState({ countryCode: `${country.callingCode}`, countryKey: `${country.cca2}` });
+            }}
+            onClose={() => {
+              this.setState({ countryModalVisible: false });
+            }}
+          />
+        )}
       </View>
     );
   }

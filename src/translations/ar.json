@@ -440,5 +440,9 @@
   "incTransferAndOwnerExInsurance": "شامل نقل الملكية ماعدا التأمين",
   "incAndExCustomsAndTaxes": "شامل ماعدا الجمرك والضريبة",
   "NA": "لا يوجد",
-  "showAll": "عرض الكل"
+  "showAll": "عرض الكل",
+  "sureRemoveFromCart": "هل أنت متأكد من حذف المنتج من السلة؟",
+  "sorryCarSold": "عفوا السيارة مباعة",
+  "sorryCarReserved": "عفوا السيارة محجوزة",
+  "cantAddToCart": "لا يمكنك إضافتها في السلة في الوقت الحالي"
 }

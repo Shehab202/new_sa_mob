@@ -47,90 +47,7 @@ function CartProducts(props) {
   const [address, setAddress] = useState(null);
   const [visibleModalGetOneFree, setVisibleModalGetOneFree] = useState(false);
   const [priceCalculated, setPriceCalculated] = useState();
-  useEffect(() => {
-    let _prods = cartProducts.slice();
-    _prods.sort((a, b) => { return b.product.price - a.product.price });
-    let buyOneGetOneArr = _prods.filter(x => x.buyOneGetOne === true);
-    const sum = buyOneGetOneArr.reduce((a, b) => a + b.quantity, 0);
-    let price = 0;
-    let remindeFreeProducts = 0;
-    let freeProducts = (sum != 0) ? sum / 2 : 0;
-    console.log("*** freeProducts ", freeProducts,)
-    for (let index = 0; index < _prods.length; index++) {
-      _prods[index].free = false;
-      if (_prods[index].product.buyOneGetOne && _prods[index].quantity >= freeProducts) {
-        console.log("cartProducts[index].price free", _prods[index].price, _prods[index].quantity)
-        if ((freeProducts * _prods[index].price) === 0) {
-          console.log("00000000000000", _prods[index].product.name)
-          _prods[index].free = true;
-          console.log("1111111111111", _prods[index].price)
-        }
-        products.push(_prods[index]);
-        price = price + (_prods[index].quantity * freeProducts * _prods[index].price);
-        console.log("price free ", index, price)
-        freeProducts = 0;
-      }
-      else if (_prods[index].product.buyOneGetOne && _prods[index].quantity < freeProducts) {
-        remindeFreeProducts = freeProducts - _prods[index].quantity;
-        console.log("remindeFreeProducts", remindeFreeProducts)
-        price = price + (_prods[index].quantity * _prods[index].price);
-        console.log("price ", index, price)
 
-        freeProducts = remindeFreeProducts;
-        console.log("44freeProducts", freeProducts)
-        // products.push(_prods[index]);
-      }
-      else if (_prods[index].product.buyOneGetOne && remindeFreeProducts > 0) {
-        if (_prods[index].quantity >= remindeFreeProducts) {
-          price = price + (remindeFreeProducts * _prods[index].price);
-          console.log("price ", index, price)
-
-          remindeFreeProducts = 0;
-        } else {
-          remindeFreeProducts = remindeFreeProducts - _prods[index].quantity;
-          price = price + (_prods[index].quantity * _prods[index].price)
-          console.log("price ", index, price)
-
-        }
-      }
-      else if (_prods[index].offer && _prods[index].offer > 0) {
-        price = price + ((_prods[index].price - (+(_prods[index].price * (_prods[index].offer / 100.0)).toFixed(3))) * _prods[index].quantity);
-        console.log("price ", index, price)
-      }
-      else {
-        price = price + (_prods[index].price * _prods[index].quantity)
-        console.log("price ", index, price)
-      }
-    }
-    console.log("price, products: list", price,)
-    setPriceCalculated(price)
-    // modifyCart(cartProducts, price);
-  }, [cartProducts]);
-
-  useEffect(() => {
-    checkFreeProducts();
-  }, [cartProducts])
-
-  const checkFreeProducts = useCallback(() => {
-    //Navigation.currentScreen === 'CartProducts' &&
-    if (!visibleModalGetOneFree) {
-      let _prods = cartProducts.slice();
-      let buyOneGetOneArr = _prods.filter(x => x.buyOneGetOne === true);
-      const sum = buyOneGetOneArr.reduce((a, b) => a + b.quantity, 0);
-      console.log("sum in check", sum)
-      if (sum % 2 === 0) {
-        console.log("oooooooooooooooooooo free")
-      }
-      else {
-
-        // if (visibleModalGetOneFree) { }
-        // else
-        console.log("xxxxxxxxxxxxxxxxx ++++++++++++++++++++++++++")
-        setVisibleModalGetOneFree(true);
-      }
-      return sum;
-    }
-  }, [visibleModalGetOneFree, cartProducts])
   let onSubmit = (values) => {
     if (!values.code) {
       showInfo(`${I18n.t('discountCode')} ${I18n.t('required')}`);
@@ -208,34 +125,8 @@ function CartProducts(props) {
       {cartProducts.length !== 0 ? (
         <View flex stretch centerX backgroundColor="bg">
           <Header backgroundColor="white" title={I18n.t('shopping basket')} />
-          <View
-            style={{
-              position: 'absolute',
-              bottom: 10,
-              right: props.rtl ? undefined : 20,
-              left: props.rtl ? 20 : undefined,
-              zIndex: 201,
-            }}>
-            <View
-              circleRadius={18}
-              center
-              backgroundColor="#6ED27C"
-              elevation={4}
-              onPress={() => {
-                Linking.openURL(
-                  'whatsapp://send?phone=' + company.whatsappNumber,
-                );
-              }}>
-              <Icon
-                name="whatsapp"
-                type="FontAwesome"
-                size={14}
-                color="white"
-              />
-            </View>
-          </View>
           <ScrollView stretch flex centerX>
-            <FlatList
+            {/* <FlatList
               data={cartProducts}
               style={{
                 flex: 1,
@@ -255,7 +146,7 @@ function CartProducts(props) {
               keyExtractor={(item) => item.id}
               numColumns={2}
               columnWrapperStyle={{ justifyContent: 'space-between' }}
-            />
+            /> */}
 
             <View width={70} bw={0.5} bc={'grey'} mv={5} />
             <Form
@@ -395,15 +286,16 @@ function CartProducts(props) {
                 style={{position: 'absolute', bottom: 0}}
                 mb={4}
               /> */}
+              <Image source={require('../../assets/images/noCart.png')} equalSize={20} resizeMode="contain" />
             </View>
-            <Text color={colors.text} bold mv={5}>
+            <Text color={colors.secondaryText} bold mv={5}>
               {I18n.t('cart is empty')}
             </Text>
           </View>
         </View>
       )}
 
-      <ModalLoginAs
+      {/* <ModalLoginAs
         visible={visibleModalLogin}
         changeState={() => {
           setVisibleModalLogin(false);
@@ -413,8 +305,8 @@ function CartProducts(props) {
             setVisibleModalAddAddress(true);
           }, 500);
         }}
-      />
-      <ModalAddress
+      /> */}
+      {/* <ModalAddress
         visible={visibleModalAddAddress}
         changeState={() => {
           setVisibleModalAddAddress(false);
@@ -426,8 +318,8 @@ function CartProducts(props) {
             passProps: { discount: discount, address: data, visitor: true },
           });
         }}
-      />
-      <ModalReject
+      /> */}
+      {/* <ModalReject
         visible={ModalRejectVisible}
         message={`${I18n.t('minimumCharge')} ${company.minimumOrder} ${I18n.t(
           'EG',
@@ -436,8 +328,8 @@ function CartProducts(props) {
         changeState={(val) => {
           setModalRejectVisible(val);
         }}
-      />
-      <GetOneFree
+      /> */}
+      {/* <GetOneFree
         visible={visibleModalGetOneFree}
         changeState={() => {
           setVisibleModalGetOneFree(false);
@@ -451,7 +343,7 @@ function CartProducts(props) {
             }
           })
         }}
-      />
+      /> */}
     </Wrapper>
   );
 }

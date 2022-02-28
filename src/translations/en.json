@@ -441,5 +441,9 @@
   "incTransferAndOwnerExInsurance": "Including transfer of ownership except insurance",
   "incAndExCustomsAndTaxes": "Inclusive except customs and taxes",
   "NA": "N/A",
-  "showAll": "Show all"
+  "showAll": "Show all",
+  "sureRemoveFromCart": "Are you sure you want to remove product from cart?",
+  "sorryCarSold": "Sorry, car is sold",
+  "sorryCarReserved": "Sorry, car is reserved",
+  "cantAddToCart": "You can't add it to the cart right now"
 }

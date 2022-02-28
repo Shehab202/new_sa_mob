@@ -35,6 +35,7 @@ import Checkbox from '../../components/Checkbox';
 import DeviceInfo from 'react-native-device-info';
 import { Platform, Dimensions, StyleSheet } from 'react-native';
 import colors from '../../ui/defaults/colors';
+import CountryPicker from 'react-native-country-picker-modal';
 
 class Login extends Component {
   constructor(props) {
@@ -47,6 +48,9 @@ class Login extends Component {
       loadingTwitter: false,
       loadingApple: false,
       isEmulator: false,
+      countryModalVisible: false,
+      countryCode: '966',
+      countryKey: 'SA'
     };
   }
 
@@ -98,8 +102,11 @@ class Login extends Component {
 
   onSubmit = values => {
     this.setState({ loading: true });
+    let data = { ...values };
+    data.countryCode = this.state.countryCode;
+    data.countryKey = this.state.countryKey;
     axios
-      .post(`${API_ENDPOINT}/signin`, values)
+      .post(`${API_ENDPOINT}/signin`, data)
       .then(res => {
         this.props.UserData(res.data, this.state.remember);
         this.setState({ loading: false });
@@ -154,13 +161,20 @@ class Login extends Component {
         height={7} borderRadius={0} size={6.5}
         borderWidth={0.5} bc="#D9D9D9"
         rightItems={
-          <Icon
-            name="mobile-alt"
-            type={'FontAwesome5'}
-            size={8}
-            pr={5}
-            color={colors.secondaryText}
-          />
+          // <Icon
+          //   name="mobile-alt"
+          //   type={'FontAwesome5'}
+          //   size={8}
+          //   pr={5}
+          //   color={colors.secondaryText}
+          // />
+          <View row mh={3} onPress={() => {
+            this.setState({ countryModalVisible: true });
+          }}>
+            <Icon name="keyboard-arrow-down" type="MaterialIcons" color="thirdly" size={10} pt={1} />
+            <View mh={0.5} />
+            <Text color="thirdly" size={6}>{this.state.countryCode}</Text>
+          </View>
         }
       />
       <Input
@@ -362,6 +376,21 @@ class Login extends Component {
             </View>
           </ScrollView>
         </View>
+        {this.state.countryModalVisible && (
+          <CountryPicker
+            visible={this.state.countryModalVisible}
+            withFilter
+            withCallingCode
+            excludeCountries={['IL']}
+            preferredCountries={['SA', 'EG']}
+            onSelect={country => {
+              this.setState({ countryCode: `${country.callingCode}`, countryKey: `${country.cca2}` });
+            }}
+            onClose={() => {
+              this.setState({ countryModalVisible: false });
+            }}
+          />
+        )}
       </Wrapper>
     );
   }

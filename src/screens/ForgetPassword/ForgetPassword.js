@@ -18,6 +18,8 @@ class ForgetPassword extends Component {
       code: false,
       password: false,
       loading: false,
+      countryCode: '966',
+      countryKey: 'SA'
     };
   }
 
@@ -38,11 +40,13 @@ class ForgetPassword extends Component {
             <View flex stretch mh={1} mv={5} center>
               {this.state.emailflag && (
                 <Email
-                  onDone={email => {
+                  onDone={(email, countryCode, countryKey) => {
                     this.setState({
                       email: email,
                       emailflag: false,
                       code: true,
+                      countryCode,
+                      countryKey
                     });
                   }}
                   onLoading={loading => {
@@ -60,6 +64,8 @@ class ForgetPassword extends Component {
                     });
                   }}
                   email={this.state.email}
+                  countryCode={this.state.countryCode}
+                  countryKey={this.state.countryKey}
                   onLoading={loading => {
                     this.setState({ loading });
                   }}
@@ -75,6 +81,8 @@ class ForgetPassword extends Component {
                     this.props.UserData(data, true);
                   }}
                   email={this.state.email}
+                  countryCode={this.state.countryCode}
+                  countryKey={this.state.countryKey}
                   onLoading={loading => {
                     this.setState({ loading });
                   }}

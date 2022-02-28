@@ -48,7 +48,7 @@ class CodeSent extends Component {
     Keyboard.dismiss();
     this.setState({ loading: true });
     // this.props.onLoading(true);
-    let body = { phone: this.props.email, code: this.state.code, type: 'CLIENT', countryCode: '20' };
+    let body = { phone: this.props.email, code: this.state.code, type: 'CLIENT', countryCode: this.props.countryCode };
     axios
       .put(`${API_ENDPOINT}/phoneConfirmationCode`, body)
       .then(response => {
