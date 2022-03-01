@@ -183,10 +183,10 @@ function productDetails(props) {
       return;
     }
     if (index === -1) {
-      prods.push({ id: id, product: data, quantity: quantity });
+      prods.push({ id: id, product: data, quantity: quantity, price: data.priceAfterOffer * quantity });
     }
     else if (quantity > 0) {
-      prods[index] = { ...prods[index], quantity: quantity };
+      prods[index] = { ...prods[index], quantity: quantity, price: data.priceAfterOffer * quantity };
     }
     else {
       prods.splice(index, 1);

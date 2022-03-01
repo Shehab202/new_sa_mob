@@ -22,7 +22,6 @@ import { getSlider } from '../../actions/slider';
 import ModalLogin from '../../components/Modal/ModalLogin';
 import Header from '../../components/Header';
 import { API_ENDPOINT } from '../../configs';
-import ProductItemGrid from '../../components/ProductItemGridCart';
 import { validationSchema } from './validation';
 import Indicator from '../../ui/Indicator';
 import ModalReject from '../../components/Modal/ModalReject';
@@ -33,6 +32,7 @@ import ModalAddress from '../../components/Modal/ModalAddress';
 import { Linking } from 'react-native';
 import GetOneFree from '../../components/Modal/GetOneFree';
 import { modifyCart } from '../../actions/cart';
+import ProductItemCart from '../../components/ProductItemCart';
 
 //{ discount: 20, promoCodeType: 'RATIO' }
 
@@ -46,7 +46,15 @@ function CartProducts(props) {
   const [visibleModalAddAddress, setVisibleModalAddAddress] = useState(false);
   const [address, setAddress] = useState(null);
   const [visibleModalGetOneFree, setVisibleModalGetOneFree] = useState(false);
-  const [priceCalculated, setPriceCalculated] = useState();
+  const [priceCalculated, setPriceCalculated] = useState(0);
+
+  useEffect(() => {
+    let totalPrice = 0;
+    cartProducts.map((item) => {
+      totalPrice += item.price;
+    })
+    setPriceCalculated(totalPrice);
+  }, [cartProducts]);
 
   let onSubmit = (values) => {
     if (!values.code) {
@@ -84,7 +92,7 @@ function CartProducts(props) {
   };
 
   let renderForm = ({ injectFormProps, handleSubmit, errors }) => (
-    <View stretch mv={10} row>
+    <View stretch mt={8} mb={5} row mh={4}>
       <Input
         flex
         // height={5}
@@ -92,9 +100,9 @@ function CartProducts(props) {
         bold
         noMargin
         padding={0}
-        size={6}
+        size={6.5}
+        borderRadius={0}
         backgroundColor={'white'}
-        placeholderColor="grey"
         stretch
         placeholder={I18n.t('discountCode')}
       />
@@ -102,7 +110,7 @@ function CartProducts(props) {
         stretch
         style={{ justifyContent: 'center' }}
         touchableOpacity
-        backgroundColor={'#C1272D'}
+        backgroundColor={'secondary'}
         onPress={handleSubmit}>
         {loading ? (
           <View mh={8}>
@@ -126,16 +134,16 @@ function CartProducts(props) {
         <View flex stretch centerX backgroundColor="bg">
           <Header backgroundColor="white" title={I18n.t('shopping basket')} />
           <ScrollView stretch flex centerX>
-            {/* <FlatList
+            <FlatList
               data={cartProducts}
               style={{
                 flex: 1,
                 width: '100%',
                 marginTop: 5,
-                transform: [{ scaleX: rtl ? -1 : 1 }],
+                // transform: [{ scaleX: rtl ? -1 : 1 }],
               }}
               renderItem={({ item, index }) => (
-                <ProductItemGrid
+                <ProductItemCart
                   key={item.product.id}
                   data={item}
                   index={index}
@@ -144,11 +152,11 @@ function CartProducts(props) {
                 />
               )}
               keyExtractor={(item) => item.id}
-              numColumns={2}
-              columnWrapperStyle={{ justifyContent: 'space-between' }}
-            /> */}
+            // numColumns={2}
+            // columnWrapperStyle={{ justifyContent: 'space-between' }}
+            />
 
-            <View width={70} bw={0.5} bc={'grey'} mv={5} />
+            <View width={70} bw={0.5} bc={'#E2E2E2'} mt={8} />
             <Form
               schema={{
                 code: '',
@@ -158,33 +166,33 @@ function CartProducts(props) {
               validationSchema={validationSchema}
             />
 
-            <View stretch mt={5} backgroundColor={'white'} pb={3}>
+            <View stretch mt={4} mh={4} backgroundColor={'white'} pb={3}>
               <View stretch center backgroundColor={'#D8D8D8'}>
-                <Text size={8} mv={3} numberOfLines={1} color={'secondary'}>
+                <Text size={7} mt={2} mb={3} numberOfLines={1} bold color={'primaryText'}>
                   {I18n.t('Procurement statement')}
                 </Text>
               </View>
               <Text
-                size={8}
+                size={6.5}
                 mh={4}
-                numberOfLines={1}
-                color={'secondary'}>{`${I18n.t('productCount')}: ${cartCount} ${cartCount < 2 ? I18n.t('item') : I18n.t('items')
+                numberOfLines={1} bold
+                color={'primaryText'}>{`${I18n.t('totalItems')}: ${cartCount} ${cartCount < 2 ? I18n.t('item1') : I18n.t('items1')
                   }`}</Text>
               <Text
-                size={8}
+                size={6.5}
                 mh={4}
-                numberOfLines={1}
-                color={'secondary'}>{`${I18n.t('The amount')} : ${parseFloat(
+                numberOfLines={1} bold
+                color={'primaryText'}>{`${I18n.t('The amount')} : ${parseFloat(
                   priceCalculated,
                 ).toFixed(2)} ${I18n.t('EG')}`}</Text>
             </View>
             {discount ? (
-              <View stretch mt={3} backgroundColor={'white'} pb={3}>
-                <Text size={8} mh={4} numberOfLines={1}>{`${I18n.t(
+              <View stretch mt={3} mh={4} backgroundColor={'white'} pb={3}>
+                <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
                   'discount',
                 )} : ${discount.discount} ${discount.promoCodeType === 'RATIO' ? '%' : I18n.t('EG')
                   }`}</Text>
-                <Text size={8} mh={4} numberOfLines={1}>{`${I18n.t(
+                <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
                   'discount value',
                 )} : ${(parseFloat(priceCalculated).toFixed(2) * discount.discount) / 100
                   } ${I18n.t('EG')}`}</Text>
@@ -194,10 +202,11 @@ function CartProducts(props) {
               stretch
               // mh={10}
               mb={10}
+              mh={4}
               mt={3}
               backgroundColor={'white'}
               pb={3}>
-              <Text size={8} mh={4} numberOfLines={1}>
+              {/* <Text size={6.5} mh={4} numberOfLines={1}>
                 {`${I18n.t('additional tax ratio')} : ${company.taxes} %`}
               </Text>
               <Text size={8} mh={4} numberOfLines={1}>
@@ -212,12 +221,13 @@ function CartProducts(props) {
                 {`${I18n.t(
                   'transportPrice',
                 )} : ${company.transportPrice.toFixed(2)} ${I18n.t('EG')}`}
-              </Text>
+              </Text> */}
               <Text
-                size={8}
+                size={6.5}
                 mh={4}
+                bold
                 numberOfLines={1}
-                color={'thirdly'}>{`${I18n.t('total')} : ${discount
+                color={'secondary'}>{`${I18n.t('total')} : ${discount
                   ? discount.promoCodeType === 'RATIO'
                     ? parseFloat(
                       priceCalculated -
@@ -238,26 +248,23 @@ function CartProducts(props) {
                     + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
+                  <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
             </View>
             <Button
               stretch
-              mb={10}
+              mb={5}
+              mh={4}
               // mh={10}
-              backgroundColor={'secondary'}
+              backgroundColor={'primary'}
               title={I18n.t('Payment now')}
               color={'white'}
               onPress={() => {
-                const sum = checkFreeProducts();
-                console.log("ddddddd sum ", sum)
-                if (sum % 2 === 0)
-                  token
-                    ? company.minimumOrder > priceCalculated
-                      ? setModalRejectVisible(true)
-                      : Navigation.push({
-                        name: 'Payment',
-                        passProps: { discount: discount },
-                      })
-                    : setVisibleModalLogin(true);
+                token
+                  ? Navigation.push({
+                    name: 'Payment',
+                    passProps: { discount: discount },
+                  })
+                  : setVisibleModalLogin(true);
               }}
             />
           </ScrollView>
@@ -267,25 +274,6 @@ function CartProducts(props) {
           <Header title={I18n.t('shopping basket')} backgroundColor="white" />
           <View center flex stretch>
             <View center>
-              {/* <Image
-                  source={require('../../assets/images/noCart.png')}
-                  height={15}
-                  width={30}
-                /> */}
-              {/* <Icon
-                type={'FontAwesome5'}
-                name={'box'}
-                color={'primary'}
-                size={60}
-              />
-              <Icon
-                type={'Ionicons'}
-                name={'md-close-circle'}
-                color={'white'}
-                size={25}
-                style={{position: 'absolute', bottom: 0}}
-                mb={4}
-              /> */}
               <Image source={require('../../assets/images/noCart.png')} equalSize={20} resizeMode="contain" />
             </View>
             <Text color={colors.secondaryText} bold mv={5}>
@@ -295,17 +283,12 @@ function CartProducts(props) {
         </View>
       )}
 
-      {/* <ModalLoginAs
+      <ModalLogin
         visible={visibleModalLogin}
         changeState={() => {
           setVisibleModalLogin(false);
         }}
-        onSelectVisitor={() => {
-          setTimeout(() => {
-            setVisibleModalAddAddress(true);
-          }, 500);
-        }}
-      /> */}
+      />
       {/* <ModalAddress
         visible={visibleModalAddAddress}
         changeState={() => {
@@ -327,21 +310,6 @@ function CartProducts(props) {
         title={I18n.t('You cannot pay')}
         changeState={(val) => {
           setModalRejectVisible(val);
-        }}
-      /> */}
-      {/* <GetOneFree
-        visible={visibleModalGetOneFree}
-        changeState={() => {
-          setVisibleModalGetOneFree(false);
-        }}
-        onDone={() => {
-          setVisibleModalGetOneFree(false);
-          Navigation.push({
-            name: 'TypeShow', passProps: {
-              name: I18n.t('Get 1 Free'),
-              buyOneGetOne: true,
-            }
-          })
         }}
       /> */}
     </Wrapper>

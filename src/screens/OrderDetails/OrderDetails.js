@@ -23,7 +23,6 @@ import axios from 'axios';
 import { API_ENDPOINT } from '../../configs';
 import Indicator from '../../ui/Indicator';
 import colors from '../../ui/defaults/colors';
-import ProductItemGridOrder from '../../components/ProductItemGridOrder';
 
 function OrderDetails(props) {
   const { rtl, order, company } = props;
@@ -162,21 +161,21 @@ function OrderDetails(props) {
                   idPathInData={'id'}
                   rowRenderer={(data1, index) => {
                     console.log("data1 ",data1)
-                    return (
-                      <ProductItemGridOrder
-                        data={data1.product}
-                        index={index}
-                        key={data1._id}
-                        quantity={data1.quantity}
-                        orderDetails={true}
-                        color={data1.color}
-                        size={data1.size === 0 ? null : data1.size}
-                        numberOfFree={data1.numberOfFree}
-                        priceAfterOffer={data1.priceAfterOffer}
-                        offer={data1.offer}
-                        price={data1.price}
-                      />
-                    );
+                    // return (
+                    //   <ProductItemGridOrder
+                    //     data={data1.product}
+                    //     index={index}
+                    //     key={data1._id}
+                    //     quantity={data1.quantity}
+                    //     orderDetails={true}
+                    //     color={data1.color}
+                    //     size={data1.size === 0 ? null : data1.size}
+                    //     numberOfFree={data1.numberOfFree}
+                    //     priceAfterOffer={data1.priceAfterOffer}
+                    //     offer={data1.offer}
+                    //     price={data1.price}
+                    //   />
+                    // );
                   }}
                   data={data.products}
                 />

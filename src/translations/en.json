@@ -445,5 +445,9 @@
   "sureRemoveFromCart": "Are you sure you want to remove product from cart?",
   "sorryCarSold": "Sorry, car is sold",
   "sorryCarReserved": "Sorry, car is reserved",
-  "cantAddToCart": "You can't add it to the cart right now"
+  "cantAddToCart": "You can't add it to the cart right now",
+  "item1": "Item",
+  "items1": "Items",
+  "totalItems": "Total items",
+  "incVAT": "Including VAT"
 }
