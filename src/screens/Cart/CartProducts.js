@@ -133,7 +133,7 @@ function CartProducts(props) {
       {cartProducts.length !== 0 ? (
         <View flex stretch centerX backgroundColor="bg">
           <Header backgroundColor="white" title={I18n.t('shopping basket')} />
-          <ScrollView stretch flex centerX>
+          <ScrollView stretch flex centerX flexGrow>
             <FlatList
               data={cartProducts}
               style={{
@@ -248,25 +248,27 @@ function CartProducts(props) {
                     + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
-                  <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
+              <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
             </View>
-            <Button
-              stretch
-              mb={5}
-              mh={4}
-              // mh={10}
-              backgroundColor={'primary'}
-              title={I18n.t('Payment now')}
-              color={'white'}
-              onPress={() => {
-                token
-                  ? Navigation.push({
-                    name: 'Payment',
-                    passProps: { discount: discount },
-                  })
-                  : setVisibleModalLogin(true);
-              }}
-            />
+            <View flex stretch style={{ justifyContent: 'flex-end' }}>
+              <Button
+                stretch
+                mb={5}
+                mh={4}
+                // mh={10}
+                backgroundColor={'primary'}
+                title={I18n.t('Payment now')}
+                color={'white'}
+                onPress={() => {
+                  token
+                    ? Navigation.push({
+                      name: 'Payment',
+                      passProps: { discount: discount },
+                    })
+                    : setVisibleModalLogin(true);
+                }}
+              />
+            </View>
           </ScrollView>
         </View>
       ) : (

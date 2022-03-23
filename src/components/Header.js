@@ -262,27 +262,27 @@ class Header extends Component {
               }}
             />
             {cartCount && cartCount > 0 ? (
-              <Text
-                style={{
-                  textAlign: 'center',
-                  position: 'absolute',
-                  right: rtl ? -3 : undefined,
-                  elevation: 3,
-                  left: !rtl ? -3 : undefined,
-                  top: -8,
-                }}
-                circleRadius={5}
-                mh={1}
-                size={5}
-                color={'red'}
+              <View center style={{
+                position: 'absolute',
+                right: rtl ? -3 : undefined,
+                elevation: 3,
+                left: !rtl ? -3 : undefined,
+                top: -8,
+              }}
                 elevation={2}
-                center
                 backgroundColor={'white'}
-                onPress={() => {
-                  Navigation.push({ name: 'CartProducts', passProps: {} });
-                }}>
-                {cartCount > 99 ? '99+' : cartCount}
-              </Text>
+                circleRadius={5}
+                mh={1}>
+                <Text
+                  size={5}
+                  mt={-1}
+                  color={'red'}
+                  onPress={() => {
+                    Navigation.push({ name: 'CartProducts', passProps: {} });
+                  }}>
+                  {cartCount > 99 ? '99+' : cartCount}
+                </Text>
+              </View>
             ) : null}
           </ReactView>
         )}
@@ -401,39 +401,39 @@ class Header extends Component {
               )}
             </View>
           ) : (
-              <React.Fragment>
-                <View row centerY>
-                  <View flex={0.2}>{this.renderLeft()}</View>
-                  <View flex={0.6} row stretch center>
-                    {homeImage ? (
-                      <Image
-                        source={require('../assets/images/logo.png')}
-                        stretch
-                        resizeMode="contain"
-                        equalSize={11}
-                      />
-                    ) : (
-                        <View stretch flex center>
-                          <Text
-                            color={tc ? tc : 'primaryText'}
-                            size={size ? size : 7}
-                            bold
-                            mt={-2}
-                            center
-                            alignCenter
-                            numberOfLines={this.props.longTitle ? 2 : 1}>
-                            {title}
-                          </Text>
-                          {subTitle ? <Text size={6}>{subTitle}</Text> : null}
-                        </View>
-                      )}
-                  </View>
-                  <View flex={showTakePhoto ? 0.3 : 0.2}>
-                    {this.renderRight()}
-                  </View>
+            <React.Fragment>
+              <View row centerY>
+                <View flex={0.2}>{this.renderLeft()}</View>
+                <View flex={0.6} row stretch center>
+                  {homeImage ? (
+                    <Image
+                      source={require('../assets/images/logo.png')}
+                      stretch
+                      resizeMode="contain"
+                      equalSize={11}
+                    />
+                  ) : (
+                    <View stretch flex center>
+                      <Text
+                        color={tc ? tc : 'primaryText'}
+                        size={size ? size : 7}
+                        bold
+                        mt={-2}
+                        center
+                        alignCenter
+                        numberOfLines={this.props.longTitle ? 2 : 1}>
+                        {title}
+                      </Text>
+                      {subTitle ? <Text size={6}>{subTitle}</Text> : null}
+                    </View>
+                  )}
                 </View>
-              </React.Fragment>
-            )}
+                <View flex={showTakePhoto ? 0.3 : 0.2}>
+                  {this.renderRight()}
+                </View>
+              </View>
+            </React.Fragment>
+          )}
         </View>
         {showTakePhoto && (
           <>

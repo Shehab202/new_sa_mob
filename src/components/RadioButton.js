@@ -17,8 +17,8 @@ export default class RadioButton extends Component {
         mh={3}
         touchableOpacity>
         <Icon 
-          name={square?"check-box-outline-blank":"circle-o"} 
-          type={square?"MaterialIcons":"FontAwesome"}
+          name={square?"check-box-outline-blank":"radiobox-blank"} 
+          type={square?"MaterialIcons":"MaterialCommunityIcons"}
           color={color ? color : 'gray'} 
           size={10} />
       </View>
@@ -29,8 +29,8 @@ export default class RadioButton extends Component {
         mh={3}
         touchableOpacity>
         <Icon
-          name={square?"checksquareo":"dot-circle-o"}
-          type={square?"AntDesign":"FontAwesome"}
+          name={square?"checksquareo":"radiobox-marked"}
+          type={square?"AntDesign":"MaterialCommunityIcons"}
           color={color ? color : 'primary'}
           size={10}
         />

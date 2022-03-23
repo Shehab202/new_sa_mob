@@ -12,6 +12,7 @@ import {
   showInfo,
   showSuccess,
   showError,
+  Image
 } from '../../ui';
 import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
@@ -38,44 +39,11 @@ function Payment(props) {
   const [priceCalculated, setPriceCalculated] = useState();
   useEffect(() => {
     let _prods = cartProducts.slice();
-    _prods.sort((a, b) => { return b.product.price - a.product.price });
-    let buyOneGetOneArr = _prods.filter(x => x.buyOneGetOne === true);
-    const sum = buyOneGetOneArr.reduce((a, b) => a + b.quantity, 0);
     let price = 0;
-    let remindeFreeProducts = 0;
-    let freeProducts = (sum != 0) ? sum / 2 : 0
-    for (let index = 0; index < _prods.length; index++) {
-      if (_prods[index].product.buyOneGetOne && _prods[index].quantity >= freeProducts) {
-        if ((freeProducts * _prods[index].price) === 0) {
-          _prods[index].free = true;
-        }
-        products.push(_prods[index]);
-        price = price + (_prods[index].quantity * freeProducts * _prods[index].price);
-        freeProducts = 0;
-      }
-      else if (_prods[index].product.buyOneGetOne && _prods[index].quantity < freeProducts) {
-        remindeFreeProducts = freeProducts - _prods[index].quantity;
-        price = price + (_prods[index].quantity * _prods[index].price);
-        freeProducts = remindeFreeProducts;
-        products.push(_prods[index]);
-      }
-      else if (_prods[index].product.buyOneGetOne && remindeFreeProducts > 0) {
-        if (_prods[index].quantity >= remindeFreeProducts) {
-          price = price + (remindeFreeProducts * _prods[index].price);
-          remindeFreeProducts = 0;
-        } else {
-          remindeFreeProducts = remindeFreeProducts - _prods[index].quantity;
-          price = price + (_prods[index].quantity * _prods[index].price)
-        }
-      }
-      else if (_prods[index].offer && _prods[index].offer > 0) {
-        price = price + ((_prods[index].price - (+(_prods[index].price * (_prods[index].offer / 100.0)).toFixed(3))) * _prods[index].quantity);
-      }
-      else {
-        price = price + (_prods[index].price * _prods[index].quantity)
-      }
-    }
-    setPriceCalculated(price)
+    _prods.map((item, index) => {
+      price += item.price;
+    });
+    setPriceCalculated(price);
   }, [cartProducts]);
 
   let onSubmit = async () => {
@@ -161,34 +129,7 @@ function Payment(props) {
               <View flex={0.5} backgroundColor="white" stretch />
               <View flex={0.5} backgroundColor="transparent" stretch />
             </View>
-            <View
-              stretch
-              center
-              mh={10}
-              backgroundColor={'secondary'}
-              elevation={5}
-              onPress={() => {
-                //
-                Navigation.push({
-                  name: 'AddressesList',
-                  passProps: {
-                    payment: true,
-                    selectAddress: data => setAddress(data),
-                  },
-                });
-              }}>
-              <View row center mv={4}>
-                <Icon
-                  type={'Feather'}
-                  name={'plus'}
-                  size={12}
-                  color={'white'}
-                />
-                <Text size={9} color={'white'} bold>
-                  {I18n.t('Add address')}
-                </Text>
-              </View>
-            </View>
+
           </View>
         ) : null}
         <View stretch flex>
@@ -196,58 +137,65 @@ function Payment(props) {
             {/* {address ? (
               <View height={6} stretch backgroundColor={'primary'} />
             ) : null} */}
-            {address ? (
-              <View stretch mh={2} >
-                <Row
-                  data={address}
-                  payment={true}
-                  onUpdate={data1 => {
-                    setAddress(data1);
-                  }}
-                  onDelete={() => {
-                    setAddress(false);
-                  }}
-                />
+
+            <View stretch mh={4} mt={4}>
+              <View row stretch>
+                <View stretch style={{ justifyContent: 'flex-start' }} mt={5}>
+                  <Icon name="asterisk" type="FontAwesome" color="#E30613" size={4} />
+                </View>
+                <Text size={6} ph={3}>{I18n.t('orderStep1')}</Text>
               </View>
-            ) : null}
 
-            <View width={70} bw={0.5} bc={'grey'} mv={7} />
+              <View row stretch mt={2}>
+                <View stretch style={{ justifyContent: 'flex-start' }} mt={5}>
+                  <Icon name="asterisk" type="FontAwesome" color="#E30613" size={4} />
+                </View>
+                <Text size={6} ph={3}>{I18n.t('orderStep2')}</Text>
+              </View>
 
-            <Text size={9} mh={2} mb={5}>
+              <View row stretch mt={2}>
+                <View stretch style={{ justifyContent: 'flex-start' }} mt={5}>
+                  <Icon name="asterisk" type="FontAwesome" color="#E30613" size={4} />
+                </View>
+                <Text size={6} ph={3}>{I18n.t('orderStep3')}</Text>
+              </View>
+            </View>
+
+            <View width={70} bw={1} bc={'#E2E2E2'} mt={7} mb={3} />
+
+            <Text size={7} bold mh={2} mb={5}>
               {I18n.t('choosePayMethod')}
             </Text>
 
             <View
               stretch
-              mh={2}
-              pv={6}
+              mh={4}
+              pv={3}
+              center
               row
+              borderRadius={3}
               backgroundColor={'white'}
             >
               <View flex row mh={4}>
-                <RadioButton
-                  onPress={val => {
-                    setPaymentMethod('CREDIT');
-                  }}
-                  status={paymentMethod === 'CREDIT'}
-                  value={paymentMethod === 'CREDIT'}
-                  square
-                  color={paymentMethod === 'CREDIT' ? colors.primary : 'gray'}
-                />
+                <Image source={require('../../assets/images/mada.png')} width={12} height={5} resizeMode="contain" />
                 <Text
-                  size={8}
-                  mh={2}
-                  color={paymentMethod === 'CREDIT' ? 'secondary' : 'gray'}
+                  size={6.5}
+                  mt={-2}
+                  bold
+                  mh={3}
+                  color={paymentMethod === 'MADA' ? 'secondary' : 'secondaryText'}
                 >
-                  {I18n.t('visa')}
+                  {I18n.t('madaCard')}
                 </Text>
               </View>
-              <View flex={0.2} style={{ justifyContent: 'flex-end' }}>
-                <Icon
-                  type={'Ionicons'}
-                  name={'md-card'}
-                  size={12}
-                  color={paymentMethod === 'CREDIT' ? 'secondary' : 'gray'}
+              <View stretch center>
+                <RadioButton
+                  onPress={val => {
+                    setPaymentMethod('MADA');
+                  }}
+                  status={paymentMethod === 'MADA'}
+                  value={paymentMethod === 'MADA'}
+                  color={paymentMethod === 'MADA' ? colors.secondary : 'secondaryText'}
                 />
               </View>
             </View>
@@ -296,112 +244,139 @@ function Payment(props) {
 
             <View
               stretch
-              mv={3}
-              mh={2}
-              pv={6}
+              mh={4}
+              mt={4}
+              pv={3}
+              center
               row
+              borderRadius={3}
               backgroundColor={'white'}
             >
               <View flex row mh={4}>
-                <RadioButton
-                  onPress={val => {
-                    setPaymentMethod('CASH');
-                  }}
-                  status={paymentMethod === 'CASH'}
-                  value={paymentMethod === 'CASH'}
-                  square
-                  color={paymentMethod === 'CASH' ? colors.primary : 'gray'}
-                />
+                <Image source={require('../../assets/images/visa.png')} width={12} height={5} resizeMode="contain" />
                 <Text
-                  size={8}
-                  mh={2}
-                  color={paymentMethod === 'CASH' ? 'secondary' : 'gray'}
+                  size={6.5}
+                  mt={-2}
+                  bold
+                  mh={3}
+                  color={paymentMethod === 'VISA_MASTERCARD' ? 'secondary' : 'secondaryText'}
                 >
-                  {I18n.t('cash')}
+                  {I18n.t('visaMasterCard')}
                 </Text>
               </View>
-              <View flex={0.2} style={{ justifyContent: 'flex-end' }}>
-                <Icon
-                  type={'FontAwesome'}
-                  circleRadius={8}
-                  bw={3}
-                  bc={paymentMethod === 'CASH' ? 'secondary' : 'gray'}
-                  backgroundColor={'transparent'}
-                  name={'dollar'}
-                  size={9}
-                  color={paymentMethod === 'CASH' ? 'secondary' : 'gray'}
+              <View stretch center>
+                <RadioButton
+                  onPress={val => {
+                    setPaymentMethod('VISA_MASTERCARD');
+                  }}
+                  status={paymentMethod === 'VISA_MASTERCARD'}
+                  value={paymentMethod === 'VISA_MASTERCARD'}
+                  color={paymentMethod === 'VISA_MASTERCARD' ? colors.secondary : 'secondaryText'}
                 />
               </View>
             </View>
 
-            {paymentMethod === 'CASH' ? (
-              <View stretch row mh={10} mv={3}>
-                <RadioButton
-                  onPress={val => {
-                    setUseCoin(!coin);
+            <View width={70} bw={1} bc={'#E2E2E2'} mt={7} mb={3} />
+
+            {address ? (
+              <View stretch mh={4}>
+                <Row
+                  data={address}
+                  payment={true}
+                  onUpdate={data1 => {
+                    setAddress(data1);
                   }}
-                  status={coin === true}
-                  value={coin === true}
-                  square
-                  color={'thirdly'}
+                  onDelete={() => {
+                    setAddress(false);
+                  }}
                 />
-                <Text size={8} mh={2} color={'thirdly'} >
-                  {I18n.t('do you want coin ?')}
+              </View>
+            ) : <View
+              stretch
+              center
+              mt={4}
+              mh={4}
+              backgroundColor={'primary'}
+              elevation={5}
+              onPress={() => {
+                //
+                Navigation.push({
+                  name: 'AddressesList',
+                  passProps: {
+                    payment: true,
+                    selectAddress: data => setAddress(data),
+                  },
+                });
+              }}>
+              <View row center mv={4}>
+                <Icon
+                  type={'Feather'}
+                  name={'plus'}
+                  size={10}
+                  color={'white'}
+                />
+                <Text size={6.5} mt={-1} color={'white'} bold>
+                  {I18n.t('Add address')}
                 </Text>
               </View>
-            ) : null}
+            </View>}
 
-            <View width={70} bw={0.5} bc={'grey'} mv={5} />
+            <View width={70} bw={1} bc={'#E2E2E2'} mt={8} mb={3} />
 
-            <Text size={9} mh={2} mv={5}>
+            {/* <Text size={9} mh={2} mv={5}>
               {I18n.t('specialNotes')}
-            </Text>
+            </Text> */}
 
-            <TextArea
-              backgroundColor={'white'}
-              mh={2}
-              color="#959595"
-              placeholderColor="#959595"
-              mt={5}
-              mb={4}
-              size={8}
-              bold bw={0}
-              centerText
-              height={15}
-              placeholder={I18n.t('writeYourNotes')}
-              onChangeText={text => {
-                setNotes(text);
-              }}
-            />
-            <View width={70} bw={0.5} bc={'grey'} mb={5} />
+            <View stretch mh={4}>
+              <View style={{ position: 'absolute', left: rtl ? undefined : 8, right: rtl ? 8 : undefined, top: 0, zIndex: 201 }}>
+                <Text ph={3} size={6.5} bold backgroundColor="bg">{I18n.t('specialNotes')}</Text>
+              </View>
+              <TextArea
+                mt={7}
+                backgroundColor={'transparent'}
+                color="primary"
+                placeholderColor="#959595"
+                borderRadius={3}
+                mb={4}
+                size={6.5}
+                bw={1}
+                bc="#D9D9D9"
+                height={20}
+                placeholder={I18n.t('writeYourNotes')}
+                onChangeText={text => {
+                  setNotes(text);
+                }}
+              />
+            </View>
+            <View width={70} bw={1} bc={'#E2E2E2'} mt={6} mb={3} />
 
-            <View stretch mt={5} backgroundColor={'white'} pb={3}>
+            <View stretch mt={4} mh={4} backgroundColor={'white'} pb={3}>
               <View stretch center backgroundColor={'#D8D8D8'}>
-                <Text size={8} mv={3} numberOfLines={1} color={'secondary'}>
+                <Text size={7} mt={2} mb={3} numberOfLines={1} bold color={'primaryText'}>
                   {I18n.t('Procurement statement')}
                 </Text>
               </View>
               <Text
-                size={8}
+                size={6.5}
                 mh={4}
-                numberOfLines={1}
-                color={'secondary'}>{`${I18n.t('productCount')}: ${cartCount} ${cartCount < 2 ? I18n.t('item') : I18n.t('items')
+                numberOfLines={1} bold
+                color={'primaryText'}>{`${I18n.t('totalItems')}: ${cartCount} ${cartCount < 2 ? I18n.t('item1') : I18n.t('items1')
                   }`}</Text>
               <Text
-                size={8}
+                size={6.5}
                 mh={4}
-                numberOfLines={1}
-                color={'secondary'}>{`${I18n.t('The amount')} : ${parseFloat(
+                numberOfLines={1} bold
+                color={'primaryText'}>{`${I18n.t('The amount')} : ${parseFloat(
                   priceCalculated,
                 ).toFixed(2)} ${I18n.t('EG')}`}</Text>
             </View>
             {discount ? (
-              <View stretch mt={3} backgroundColor={'white'} pb={3}>
-                <Text size={8} mh={4} numberOfLines={1}>{`${I18n.t(
+              <View stretch mt={3} mh={4} backgroundColor={'white'} pb={3}>
+                <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
                   'discount',
                 )} : ${discount.discount} ${discount.promoCodeType === 'RATIO' ? '%' : I18n.t('EG')
                   }`}</Text>
-                <Text size={8} mh={4} numberOfLines={1}>{`${I18n.t(
+                <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
                   'discount value',
                 )} : ${(parseFloat(priceCalculated).toFixed(2) * discount.discount) / 100
                   } ${I18n.t('EG')}`}</Text>
@@ -411,10 +386,11 @@ function Payment(props) {
               stretch
               // mh={10}
               mb={10}
+              mh={4}
               mt={3}
               backgroundColor={'white'}
               pb={3}>
-              <Text size={8} mh={4} numberOfLines={1}>
+              {/* <Text size={8} mh={4} numberOfLines={1}>
                 {`${I18n.t('additional tax ratio')} : ${company.taxes} %`}
               </Text>
               <Text size={8} mh={4} numberOfLines={1}>
@@ -429,12 +405,13 @@ function Payment(props) {
                 {`${I18n.t(
                   'transportPrice',
                 )} : ${company.transportPrice.toFixed(2)} ${I18n.t('EG')}`}
-              </Text>
+              </Text> */}
               <Text
-                size={8}
+                size={6.5}
                 mh={4}
+                bold
                 numberOfLines={1}
-                color={'thirdly'}>{`${I18n.t('total')} : ${discount
+                color={'secondary'}>{`${I18n.t('total')} : ${discount
                   ? discount.promoCodeType === 'RATIO'
                     ? parseFloat(
                       priceCalculated -
@@ -455,24 +432,13 @@ function Payment(props) {
                     + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
+              <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
             </View>
-            <Button
-              stretch
-              mb={10}
-              mh={2}
-              mt={4}
-              backgroundColor={colors.secondary}
-              title={I18n.t('reviewCart')}
-              color={'white'}
 
-              onPress={() => {
-                Navigation.pop();
-              }}
-            />
             <Button
               stretch
-              mb={10}
-              mh={2}
+              mb={6}
+              mh={4}
               backgroundColor={colors.primary}
               title={I18n.t('Confirm and Execution Order')}
               color={'white'}

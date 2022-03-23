@@ -12,6 +12,7 @@ function Row(props) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    // console.log("DATA ADDRESS:: ", data);
    }, []);
 
   let onSubmit = () => {

@@ -47,7 +47,7 @@ const ProductItemCart = props => {
     return (
         <View flex stretch mh={4} mt={5} backgroundColor="white" row borderRadius={2}>
             <Image source={{ uri: `${API_ENDPOINT}${data.product.image}` }} equalSize={28} resizeMode="contain" />
-            <View style={{ position: 'absolute', left: rtl ? 3 : undefined, right: rtl ? undefined : 3, top: 3 }} circleRadius={6} center
+            <View style={{ position: 'absolute', left: rtl ? 3 : undefined, right: rtl ? undefined : 3, top: 3, zIndex: 401 }} circleRadius={6} center
                 backgroundColor='#D8D8D8' onPress={() => {
                     setModalRemoveFromCart(true);
                 }}>
@@ -59,7 +59,7 @@ const ProductItemCart = props => {
                     <Text size={6} color="secondaryText" mt={-2}>{data.product.brand.name}</Text>
                     <Text color="secondary" size={6} bold mt={-2}>{`${data.product.priceAfterOffer} ${I18n.t("EG")}`}</Text>
                 </View>
-                <View stretch center mh={4} pv={2}>
+                {/* <View stretch center mh={4} pv={2}>
                     <View center circleRadius={6} backgroundColor="#D8D8D8" onPress={() => {
                         editCart(count + 1);
                     }}>
@@ -78,7 +78,7 @@ const ProductItemCart = props => {
                     }}>
                         <Icon name="minus" type="Entypo" color="primaryText" size={8} />
                     </View>
-                </View>
+                </View> */}
             </View>
             <ModalDelete
                 visible={modalRemoveFromCart}

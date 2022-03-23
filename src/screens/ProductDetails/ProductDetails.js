@@ -72,7 +72,7 @@ function productDetails(props) {
     else {
       setCount(0);
     }
-  }, [data]);
+  }, [data, cartProducts]);
 
   async function fetch(id) {
     try {
@@ -176,17 +176,11 @@ function productDetails(props) {
       });
   }
 
-  let modifyQuantity = (quantity) => {
+  let modifyQuantity = () => {
     let index = cartProducts.findIndex(x => x.id === id);
     let prods = cartProducts.slice();
-    if (index === -1 && quantity === 0) {
-      return;
-    }
     if (index === -1) {
-      prods.push({ id: id, product: data, quantity: quantity, price: data.priceAfterOffer * quantity });
-    }
-    else if (quantity > 0) {
-      prods[index] = { ...prods[index], quantity: quantity, price: data.priceAfterOffer * quantity };
+      prods.push({ id: id, product: data, quantity: 1, price: data.priceAfterOffer * 1 });
     }
     else {
       prods.splice(index, 1);
@@ -456,7 +450,7 @@ function productDetails(props) {
   let renderBuy = () => {
     return (
       <View stretch mh={5} btw={1} bbw={1} bc="#E2E2E2" pv={4} row>
-        <View stretch flex={0.7} backgroundColor='white' center pv={4} row>
+        {/* <View stretch flex={0.7} backgroundColor='white' center pv={4} row>
           <View center circleRadius={6} backgroundColor='primary' onPress={() => {
             setCount(count + 1);
           }}>
@@ -472,16 +466,16 @@ function productDetails(props) {
           }}>
             <Icon name="minus" type="Entypo" color="white" size={8} />
           </View>
-        </View>
-        <View flex={0.3} stretch center backgroundColor='primary' onPress={() => {
+        </View> */}
+        <View flex stretch center backgroundColor='primary' pv={4} onPress={() => {
           if (data.status === 'NEW') {
-            modifyQuantity(count);
+            modifyQuantity();
           }
           else {
             setModalWarningVisible(true);
           }
         }}>
-          <Text color="white" size={6.5} mt={-2}>{I18n.t('reserve')}</Text>
+          <Text color="white" size={7} bold mt={-2}>{count > 0 ? I18n.t('unReserve') : I18n.t('reserve')}</Text>
         </View>
       </View>
     );
