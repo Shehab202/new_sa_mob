@@ -231,21 +231,22 @@ function CartProducts(props) {
                   ? discount.promoCodeType === 'RATIO'
                     ? parseFloat(
                       priceCalculated -
-                      (discount.discount * priceCalculated) / 100 +
-                      company.transportPrice
-                      + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
+                      (discount.discount * priceCalculated) / 100 
+                      // + company.transportPrice
+                      // + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
                     ).toFixed(2)
                     : parseFloat(
-                      priceCalculated -
-                      (discount.discount * priceCalculated) / 100 +
-                      company.transportPrice
-                      + priceCalculated -
-                      discount.discount +
-                      (company.taxes * (priceCalculated - discount.discount)) / 100,
+                      priceCalculated - discount.discount
+                      // (discount.discount * priceCalculated) / 100 
+                      // + company.transportPrice
+                      // + priceCalculated -
+                      // discount.discount +
+                      // (company.taxes * (priceCalculated - discount.discount)) / 100,
                     ).toFixed(2)
                   : parseFloat(
-                    priceCalculated + company.transportPrice
-                    + (priceCalculated * company.taxes) / 100,
+                    priceCalculated 
+                    // + company.transportPrice
+                    // + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
               <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>

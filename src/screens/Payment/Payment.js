@@ -51,29 +51,30 @@ function Payment(props) {
       showInfo(I18n.t('You must choose an address first'));
       return;
     }
-    // if (paymentMethod === 'CREDIT') {
-    //   // setModalRejectVisible(true);
-    //   return;
-    // }
-    let data = { address: address.id, paymentMethod: paymentMethod };
-    let products = [];
-    await cartProducts.map(item => {
-      if (item.size)
-        products.push({ product: item.product.id, quantity: item.quantity, colorId: item.color._id, sizeId: item.size._id });
-      else
-        products.push({ product: item.product.id, quantity: item.quantity, colorId: item.color._id, });
-    });
+    if (paymentMethod === 'CASH') {
+      // setModalRejectVisible(true);
+      showInfo(I18n.t('You must choose payment method first'));
+      return;
+    }
+    let data = { address: address.id, paymentMethod: paymentMethod, deliveryType: 'TO_HOME' };
+    let product = props.cartProducts[0].id;
+    // await cartProducts.map(item => {
+    //   if (item.size)
+    //     products.push({ product: item.product.id, quantity: item.quantity, colorId: item.color._id, sizeId: item.size._id });
+    //   else
+    //     products.push({ product: item.product.id, quantity: item.quantity, colorId: item.color._id, });
+    // });
     if (discount) {
       data.promoCode = discount.id;
     }
     if (notes) {
       data.notes = notes;
     }
-    if (coin) {
-      data.moneyReminder = true;
-    }
-    data.ifNotAvailable = select;
-    data.products = products;
+    // if (coin) {
+    //   data.moneyReminder = true;
+    // }
+    // data.ifNotAvailable = select;
+    data.product = product;
     setLoading(true);
     axios
       .post(`${API_ENDPOINT}/order`, data, {
@@ -83,7 +84,8 @@ function Payment(props) {
       })
       .then(res => {
         setLoading(false);
-        if (paymentMethod === 'CREDIT') {
+        console.log("RESULT ORDER:::: ", res.data);
+        if (paymentMethod !== 'CASH') {
           Navigation.push({ name: 'PaymentVisa', passProps: { data: res.data, order: data } });
           return;
         }
@@ -415,21 +417,22 @@ function Payment(props) {
                   ? discount.promoCodeType === 'RATIO'
                     ? parseFloat(
                       priceCalculated -
-                      (discount.discount * priceCalculated) / 100 +
-                      company.transportPrice
-                      + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
+                      (discount.discount * priceCalculated) / 100 
+                      // + company.transportPrice
+                      // + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
                     ).toFixed(2)
                     : parseFloat(
-                      priceCalculated -
-                      (discount.discount * priceCalculated) / 100 +
-                      company.transportPrice
-                      + priceCalculated -
-                      discount.discount +
-                      (company.taxes * (priceCalculated - discount.discount)) / 100,
+                      priceCalculated - discount.discount
+                      // (discount.discount * priceCalculated) / 100 +
+                      // company.transportPrice
+                      // + priceCalculated -
+                      // discount.discount +
+                      // (company.taxes * (priceCalculated - discount.discount)) / 100,
                     ).toFixed(2)
                   : parseFloat(
-                    priceCalculated + company.transportPrice
-                    + (priceCalculated * company.taxes) / 100,
+                    priceCalculated 
+                    // + company.transportPrice
+                    // + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
               <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>

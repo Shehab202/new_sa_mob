@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { Component } from 'react';
-import { Text, View, Icon, showInfo, Navigation, showSuccess, showError } from '../../ui';
+import { Text, View, Icon, showInfo, Navigation, showSuccess, showError, Image } from '../../ui';
 import { connect } from 'react-redux';
 import moment from 'moment';
 import I18n from 'react-native-i18n';
@@ -21,36 +21,19 @@ class Row extends Component {
     };
   }
 
-  onsubmit = (id) => {
-    this.setState({ loading: true });
-    Axios
-      .delete(`${API_ENDPOINT}/notif/${id}`)
-      .then(res => {
-        this.setState({ loading: false });
-        this.props.removeItemFromList(id);
-        showSuccess(I18n.t('The notification has been successfully cleared'));
-        this.setState({ visibleModalDelete: false })
-      })
-      .catch(error1 => {
-        this.setState({ loading: false });
-        if (!error.response) {
-          showError(I18n.t('ui-networkConnectionError'));
-          return;
-        } else {
-          showError(error1.response.data.errors);
-        }
-      });
-  };
+  componentDidMount() {
+    // console.log("NOTIF ROW:::: ", this.props.data);
+  }
 
   render() {
     const { data, rtl } = this.props;
     return (
-      <View stretch pv={2}>
+      <View stretch pv={2} mh={4}>
         <Text
-          size="6"
+          size={5.5}
           color="#959595"
           style={{ alignSelf: rtl ? 'flex-start' : 'flex-end' }}>
-          {moment(data.createdAt).format('DD/MM/YYYY')}
+          {moment(data.createdAt).format('DD/MM/YYYY - hh:mm A')}
         </Text>
         <View stretch row spaceBetween pv={2}>
           <View
@@ -58,61 +41,49 @@ class Row extends Component {
             row
             flex
             // mh={5}
-            // borderRadius={10}
-            p={5}
+            borderRadius={2}
+            pv={2}
+            ph={4}
             spaceBetween
             backgroundColor="white"
           >
-            <Icon
-              name="closecircle"
-              type="AntDesign"
-              color={colors.grey}
-              size={9}
-              // style={{
-              //   position: 'absolute',
-              //   bottom: 10,
-              //   right: props.rtl ? undefined : 20,
-              //   left: props.rtl ? 20 : undefined,
-              //   zIndex: 201,
-              // }}
-              style={{
-                position: 'absolute', top: 5,
-                right: 5,
-                // left: rtl ? 5 : undefined
-              }}
-              onPress={() => {
-                this.setState({ visibleModalDelete: true })
-              }}
-            />
-            <Icon
-              name="notifications-none"
-              type="MaterialIcons"
-              color={"thirdly"}
-              size={13}
-            />
-            <View stretch flex mr={5}
-              onPress={
-                data.subjectType === 'ORDER' ||
-                  data.subjectType === 'CHANGE_ORDER_STATUS'
-                  ? () => {
-                    Navigation.push({
-                      name: 'OrderDetails',
-                      passProps: {
-                        data: data.order,
-                        onCancel: data1 => { },
-                      },
-                    });
-                  }
-                  : null
-              }>
-              <Text
-                marginLeft={5}
-                marginRight={15}
-                stretch
-                size={8}
-                color="secondary">
-                {data.description}
-              </Text>
+            <View stretch flex>
+              {data.subjectType === 'ORDER' ||
+                data.subjectType === 'CHANGE_ORDER_STATUS'
+                ? <View stretch>
+                  <Text size={6}>{`${I18n.t('orderNum')}: ${data.order.orderNumber}`}</Text>
+                  <Text size={6} color="secondaryText" mt={-2}>{`${I18n.t(`${data.order.type}`)}`}</Text>
+                  <Text
+                    stretch mt={-2}
+                    size={6} bold
+                    color="thirdly">
+                    {data.description}
+                  </Text>
+                  <View backgroundColor="primary" pv={1.5} mt={4} mb={2} onPress={
+                    data.subjectType === 'ORDER' ||
+                      data.subjectType === 'CHANGE_ORDER_STATUS'
+                      ? () => {
+                        Navigation.push({
+                          name: 'OrderDetails',
+                          passProps: {
+                            data: data.order,
+                            id: data.order.id,
+                            onCancel: data1 => { },
+                          },
+                        });
+                      }
+                      : null
+                  }>
+                    <Text color="white" size={6} mt={-2} ph={10}>{I18n.t('details')}</Text>
+                  </View>
+                </View> :
+                <Text
+                  stretch
+                  size={6.5}
+                  color="primary">
+                  {data.description}
+                </Text>}
+
               {data.subjectType === 'PROMOCODE' && (
                 <Icon
                   name="copy"
@@ -129,10 +100,11 @@ class Row extends Component {
                   }}
                 />
               )}
+              {data.image ? <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} flex stretch height={20} resizeMode="contain" /> : null}
             </View>
           </View>
         </View>
-        <ModalDelete
+        {/* <ModalDelete
           visible={this.state.visibleModalDelete}
           changeState={() => {
             this.setState({ visibleModalDelete: false })
@@ -142,7 +114,7 @@ class Row extends Component {
             this.onsubmit(data.id);
           }}
           loading={this.state.loading}
-        />
+        /> */}
       </View>
     );
   }

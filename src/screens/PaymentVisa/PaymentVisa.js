@@ -23,7 +23,7 @@ function PaymentVisa(props) {
   const [loading, setLoading] = useState(false);
   const [visibleModalError, setVisibleModalError] = useState(false);
   console.log('props.data ', props.data.order.id);
-  const [checkoutId, setCheckoutId] = useState(props.data.order.id);
+  const [checkoutId, setCheckoutId] = useState(props.data.checkoutId);
 
   useEffect(() => {
     BackHandler.addEventListener('hardwareBackPress1', async () => {
@@ -49,7 +49,7 @@ function PaymentVisa(props) {
     setLoading(true);
     axios
       .post(
-        `${API_ENDPOINT}/order/${checkoutId}/confirmPayment`,
+        `${API_ENDPOINT}/order/${props.data.order.id}/confirmPayment`,
         {},
         {
           headers: {
@@ -101,7 +101,7 @@ function PaymentVisa(props) {
             <WebView
               useWebKit={true}
               style={{width: responsiveWidth(100)}}
-              source={{uri: props.data?.ifram_url}} //`https://www.aliscafi.net/payment/${checkoutId}` }}
+              source={{uri: `https://yourcar-d.com/SyartkAdmin/payment/${checkoutId}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
               startInLoadingState={true}
               onNavigationStateChange={(res) => {
                 console.log(

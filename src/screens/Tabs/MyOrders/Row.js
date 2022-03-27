@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Text,
   View,
@@ -8,17 +8,17 @@ import {
   showSuccess,
   showError,
 } from '../../../ui';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
 import moment from 'moment';
-import {View as NativeView} from 'react-native';
+import { View as NativeView } from 'react-native';
 import ModalDelete from '../../../components/Modal/ModalDelete';
 import Indicator from '../../../ui/Indicator';
 import axios from 'axios';
-import {API_ENDPOINT} from '../../../configs';
+import { API_ENDPOINT } from '../../../configs';
 
 function Row(props) {
-  const {rtl, order} = props;
+  const { rtl, order } = props;
   const [data, setData] = useState(props.data);
   const [currentPosition, setCurrentPosition] = useState('');
   const [labels, setLabels] = useState([]);
@@ -27,6 +27,7 @@ function Row(props) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    // console.log("ORDER ROW::: ", data);
     if (order.id === data.id) {
       setData(order);
     }
@@ -39,7 +40,7 @@ function Row(props) {
         setLoading(false);
         setData(res.data);
         setVisibleModalDelete(false);
-        showSuccess(I18n.t('The order has been successfully canceled'));
+        // showSuccess(I18n.t('The order has been successfully canceled'));
       })
       .catch((error) => {
         setLoading(false);
@@ -67,64 +68,41 @@ function Row(props) {
         });
       }}
       p={3}
-      m={3}
+      mh={4}
+      mv={2}
       stretch
+      borderRadius={3}
       backgroundColor="white">
-      <View flex stretch row spaceBetween>
-        <View flex>
-          <Text size={7}>{`${I18n.t('Order number')} : ${
-            data.orderNumber
+      <View flex stretch ph={2} pv={2}>
+        <Text size={6.5} color="secondaryText" mt={-2}>{`${I18n.t('Order number')}: ${data.orderNumber
           }`}</Text>
-        </View>
-        <View row>
-          <Icon
-            name="calendar-month-outline"
-            type="MaterialCommunityIcons"
-            color="secondary"
-            size={7}
-          />
-          <Text size={7} ml={2}>
-            {moment(data.createdAt).format('DD-MM-YYYY')}
-          </Text>
-        </View>
+        <Text size={6.5} color="secondaryText" mt={-2}>
+          {moment(data.createdAt).format('DD/MM/YYYY - hh:mm A')}
+        </Text>
+        <Text color="secondaryText" bold size={6.5} mt={-2}>{data.product.category.name}</Text>
+        <Text bold size={6.5} mt={-2}>{I18n.t('orderStatus')}</Text>
       </View>
-      
-      <View row spaceBetween stretch centerY pt={5} mt={4} btw={1} bc="grey">
-        <View>
-          <Text color="secondary" size={7}>{`${I18n.t('Total items')} : ${
-            data.products.length
-          } ${
-            data.products.length < 2 ? I18n.t('item') : I18n.t('items')
-          }`}</Text>
-          <Text color="thirdly" size={7}>{`${I18n.t(
-            'Total amount',
-          )} : ${parseFloat(data.totalPrice).toFixed(2)} ${I18n.t(
-            'EG',
-          )}`}</Text>
-        </View>
-        {data.status === 'WAITING' ? (
-          <View
-            backgroundColor="thirdly"
-            pv={4}
-            ph={6}
-            onPress={() => {
-              setVisibleModalDelete(true);
-            }}>
-            {loading ? (
-              <Indicator color="white" />
-            ) : (
-              <Icon name="close" type="AntDesign" color="white" size={11} />
-            )}
-          </View>
-        ) : null}
+
+      <View stretch mb={2} mh={2} mt={1} backgroundColor='rgba(227,6,19,0.1)' center pt={1} pb={2}>
+        <Text color="thirdly" size={6} mt={-1} style={{ textAlign: 'center' }}>{I18n.t(`${data.status}`)}</Text>
       </View>
+
+      {data.status === 'WAITING' || data.status === 'BOOKED' || data.status === 'PAYMENT_RECEIVED'
+        || data.status === 'PURCHASED' || data.status === 'PREPARING_TO_PORT' ?
+        <View style={{ position: 'absolute', left: rtl ? 0 : undefined, right: rtl ? undefined : 0, top: 0 }} m={3} center circleRadius={5}
+          backgroundColor="secondaryText" onPress={() => {
+            setVisibleModalDelete(true);
+          }}>
+          <Icon name="close" type="MaterialIcons" color="white" size={6.5} />
+        </View> : null}
+
       <ModalDelete
         visible={visibleModalDelete}
         changeState={() => {
           setVisibleModalDelete(false);
         }}
+        buttonText={I18n.t('Cancelling order')}
         title={I18n.t('Do you want to cancel the order')}
-        noImage={true}
         onDone={() => {
           setLoading(true);
           onsubmit();

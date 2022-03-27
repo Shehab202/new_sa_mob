@@ -75,10 +75,10 @@ function MyOrders(props) {
                     url: `${API_ENDPOINT}/order`,
                     params: {
                       user: props.user.id,
-                      formDate: formDate,
-                      toDate: toDate,
-                      type: 'ONLINE',
-                      orderNumber: orderNumber,
+                      // formDate: formDate,
+                      // toDate: toDate,
+                      // type: 'ONLINE',
+                      // orderNumber: orderNumber,
                     },
                     responseResolver: response => {
                       return {

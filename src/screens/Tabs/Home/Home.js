@@ -85,12 +85,14 @@ function Home(props) {
           notification.data.subjectType === 'CONTACTUS'
         ) {
           Navigation.push('Notifications');
-        } else if (
-          notification.userInteraction === true &&
-          notification.data.subjectType === 'MESSAGE'
-        ) {
-          Navigation.push('Chat');
-        } else if (
+        } 
+        // else if (
+        //   notification.userInteraction === true &&
+        //   notification.data.subjectType === 'MESSAGE'
+        // ) {
+        //   Navigation.push('Chat');
+        // } 
+        else if (
           notification.userInteraction === true &&
           notification.data.subjectType === 'ORDER'
         ) {
@@ -130,13 +132,15 @@ function Home(props) {
           notification.subjectType === 'CONTACTUS'
         ) {
           Navigation.push('Notifications');
-        } else if (
-          !notification.userInteraction &&
-          !notification.foreground &&
-          notification.subjectType === 'MESSAGE'
-        ) {
-          Navigation.push('Chat');
-        } else if (
+        } 
+        // else if (
+        //   !notification.userInteraction &&
+        //   !notification.foreground &&
+        //   notification.subjectType === 'MESSAGE'
+        // ) {
+        //   Navigation.push('Chat');
+        // } 
+        else if (
           !notification.userInteraction &&
           !notification.foreground &&
           notification.subjectType === 'ORDER'

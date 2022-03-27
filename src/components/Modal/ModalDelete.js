@@ -70,7 +70,7 @@ export default function ModalDelete(props) {
           mb={6}
           size={7}
           backgroundColor={'primary'}
-          title={I18n.t(props.noImage ? 'Cancel' : 'Delete')}
+          title={props.buttonText ? props.buttonText : I18n.t(props.noImage ? 'Cancel' : 'Delete')}
           color={'white'}
           touchableOpacity
           elevation={4}

@@ -23,7 +23,7 @@ class ModalError extends Component {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <View stretch backgroundColor="white" borderRadius={15} p={10} center>
+        <View stretch backgroundColor="white" borderRadius={5} p={10} center>
           <Text mb={10} stretch center size={7} style={{ textAlign: 'center' }}>
             {this.props.rtl
               ? 'حدثت مشكله ما خلال الدفع'
@@ -39,7 +39,7 @@ class ModalError extends Component {
             }}
             width={80}
             paddingVertical={3}
-            borderRadius={10}
+            borderRadius={3}
           />
         </View>
       </Modal>

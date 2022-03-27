@@ -60,12 +60,12 @@ class SideMenu extends Component {
         </Text>
         {numOfFruiends && num > 0 && (
           <View
-            backgroundColor={'red'}
+            backgroundColor={'thirdly'}
             ph={4}
             borderRadius={10}
             mh={5}
             pt={Platform.OS === 'ios' ? 3 : undefined}>
-            <Text color={'white'} size={5} stopTranslateNumbers>
+            <Text color={'white'} size={5} mt={-1} stopTranslateNumbers>
               {num + ''}
             </Text>
           </View>
@@ -255,6 +255,18 @@ class SideMenu extends Component {
             true,
             0,
             11,
+          )}
+
+          {this.renderItem(
+            I18n.t('Notifications'),
+            'bell',
+            'SimpleLineIcons',
+            () => {
+              Navigation.push('Notifications');
+            },
+            true,
+            this.props.NotificationsCount,
+            10,
           )}
 
           {this.renderItem(
