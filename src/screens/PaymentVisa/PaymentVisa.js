@@ -101,7 +101,7 @@ function PaymentVisa(props) {
             <WebView
               useWebKit={true}
               style={{width: responsiveWidth(100)}}
-              source={{uri: `https://yourcar-d.com/SyartkAdmin/payment/${checkoutId}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
+              source={{uri: `https://yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
               startInLoadingState={true}
               onNavigationStateChange={(res) => {
                 console.log(
@@ -137,6 +137,7 @@ function PaymentVisa(props) {
 const mapStateToProps = (state) => {
   return {
     rtl: state.lang.rtl,
+    lang: state.lang.lang,
     token: state.auth.token,
     visitorToken: state.auth.visitorToken,
   };

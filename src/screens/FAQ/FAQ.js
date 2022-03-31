@@ -9,6 +9,7 @@ const Row = (props) => {
     const [opened, setOpened] = useState(props.id === props.data._id);
 
     useEffect(() => {
+        // console.log("FAQ ROW:::: ", props.data);
         setOpened(props.id === props.data._id);
     }, [props.id]);
 
@@ -61,6 +62,7 @@ const FAQ = (props) => {
                             data={data}
                             index={index}
                             id={fId}
+                            rtl={rtl}
                             setId={(id) => {
                                 setFId(id);
                             }}

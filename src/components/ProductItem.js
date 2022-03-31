@@ -84,10 +84,11 @@ const ProductItem = props => {
 
   let addRemoveFav = (isFav = false) => {
     setLoadingFav(true);
-    if (isFav) {
+    if (fav) {
       axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
         setLoadingFav(false);
-        showSuccess(I18n.t('Done add to favorite successfully'));
+        showSuccess(I18n.t('Done remove to favorite successfully'));
+        setFav(false);
         props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
       }).catch(error => {
         console.log("ERROR::: ", error);

@@ -51,7 +51,7 @@ import ModalWarning from '../../components/Modal/ModalWarning';
 function productDetails(props) {
   const { id, user, token, rtl, cartProducts, modifyCart } = props;
 
-  const { data, isLoading, error } = useQuery(['getProduct', id], () => fetch(id));
+  const { data, isLoading, isFetching, error } = useQuery(['getProduct', id], () => fetch(id));
   const queryClient = useQueryClient();
 
   const [fav, setFav] = useState(data ? data.favorite : false);
@@ -77,6 +77,7 @@ function productDetails(props) {
   async function fetch(id) {
     try {
       let response = await axios.get(`${API_ENDPOINT}/product/${id}${user.id ? `?userId=${user.id}` : ''}`);
+      // console.log("RESPONSE DATA::: ", response.data);
       incViews();
       setShareOptions({
         title: '',
@@ -109,7 +110,8 @@ function productDetails(props) {
     if (fav) {
       axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
         setLoadingFav(false);
-        showSuccess(I18n.t('Done add to favorite successfully'));
+        showSuccess(I18n.t('Done remove to favorite successfully'));
+        setFav(false);
         props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
       }).catch(error => {
         console.log("ERROR::: ", error);
@@ -259,7 +261,6 @@ function productDetails(props) {
   }
 
   let renderBasicData = () => {
-    console.log("DATA::: ", data);
     return (
       <View mh={4} stretch>
         <View row stretch spaceBetween>
@@ -288,67 +289,67 @@ function productDetails(props) {
           <Text bold size={6} mt={-2}>{I18n.t('brand')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('carType')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.class.name}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('class')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.carType.name}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('model')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.model.name}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('structureType')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.structureType.name}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('status')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.carStatus === 'NEW' ? I18n.t('new') : I18n.t('used')}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('speedometer')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.counter}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('fuelType')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.fuelType}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('cylinders')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.cylindersNumber}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('transmission')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.transmission}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('inColor')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.interiorColor.name}</Text>
         </View>
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('extColor')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.exteriorColor.name}</Text>
         </View>
-        {data.cameraType ? <View stretch row spaceBetween>
+        {data.cameraType ? <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('camera')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.cameraType}</Text>
         </View> : null}
-        {data.sunroof ? <View stretch row spaceBetween>
+        {data.sunroof ? <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('sunroof')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.sunroof}</Text>
         </View> : null}
-        <View stretch row spaceBetween>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('carLocation')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.city.name}</Text>
         </View>
-        {data.supplyPeriod ? <View stretch row spaceBetween>
+        {data.supplyPeriod ? <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('carImportTime')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.supplyPeriod}</Text>
         </View> : null}
-        {data.insurancePeriod ? <View stretch row spaceBetween>
+        {data.insurancePeriod ? <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('carWarranty')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.insurancePeriod}</Text>
         </View> : null}
@@ -519,10 +520,10 @@ function productDetails(props) {
 
   return (
     <Wrapper>
-      <Header showShare showCart small loadingShare={loadingShare} share={() => {
+      <Header showShare={Object.keys(shareOptions).length > 1 ? true : false} showCart small loadingShare={loadingShare} share={() => {
         share();
       }} />
-      {isLoading ? <View flex stretch center>
+      {isLoading || isFetching ? <View flex stretch center>
         <Indicator />
       </View> : error ? <View flex stretch center>
         <Text color="primaryText" size={6.5}>{I18n.t('error')}</Text>
@@ -530,7 +531,7 @@ function productDetails(props) {
           queryClient.invalidateQueries('getProduct');
         }}>{I18n.t('ui-retry')}</Text>
       </View> : null}
-      {data ? <View flex stretch backgroundColor='bg'>
+      {data && !isFetching ? <View flex stretch backgroundColor='bg'>
         <ScrollView flex stretch pb={4}>
           <View center stretch height={30} mb={4}>
             <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, zIndex: -100 }}>

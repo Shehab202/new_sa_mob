@@ -166,7 +166,7 @@ class SideMenu extends Component {
                   this.props.setLang('ar', true);
                 }
               }} backgroundColor={rtl ? 'secondary' : '#D8D8D8'} borderRadius={8}>
-                <Text color={rtl ? "white" : "secondaryText"} size={6.5} mt={-2}>{'عربي'}</Text>
+                <Text color={rtl ? "white" : "secondaryText"} size={6.5} mt={-4}>{'عربي'}</Text>
               </View>
               <View mh={2} />
               <View stretch flex pv={2} mh={5} center onPress={() => {

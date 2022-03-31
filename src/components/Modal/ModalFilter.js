@@ -404,7 +404,7 @@ const ModalFilter = (props) => {
           </View>
         </View>
         {rangeOpen ? <View stretch center mb={2}>
-          <View stretch spaceBetween row mt={1}>
+          <View stretch spaceBetween row reverse={props.rtl} mt={1}>
             <Text color="thirdly" size={6} bold>{range.from}</Text>
             <Text color="thirdly" size={6} bold>{range.to}</Text>
           </View>

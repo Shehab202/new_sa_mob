@@ -285,6 +285,15 @@ function Payment(props) {
                 <Row
                   data={address}
                   payment={true}
+                  onClick={() => {
+                    Navigation.push({
+                      name: 'AddressesList',
+                      passProps: {
+                        payment: true,
+                        selectAddress: data => setAddress(data),
+                      },
+                    });
+                  }}
                   onUpdate={data1 => {
                     setAddress(data1);
                   }}
@@ -384,9 +393,18 @@ function Payment(props) {
                   } ${I18n.t('EG')}`}</Text>
               </View>
             ) : null}
+            {address ? <View
+              stretch
+              mh={4}
+              mt={3}
+              backgroundColor={'white'}
+              pb={3}>
+              <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
+                'deliveryFees',
+              )} : ${address.city.transportationPrice} ${I18n.t('EG')}`}</Text>
+            </View> : null}
             <View
               stretch
-              // mh={10}
               mb={10}
               mh={4}
               mt={3}
@@ -417,12 +435,12 @@ function Payment(props) {
                   ? discount.promoCodeType === 'RATIO'
                     ? parseFloat(
                       priceCalculated -
-                      (discount.discount * priceCalculated) / 100 
-                      // + company.transportPrice
+                      (discount.discount * priceCalculated) / 100
+                      + (address ? address.city.transportationPrice : 0)
                       // + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
                     ).toFixed(2)
                     : parseFloat(
-                      priceCalculated - discount.discount
+                      priceCalculated - discount.discount + (address ? address.city.transportationPrice : 0)
                       // (discount.discount * priceCalculated) / 100 +
                       // company.transportPrice
                       // + priceCalculated -
@@ -430,7 +448,7 @@ function Payment(props) {
                       // (company.taxes * (priceCalculated - discount.discount)) / 100,
                     ).toFixed(2)
                   : parseFloat(
-                    priceCalculated 
+                    priceCalculated + (address ? address.city.transportationPrice : 0)
                     // + company.transportPrice
                     // + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)

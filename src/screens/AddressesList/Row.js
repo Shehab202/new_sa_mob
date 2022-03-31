@@ -50,7 +50,7 @@ function Row(props) {
       row
       spaceBetween
       mt={4}
-      onPress={props.selectAddress ? () => props.selectAddress(data) : null}>
+      onPress={props.onClick ? () => props.onClick() : props.selectAddress ? () => props.selectAddress(data) : null}>
       <View flex stretch>
         <Text color="thirdly" bold size={7}>
           {data.address}

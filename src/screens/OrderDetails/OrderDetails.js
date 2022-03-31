@@ -55,6 +55,7 @@ function OrderDetails(props) {
       .get(`${API_ENDPOINT}/order/${props.data.id}`)
       .then((res) => {
         setData(res.data);
+        // console.log("ORDER DATA::: ", res.data);
         setLoadingData(false);
         setError(false);
       })
@@ -285,6 +286,17 @@ function OrderDetails(props) {
                   } ${I18n.t('EG')}`}</Text>
               </View>
             ) : null}
+
+            {data.transportationPrice ? <View
+              stretch
+              mh={4}
+              mt={3}
+              backgroundColor={'white'}
+              pb={3}>
+              <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
+                'deliveryFees',
+              )} : ${data.transportationPrice} ${I18n.t('EG')}`}</Text>
+            </View> : null}
             <View
               stretch
               // mh={10}

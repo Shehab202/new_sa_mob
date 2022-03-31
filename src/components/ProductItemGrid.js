@@ -101,9 +101,10 @@ const ProductItemGrid = props => {
 
   let addRemoveFav = (isFav = false) => {
     setLoadingFav(true);
-    if (isFav) {
+    if (fav) {
       axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
         setLoadingFav(false);
+        setFav(false);
         props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
         showSuccess(I18n.t('Done remove to favorite successfully'));
       }).catch(error => {
