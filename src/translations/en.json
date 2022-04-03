@@ -451,6 +451,8 @@
   "totalItems": "Total items",
   "incVAT": "Including VAT",
   "unReserve": "Cancel Reservation",
+  "orderStep1_1": "It is possible to pay electronically the amount of",
+  "orderStep1_2": "to reserve the car, knowing that this deposit is deducted from the value of the car, and is refunded in the event that the purchase process is not completed.",
   "orderStep1": "It is possible to pay electronically the amount of 1000 Riyals to reserve the car, knowing that this deposit is deducted from the value of the car, and is refunded in the event that the purchase process is not completed.",
   "orderStep2": "The rest of the car value can be paid through a bank transfer to the company’s account in the bank or through the Saudi payment service, which is the easiest and fastest.",
   "orderStep3": "You can pay electronically for the value of the accessories.",
@@ -484,5 +486,9 @@
   "ACCESSORIES": "Accessories",
   "WASH_POLISH_PROTECT": "Wash - polish - protect",
   "SPARE_PARTS": "Spare parts",
-  "MAINTENANCE": "Maintenance"
+  "MAINTENANCE": "Maintenance",
+  "recieveFromShowRoom": "Receive from showroom",
+  "deliverToHome": "Deliver to home",
+  "deliveryTypeSetSuccess": "Delivery option set successfully",
+  "deliveryTypeMustBeSet": "you must choose a delivery option"
 }

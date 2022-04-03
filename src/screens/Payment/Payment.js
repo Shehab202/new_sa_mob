@@ -56,7 +56,9 @@ function Payment(props) {
       showInfo(I18n.t('You must choose payment method first'));
       return;
     }
-    let data = { address: address.id, paymentMethod: paymentMethod, deliveryType: 'TO_HOME' };
+    let data = { address: address.id, paymentMethod: paymentMethod, 
+      // deliveryType: 'TO_HOME' 
+    };
     let product = props.cartProducts[0].id;
     // await cartProducts.map(item => {
     //   if (item.size)
@@ -145,7 +147,7 @@ function Payment(props) {
                 <View stretch style={{ justifyContent: 'flex-start' }} mt={5}>
                   <Icon name="asterisk" type="FontAwesome" color="#E30613" size={4} />
                 </View>
-                <Text size={6} ph={3}>{I18n.t('orderStep1')}</Text>
+                <Text size={6} ph={3}>{`${I18n.t('orderStep1_1')} ${cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : ''} ${I18n.t('EG')} ${I18n.t('orderStep1_2')}`}</Text>
               </View>
 
               <View row stretch mt={2}>

@@ -68,7 +68,7 @@ function MyOrders(props) {
                   flatlist
                   backgroundColor="transparent"
                   pt={4}
-                  // refreshControl={props.auction}
+                  refreshControl={props.orders}
                   idPathInData={'id'}
                   rowRenderer={(data, index) => <Row data={data} index={index} />}
                   apiRequest={{
@@ -106,6 +106,7 @@ const mapStateToProps = state => {
     token: state.auth.token,
     rtl: state.lang.rtl,
     company: state.company.company,
+    orders: state.list.orders
   };
 };
 

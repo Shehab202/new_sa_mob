@@ -12,6 +12,7 @@ import {
   showSuccess,
   showError,
   Image,
+  showInfo,
 } from '../../ui';
 import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
@@ -25,6 +26,7 @@ import { API_ENDPOINT } from '../../configs';
 import Indicator from '../../ui/Indicator';
 import colors from '../../ui/defaults/colors';
 import ProductItemCart from '../../components/ProductItemCart';
+import { refreshList } from '../../actions/list';
 
 function OrderDetails(props) {
   const { rtl, order, company } = props;
@@ -36,6 +38,8 @@ function OrderDetails(props) {
   const [loading, setLoading] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
   const [error, setError] = useState(false);
+  const [deliveryTypeS, setDeliveryTypeS] = useState('');
+  const [loadingSetType, setLoadingSetType] = useState(false);
 
   useEffect(() => {
     fetchData();
@@ -56,6 +60,9 @@ function OrderDetails(props) {
       .then((res) => {
         setData(res.data);
         // console.log("ORDER DATA::: ", res.data);
+        if (res.data.deliveryType) {
+          setDeliveryTypeS(res.data.deliveryType);
+        }
         setLoadingData(false);
         setError(false);
       })
@@ -74,18 +81,51 @@ function OrderDetails(props) {
         setData(res.data);
         setVisibleModalDelete(false);
         props.onCancel(res.data);
+        props.refreshList(['orders']);
         showSuccess(I18n.t('The order has been successfully canceled'));
       })
       .catch((error1) => {
         setLoading(false);
-        if (!error.response) {
+        if (!error1.response) {
           showError(I18n.t('ui-networkConnectionError'));
           return;
+        } else if (error1.response.status === 422) {
+          showError(error1.response.data.errors[0].msg);
         } else {
           showError(error1.response.data.errors);
         }
       });
   };
+
+  let submitDeliveryType = () => {
+    if (!deliveryTypeS) {
+      showInfo(I18n.t('deliveryTypeMustBeSet'));
+      return;
+    }
+    setLoadingSetType(true);
+    axios.post(`${API_ENDPOINT}/order/${data.id}/deliveryType`, {
+      deliveryType: deliveryTypeS,
+      address: data.address.id
+    }).then(res => {
+      console.log("RES::: ", res);
+      props.refreshList(['orders']);
+      showSuccess(I18n.t('deliveryTypeSetSuccess'));
+      setLoadingSetType(false);
+      fetchData();
+    }).catch(error => {
+      console.log("error ", error)
+      console.log("error ", error.response)
+      setLoadingSetType(false);
+      if (!error.response) {
+        showError(I18n.t('ui-networkConnectionError'));
+        return;
+      } else if (error.response.status === 422) {
+        showError(error.response.data.errors[0].msg);
+      } else {
+        showError(error.response.data.errors);
+      }
+    })
+  }
 
   return (
     <Wrapper loading={loading}>
@@ -149,6 +189,36 @@ function OrderDetails(props) {
             </View> : null}
 
             <View stretch mh={15} btw={1} bc="#E2E2E2" mt={4} />
+
+            {
+              data.status === 'READY_TO_DELIVER' && !data.deliveryType ?
+              // data.status === 'WAITING' ?
+                <View stretch mh={5} mt={4}>
+                  <View stretch row onPress={data.deliveryType ? undefined : () => {
+                    setDeliveryTypeS('FROM_STORE');
+                  }}>
+                    <View center bw={deliveryTypeS === 'FROM_STORE' ? 2 : 2} borderRadius={2} equalSize={5.5} bc={deliveryTypeS === 'FROM_STORE' ? 'primary' : '#959595'}>
+                      {deliveryTypeS === 'FROM_STORE' ? <Icon name="check" type="FontAwesome5" color="primary" size={6} /> : null}
+                    </View>
+                    <Text ph={4} mt={-2} size={6.5} color={deliveryTypeS === 'FROM_STORE' ? 'primary' : '#959595'}>{I18n.t('recieveFromShowRoom')}</Text>
+                  </View>
+
+                  <View stretch row mt={3} onPress={data.deliveryType ? undefined : () => {
+                    setDeliveryTypeS('TO_HOME');
+                  }}>
+                    <View center bw={deliveryTypeS === 'TO_HOME' ? 2 : 2} borderRadius={2} equalSize={5.5} bc={deliveryTypeS === 'TO_HOME' ? 'primary' : '#959595'}>
+                      {deliveryTypeS === 'TO_HOME' ? <Icon name="check" type="FontAwesome5" color="primary" size={6} /> : null}
+                    </View>
+                    <Text ph={4} mt={-2} size={6.5} color={deliveryTypeS === 'TO_HOME' ? 'primary' : '#959595'}>{I18n.t('deliverToHome')}</Text>
+                  </View>
+
+                  {data.deliveryType ? null : <View stretch center mt={5} mb={2} pt={3} pb={4} backgroundColor="primary" elevation={2} shadowColor="primary" onPress={() => {
+                    submitDeliveryType();
+                  }}>
+                    {loadingSetType ? <Indicator color="white" /> : <Text color="white" size={7} bold mt={-2}>{I18n.t('Send')}</Text>}
+                  </View>}
+                </View> : null
+            }
             {/* <List
               flatlist
               backgroundColor="transparent"
@@ -356,4 +426,4 @@ const mapStateToProps = (state) => {
     company: state.company.company,
   };
 };
-export default connect(mapStateToProps, {})(OrderDetails);
+export default connect(mapStateToProps, { refreshList })(OrderDetails);
