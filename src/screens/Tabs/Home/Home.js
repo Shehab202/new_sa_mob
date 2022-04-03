@@ -477,7 +477,7 @@ function Home(props) {
               refreshControl={first}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItem data={data} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                <ProductItem data={data} home={true} index={index} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                   setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
                 }} />
               )}
@@ -526,7 +526,7 @@ function Home(props) {
               refreshControl={third}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <Row data={data} showSoonModal={() => {
+                <Row data={data} index={index} showSoonModal={() => {
                   setVisibleModalSoon(true);
                 }} />
               )}
@@ -567,7 +567,7 @@ function Home(props) {
               refreshControl={second}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItemGrid data={data} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                <ProductItemGrid data={data} index={index} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                   setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
                 }} />
               )}

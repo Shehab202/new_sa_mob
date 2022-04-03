@@ -18,7 +18,7 @@ import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 
 function TypeShow(props) {
   let { cartPrice, company } = props;
-  const [grid, setGrid] = useState(true);
+  const [grid, setGrid] = useState(false);
   const [minimumPurchase, setMinimumPurchase] = useState(false);
   const [ModalOrderVisible, setModalOrderVisible] = useState(false);
   const [ModalBrandVisible, setModalBrandVisible] = useState(false);

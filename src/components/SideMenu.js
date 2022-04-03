@@ -269,7 +269,7 @@ class SideMenu extends Component {
             10,
           )}
 
-          {this.renderItem(
+          {/* {this.renderItem(
             I18n.t('clientOpinions'),
             'chat',
             'MaterialIcons',
@@ -279,7 +279,7 @@ class SideMenu extends Component {
             true,
             0,
             11,
-          )}
+          )} */}
 
           {this.renderItem(
             I18n.t('Our branches'),

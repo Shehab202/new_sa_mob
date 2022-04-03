@@ -13,7 +13,7 @@ import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 
 function Search(props) {
   let { cartPrice, company } = props;
-  const [grid, setGrid] = useState(true);
+  const [grid, setGrid] = useState(false);
   const [name, setName] = useState('');
   const [minimumPurchase, setMinimumPurchase] = useState(false);
   const [notFirst, setNotFirst] = useState(false);

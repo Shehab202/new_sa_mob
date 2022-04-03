@@ -19,7 +19,7 @@ import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 function Category(props) {
   console.log("***** in category ", props.category)
   let { cartPrice, company, token } = props;
-  const [grid, setGrid] = useState(true);
+  const [grid, setGrid] = useState(false);
   const [ModalOrderVisible, setModalOrderVisible] = useState(false);
   const [modalFilterVisible, setModalFilterVisible] = useState(false);
   const [sortByPrice, setSortByPrice] = useState(null);

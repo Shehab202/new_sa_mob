@@ -21,7 +21,7 @@ import colors from '../../../ui/defaults/colors';
 import ModalSendOffer from '../../../components/Modal/ModalSendOffer';
 
 function Favorite(props) {
-  const [grid, setGrid] = useState(true);
+  const [grid, setGrid] = useState(false);
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });

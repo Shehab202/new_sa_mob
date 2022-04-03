@@ -202,15 +202,22 @@ const ProductItem = props => {
   }
 
   let renderButton = () => {
-    return (
-      <View ph={3} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
-        if (openOfferModal) {
-          openOfferModal(user.phone, data.brand.id, data.class.id, data.carType.id, data.model.id, data.id);
-        }
-      }}>
-        <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
-      </View>
-    );
+    if (data.category.sendOffers) {
+      return (
+        <View ph={3} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
+          if (openOfferModal) {
+            openOfferModal(user.phone, data.brand.id, data.class.id, data.carType.id, data.model.id, data.id);
+          }
+        }}>
+          <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
+        </View>
+      );
+    }
+    else {
+      return (
+        <View pv={5} />
+      );
+    }
   }
 
   let renderFav = () => {
