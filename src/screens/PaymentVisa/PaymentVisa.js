@@ -49,13 +49,11 @@ function PaymentVisa(props) {
     setLoading(true);
     axios
       .post(
-        `${API_ENDPOINT}/order/${props.data.order.id}/confirmPayment`,
-        {},
+        `${API_ENDPOINT}/payment/status`,
+        { resourcePath: props.data.checkoutId },
         {
           headers: {
-            Authorization: !props.token
-              ? `Bearer ${props.visitorToken}`
-              : `Bearer ${props.token}`,
+            Authorization: `Bearer ${props.token}`,
           },
         },
       )
@@ -109,7 +107,7 @@ function PaymentVisa(props) {
                   res,
                 );
                 let uri = res.url;
-                if (uri.includes('?ref=')) {
+                if (uri.includes('SUCCESS?')) {
                   console.log(
                     '🚀 ~ file: PaymentVisa.js ~ line 109 ~ uri',
                     uri,
