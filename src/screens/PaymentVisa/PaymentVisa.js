@@ -100,7 +100,7 @@ function PaymentVisa(props) {
               useWebKit={true}
               style={{width: responsiveWidth(100)}}
               source={{uri: `https://yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
-              startInLoadingState={true}
+              startInLoadingState={false}
               onNavigationStateChange={(res) => {
                 console.log(
                   'onNavigationStateChange =======================',
@@ -117,7 +117,7 @@ function PaymentVisa(props) {
               }}
             />
           ) : (
-            <Indicator size={40} />
+            <View />
           )}
           <ModalError
             visible={visibleModalError}

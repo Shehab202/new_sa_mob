@@ -257,6 +257,7 @@ class List extends Network {
           <Text
             size={6.5}
             pt={2}
+            color="secondary"
             onPress={() => {
               this.setState({
                 errorLabel: '',

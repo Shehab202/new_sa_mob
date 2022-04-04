@@ -28,6 +28,10 @@ class Row extends Component {
   }
 
   setDeliveryType() {
+    if (!this.state.deliveryType) {
+      showInfo(I18n.t('deliveryTypeMustBeSet'));
+      return;
+    }
     this.setState({ loading: true });
     axios.post(`${API_ENDPOINT}/order/${this.props.data.order.id}/deliveryType`, {
       deliveryType: this.state.deliveryType,
