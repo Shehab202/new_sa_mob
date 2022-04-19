@@ -14,7 +14,7 @@ import store from '../store';
 import {utils, closeSocket} from './Socket/socket';
 import AsyncStorage from '@react-native-community/async-storage';
 import messaging from '@react-native-firebase/messaging';
-import { clearCart } from './cart';
+import { clearCart, getCartData } from './cart';
 
 const getLang = () => {
   return store.getState().lang.lang;
@@ -46,6 +46,7 @@ export const autoLogin = () => async (dispatch) => {
       token: JSON.parse(token),
     });
     dispatch(utils());
+    dispatch(getCartData());
     axios
       .get(`${API_ENDPOINT}/store/vendor/get-info`)
       .then((response) => {

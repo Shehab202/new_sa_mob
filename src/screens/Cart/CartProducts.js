@@ -33,6 +33,7 @@ import { Linking } from 'react-native';
 import GetOneFree from '../../components/Modal/GetOneFree';
 import { modifyCart } from '../../actions/cart';
 import ProductItemCart from '../../components/ProductItemCart';
+import ModalWarning from '../../components/Modal/ModalWarning';
 
 //{ discount: 20, promoCodeType: 'RATIO' }
 
@@ -47,6 +48,7 @@ function CartProducts(props) {
   const [address, setAddress] = useState(null);
   const [visibleModalGetOneFree, setVisibleModalGetOneFree] = useState(false);
   const [priceCalculated, setPriceCalculated] = useState(0);
+  const [modalWarningPhoneVisible, setModalWarningPhoneVisible] = useState(false);
 
   useEffect(() => {
     let totalPrice = 0;
@@ -314,7 +316,7 @@ function CartProducts(props) {
                     // + company.transportPrice
                     // + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
-                  ) - (cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : 0)} ${I18n.t('EG')}`}</Text>
+                ) - (cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : 0)} ${I18n.t('EG')}`}</Text>
             </View>
             <View flex stretch style={{ justifyContent: 'flex-end' }}>
               <Button
@@ -326,12 +328,18 @@ function CartProducts(props) {
                 title={I18n.t('Payment now')}
                 color={'white'}
                 onPress={() => {
-                  token
-                    ? Navigation.push({
-                      name: 'Payment',
-                      passProps: { discount: discount },
-                    })
-                    : setVisibleModalLogin(true);
+                  if (token) {
+                    if (!props.user.phone) {
+                      setModalWarningPhoneVisible(true);
+                    }
+                    else {
+                      Navigation.push({
+                        name: 'Payment',
+                        passProps: { discount: discount },
+                      });
+                    }
+                  }
+                  else { setVisibleModalLogin(true); }
                 }}
               />
             </View>
@@ -356,6 +364,14 @@ function CartProducts(props) {
         changeState={() => {
           setVisibleModalLogin(false);
         }}
+      />
+      <ModalWarning
+        visible={modalWarningPhoneVisible}
+        changeState={() => {
+          setModalWarningPhoneVisible(false);
+        }}
+        title={I18n.t('phoneRequired')}
+        showButton={true}
       />
       {/* <ModalAddress
         visible={visibleModalAddAddress}

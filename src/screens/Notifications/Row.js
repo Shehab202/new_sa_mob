@@ -95,8 +95,8 @@ class Row extends Component {
                       <View stretch row onPress={data.order.deliveryType ? undefined : () => {
                         this.setState({ deliveryType: 'FROM_STORE' });
                       }}>
-                        <View center bw={this.state.deliveryType === 'FROM_STORE' ? 2 : 2} borderRadius={2} equalSize={5.5} bc={this.state.deliveryType === 'FROM_STORE' ? 'primary' : '#959595'}>
-                          {this.state.deliveryType === 'FROM_STORE' ? <Icon name="check" type="FontAwesome5" color="primary" size={6} /> : null}
+                        <View center bw={this.state.deliveryType === 'FROM_STORE' ? 2 : 2} borderRadius={2} equalSize={5} bc={this.state.deliveryType === 'FROM_STORE' ? 'primary' : '#959595'}>
+                          {this.state.deliveryType === 'FROM_STORE' ? <Icon name="check" type="FontAwesome5" color="primary" size={5.5} /> : null}
                         </View>
                         <Text ph={4} mt={-2} size={6.5} color={this.state.deliveryType === 'FROM_STORE' ? 'primary' : '#959595'}>{I18n.t('recieveFromShowRoom')}</Text>
                       </View>
@@ -104,8 +104,8 @@ class Row extends Component {
                       <View stretch row mt={3} onPress={data.order.deliveryType ? undefined : () => {
                         this.setState({ deliveryType: 'TO_HOME' });
                       }}>
-                        <View center bw={this.state.deliveryType === 'TO_HOME' ? 2 : 2} borderRadius={2} equalSize={5.5} bc={this.state.deliveryType === 'TO_HOME' ? 'primary' : '#959595'}>
-                          {this.state.deliveryType === 'TO_HOME' ? <Icon name="check" type="FontAwesome5" color="primary" size={6} /> : null}
+                        <View center bw={this.state.deliveryType === 'TO_HOME' ? 2 : 2} borderRadius={2} equalSize={5} bc={this.state.deliveryType === 'TO_HOME' ? 'primary' : '#959595'}>
+                          {this.state.deliveryType === 'TO_HOME' ? <Icon name="check" type="FontAwesome5" color="primary" size={5.5} /> : null}
                         </View>
                         <Text ph={4} mt={-2} size={6.5} color={this.state.deliveryType === 'TO_HOME' ? 'primary' : '#959595'}>{I18n.t('deliverToHome')}</Text>
                       </View>

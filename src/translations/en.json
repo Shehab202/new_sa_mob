@@ -503,5 +503,6 @@
   "iban": "IBAN",
   "receiverName": "Receiver name",
   "carDeposit": "Car deposit",
-  "remainderValue": "Remainder value"
+  "remainderValue": "Remainder value",
+  "phoneRequired": "To continue order you must add a mobile number"
 }

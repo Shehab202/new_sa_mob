@@ -127,6 +127,16 @@ function OrderDetails(props) {
     })
   }
 
+  let renderIncExMessage = () => {
+    return (
+      <View stretch mh={4}>
+        {data.product.includingTaxesAndPlatesExceptInsurance ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTaxAndPlateExInsurance')}</Text> : null}
+        {data.product.includingTransferAndOwnershipExceptInsurance ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTransferAndOwnerExInsurance')}</Text> : null}
+        {data.product.includingAndExceptCustomsAndTaxes ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incAndExCustomsAndTaxes')}</Text> : null}
+      </View>
+    );
+  }
+
   return (
     <Wrapper loading={loading}>
       <View flex stretch backgroundColor="bg">
@@ -192,7 +202,7 @@ function OrderDetails(props) {
 
             {
               data.status === 'READY_TO_DELIVER' && !data.deliveryType ?
-              // data.status === 'WAITING' ?
+                // data.status === 'WAITING' ?
                 <View stretch mh={5} mt={4}>
                   <View stretch row onPress={data.deliveryType ? undefined : () => {
                     setDeliveryTypeS('FROM_STORE');
@@ -397,7 +407,8 @@ function OrderDetails(props) {
                 bold
                 numberOfLines={1}
                 color={'secondary'}>{`${I18n.t('total')} : ${data.totalPrice} ${I18n.t('EG')}`}</Text>
-              <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
+              {/* <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text> */}
+              {renderIncExMessage()}
             </View>
           </ScrollView>
         )}

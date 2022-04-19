@@ -29,8 +29,8 @@ class EditProfile extends Component {
     this.state = {
       loading: false,
       countryModalVisible: false,
-      countryCode: this.props.user.countryCode,
-      countryKey: this.props.user.countryKey
+      countryCode: this.props.user.countryCode ? this.props.user.countryCode : '966',
+      countryKey: this.props.user.countryKey ? this.props.user.countryKey : 'SA'
     };
   }
 

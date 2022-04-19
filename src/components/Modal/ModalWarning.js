@@ -2,7 +2,7 @@
 import React from 'react';
 import Modal from 'react-native-modal';
 import I18n from 'react-native-i18n';
-import { View, Text, Button, Icon, Image } from '../../ui';
+import { View, Text, Button, Icon, Image, Navigation } from '../../ui';
 import { useSelector } from 'react-redux';
 import { Platform } from 'react-native';
 
@@ -34,15 +34,28 @@ export default function ModalWarning(props) {
         disabled
         onPress={() => { }}>
         <View stretch center mt={6} mb={6}>
-            <Image
-              source={require('../../assets/images/warning.png')}
-              equalSize={20}
-              resizeMode="contain"
-            />
+          <Image
+            source={require('../../assets/images/warning.png')}
+            equalSize={20}
+            resizeMode="contain"
+          />
           <Text size={7} mt={4} bold>
             {props.title}
           </Text>
           {props.subtitle ? <Text size={6.5} bold color="secondaryText">{props.subtitle}</Text> : null}
+          {props.showButton ? <Button
+            title={I18n.t('Edit profile')}
+            stretch
+            mh={5}
+            height={7}
+            touchableOpacity
+            mt={5}
+            bw={0}
+            onPress={() => {
+              Navigation.push('EditProfile');
+              props.changeState(false);
+            }}
+          /> : null}
         </View>
         <Icon
           type={'MaterialCommunityIcons'}
