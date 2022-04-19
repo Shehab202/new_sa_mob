@@ -289,7 +289,7 @@ function Home(props) {
   useEffect(() => {
     configurePushNotification();
     configureDeepLinking();
-    console.log("COMPANY:::: ", props.user);
+    // console.log("COMPANY:::: ", props.user);
   }, []);
 
   const [permissions, setPermissions] = useState({});

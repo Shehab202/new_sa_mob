@@ -27,12 +27,12 @@ function Row(props) {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    console.log("ORDER ROW::: ", data);
+    // console.log("ORDER ROW::: ", data);
     // Status PAINTINGS_RELEASED
     // admin said: تحت الأجراء في مركز الفحص للتجهيز لإصدار اللوحات والاستمارة
     // mobile said: تم اصدار اللوحات والاستمارة
 
-    
+
     if (order.id === data.id) {
       setData(order);
     }

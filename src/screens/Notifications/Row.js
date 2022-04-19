@@ -24,7 +24,7 @@ class Row extends Component {
   }
 
   componentDidMount() {
-    console.log("NOTIF ROW:::: ", this.props.data);
+    // console.log("NOTIF ROW:::: ", this.props.data);
   }
 
   setDeliveryType() {
