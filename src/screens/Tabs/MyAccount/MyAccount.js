@@ -27,7 +27,7 @@ function MyAccount(props) {
           <View stretch center>
             <View stretch center pb={8} backgroundColor="white">
               <Image
-                source={ require('../../../assets/images/logo.png')}
+                source={require('../../../assets/images/logo.png')}
                 height={18}
                 width={80}
                 resizeMode="contain"
@@ -49,6 +49,30 @@ function MyAccount(props) {
 
 
           <View stretch mb={5} mh={4} mt={!token ? 4 : 0}>
+
+            <View
+              row
+              spaceBetween
+              backgroundColor="white"
+              ph={5}
+              pv={3}
+              mv={2}
+              stretch
+              flex
+              onPress={() => {
+                token ? Navigation.push('EditProfile') : setVisibleModalLogin(true);
+              }}>
+              <Text color="primaryText" bold size={7} mt={-1}>{`${I18n.t(
+                'Edit profile',
+              )}`}</Text>
+              <Icon
+                type={'MaterialIcons'}
+                name={'keyboard-arrow-right'}
+                flip
+                size={12}
+              />
+            </View>
+
             <View
               row
               spaceBetween
@@ -73,28 +97,7 @@ function MyAccount(props) {
                 size={12}
               />
             </View>
-            <View
-              row
-              spaceBetween
-              backgroundColor="white"
-              ph={5}
-              pv={3}
-              mv={2}
-              stretch
-              flex
-              onPress={() => {
-                token ? Navigation.push('EditProfile') : setVisibleModalLogin(true);
-              }}>
-              <Text color="primaryText" bold size={7} mt={-1}>{`${I18n.t(
-                'Edit profile',
-              )}`}</Text>
-              <Icon
-                type={'MaterialIcons'}
-                name={'keyboard-arrow-right'}
-                flip
-                size={12}
-              />
-            </View>
+
           </View>
           <ModalLogin
             visible={visibleModalLogin}

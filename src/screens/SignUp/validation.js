@@ -15,10 +15,10 @@ export const validationSchema = values => {
       : yup
           .string()
           .required(`${I18n.t('Telephone number')} ${I18n.t('required')}`),
-    email: yup
-      .string()
-      .required(`${I18n.t('E-mail')} ${I18n.t('required')}`)
-      .email(`${I18n.t('E-mail')} ${I18n.t('not_valid')}`),
+    // email: yup
+    //   .string()
+    //   .required(`${I18n.t('E-mail')} ${I18n.t('required')}`)
+    //   .email(`${I18n.t('E-mail')} ${I18n.t('not_valid')}`),
     password: yup
       .string()
       .required(`${I18n.t('passwordV')} ${I18n.t('required1')}`)

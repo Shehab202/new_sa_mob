@@ -47,7 +47,7 @@ const ModalFilter = (props) => {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 0, to: 15000000 });
+  const [range, setRange] = useState({ from: 0, to: 500000 });
   const [brandOpen, setBrandOpen] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
   const [typeOpen, setTypeOpen] = useState(false);
@@ -154,6 +154,7 @@ const ModalFilter = (props) => {
         {!brandOpen ? null : brand.isFetching ? <View stretch center><Indicator /></View> : brand.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
             viewStyle={{ maxHeight: responsiveHeight(25) }}
             noFlex
@@ -190,6 +191,7 @@ const ModalFilter = (props) => {
         {!classOpen ? null : carClass.isFetching ? <View stretch center><Indicator /></View> : carClass.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
             viewStyle={{ maxHeight: responsiveHeight(25) }}
             noFlex
@@ -222,6 +224,7 @@ const ModalFilter = (props) => {
         {!typeOpen ? null : carType.isFetching ? <View stretch center><Indicator /></View> : carType.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
             viewStyle={{ maxHeight: responsiveHeight(25) }}
             noFlex
@@ -253,6 +256,7 @@ const ModalFilter = (props) => {
         {!strTypeOpen ? null : strType.isFetching ? <View stretch center><Indicator /></View> : strType.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
             viewStyle={{ maxHeight: responsiveHeight(25) }}
             noFlex
@@ -283,6 +287,7 @@ const ModalFilter = (props) => {
         </View>
         {!statusOpen ? null : <List flatlist
           backgroundColor="transparent"
+          nestedScrollEnabled={true}
           // noLottie
           pb={1}
           pt={2}
@@ -312,6 +317,7 @@ const ModalFilter = (props) => {
         {!extColorOpen ? null : extColor.isFetching ? <View stretch center><Indicator /></View> : extColor.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
             viewStyle={{ maxHeight: responsiveHeight(25) }}
             noFlex
@@ -343,6 +349,7 @@ const ModalFilter = (props) => {
         {!inColorOpen ? null : inColor.isFetching ? <View stretch center><Indicator /></View> : inColor.data ?
           <List flatlist
             backgroundColor="transparent"
+            nestedScrollEnabled={true}
             // noLottie
             noFlex
             style={{ maxHeight: responsiveHeight(25) }}
@@ -364,7 +371,7 @@ const ModalFilter = (props) => {
           setCityOpen(!cityOpen);
         }}>
           <View flex stretch centerY>
-            <Text bold size={6.5} mt={-1}>{I18n.t('city')}</Text>
+            <Text bold size={6.5} mt={-1}>{I18n.t('carLocation')}</Text>
             {cityId && !cityOpen ? <Text color="secondaryText" size={6.5} mt={-1}>{cityId.name}</Text> : null}
           </View>
           <View>
@@ -424,8 +431,8 @@ const ModalFilter = (props) => {
             }}
             low={range.from}
             high={range.to}
-            step={10000}
-            max={15000000} />
+            step={1000}
+            max={500000} />
         </View> : null}
       </View>
     );

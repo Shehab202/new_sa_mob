@@ -117,6 +117,9 @@ class ModalAddOrder extends Component {
     })
     formData.append('type', this.state.choice.id);
     formData.append('details', this.state.text);
+    if (this.props.token) {
+      formData.append('user', this.props.user.id);
+    }
     console.log("FORMDATA:::: ", formData);
     this.setState({ loading: true });
     axios
@@ -127,6 +130,7 @@ class ModalAddOrder extends Component {
         },
       })
       .then(res => {
+        // console.log("RES:::: ", res.data);
         this.props.changeState(false);
         this.setState({ loading: false });
         this.props.onDone();
@@ -322,6 +326,8 @@ class ModalAddOrder extends Component {
 const mapStateToProps = state => {
   return {
     rtl: state.lang.rtl,
+    user: state.auth.user,
+    token: state.auth.token
   };
 };
 

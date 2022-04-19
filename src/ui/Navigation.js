@@ -843,7 +843,7 @@ class Navigation {
               Platform.OS === 'ios'
                 ? require('../assets/images/Tabs/repairingIos.png')
                 : require('../assets/images/Tabs/repairing.png'),
-            text: 'Orders',
+            text: 'Ny Orders',
           },
           {
             screen: 'Favorite',
@@ -901,7 +901,7 @@ class Navigation {
             Platform.OS === 'ios'
               ? require('../assets/images/Tabs/repairingIos.png')
               : require('../assets/images/Tabs/repairing.png'),
-          text: 'الطلبات',
+          text: 'طلباتي',
         },
         {
           screen: 'Categories',

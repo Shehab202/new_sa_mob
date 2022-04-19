@@ -115,10 +115,10 @@ class Wrapper extends Component {
               resizeMode="contain"
             /> */}
             <Text mt={5}>
-              {I18n.t('Error no internet connection')}
+              {I18n.t('ui-networkConnectionError')}
             </Text>
             <Text color="secondary" onPress={() => { }} mv={5}>
-              {I18n.t('try again')}
+              {I18n.t('ui-retry')}
             </Text>
           </View>
         ) : null}

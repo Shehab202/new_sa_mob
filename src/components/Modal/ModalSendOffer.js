@@ -14,10 +14,14 @@ import axios from 'axios';
 export default function ModalSendOffer(props) {
     const { brand, classId, model, phone, carType, prodId } = props;
     const [loading, setLoading] = useState(false);
-    const [brandSt, setBrandSt] = useState(brand ? brand : null);
-    const [classSt, setClassSt] = useState(classId ? classId : null);
-    const [carTypeSt, setCarTypeSt] = useState(carType ? carType : null);
-    const [modelSt, setModelSt] = useState(model ? model : null);
+    // const [brandSt, setBrandSt] = useState(brand ? brand : null);
+    const [brandSt, setBrandSt] = useState(null);
+    // const [classSt, setClassSt] = useState(classId ? classId : null);
+    const [classSt, setClassSt] = useState(null);
+    // const [carTypeSt, setCarTypeSt] = useState(carType ? carType : null);
+    const [carTypeSt, setCarTypeSt] = useState(null);
+    // const [modelSt, setModelSt] = useState(model ? model : null);
+    const [modelSt, setModelSt] = useState(null);
 
     const { rtl, lang } = useSelector(state => state.lang);
 
@@ -60,7 +64,7 @@ export default function ModalSendOffer(props) {
                     <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('brand')}</Text>
                 </View>
                 <Picker
-                    setInitialValueAfterFetch={brandSt ? brandSt : brand}
+                    // setInitialValueAfterFetch={brandSt ? brandSt : brand}
                     backgroundColor="white"
                     stretch
                     // flex
@@ -111,7 +115,7 @@ export default function ModalSendOffer(props) {
                     <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('carType')}</Text>
                 </View>
                 <Picker
-                    setInitialValueAfterFetch={classSt ? classSt : classId}
+                    // setInitialValueAfterFetch={classSt ? classSt : classId}
                     backgroundColor="white"
                     stretch
                     // flex
@@ -124,10 +128,10 @@ export default function ModalSendOffer(props) {
                     farArrow
                     bw={1} bc="#D9D9D9" borderRadius={0}
                     // backgroundColor="primary"
-                    onChange={value => {
-                        setFieldValue('class', value.id);
+                    onChange={async value => {
+                        await setFieldValue('class', value.id);
                         if (classSt !== value.id) {
-                            setFieldValue('carType', '');
+                            await setFieldValue('carType', '');
                             setCarTypeSt(null);
                         }
                         setClassSt(value.id);
@@ -141,7 +145,8 @@ export default function ModalSendOffer(props) {
                             'Accept-Language': lang,
                         },
                         params: {
-                            brand: brandSt ? brandSt : brand,
+                            // brand: brandSt ? brandSt : brand,
+                            brand: brandSt,
                         },
                         responseResolver: response => {
                             return {
@@ -162,7 +167,7 @@ export default function ModalSendOffer(props) {
                     <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('class')}</Text>
                 </View>
                 <Picker
-                    setInitialValueAfterFetch={carTypeSt ? carTypeSt : carType}
+                    // setInitialValueAfterFetch={carTypeSt ? carTypeSt : carType}
                     backgroundColor="white"
                     stretch
                     // flex
@@ -175,8 +180,8 @@ export default function ModalSendOffer(props) {
                     farArrow
                     bw={1} bc="#D9D9D9" borderRadius={0}
                     // backgroundColor="primary"
-                    onChange={value => {
-                        setFieldValue('carType', value.id);
+                    onChange={async value => {
+                        await setFieldValue('carType', value.id);
                         setCarTypeSt(value.id);
                     }}
                     error={errors.carType}
@@ -188,7 +193,8 @@ export default function ModalSendOffer(props) {
                             'Accept-Language': lang,
                         },
                         params: {
-                            classId: classSt ? classSt : classId
+                            // classId: classSt ? classSt : classId,
+                            classId: classSt
                         },
                         responseResolver: response => {
                             return {
@@ -209,7 +215,7 @@ export default function ModalSendOffer(props) {
                     <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('model')}</Text>
                 </View>
                 <Picker
-                    setInitialValueAfterFetch={modelSt ? modelSt : model}
+                    // setInitialValueAfterFetch={modelSt ? modelSt : model}
                     backgroundColor="white"
                     stretch
                     // flex
@@ -315,11 +321,11 @@ export default function ModalSendOffer(props) {
 
                 <Form
                     schema={{
-                        class: classId ? classId : '',
-                        brand: brand ? brand : '',
+                        class: '',
+                        brand: '',
                         phone: phone ? `${phone}` : '',
-                        model: model ? model : '',
-                        carType: carType ? carType : '',
+                        model: '',
+                        carType: '',
                     }}
                     onSubmit={onSubmit}
                     render={renderForm}

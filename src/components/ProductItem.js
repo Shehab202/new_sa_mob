@@ -30,13 +30,15 @@ const ProductItem = props => {
   const [inCart, setInCart] = useState(false);
   const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
+  const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
 
   useEffect(() => {
     setFav(props.fav ? props.fav : data.favorite);
     setShareOptions({
       title: '',
       message:
-        `انا انصحك بشراء هذه السياره "${data ? data.name : data.name}" من خلال تطبيق سيارتك غير` +
+        I18n.t('orderYourCar') + " - " + `${data.name}` + " - " + I18n.t('model') + ` "${data.model.name}"` + '\n' +
+        I18n.t('thePrice') + ` ${data.price} ${I18n.t('EG')} ` + I18n.t('through1') +
         '\n' +
         `https://www.syartkadmin.net/Syartk/Product/${data.id}`,
       url: '',
@@ -136,6 +138,10 @@ const ProductItem = props => {
       }
     }
     else {
+      if (cartProducts.length > 0) {
+        setModalExistCartVisible(true);
+        return;
+      }
       let prods = cartProducts.slice();
       prods.push({ id: data.id, product: data, quantity: 1, price: data.priceAfterOffer * 1 });
       modifyCart(prods, 0);
@@ -239,6 +245,10 @@ const ProductItem = props => {
   let renderCart = () => {
     return (
       <View center mv={2} onPress={() => {
+        if (!token) {
+          setModalLoginVisible(true);
+          return;
+        }
         if (data.status !== 'NEW') {
           setModalWarningVisible(true);
           return;
@@ -314,6 +324,13 @@ const ProductItem = props => {
         }}
         title={data.status === 'SOLD' ? I18n.t('sorryCarSold') : I18n.t('sorryCarReserved')}
         subtitle={I18n.t('cantAddToCart')}
+      />
+      <ModalWarning
+        visible={modalExistCartVisible}
+        changeState={() => {
+          setModalExistCartVisible(false);
+        }}
+        title={I18n.t('youHaveReservedAlready')}
       />
     </View>
   );

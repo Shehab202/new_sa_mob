@@ -18,3 +18,8 @@ export const modifyCart = (products, price) => async (dispatch, store) => {
 export const isInCart = (value) => async (dispatch, store) => {
   dispatch({ type: IN_CART, payload: value });
 }
+
+export const clearCart = () => async (dispatch, stote) => {
+  dispatch({ type: MODIFY_CART, payload: [], price: 0 });
+  await AsyncStorage.removeItem('cartData');
+}

@@ -63,6 +63,7 @@ function productDetails(props) {
   const [loadingShare, setLoadingShare] = useState(false);
   const [shareOptions, setShareOptions] = useState({});
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
+  const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
 
   useEffect(() => {
     let index = cartProducts.findIndex(x => x.id === id);
@@ -77,12 +78,14 @@ function productDetails(props) {
   async function fetch(id) {
     try {
       let response = await axios.get(`${API_ENDPOINT}/product/${id}${user.id ? `?userId=${user.id}` : ''}`);
-      // console.log("RESPONSE DATA::: ", response.data);
+      console.log("RESPONSE DATA::: ", response.data);
+      let _data = response.data[0] ? response.data[0] : response.data;
       incViews();
       setShareOptions({
         title: '',
         message:
-          `انا انصحك بشراء هذه السياره "${response.data[0] ? response.data[0].name : response.data.name}" من خلال تطبيق سيارتك غير` +
+          I18n.t('orderYourCar') + " - " + `${_data.name}` + " - " + I18n.t('model') + ` "${_data.model.name}"` + '\n' +
+          I18n.t('thePrice') + ` ${_data.price} ${I18n.t('EG')} ` + I18n.t('through1') +
           '\n' +
           `https://www.syartkadmin.net/Syartk/Product/${id}`,
         url: '',
@@ -182,7 +185,16 @@ function productDetails(props) {
     let index = cartProducts.findIndex(x => x.id === id);
     let prods = cartProducts.slice();
     if (index === -1) {
-      prods.push({ id: id, product: data, quantity: 1, price: data.priceAfterOffer * 1 });
+      if (cartProducts.length > 0) {
+        setModalExistCartVisible(true);
+        return;
+      }
+      else {
+        prods.push({ id: id, product: data, quantity: 1, price: data.priceAfterOffer * 1 });
+        if (data.category.type === "CARS_FOR_SALE" || data.category.type === "CARS_FOR_IMPORT") {
+          Navigation.push('CartProducts');
+        }
+      }
     }
     else {
       prods.splice(index, 1);
@@ -229,13 +241,15 @@ function productDetails(props) {
   }
 
   let renderButton = () => {
-    return (
-      <View ph={4} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
-        setModalSendOfferVisible({ visible: true, brand: data.brand.id, classId: data.class.id, carType: data.carType.id, model: data.model.id, phone: user.phone, prodId: data.id });
-      }}>
-        <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
-      </View>
-    );
+    if (data.category.sendOffers) {
+      return (
+        <View ph={4} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
+          setModalSendOfferVisible({ visible: true, brand: data.brand.id, classId: data.class.id, carType: data.carType.id, model: data.model.id, phone: user.phone, prodId: data.id });
+        }}>
+          <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
+        </View>
+      );
+    }
   }
 
   let renderOffer = () => {
@@ -476,7 +490,8 @@ function productDetails(props) {
             setModalWarningVisible(true);
           }
         }}>
-          <Text color="white" size={7} bold mt={-2}>{count > 0 ? I18n.t('unReserve') : I18n.t('reserve')}</Text>
+          <Text color="white" size={7} bold mt={-2}>{count > 0 ? I18n.t('unReserve') :
+            data.category.type === "CARS_FOR_SALE" || data.category.type === "CARS_FOR_IMPORT" ? I18n.t('reserveNow') : I18n.t('reserve')}</Text>
         </View>
       </View>
     );
@@ -589,6 +604,13 @@ function productDetails(props) {
         title={data.status === 'SOLD' ? I18n.t('sorryCarSold') : I18n.t('sorryCarReserved')}
         subtitle={I18n.t('cantAddToCart')}
       /> : null}
+      <ModalWarning
+        visible={modalExistCartVisible}
+        changeState={() => {
+          setModalExistCartVisible(false);
+        }}
+        title={I18n.t('youHaveReservedAlready')}
+      />
     </Wrapper>
   )
 }

@@ -14,6 +14,7 @@ import store from '../store';
 import {utils, closeSocket} from './Socket/socket';
 import AsyncStorage from '@react-native-community/async-storage';
 import messaging from '@react-native-firebase/messaging';
+import { clearCart } from './cart';
 
 const getLang = () => {
   return store.getState().lang.lang;
@@ -86,6 +87,7 @@ export const logout = () => async (dispatch, getState) => {
     await AsyncStorage.removeItem('User');
     await AsyncStorage.removeItem('Token');
     dispatch(closeSocket());
+    dispatch(clearCart());
     dispatch({type: CLEAR_SOCKET});
     axios.post(
       `${API_ENDPOINT}/logout`,

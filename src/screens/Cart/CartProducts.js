@@ -91,6 +91,20 @@ function CartProducts(props) {
       });
   };
 
+  let renderIncExMessage = () => {
+    if (cartProducts && cartProducts.length > 0) {
+      let _data = cartProducts[0].product;
+      return (
+        <View stretch mh={4}>
+          {_data.includingTaxesAndPlatesExceptInsurance ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTaxAndPlateExInsurance')}</Text> : null}
+          {_data.includingTransferAndOwnershipExceptInsurance ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTransferAndOwnerExInsurance')}</Text> : null}
+          {_data.includingAndExceptCustomsAndTaxes ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incAndExCustomsAndTaxes')}</Text> : null}
+        </View>
+      );
+    }
+    return null;
+  }
+
   let renderForm = ({ injectFormProps, handleSubmit, errors }) => (
     <View stretch mt={8} mb={5} row mh={4}>
       <Input
@@ -201,7 +215,6 @@ function CartProducts(props) {
             <View
               stretch
               // mh={10}
-              mb={10}
               mh={4}
               mt={3}
               backgroundColor={'white'}
@@ -231,7 +244,7 @@ function CartProducts(props) {
                   ? discount.promoCodeType === 'RATIO'
                     ? parseFloat(
                       priceCalculated -
-                      (discount.discount * priceCalculated) / 100 
+                      (discount.discount * priceCalculated) / 100
                       // + company.transportPrice
                       // + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
                     ).toFixed(2)
@@ -244,12 +257,64 @@ function CartProducts(props) {
                       // (company.taxes * (priceCalculated - discount.discount)) / 100,
                     ).toFixed(2)
                   : parseFloat(
-                    priceCalculated 
+                    priceCalculated
                     // + company.transportPrice
                     // + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
-              <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
+              {/* <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text> */}
+              {renderIncExMessage()}
+            </View>
+            <View
+              stretch
+              // mh={10}
+              mh={4}
+              mt={3}
+              backgroundColor={'white'}
+              pb={3}>
+              <Text
+                size={6.5}
+                mh={4}
+                bold
+                numberOfLines={1}
+                color={'secondary'}>{`${I18n.t('carDeposit')} : ${cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : ''} ${I18n.t('EG')}`}</Text>
+            </View>
+
+            <View
+              stretch
+              // mh={10}
+              mb={10}
+              mh={4}
+              mt={3}
+              backgroundColor={'white'}
+              pb={3}>
+              <Text
+                size={6.5}
+                mh={4}
+                bold
+                numberOfLines={1}
+                color={'secondary'}>{`${I18n.t('remainderValue')} : ${(discount
+                  ? discount.promoCodeType === 'RATIO'
+                    ? parseFloat(
+                      priceCalculated -
+                      (discount.discount * priceCalculated) / 100
+                      // + company.transportPrice
+                      // + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
+                    ).toFixed(2)
+                    : parseFloat(
+                      priceCalculated - discount.discount
+                      // (discount.discount * priceCalculated) / 100 
+                      // + company.transportPrice
+                      // + priceCalculated -
+                      // discount.discount +
+                      // (company.taxes * (priceCalculated - discount.discount)) / 100,
+                    ).toFixed(2)
+                  : parseFloat(
+                    priceCalculated
+                    // + company.transportPrice
+                    // + (priceCalculated * company.taxes) / 100,
+                  ).toFixed(2)
+                  ) - (cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : 0)} ${I18n.t('EG')}`}</Text>
             </View>
             <View flex stretch style={{ justifyContent: 'flex-end' }}>
               <Button

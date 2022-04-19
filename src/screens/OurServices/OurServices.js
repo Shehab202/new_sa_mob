@@ -34,9 +34,11 @@ const OurServices = (props) => {
                                 <View stretch>
                                     <Text pt={0.5} color="thirdly" size={6.5}>{rtl ? ` - ${index + 1}` : `${index + 1} - `}</Text>
                                 </View>
-                                <Text color={'secondaryText'} stretch size={6.5}>
-                                    {typeof item === 'string' ? item : rtl ? item.ar : item.en}
-                                </Text>
+                                <View flex stretch>
+                                    <Text color={'secondaryText'} stretch size={6.5}>
+                                        {typeof item === 'string' ? item : rtl ? item.ar : item.en}
+                                    </Text>
+                                </View>
                             </View>
                         ))
                     ) : company.ourServices ? (

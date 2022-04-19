@@ -10,7 +10,7 @@ function Row(props) {
   const {data, rtl} = props;
 
   useEffect(() => {
-    // console.log("DATA:::: ", data);
+    console.log("DATA:::: ", data);
   }, []);
 
   return (

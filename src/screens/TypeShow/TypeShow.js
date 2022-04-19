@@ -45,7 +45,7 @@ function TypeShow(props) {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 0, to: 15000000 });
+  const [range, setRange] = useState({ from: 0, to: 500000 });
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
@@ -78,29 +78,29 @@ function TypeShow(props) {
             left: props.rtl ? 20 : undefined,
             zIndex: 201,
           }}>
-          <View
+          {company.socialLinks.findIndex(x => x.key === "WHATSAPP") !== -1 ? <View
             circleRadius={12}
             center
             backgroundColor="#38C94C"
             elevation={4}
             onPress={() => {
               Linking.openURL(
-                'whatsapp://send?phone=' + company.whatsappNumber,
+                'whatsapp://send?phone=' + (company.socialLinks.find(x => x.key === "WHATSAPP"))?.value,
               );
             }}>
             <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
-          </View>
-          <View
+          </View> : null}
+          {company.phones && company.phones.length > 0 ? <View
             mt={4}
             circleRadius={12}
             center
             backgroundColor="secondary"
             elevation={4}
             onPress={() => {
-              Communications.phonecall(`${company.whatsappNumber}`, true);
+              Communications.phonecall(`${company.phones[0]}`, true);
             }}>
             <Icon name="phone" type="FontAwesome" size={11} color="white" />
-          </View>
+          </View> : null}
         </View>
         {/* {minimumPurchase ? (
           <View stretch mh={5}>

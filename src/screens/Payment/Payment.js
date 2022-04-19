@@ -47,18 +47,22 @@ function Payment(props) {
   }, [cartProducts]);
 
   let onSubmit = async () => {
-    if (!address) {
-      showInfo(I18n.t('You must choose an address first'));
-      return;
-    }
+    // if (!address) {
+    //   showInfo(I18n.t('You must choose an address first'));
+    //   return;
+    // }
     if (paymentMethod === 'CASH') {
       // setModalRejectVisible(true);
       showInfo(I18n.t('You must choose payment method first'));
       return;
     }
-    let data = { address: address.id, paymentMethod: paymentMethod, 
+    let data = {
+      paymentMethod: paymentMethod,
       // deliveryType: 'TO_HOME' 
     };
+    if (address) {
+      data.address = address.id;
+    }
     let product = props.cartProducts[0].id;
     // await cartProducts.map(item => {
     //   if (item.size)
@@ -87,7 +91,7 @@ function Payment(props) {
       .then(res => {
         setLoading(false);
         console.log("RESULT ORDER:::: ", res.data);
-        if (paymentMethod !== 'CASH') {
+        if (paymentMethod !== 'CASH' && paymentMethod !== 'BANK_TRANSFER') {
           Navigation.push({ name: 'PaymentVisa', passProps: { data: res.data, order: data } });
           return;
         }
@@ -114,6 +118,20 @@ function Payment(props) {
         }
       });
   };
+
+  let renderIncExMessage = () => {
+    if (cartProducts && cartProducts.length > 0) {
+      let _data = cartProducts[0].product;
+      return (
+        <View stretch mh={4}>
+          {_data.includingTaxesAndPlatesExceptInsurance ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTaxAndPlateExInsurance')}</Text> : null}
+          {_data.includingTransferAndOwnershipExceptInsurance ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incTransferAndOwnerExInsurance')}</Text> : null}
+          {_data.includingAndExceptCustomsAndTaxes ? <Text color="secondaryText" size={5} numberOfLines={1} mt={-1}>{I18n.t('incAndExCustomsAndTaxes')}</Text> : null}
+        </View>
+      );
+    }
+    return null;
+  }
 
   return (
     <Wrapper loading={loading}>
@@ -171,10 +189,52 @@ function Payment(props) {
               {I18n.t('choosePayMethod')}
             </Text>
 
+            <View stretch mh={4}>
+              <View
+                stretch
+                pv={3}
+                center
+                row
+                borderRadius={3}
+                backgroundColor={'white'}
+              >
+                <View flex row mh={4}>
+                  <Image source={require('../../assets/images/transfer.png')} width={10} height={4} resizeMode="contain" />
+                  <Text
+                    size={6.5}
+                    mt={-2}
+                    bold
+                    mh={3}
+                    color={paymentMethod === 'BANK_TRANSFER' ? 'secondary' : 'secondaryText'}
+                  >
+                    {I18n.t('bankTransfer')}
+                  </Text>
+                </View>
+                <View stretch center>
+                  <RadioButton
+                    onPress={val => {
+                      setPaymentMethod('BANK_TRANSFER');
+                    }}
+                    status={paymentMethod === 'BANK_TRANSFER'}
+                    value={paymentMethod === 'BANK_TRANSFER'}
+                    color={paymentMethod === 'BANK_TRANSFER' ? colors.secondary : 'secondaryText'}
+                  />
+                </View>
+              </View>
+
+              <View stretch mh={1}>
+                <Text bold size={6} color="primary">{`${I18n.t('bankName')} : ${typeof company.bankTransferName === 'object' ? rtl ? company.bankTransferName.ar : company.bankTransferName.en : company.bankTransferName}`}</Text>
+                <Text bold size={6} color="primary">{`${I18n.t('accountNo')} : ${company.bankTransferAccountNumber}`}</Text>
+                <Text bold size={6} color="primary">{`${I18n.t('iban')} : ${company.bankTransferIBAN}`}</Text>
+                <Text bold size={6} color="primary">{`${I18n.t('receiverName')} : ${typeof company.bankTransferBeneficiaryName === 'object' ? rtl ? company.bankTransferBeneficiaryName.ar : company.bankTransferBeneficiaryName.en : company.bankTransferBeneficiaryName}`}</Text>
+              </View>
+            </View>
+
             <View
               stretch
               mh={4}
               pv={3}
+              mt={4}
               center
               row
               borderRadius={3}
@@ -276,6 +336,40 @@ function Payment(props) {
                   status={paymentMethod === 'VISA_MASTERCARD'}
                   value={paymentMethod === 'VISA_MASTERCARD'}
                   color={paymentMethod === 'VISA_MASTERCARD' ? colors.secondary : 'secondaryText'}
+                />
+              </View>
+            </View>
+
+            <View
+              stretch
+              mh={4}
+              mt={4}
+              pv={3}
+              center
+              row
+              borderRadius={3}
+              backgroundColor={'white'}
+            >
+              <View flex row mh={4}>
+                <Image source={require('../../assets/images/sadad.png')} width={12} height={5} resizeMode="contain" />
+                <Text
+                  size={6.5}
+                  mt={-2}
+                  bold
+                  mh={3}
+                  color={paymentMethod === 'SADAD' ? 'secondary' : 'secondaryText'}
+                >
+                  {I18n.t('sadadService')}
+                </Text>
+              </View>
+              <View stretch center>
+                <RadioButton
+                  onPress={val => {
+                    setPaymentMethod('SADAD');
+                  }}
+                  status={paymentMethod === 'SADAD'}
+                  value={paymentMethod === 'SADAD'}
+                  color={paymentMethod === 'SADAD' ? colors.secondary : 'secondaryText'}
                 />
               </View>
             </View>
@@ -407,7 +501,7 @@ function Payment(props) {
             </View> : null}
             <View
               stretch
-              mb={10}
+              // mb={10}
               mh={4}
               mt={3}
               backgroundColor={'white'}
@@ -455,7 +549,58 @@ function Payment(props) {
                     // + (priceCalculated * company.taxes) / 100,
                   ).toFixed(2)
                   } ${I18n.t('EG')}`}</Text>
-              <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text>
+              {/* <Text color="secondaryText" mh={4} mt={-1} size={5.5}>{I18n.t('incVAT')}</Text> */}
+              {renderIncExMessage()}
+            </View>
+
+            <View
+              stretch
+              mh={4}
+              mt={3}
+              backgroundColor={'white'}
+              pb={3}>
+              <Text
+                size={6.5}
+                mh={4}
+                bold
+                numberOfLines={1}
+                color={'secondary'}>{`${I18n.t('carDeposit')} : ${cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : ''} ${I18n.t('EG')}`}</Text>
+            </View>
+
+            <View
+              stretch
+              mb={10}
+              mh={4}
+              mt={3}
+              backgroundColor={'white'}
+              pb={3}>
+              <Text
+                size={6.5}
+                mh={4}
+                bold
+                numberOfLines={1}
+                color={'secondary'}>{`${I18n.t('remainderValue')} : ${(discount
+                  ? discount.promoCodeType === 'RATIO'
+                    ? parseFloat(
+                      priceCalculated -
+                      (discount.discount * priceCalculated) / 100
+                      + (address ? address.city.transportationPrice : 0)
+                      // + ((priceCalculated - (discount.discount * priceCalculated) / 100) * company.taxes) / 100,
+                    ).toFixed(2)
+                    : parseFloat(
+                      priceCalculated - discount.discount + (address ? address.city.transportationPrice : 0)
+                      // (discount.discount * priceCalculated) / 100 +
+                      // company.transportPrice
+                      // + priceCalculated -
+                      // discount.discount +
+                      // (company.taxes * (priceCalculated - discount.discount)) / 100,
+                    ).toFixed(2)
+                  : parseFloat(
+                    priceCalculated + (address ? address.city.transportationPrice : 0)
+                    // + company.transportPrice
+                    // + (priceCalculated * company.taxes) / 100,
+                  ).toFixed(2)
+                ) - (cartProducts && cartProducts.length > 0 ? cartProducts[0].product.category.carReservationPrice : 0)} ${I18n.t('EG')}`}</Text>
             </View>
 
             <Button

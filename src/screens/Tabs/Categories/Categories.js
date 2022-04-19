@@ -41,29 +41,29 @@ function Categories(props) {
             left: props.rtl ? 20 : undefined,
             zIndex: 201,
           }}>
-          <View
+          {company.socialLinks.findIndex(x => x.key === "WHATSAPP") !== -1 ? <View
             circleRadius={12}
             center
             backgroundColor="#38C94C"
             elevation={4}
             onPress={() => {
               Linking.openURL(
-                'whatsapp://send?phone=' + company.whatsappNumber,
+                'whatsapp://send?phone=' + (company.socialLinks.find(x => x.key === "WHATSAPP"))?.value,
               );
             }}>
             <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
-          </View>
-          <View
+          </View> : null}
+          {company.phones && company.phones.length > 0 ? <View
             mt={4}
             circleRadius={12}
             center
             backgroundColor="secondary"
             elevation={4}
             onPress={() => {
-              Communications.phonecall(`${company.whatsappNumber}`, true);
+              Communications.phonecall(`${company.phones[0]}`, true);
             }}>
             <Icon name="phone" type="FontAwesome" size={11} color="white" />
-          </View>
+          </View> : null}
         </View>
         <Header
           hideBack
