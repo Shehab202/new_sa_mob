@@ -41,6 +41,10 @@ class SignUp extends Component {
     let data = { ...values };
     data.countryCode = this.state.countryCode;
     data.countryKey = this.state.countryKey;
+    if (!data.email) {
+      delete data.email;
+    }
+    // console.log("DATA SEND::: ", data);
     axios
       .post(`${API_ENDPOINT}/signup`, data)
       .then(res => {

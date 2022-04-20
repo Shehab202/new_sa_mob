@@ -10,10 +10,10 @@ export const validationSchema = values => {
         3,
         `${I18n.t('nameValidation')}`,
       ),
-    email: yup
-      .string()
-      .required(`${I18n.t('required')}`)
-      .email(`${I18n.t('E-mail')} ${I18n.t('not_valid')}`),
+    // email: yup
+    //   .string()
+    //   .required(`${I18n.t('required')}`)
+    //   .email(`${I18n.t('E-mail')} ${I18n.t('not_valid')}`),
     phone: values.phone
       ? yup
         .string()

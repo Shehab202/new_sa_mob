@@ -36,7 +36,7 @@ class EditProfile extends Component {
 
   onSubmit = values => {
     let data = { name: values.name, phone: values.phone, countryCode: this.state.countryCode, countryKey: this.state.countryKey };
-    if (values.email.toLowerCase() !== this.props.user.email.toLowerCase()) {
+    if (values.email && values.email.toLowerCase() !== this.props.user.email.toLowerCase()) {
       data.email = values.email;
     }
     this.setState({ loading: true });
