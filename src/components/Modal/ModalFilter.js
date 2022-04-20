@@ -391,7 +391,7 @@ const ModalFilter = (props) => {
               <Row data={data} index={index} checked={cityId} onCheck={(val) => {
                 setCityId(val);
               }} />
-            )} data={city.data} /> : city.error ? <View stretch center><Text color="thirdly" size={6}>{I18n.t('ui-error')}</Text></View> : null}
+            )} data={[{ id: -1, name: I18n.t('all') }, ...city.data]} /> : city.error ? <View stretch center><Text color="thirdly" size={6}>{I18n.t('ui-error')}</Text></View> : null}
       </View>
     );
   }
@@ -501,7 +501,7 @@ const ModalFilter = (props) => {
           mb={6} mt={5}
           bw={0}
           onPress={() => {
-            props.onDone(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId, range);
+            props.onDone(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, range);
           }}
         />
       </View>

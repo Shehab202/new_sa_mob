@@ -98,7 +98,7 @@ class EditProfile extends Component {
         {...injectFormProps('phone')}
         label={I18n.t('mobile')}
         height={7} borderRadius={0} size={6.5} requiredIcon
-        borderWidth={0.5} bc="#D9D9D9" marginTop={6}
+        borderWidth={0.5} bc="#D9D9D9" marginTop={6} marginVertical={0}
         phone
         rightItems={
           // <Icon
@@ -117,6 +117,11 @@ class EditProfile extends Component {
           </View>
         }
       />
+
+      <View stretch center>
+        <Text color="secondaryText" size={5}>{I18n.t('phoneNoZero')}</Text>
+      </View>
+
       {this.props.user.socialMediaType === 'NORMAL' ? (
         <View stretch row spaceBetween mt={3} mb={6}>
           <View

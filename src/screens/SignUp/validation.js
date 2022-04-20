@@ -4,17 +4,21 @@ const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2
 
 export const validationSchema = values => {
   return yup.object().shape({
-    name: yup.string().required(`${I18n.t('full name')} ${I18n.t('required')}`),
+    name: yup.string().required(`${I18n.t('full name')} ${I18n.t('required')}`)
+      .min(
+        3,
+        `${I18n.t('nameValidation')}`,
+      ),
     phone: values.phone
       ? yup
-          .string()
-          .matches(
-            phoneRegExp,
-            `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
-          )
+        .string()
+        .matches(
+          phoneRegExp,
+          `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
+        )
       : yup
-          .string()
-          .required(`${I18n.t('Telephone number')} ${I18n.t('required')}`),
+        .string()
+        .required(`${I18n.t('Telephone number')} ${I18n.t('required')}`),
     // email: yup
     //   .string()
     //   .required(`${I18n.t('E-mail')} ${I18n.t('required')}`)

@@ -491,7 +491,7 @@ function productDetails(props) {
           }
         }}>
           <Text color="white" size={7} bold mt={-2}>{count > 0 ? I18n.t('unReserve') :
-            data.category.type === "CARS_FOR_SALE" || data.category.type === "CARS_FOR_IMPORT" ? I18n.t('reserveNow') : I18n.t('reserve')}</Text>
+            data.category.type === "CARS_FOR_SALE" ? I18n.t('reserveNow') : data.category.type === "CARS_FOR_IMPORT" ? I18n.t('orderNow') : I18n.t('reserve')}</Text>
         </View>
       </View>
     );

@@ -504,5 +504,9 @@
   "receiverName": "Receiver name",
   "carDeposit": "Car deposit",
   "remainderValue": "Remainder value",
-  "phoneRequired": "To continue order you must add a mobile number"
+  "phoneRequired": "To continue order you must add a mobile number",
+  "orderNow": "Order now",
+  "phoneNoZero": "Write the mobile number without the zero",
+  "nameValidation": "At least 3 characters are required",
+  "all": "All"
 }
