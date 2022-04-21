@@ -91,7 +91,7 @@ function Payment(props) {
       .then(res => {
         setLoading(false);
         console.log("RESULT ORDER:::: ", res.data);
-        if (paymentMethod !== 'CASH' && paymentMethod !== 'BANK_TRANSFER') {
+        if (paymentMethod !== 'CASH' && paymentMethod !== 'BANK_TRANSFER' && paymentMethod !== 'SADAD') {
           Navigation.push({ name: 'PaymentVisa', passProps: { data: res.data, order: data } });
           return;
         }
