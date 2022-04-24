@@ -135,7 +135,7 @@ const ContactUs = (props) => {
                     }}
                   />
                 );
-              } else if (item.key === 'WEB') {
+              } else if (item.key === 'WEBSITE') {
                 return (
                   <Image
                     source={require('../../assets/images/web.png')}

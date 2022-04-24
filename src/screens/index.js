@@ -47,7 +47,7 @@ export default function () {
   Navigation.registerScreen('Favorite', Favorite);
   Navigation.registerScreen('MyAccount', MyAccount);
   Navigation.registerScreen('MyOrders', MyOrders);
-  Navigation.registerScreen('StartApp', StartApp);
+  // Navigation.registerScreen('StartApp', StartApp);
   Navigation.registerScreen('Login', Login);
   Navigation.registerScreen('SignUp', SignUp);
   Navigation.registerScreen('Notifications', Notifications);

@@ -165,6 +165,11 @@ function Home(props) {
             },
           });
         }
+        else if (!notification.userInteraction && !notification.foreground) {
+          Navigation.push('Notifications');
+        } else if (notification.userInteraction === true) {
+          Navigation.push('Notifications');
+        }
         // else if (
         //   notification.userInteraction === false &&
         //   notification.foreground
@@ -295,9 +300,11 @@ function Home(props) {
   const [permissions, setPermissions] = useState({});
 
   useEffect(() => {
-    PushNotificationIOS.addEventListener('notification', onRemoteNotification);
-    console.log('PushNotificationIOS PushNotificationIOS ');
-  });
+    if (Platform.OS === 'ios') {
+      PushNotificationIOS.addEventListener('notification', onRemoteNotification);
+      console.log('PushNotificationIOS PushNotificationIOS ');
+    }
+  }, []);
 
   const onRemoteNotification = (notification) => {
     const isClicked = notification.getData().userInteraction === 1;
@@ -418,7 +425,12 @@ function Home(props) {
             <View flex stretch backgroundColor='bg' />
           </View>
           <View borderRadius={10} pv={2} ph={6} elevation={2} center backgroundColor='secondary' onPress={() => {
-            setVisibleModalAddOrder(true);
+            if (!token) {
+              setVisibleModalLogin(true);
+            }
+            else {
+              setVisibleModalAddOrder(true);
+            }
           }}>
             <View row stretch>
               <Image source={require('../../../assets/images/addCar_white.png')} equalSize={7} resizeMode="contain" />

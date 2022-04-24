@@ -105,7 +105,7 @@ function OrderDetails(props) {
     setLoadingSetType(true);
     axios.post(`${API_ENDPOINT}/order/${data.id}/deliveryType`, {
       deliveryType: deliveryTypeS,
-      address: data.address.id
+      // address: data.address.id
     }).then(res => {
       console.log("RES::: ", res);
       props.refreshList(['orders']);

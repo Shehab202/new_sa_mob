@@ -181,7 +181,7 @@ const ModalFilter = (props) => {
           setClassOpen(!classOpen);
         }}>
           <View flex stretch centerY>
-            <Text bold size={6.5} mt={-1}>{I18n.t('carType')}</Text>
+            <Text bold size={6.5} mt={-1}>{I18n.t('class')}</Text>
             {classId && !classOpen ? <Text color="secondaryText" size={6.5} mt={-1}>{classId.name}</Text> : null}
           </View>
           <View>
@@ -214,7 +214,7 @@ const ModalFilter = (props) => {
           setTypeOpen(!typeOpen);
         }}>
           <View flex stretch centerY>
-            <Text bold size={6.5} mt={-1}>{I18n.t('class')}</Text>
+            <Text bold size={6.5} mt={-1}>{I18n.t('carType')}</Text>
             {type && !typeOpen ? <Text color="secondaryText" size={6.5} mt={-1}>{type.name}</Text> : null}
           </View>
           <View>

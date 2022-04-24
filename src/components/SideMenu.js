@@ -257,7 +257,7 @@ class SideMenu extends Component {
             11,
           )}
 
-          {this.renderItem(
+          {token ? this.renderItem(
             I18n.t('Notifications'),
             'bell',
             'SimpleLineIcons',
@@ -267,7 +267,7 @@ class SideMenu extends Component {
             true,
             this.props.NotificationsCount,
             10,
-          )}
+          ) : null}
 
           {/* {this.renderItem(
             I18n.t('clientOpinions'),

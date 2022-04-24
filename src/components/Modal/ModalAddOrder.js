@@ -132,7 +132,7 @@ class ModalAddOrder extends Component {
       .then(res => {
         // console.log("RES:::: ", res.data);
         this.props.changeState(false);
-        this.setState({ loading: false });
+        this.setState({ loading: false, text: '', images: [], choice: '' });
         this.props.onDone();
         // showSuccess(I18n.t('Done send request'));
       })
@@ -261,7 +261,6 @@ class ModalAddOrder extends Component {
                 <Icon
                   name="camera"
                   type="AntDesign"
-                  color="secondary"
                   size={10}
                   color={colors.primaryText}
                 />

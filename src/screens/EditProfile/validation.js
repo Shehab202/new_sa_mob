@@ -20,7 +20,22 @@ export const validationSchema = values => {
         .matches(
           phoneRegExp,
           `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
+        ).min(
+          9,
+          `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
         )
-      : yup.string().required(`${I18n.t('required')}`),
+        .max(
+          9,
+          `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`
+        )
+      : yup.string().required(`${I18n.t('required')}`)
+        .min(
+          9,
+          `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
+        )
+        .max(
+          9,
+          `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`
+        ),
   });
 };

@@ -35,7 +35,7 @@ class Row extends Component {
     this.setState({ loading: true });
     axios.post(`${API_ENDPOINT}/order/${this.props.data.order.id}/deliveryType`, {
       deliveryType: this.state.deliveryType,
-      address: this.props.data.order.address.id ? this.props.data.order.address.id : this.props.data.order.address
+      // address: this.props.data.order.address.id ? this.props.data.order.address.id : this.props.data.order.address
     }).then(res => {
       console.log("RES:::: ", res);
       this.setState({ loading: false });
