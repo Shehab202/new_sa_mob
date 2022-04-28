@@ -352,7 +352,7 @@ const ModalFilter = (props) => {
             nestedScrollEnabled={true}
             // noLottie
             noFlex
-            style={{ maxHeight: responsiveHeight(25) }}
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
             pb={1}
             pt={2}
             rowRenderer={(data, index) => (
