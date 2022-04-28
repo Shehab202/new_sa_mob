@@ -9,7 +9,7 @@ import { Linking } from 'react-native';
 
 const ContactUs = (props) => {
   const { company } = props;
-  console.log(company.socialLinks);
+  console.log(company);
   const renderItem = (iconName, IconType, phone, onPress, _default = false) => {
     return (
       <View flex stretch row spaceBetween pv={2} mh={5}>
@@ -103,6 +103,17 @@ const ContactUs = (props) => {
                 () => {
                   Communications.phonecall(company.landlinePhone, true);
                 },
+              )
+              : null}
+
+            {company.email
+              ? renderItem(
+                'email',
+                'Entypo',
+                company.email,
+                // () => {
+                //   Communications.email();
+                // },
               )
               : null}
           </View>
