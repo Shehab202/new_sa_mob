@@ -78,7 +78,7 @@ function productDetails(props) {
   async function fetch(id) {
     try {
       let response = await axios.get(`${API_ENDPOINT}/product/${id}${user.id ? `?userId=${user.id}` : ''}`);
-      // console.log("RESPONSE DATA::: ", response.data);
+      console.log("RESPONSE DATA::: ", response.data);
       let _data = response.data[0] ? response.data[0] : response.data;
       incViews();
       setShareOptions({
@@ -557,6 +557,7 @@ function productDetails(props) {
             {renderState()}
             <Swiper
               data={data.slider}
+              appendURL
               height={responsiveHeight(30)}
               width={responsiveWidth(95)}
               imageHeight={30}

@@ -121,7 +121,7 @@ class MySwiper extends Component {
                   }
                   key={index}
                   // source={{uri: `${API_ENDPOINT}${elemnet}`}}
-                  source={{ uri: elemnet }}
+                  source={{ uri: this.props.appendURL ? `${API_ENDPOINT}${elemnet}` : elemnet }}
                   centerSelf={this.props.centerSelf}
                   width={this.props.imageWidth ? this.props.imageWidth : 100}
                   height={this.props.imageHeight ? this.props.imageHeight : 25}
