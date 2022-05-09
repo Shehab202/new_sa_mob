@@ -4,6 +4,7 @@ import I18n from 'react-native-i18n';
 import colors from '../../ui/defaults/colors';
 import Video from 'react-native-video';
 import Indicator from '../../ui/Indicator';
+import { API_ENDPOINT } from '../../configs';
 
 const Row = (props) => {
     const vidRef = useRef(null);
@@ -21,7 +22,7 @@ const Row = (props) => {
                         setPaused(false);
                     }} /> : null}
                 </View>
-                <Video source={{ uri: props.data }}
+                <Video source={{ uri: props.data.includes('http') ? props.data : `${API_ENDPOINT}${props.data}` }}
                     ref={vidRef}
                     style={{
                         position: 'absolute', backgroundColor: colors.primary,
