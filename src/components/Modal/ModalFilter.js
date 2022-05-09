@@ -69,7 +69,7 @@ const ModalFilter = (props) => {
 
   async function getBrandFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/brand`);
+      let response = await axios.get(`${API_ENDPOINT}/brand?all=true`);
       return response.data.data;
     }
     catch (error) {
@@ -79,7 +79,7 @@ const ModalFilter = (props) => {
 
   async function getCarTypeFn(classId) {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/carType${classId ? `?classId=${classId.id}` : ''}`);
+      let response = await axios.get(`${API_ENDPOINT}/carType?all=true${classId ? `&classId=${classId.id}` : ''}`);
       return response.data.data;
     }
     catch (error) {
@@ -89,7 +89,7 @@ const ModalFilter = (props) => {
 
   async function getClassFn(brandId) {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/class${brandId ? `?brand=${brandId.id}` : ''}`);
+      let response = await axios.get(`${API_ENDPOINT}/class?all=true${brandId ? `&brand=${brandId.id}` : ''}`);
       return response.data.data;
     }
     catch (error) {
@@ -99,7 +99,7 @@ const ModalFilter = (props) => {
 
   async function getStrTypeFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/structureType`);
+      let response = await axios.get(`${API_ENDPOINT}/structureType?all=true`);
       return response.data.data;
     }
     catch (error) {
@@ -109,7 +109,7 @@ const ModalFilter = (props) => {
 
   async function getInColorFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/color?type=INTERIOR`);
+      let response = await axios.get(`${API_ENDPOINT}/color?type=INTERIOR&all=true`);
       return response.data.data;
     }
     catch (error) {
@@ -119,7 +119,7 @@ const ModalFilter = (props) => {
 
   async function getExtColorFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/color?type=EXTERIOR`);
+      let response = await axios.get(`${API_ENDPOINT}/color?type=EXTERIOR&all=true`);
       return response.data.data;
     }
     catch (error) {
@@ -129,7 +129,7 @@ const ModalFilter = (props) => {
 
   async function getCitiesFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/city`);
+      let response = await axios.get(`${API_ENDPOINT}/city?all=true`);
       return response.data.data;
     }
     catch (error) {
