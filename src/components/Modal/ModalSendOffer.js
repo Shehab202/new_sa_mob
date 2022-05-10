@@ -91,7 +91,7 @@ export default function ModalSendOffer(props) {
                     showSearchFilter
                     isObject
                     apiRequest={{
-                        url: `${API_ENDPOINT}/brand`,
+                        url: `${API_ENDPOINT}/brand?all=true`,
                         headers: {
                             'Accept-Language': lang,
                         },
@@ -146,6 +146,7 @@ export default function ModalSendOffer(props) {
                         },
                         params: {
                             // brand: brandSt ? brandSt : brand,
+                            all: true,
                             brand: brandSt,
                         },
                         responseResolver: response => {
@@ -194,6 +195,7 @@ export default function ModalSendOffer(props) {
                         },
                         params: {
                             // classId: classSt ? classSt : classId,
+                            all: true,
                             classId: classSt
                         },
                         responseResolver: response => {
@@ -236,7 +238,7 @@ export default function ModalSendOffer(props) {
                     showSearchFilter
                     isObject
                     apiRequest={{
-                        url: `${API_ENDPOINT}/model`,
+                        url: `${API_ENDPOINT}/model?all=true`,
                         headers: {
                             'Accept-Language': lang,
                         },

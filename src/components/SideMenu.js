@@ -120,7 +120,7 @@ class SideMenu extends Component {
     let shareOptions = {
       title: '',
       message: this.props.rtl
-        ? 'انا ادعوك لإستخدام تطبيق سيارتك غير' +
+        ? `${typeof this.props.company.inviteText === 'object' ? this.props.company.inviteText.ar : this.props.company.inviteText}` +
         '\n' +
         'android : ' +
         '\n' +
@@ -129,7 +129,7 @@ class SideMenu extends Component {
         'ios : ' +
         '\n' +
         this.props.company.iosUrl
-        : 'I invite you to use Syartak Application' +
+        : `${typeof this.props.company.inviteText === 'object' ? this.props.company.inviteText.en : this.props.company.inviteText}` +
         '\n' +
         'android : ' +
         '\n' +
