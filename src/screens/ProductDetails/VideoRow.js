@@ -5,8 +5,10 @@ import colors from '../../ui/defaults/colors';
 import Video from 'react-native-video';
 import Indicator from '../../ui/Indicator';
 import { API_ENDPOINT } from '../../configs';
+import { useSelector } from 'react-redux';
 
 const Row = (props) => {
+    const rtl = useSelector(state => state.lang.rtl);
     const vidRef = useRef(null);
     const [paused, setPaused] = useState(true);
     const [loading, setLoading] = useState(true);
@@ -27,6 +29,7 @@ const Row = (props) => {
                     style={{
                         position: 'absolute', backgroundColor: colors.primary,
                         left: 0, right: 0, top: 0, bottom: 0,
+                        transform: [{ scaleX: rtl ? -1 : 1 }]
                     }}
                     playInBackground={false}
                     paused={paused}
