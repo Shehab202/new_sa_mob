@@ -508,5 +508,6 @@
   "orderNow": "Order now",
   "phoneNoZero": "Write the mobile number without the zero",
   "nameValidation": "At least 3 characters are required",
-  "all": "All"
+  "all": "All",
+  "na": "N/A"
 }

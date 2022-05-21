@@ -347,14 +347,14 @@ function productDetails(props) {
           <Text bold size={6} mt={-2}>{I18n.t('extColor')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.exteriorColor.name}</Text>
         </View>
-        {data.cameraType ? <View stretch row spaceBetween mt={2}>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('camera')}</Text>
-          <Text bold size={6} color="secondaryText" mt={-2}>{data.cameraType}</Text>
-        </View> : null}
-        {data.sunroof ? <View stretch row spaceBetween mt={2}>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.cameraType ? data.cameraType : I18n.t('na')}</Text>
+        </View>
+        <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('sunroof')}</Text>
-          <Text bold size={6} color="secondaryText" mt={-2}>{data.sunroof}</Text>
-        </View> : null}
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.sunroof ? data.sunroof : I18n.t('na')}</Text>
+        </View>
         <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('carLocation')}</Text>
           <Text bold size={6} color="secondaryText" mt={-2}>{data.city.name}</Text>
