@@ -509,5 +509,9 @@
   "phoneNoZero": "Write the mobile number without the zero",
   "nameValidation": "At least 3 characters are required",
   "all": "All",
-  "na": "N/A"
+  "na": "N/A",
+  "BACK": "Back camera",
+  "360": "360",
+  "SUNROOF": "Sunroof",
+  "PANORAMA": "Panorama"
 }

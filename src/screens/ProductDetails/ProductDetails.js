@@ -349,11 +349,11 @@ function productDetails(props) {
         </View>
         <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('camera')}</Text>
-          <Text bold size={6} color="secondaryText" mt={-2}>{data.cameraType ? data.cameraType : I18n.t('na')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.cameraType ? I18n.t(`${data.cameraType}`) : I18n.t('na')}</Text>
         </View>
         <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('sunroof')}</Text>
-          <Text bold size={6} color="secondaryText" mt={-2}>{data.sunroof ? data.sunroof : I18n.t('na')}</Text>
+          <Text bold size={6} color="secondaryText" mt={-2}>{data.sunroof ? I18n.t(`${data.sunroof}`) : I18n.t('na')}</Text>
         </View>
         <View stretch row spaceBetween mt={2}>
           <Text bold size={6} mt={-2}>{I18n.t('carLocation')}</Text>
