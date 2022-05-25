@@ -14,7 +14,9 @@ const ContactUs = (props) => {
     return (
       <View flex stretch row spaceBetween pv={2} mh={5}>
         <View backgroundColor="secondary" p={2} equalSize={11} borderRadius={5} center>
-          {_default ? <View row center stretch>
+          {_default ? <View row center stretch onPress={() => {
+            onPress();
+          }}>
             <Icon name="whatsapp" type="FontAwesome" color="white" size={6.5} />
             <View mh={1} />
             <Icon name="mobile-phone" type="FontAwesome" color="white" size={10} />
@@ -90,7 +92,10 @@ const ContactUs = (props) => {
                     item;
                   Linking.openURL(url)
                     .then(() => { })
-                    .catch(() => { });
+                    .catch((error) => {
+                      // console.log("ERROR:::: ", error);
+                      Communications.phonecall(item, true);
+                    });
                 },
                 true
               )
@@ -111,9 +116,16 @@ const ContactUs = (props) => {
                 'email',
                 'Entypo',
                 company.email,
-                // () => {
-                //   Communications.email();
-                // },
+                () => {
+                  // Communications.email(['ahmad@gmail.com'], null, null, null, null);
+                  let url = `mailto:${company.email}`;
+                  Linking.openURL(url)
+                    .then(() => { })
+                    .catch((error) => {
+                      // console.log("ERROR:::: ", error);
+                      // Communications.phonecall(item, true);
+                    });
+                },
               )
               : null}
           </View>

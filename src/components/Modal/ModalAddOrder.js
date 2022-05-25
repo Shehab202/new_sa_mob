@@ -2,7 +2,7 @@
 import React, { Component, useEffect, useState } from 'react';
 import Modal from 'react-native-modal';
 import I18n from 'react-native-i18n';
-import { View, Text, Button, Image, Icon, showError, List, responsiveHeight, TextArea } from '../../ui';
+import { View, Text, Button, Image, Icon, showError, List, responsiveHeight, TextArea, ScrollView } from '../../ui';
 import { connect } from 'react-redux';
 import { PERMISSIONS, RESULTS, request } from 'react-native-permissions';
 import { Platform, Linking } from 'react-native';
@@ -174,150 +174,152 @@ class ModalAddOrder extends Component {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <View stretch backgroundColor="white" ph={5} pv={3} center>
-          <Icon
-            type={'MaterialCommunityIcons'}
-            name={'close-thick'}
-            size={6.5}
-            circleRadius={6}
-            color="secondaryText"
-            pt={Platform.OS === 'ios' ? 3 : undefined}
-            backgroundColor="rgba(114,124,142,0.2)"
-            m={4}
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-            }}
-            onPress={() => {
-              this.props.changeState(false);
-            }}
-          />
-          <Text color="primary" bold size={7}>{I18n.t('homeRequest')}</Text>
-          <List
-            flatlist
-            viewStyle={{ maxHeight: responsiveHeight(45) }}
-            noFlex
-            pt={6}
-            rowRenderer={(data, index) => (
-              <Row data={data} choice={this.state.choice} setChoice={(c) => {
-                this.setState({ choice: c });
-              }} />
-            )}
-            // apiRequest={{
-            //   url: `${API_ENDPOINT}/category`,
-            //   params: {
-            //     active: true
-            //   },
-            //   responseResolver: (response) => {
-            //     return {
-            //       data: response.data.data,
-            //       pageCount: response.data.pageCount,
-            //     };
-            //   },
-            //   onError: (error) => {
-            //     I18n.t('ui-error-happened');
-            //   },
-            // }}
-            data={[{ id: 'IMPORT', name: I18n.t('carFromOutsideKSA') }, { id: 'BUY', name: I18n.t('carFromInisdeKSA') }, { id: 'SELL', name: I18n.t('carSell') }]}
-            noResultsLabel={I18n.t('noCategories')}
-          />
-          <View stretch pt={5}>
-            <View style={{ position: 'absolute', top: 0, left: rtl ? undefined : 12, right: rtl ? 12 : undefined, zIndex: 500 }}>
-              <Text bold size={6.5} backgroundColor="white" mt={-2} ph={2}>{I18n.t('details')}</Text>
-            </View>
-            <TextArea bw={1} borderColor="#D9D9D9" bc="#D9D9D9" borderRadius={0} stretch height={25} backgroundColor="white"
-              size={6.5} onChange={(text) => {
-                if (text === '') {
-                  this.setState({ error: true });
-                }
-                else {
-                  this.setState({ text, error: false });
-                }
+        <ScrollView mt={20}>
+          <View stretch backgroundColor="white" ph={5} pv={3} center>
+            <Icon
+              type={'MaterialCommunityIcons'}
+              name={'close-thick'}
+              size={6.5}
+              circleRadius={6}
+              color="secondaryText"
+              pt={Platform.OS === 'ios' ? 3 : undefined}
+              backgroundColor="rgba(114,124,142,0.2)"
+              m={4}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
               }}
-              placeholder={I18n.t('writeDetailsHere')}
-              error={this.state.error ? I18n.t('required') : undefined}
+              onPress={() => {
+                this.props.changeState(false);
+              }}
             />
-            {/* <View style={{ position: 'absolute', bottom: 8, right: rtl ? undefined : 8, left: rtl ? 8 : undefined }} row backgroundColor='white'
+            <Text color="primary" bold size={7}>{I18n.t('homeRequest')}</Text>
+            <List
+              flatlist
+              viewStyle={{ maxHeight: responsiveHeight(45) }}
+              noFlex
+              pt={6}
+              rowRenderer={(data, index) => (
+                <Row data={data} choice={this.state.choice} setChoice={(c) => {
+                  this.setState({ choice: c });
+                }} />
+              )}
+              // apiRequest={{
+              //   url: `${API_ENDPOINT}/category`,
+              //   params: {
+              //     active: true
+              //   },
+              //   responseResolver: (response) => {
+              //     return {
+              //       data: response.data.data,
+              //       pageCount: response.data.pageCount,
+              //     };
+              //   },
+              //   onError: (error) => {
+              //     I18n.t('ui-error-happened');
+              //   },
+              // }}
+              data={[{ id: 'IMPORT', name: I18n.t('carFromOutsideKSA') }, { id: 'BUY', name: I18n.t('carFromInisdeKSA') }, { id: 'SELL', name: I18n.t('carSell') }]}
+              noResultsLabel={I18n.t('noCategories')}
+            />
+            <View stretch pt={5}>
+              <View style={{ position: 'absolute', top: 0, left: rtl ? undefined : 12, right: rtl ? 12 : undefined, zIndex: 500 }}>
+                <Text bold size={6.5} backgroundColor="white" mt={-2} ph={2}>{I18n.t('details')}</Text>
+              </View>
+              <TextArea bw={1} borderColor="#D9D9D9" bc="#D9D9D9" borderRadius={0} stretch height={25} backgroundColor="white"
+                size={6.5} onChange={(text) => {
+                  if (text === '') {
+                    this.setState({ error: true });
+                  }
+                  else {
+                    this.setState({ text, error: false });
+                  }
+                }}
+                placeholder={I18n.t('writeDetailsHere')}
+                error={this.state.error ? I18n.t('required') : undefined}
+              />
+              {/* <View style={{ position: 'absolute', bottom: 8, right: rtl ? undefined : 8, left: rtl ? 8 : undefined }} row backgroundColor='white'
               touchableOpacity onPress={() => {
 
               }}>
               <Text color="thirdly" size={6} mt={-2} ph={2}>{I18n.t('addPhotos')}</Text>
               <Icon name="camera" type="FontAwesome" color="thirdly" size={9} />
             </View> */}
-          </View>
-          <View stretch mt={5} mb={5}>
-            <Text color="primaryText" bold size={6.5}>{`${I18n.t('addPhotos')}:`}</Text>
-            <View row center stretch mt={3}>
-              <View
-                backgroundColor="#D9D9D9"
-                pv={3}
-                ph={10}
-                center
-                touchableOpacity
-                onPress={() => {
-                  this.choicePicker('launchCamera');
-                }}>
-                <Icon
-                  name="camera"
-                  type="AntDesign"
-                  size={10}
-                  color={colors.primaryText}
-                />
-                <Text size={6.5} color={colors.primaryText}>
-                  {I18n.t('Camera')}
-                </Text>
-              </View>
-              <View
-                backgroundColor="#D9D9D9"
-                pv={3}
-                ph={10}
-                center
-                ml={5}
-                touchableOpacity
-                onPress={() => {
-                  this.choicePicker('launchImageLibrary');
-                }}>
-                <Icon name="photo-video" type="FontAwesome5" color={colors.primaryText} size={10} />
-                <Text size={6.5} color={colors.primaryText}>
-                  {I18n.t('Gallary')}
-                </Text>
+            </View>
+            <View stretch mt={5} mb={5}>
+              <Text color="primaryText" bold size={6.5}>{`${I18n.t('addPhotos')}:`}</Text>
+              <View row center stretch mt={3}>
+                <View
+                  backgroundColor="#D9D9D9"
+                  pv={3}
+                  ph={10}
+                  center
+                  touchableOpacity
+                  onPress={() => {
+                    this.choicePicker('launchCamera');
+                  }}>
+                  <Icon
+                    name="camera"
+                    type="AntDesign"
+                    size={10}
+                    color={colors.primaryText}
+                  />
+                  <Text size={6.5} color={colors.primaryText}>
+                    {I18n.t('Camera')}
+                  </Text>
+                </View>
+                <View
+                  backgroundColor="#D9D9D9"
+                  pv={3}
+                  ph={10}
+                  center
+                  ml={5}
+                  touchableOpacity
+                  onPress={() => {
+                    this.choicePicker('launchImageLibrary');
+                  }}>
+                  <Icon name="photo-video" type="FontAwesome5" color={colors.primaryText} size={10} />
+                  <Text size={6.5} color={colors.primaryText}>
+                    {I18n.t('Gallary')}
+                  </Text>
+                </View>
               </View>
             </View>
-          </View>
-          <View style={{ flexWrap: 'wrap' }} row stretch mh={5} mb={2}>
-            {this.state.images.map((item, index) => (
-              <View p={3} center>
-                <View style={{ position: 'absolute', left: rtl ? 0 : undefined, right: rtl ? undefined : 0, top: 0, zIndex: 200 }}
-                  center circleRadius={5.5} backgroundColor='thirdly' touchableOpacity onPress={() => {
-                    let _images = [...this.state.images];
-                    _images.splice(index, 1);
-                    this.setState({ images: [..._images] });
-                  }}>
-                  <Icon name="close" type="AntDesign" color="white" size={6} />
+            <View style={{ flexWrap: 'wrap' }} row stretch mh={5} mb={2}>
+              {this.state.images.map((item, index) => (
+                <View p={3} center>
+                  <View style={{ position: 'absolute', left: rtl ? 0 : undefined, right: rtl ? undefined : 0, top: 0, zIndex: 200 }}
+                    center circleRadius={5.5} backgroundColor='thirdly' touchableOpacity onPress={() => {
+                      let _images = [...this.state.images];
+                      _images.splice(index, 1);
+                      this.setState({ images: [..._images] });
+                    }}>
+                    <Icon name="close" type="AntDesign" color="white" size={6} />
+                  </View>
+                  <Image source={{ uri: item.uri }} equalSize={16} resizeMode="stretch" />
                 </View>
-                <Image source={{ uri: item.uri }} equalSize={16} resizeMode="stretch" />
-              </View>
-            ))}
+              ))}
+            </View>
+            <Button
+              title={I18n.t('Send')}
+              touchableOpacity
+              // backgroundColor="secondary"
+              // mt={5}
+              onPress={
+                this.state.loading
+                  ? null
+                  : () => {
+                    this.onSubmit();
+                  }
+              }
+              stretch
+              paddingVertical={3}
+              // borderRadius={10}
+              processing={this.state.loading}
+            />
           </View>
-          <Button
-            title={I18n.t('Send')}
-            touchableOpacity
-            // backgroundColor="secondary"
-            // mt={5}
-            onPress={
-              this.state.loading
-                ? null
-                : () => {
-                  this.onSubmit();
-                }
-            }
-            stretch
-            paddingVertical={3}
-            // borderRadius={10}
-            processing={this.state.loading}
-          />
-        </View>
+        </ScrollView>
       </Modal>
     );
   }
