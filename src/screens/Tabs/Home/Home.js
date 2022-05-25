@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-native/no-inline-styles */
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Wrapper,
@@ -15,28 +16,28 @@ import {
   Button,
   showInfo,
 } from '../../../ui';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import Indicator from '../../../ui/Indicator';
 import I18n from 'react-native-i18n';
-import { getSlider } from '../../../actions/slider';
+import {getSlider} from '../../../actions/slider';
 import Header from '../../../components/Header';
-import { API_ENDPOINT } from '../../../configs';
+import {API_ENDPOINT} from '../../../configs';
 import Row from './Row';
 import RowCategry from '../Categories/Row';
 import ModalLogin from '../../../components/Modal/ModalLogin';
 import ModalAddOrder from '../../../components/Modal/ModalAddOrder';
-import { refreshList } from '../../../actions/list';
+import {refreshList} from '../../../actions/list';
 import ModalDoneSent from '../../../components/Modal/ModalDoneSent';
 import colors from '../../../ui/defaults/colors';
 import ProductItemGrid from '../../../components/ProductItemGrid';
 import ProductItem from '../../../components/ProductItem';
 import SubscribeModal from '../../../components/Modal/SubscribeModal';
 import SplashScreen from 'react-native-splash-screen';
-import { Platform, Linking } from 'react-native';
+import {Platform, Linking} from 'react-native';
 
 import PushNotification from 'react-native-push-notification';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
-import firebase from '@react-native-firebase/app';
+import messaging from '@react-native-firebase/messaging';
 import AsyncStorage from '@react-native-community/async-storage';
 import Communications from 'react-native-communications';
 import ModalSoon from '../../../components/Modal/ModalSoon';
@@ -46,7 +47,17 @@ let _notificationId = '';
 
 function Home(props) {
   SplashScreen.hide();
-  const { rtl, loading, error, sliderData, token, company, first, second, third } = props;
+  const {
+    rtl,
+    loading,
+    error,
+    sliderData,
+    token,
+    company,
+    first,
+    second,
+    third,
+  } = props;
   const [visibleModalLogin, setVisibleModalLogin] = useState(false);
   const [visibleModalAddOrder, setVisibleModalAddOrder] = useState(false);
   const [visibleModalDoneSent, setVisibleModalDoneSent] = useState(false);
@@ -60,7 +71,15 @@ function Home(props) {
   const [show, setShow] = useState(true);
 
   // send offer modal states
-  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({
+    visible: false,
+    brand: null,
+    classId: null,
+    carType: null,
+    model: null,
+    phone: null,
+    prodId: null,
+  });
 
   const configurePushNotification = async () => {
     PushNotification.configure({
@@ -91,7 +110,7 @@ function Home(props) {
         //   notification.data.subjectType === 'MESSAGE'
         // ) {
         //   Navigation.push('Chat');
-        // } 
+        // }
         else if (
           notification.userInteraction === true &&
           notification.data.subjectType === 'ORDER'
@@ -99,8 +118,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: { id: notification.data.subjectId },
-              onCancel: () => { },
+              data: {id: notification.data.subjectId},
+              onCancel: () => {},
             },
           });
         } else if (
@@ -110,8 +129,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: { id: notification.data.subjectId },
-              onCancel: () => { },
+              data: {id: notification.data.subjectId},
+              onCancel: () => {},
             },
           });
         } else if (
@@ -139,7 +158,7 @@ function Home(props) {
         //   notification.subjectType === 'MESSAGE'
         // ) {
         //   Navigation.push('Chat');
-        // } 
+        // }
         else if (
           !notification.userInteraction &&
           !notification.foreground &&
@@ -148,8 +167,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: { id: notification.subjectId },
-              onCancel: () => { },
+              data: {id: notification.subjectId},
+              onCancel: () => {},
             },
           });
         } else if (
@@ -160,12 +179,11 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: { id: notification.subjectId },
-              onCancel: () => { },
+              data: {id: notification.subjectId},
+              onCancel: () => {},
             },
           });
-        }
-        else if (!notification.userInteraction && !notification.foreground) {
+        } else if (!notification.userInteraction && !notification.foreground) {
           Navigation.push('Notifications');
         } else if (notification.userInteraction === true) {
           Navigation.push('Notifications');
@@ -195,99 +213,30 @@ function Home(props) {
       requestPermissions: true,
     });
     if (Platform.OS === 'ios') {
-      const enabled = await firebase.messaging().hasPermission();
+      const enabled = await messaging().hasPermission();
+      const fcmToken = await messaging().getToken();
       if (enabled) {
-        console.log('enabled enabled ', enabled);
         // user has permissions
-        await firebase.messaging().requestPermission();
-        this.notificationListener = firebase
-          .notifications()
-          .onNotification((notification) => {
-            console.log('notificationListener ', notification);
-            const { title, body, data } = notification;
-            console.log('notificationListener data', data, title, body);
-            let _notificationId1 = _notificationId;
-            _notificationId = notification._notificationId;
-            if (_notificationId1 !== notification._notificationId) {
-              // PushNotificationIOS.presentLocalNotification({
-              //   ...notification,
-              //   alertTitle: title,
-              //   alertBody: body,
-              //   userInfo: data,
-              // });
-              PushNotification.localNotification({
-                ...notification,
-                title: title,
-                message: body,
-                data: data,
-                userInfo: data,
-              });
-            }
-          });
-        this.notificationOpenedListener = firebase
-          .notifications()
-          .onNotificationOpened((notificationOpen: NotificationOpen) => {
-            console.log('notificationOpen ', notificationOpen);
-            console.log(
-              'notificationOpen.notification.data Notification ',
-              notificationOpen.notification,
-            );
-            PushNotificationIOS.setApplicationIconBadgeNumber(0);
-            // Get the action triggered by the notification being opened
-            const action = notificationOpen.action;
-            // Get information about the notification that was opened
-            const notification: Notification = notificationOpen.notification;
-
-            if (
-              // notification.userInteraction === true &&
-              notification.data.subjectType === 'ADMIN'
-            ) {
-              Navigation.push('Notifications');
-            } else if (
-              // notification.userInteraction === true &&
-              notification.data.subjectType === 'PROMOCODE'
-            ) {
-              Navigation.push('Notifications');
-            } else if (
-              // notification.userInteraction === true &&
-              notification.data.subjectType === 'CONTACTUS'
-            ) {
-              Navigation.push('Notifications');
-            } else if (
-              // notification.userInteraction === true &&
-              notification.data.subjectType === 'MESSAGE'
-            ) {
-              Navigation.push('Chat');
-            } else if (
-              // notification.userInteraction === true &&
-              notification.data.subjectType === 'ORDER'
-            ) {
-              Navigation.push({
-                name: 'OrderDetails',
-                passProps: {
-                  data: { id: notification.data.subjectId },
-                  onCancel: () => { },
-                },
-              });
-            } else if (
-              // notification.userInteraction === true &&
-              notification.data.subjectType === 'CHANGE_ORDER_STATUS'
-            ) {
-              Navigation.push({
-                name: 'OrderDetails',
-                passProps: {
-                  data: { id: notification.data.subjectId },
-                  onCancel: () => { },
-                },
-              });
-            }
-          });
+        await messaging().requestPermission();
+        messaging().onMessage(async remoteMessage => {
+          const {title, body, data, messageId} = remoteMessage.notification;
+          let _notificationId1 = _notificationId;
+          _notificationId = messageId;
+          if (_notificationId1 !== messageId) {
+            PushNotification.localNotification({
+              ...remoteMessage.notification,
+              title: title,
+              message: body,
+              data: data,
+              userInfo: data,
+            });
+          }
+        });
       } else {
         try {
-          await firebase.messaging().requestPermission();
-        } catch (error) { }
+          await messaging().requestPermission();
+        } catch (error) {}
       }
-    } else {
     }
   };
 
@@ -301,12 +250,15 @@ function Home(props) {
 
   useEffect(() => {
     if (Platform.OS === 'ios') {
-      PushNotificationIOS.addEventListener('notification', onRemoteNotification);
+      PushNotificationIOS.addEventListener(
+        'notification',
+        onRemoteNotification,
+      );
       console.log('PushNotificationIOS PushNotificationIOS ');
     }
   }, []);
 
-  const onRemoteNotification = (notification) => {
+  const onRemoteNotification = notification => {
     const isClicked = notification.getData().userInteraction === 1;
     console.log('isClicked isClicked ', isClicked);
     if (isClicked) {
@@ -319,7 +271,7 @@ function Home(props) {
   const configureDeepLinking = () => {
     if (Platform.OS === 'android') {
       Linking.getInitialURL()
-        .then((url) => {
+        .then(url => {
           console.log('url getInitialURL ', url);
           if (url) {
             // console.log('Initial url is: ' + url);
@@ -329,19 +281,19 @@ function Home(props) {
             if (data[2] === 'Product') {
               Navigation.push({
                 name: 'ProductDetails',
-                passProps: { id: data[3] + '' },
+                passProps: {id: data[3] + ''},
               });
             }
           }
         })
-        .catch((err) => console.error('An error occurred', err));
+        .catch(err => console.error('An error occurred', err));
     } else {
       // this.addRoutesToDeepLinking();
     }
     Linking.addEventListener('url', handleOpenURL);
   };
 
-  const handleOpenURL = (event) => {
+  const handleOpenURL = event => {
     console.log('event.url ', event.url);
     const route = event.url.replace(/.*?:\/\//g, '');
     let data = route.split('/');
@@ -349,7 +301,7 @@ function Home(props) {
     if (data[2] === 'Product') {
       Navigation.push({
         name: 'ProductDetails',
-        passProps: { id: data[3] },
+        passProps: {id: data[3]},
       });
     }
   };
@@ -386,29 +338,39 @@ function Home(props) {
             left: props.rtl ? 20 : undefined,
             zIndex: 201,
           }}>
-          {company.socialLinks.findIndex(x => x.key === "WHATSAPP") !== -1 ? <View
-            circleRadius={12}
-            center
-            backgroundColor="#38C94C"
-            elevation={4}
-            onPress={() => {
-              Linking.openURL(
-                'whatsapp://send?phone=' + (company.socialLinks.find(x => x.key === "WHATSAPP"))?.value,
-              );
-            }}>
-            <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
-          </View> : null}
-          {company.phones && company.phones.length > 0 ? <View
-            mt={4}
-            circleRadius={12}
-            center
-            backgroundColor="secondary"
-            elevation={4}
-            onPress={() => {
-              Communications.phonecall(`${company.phones[0]}`, true);
-            }}>
-            <Icon name="phone" type="FontAwesome" size={11} color="white" />
-          </View> : null}
+          {company.socialLinks.findIndex(x => x.key === 'WHATSAPP') !== -1 ? (
+            <View
+              circleRadius={12}
+              center
+              backgroundColor="#38C94C"
+              elevation={4}
+              onPress={() => {
+                Linking.openURL(
+                  'whatsapp://send?phone=' +
+                    company.socialLinks.find(x => x.key === 'WHATSAPP')?.value,
+                );
+              }}>
+              <Icon
+                name="whatsapp"
+                type="FontAwesome"
+                size={12}
+                color="white"
+              />
+            </View>
+          ) : null}
+          {company.phones && company.phones.length > 0 ? (
+            <View
+              mt={4}
+              circleRadius={12}
+              center
+              backgroundColor="secondary"
+              elevation={4}
+              onPress={() => {
+                Communications.phonecall(`${company.phones[0]}`, true);
+              }}>
+              <Icon name="phone" type="FontAwesome" size={11} color="white" />
+            </View>
+          ) : null}
         </View>
         <Header
           homeImage
@@ -417,24 +379,43 @@ function Home(props) {
           showMenu
           showSearch
           showCart
-        // showTakePhoto
+          // showTakePhoto
         />
         <View stretch center>
-          <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}>
-            <View flex stretch backgroundColor='white' />
-            <View flex stretch backgroundColor='bg' />
+          <View
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: 0,
+              bottom: 0,
+            }}>
+            <View flex stretch backgroundColor="white" />
+            <View flex stretch backgroundColor="bg" />
           </View>
-          <View borderRadius={10} pv={2} ph={6} elevation={2} center backgroundColor='secondary' onPress={() => {
-            if (!token) {
-              setVisibleModalLogin(true);
-            }
-            else {
-              setVisibleModalAddOrder(true);
-            }
-          }}>
+          <View
+            borderRadius={10}
+            pv={2}
+            ph={6}
+            elevation={2}
+            center
+            backgroundColor="secondary"
+            onPress={() => {
+              if (!token) {
+                setVisibleModalLogin(true);
+              } else {
+                setVisibleModalAddOrder(true);
+              }
+            }}>
             <View row stretch>
-              <Image source={require('../../../assets/images/addCar_white.png')} equalSize={7} resizeMode="contain" />
-              <Text color="white" ph={3} center size={6}>{I18n.t('homeRequest')}</Text>
+              <Image
+                source={require('../../../assets/images/addCar_white.png')}
+                equalSize={7}
+                resizeMode="contain"
+              />
+              <Text color="white" ph={3} center size={6}>
+                {I18n.t('homeRequest')}
+              </Text>
             </View>
           </View>
         </View>
@@ -490,9 +471,29 @@ function Home(props) {
               refreshControl={first}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItem data={data} home={true} index={index} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
-                  setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
-                }} />
+                <ProductItem
+                  data={data}
+                  home={true}
+                  index={index}
+                  openOfferModal={(
+                    phone,
+                    brand,
+                    pClass,
+                    carType,
+                    model,
+                    prodId,
+                  ) => {
+                    setModalSendOfferVisible({
+                      visible: true,
+                      brand: brand,
+                      classId: pClass,
+                      carType: carType,
+                      model: model,
+                      phone: phone,
+                      prodId: prodId,
+                    });
+                  }}
+                />
               )}
               apiRequest={{
                 url: `${API_ENDPOINT}/product`,
@@ -506,7 +507,7 @@ function Home(props) {
                   // city: props.city.id,
                   // region: props.region.id,
                 },
-                responseResolver: (response) => {
+                responseResolver: response => {
                   setErrorFList(false);
                   setLoadingFList(false);
                   console.log('------------------999');
@@ -515,7 +516,7 @@ function Home(props) {
                     pageCount: response.data.pageCount,
                   };
                 },
-                onError: (error) => {
+                onError: error => {
                   console.log('eeeeeeeeeeeee ', error);
                   setErrorFList(true);
                   setLoadingFList(false);
@@ -529,7 +530,9 @@ function Home(props) {
           </View>
 
           <View flex stretch mh={3}>
-            <Text size={7.5} bold>{I18n.t('categories')}</Text>
+            <Text size={7.5} bold>
+              {I18n.t('categories')}
+            </Text>
             <List
               flatlist
               backgroundColor="transparent"
@@ -539,16 +542,18 @@ function Home(props) {
               refreshControl={third}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <Row data={data} index={index} showSoonModal={() => {
-                  setVisibleModalSoon(true);
-                }} />
+                <Row
+                  data={data}
+                  index={index}
+                  showSoonModal={() => {
+                    setVisibleModalSoon(true);
+                  }}
+                />
               )}
               apiRequest={{
                 url: `${API_ENDPOINT}/category`,
-                params: {
-
-                },
-                responseResolver: (response) => {
+                params: {},
+                responseResolver: response => {
                   setErrorTList(false);
                   setLoadingTList(false);
                   return {
@@ -556,7 +561,7 @@ function Home(props) {
                     pageCount: response.data.pageCount,
                   };
                 },
-                onError: (error) => {
+                onError: error => {
                   setErrorTList(true);
                   setLoadingTList(false);
 
@@ -580,9 +585,29 @@ function Home(props) {
               refreshControl={second}
               idPathInData={'id'}
               rowRenderer={(data, index) => (
-                <ProductItemGrid data={data} index={index} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
-                  setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
-                }} />
+                <ProductItemGrid
+                  data={data}
+                  index={index}
+                  home={true}
+                  openOfferModal={(
+                    phone,
+                    brand,
+                    pClass,
+                    carType,
+                    model,
+                    prodId,
+                  ) => {
+                    setModalSendOfferVisible({
+                      visible: true,
+                      brand: brand,
+                      classId: pClass,
+                      carType: carType,
+                      model: model,
+                      phone: phone,
+                      prodId: prodId,
+                    });
+                  }}
+                />
               )}
               apiRequest={{
                 url: `${API_ENDPOINT}/product`,
@@ -596,7 +621,7 @@ function Home(props) {
                   // city: props.city.id,
                   // region: props.region.id,
                 },
-                responseResolver: (response) => {
+                responseResolver: response => {
                   setErrorSList(false);
                   setLoadingSList(false);
                   return {
@@ -604,7 +629,7 @@ function Home(props) {
                     pageCount: response.data.pageCount,
                   };
                 },
-                onError: (error) => {
+                onError: error => {
                   setErrorSList(true);
                   setLoadingSList(false);
                   I18n.t('ui-error-happened');
@@ -652,20 +677,36 @@ function Home(props) {
             phone={modalSendOfferVisible.phone}
             prodId={modalSendOfferVisible.prodId}
             changeState={() => {
-              setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+              setModalSendOfferVisible({
+                visible: false,
+                brand: null,
+                classId: null,
+                carType: null,
+                model: null,
+                phone: null,
+                prodId: null,
+              });
             }}
             onDone={() => {
-              setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+              setModalSendOfferVisible({
+                visible: false,
+                brand: null,
+                classId: null,
+                carType: null,
+                model: null,
+                phone: null,
+                prodId: null,
+              });
             }}
           />
         </ScrollView>
       </View>
       {loading ||
-        loadingFList ||
-        loadingSList ||
-        error ||
-        errorFList ||
-        errorSList ? (
+      loadingFList ||
+      loadingSList ||
+      error ||
+      errorFList ||
+      errorSList ? (
         <View
           backgroundColor="white"
           center
@@ -675,10 +716,12 @@ function Home(props) {
             height: '100%',
             width: '100%',
           }}>
-          {loading || loadingFList || loadingSList || loadingTList ? null : null}
+          {loading || loadingFList || loadingSList || loadingTList
+            ? null
+            : null}
           {error || errorFList || errorSList || errorTList ? (
             <View stretch center>
-              {console.log({ error, errorFList, errorSList })}
+              {console.log({error, errorFList, errorSList})}
               <Text color="red">{I18n.t('ui-error-happened')}</Text>
               <Button
                 backgroundColor={colors.primary}
@@ -711,7 +754,7 @@ function Home(props) {
   );
 }
 
-const mapStateToProps = (state) => {
+const mapStateToProps = state => {
   return {
     user: state.auth.user,
     token: state.auth.token,
@@ -727,4 +770,4 @@ const mapStateToProps = (state) => {
   };
 };
 
-export default connect(mapStateToProps, { getSlider, refreshList })(Home);
+export default connect(mapStateToProps, {getSlider, refreshList})(Home);

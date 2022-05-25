@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.1070974083078-npbga0mm381a51l2asrat3f6vannlrq9</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>1070974083078-4m7ff20tmn9qd75evs5a7h4tig4dtd9h.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBlAsPZGhvrYvr2Qkqiru_V868J9wCh7HU</string>
+	<key>GCM_SENDER_ID</key>
+	<string>1070974083078</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>org.ots.syartak</string>
+	<key>PROJECT_ID</key>
+	<string>syartak-9976b</string>
+	<key>STORAGE_BUCKET</key>
+	<string>syartak-9976b.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:1070974083078:ios:051f6ff2ff95faa5fd2387</string>
+</dict>
+</plist>

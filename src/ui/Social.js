@@ -67,7 +67,7 @@ export const googleLogin = async (onSuccess, onError) => {
       forceConsentPrompt: true, // [Android] if you want to show the authorization prompt at each login.
       accountName: '', // [Android] specifies an account name on the device that should be used
       iosClientId:
-        '63877765441-hrttcmr2avleu7a59bf9vcs2877bkd7j.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
+        '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
     });
   } else if (Platform.OS === 'android') {
     GoogleSignin.hasPlayServices().catch();
@@ -81,7 +81,7 @@ export const googleLogin = async (onSuccess, onError) => {
       forceConsentPrompt: true, // [Android] if you want to show the authorization prompt at each login.
       accountName: '', // [Android] specifies an account name on the device that should be used
       iosClientId:
-        '63877765441-hrttcmr2avleu7a59bf9vcs2877bkd7j.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
+        '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
     });
   }
   var userInfo = null;

@@ -1,6 +1,5 @@
 /* eslint-disable radix */
-/* eslint-disable react-native/no-inline-styles */
-import React, { Component } from 'react';
+import React, {Component} from 'react';
 import {
   Form,
   Text,
@@ -12,18 +11,17 @@ import {
   ScrollView,
   showError,
   Wrapper,
-  responsiveHeight,
   Icon,
 } from '../../ui';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import I18n from 'react-native-i18n';
-import { validationSchema } from './validationLogin';
-import { UserData } from '../../actions/authActions';
-import { API_ENDPOINT } from '../../configs';
+import {validationSchema} from './validationLogin';
+import {UserData} from '../../actions/authActions';
+import {API_ENDPOINT} from '../../configs';
 import axios from 'axios';
 import Header from '../../components/Header';
 import Indicator from '../../ui/Indicator';
-import { facebookLogin, googleLogin } from '../../ui/Social';
+import {facebookLogin, googleLogin} from '../../ui/Social';
 // twitterSignIn
 import appleAuth, {
   AppleButton,
@@ -33,7 +31,7 @@ import appleAuth, {
 import Checkbox from '../../components/Checkbox';
 
 import DeviceInfo from 'react-native-device-info';
-import { Platform, Dimensions, StyleSheet } from 'react-native';
+import {Platform, Dimensions, StyleSheet} from 'react-native';
 import colors from '../../ui/defaults/colors';
 import CountryPicker from 'react-native-country-picker-modal';
 
@@ -50,7 +48,7 @@ class Login extends Component {
       isEmulator: false,
       countryModalVisible: false,
       countryCode: '966',
-      countryKey: 'SA'
+      countryKey: 'SA',
     };
   }
 
@@ -58,7 +56,7 @@ class Login extends Component {
     if (Platform.OS === 'ios') {
       let parts = DeviceInfo.getSystemVersion().split('.');
       if (parseInt(parts[0]) >= 13) {
-        this.setState({ isEmulator: true });
+        this.setState({isEmulator: true});
       }
     }
   }
@@ -90,7 +88,7 @@ class Login extends Component {
         appleAuthRequestResponse.fullName.familyName;
 
       if (appleAuthRequestResponse.identityToken) {
-        this.setState({ loadingApple: true });
+        this.setState({loadingApple: true});
         this.onSubmitSocialMedia(data);
       } else {
         showError(I18n.t('Authentication problem with apple'));
@@ -101,19 +99,19 @@ class Login extends Component {
   };
 
   onSubmit = values => {
-    this.setState({ loading: true });
-    let data = { ...values };
+    this.setState({loading: true});
+    let data = {...values};
     data.countryCode = this.state.countryCode;
     data.countryKey = this.state.countryKey;
     axios
       .post(`${API_ENDPOINT}/signin`, data)
       .then(res => {
         this.props.UserData(res.data, this.state.remember);
-        this.setState({ loading: false });
+        this.setState({loading: false});
         Navigation.pop();
       })
       .catch(error => {
-        this.setState({ loading: false });
+        this.setState({loading: false});
         if (!error.response) {
           showError(I18n.t('ui-networkConnectionError'));
           return;
@@ -152,14 +150,17 @@ class Login extends Component {
       });
   };
 
-  renderForm = ({ injectFormProps, handleSubmit }) => (
+  renderForm = ({injectFormProps, handleSubmit}) => (
     <View stretch mt={6} mh={4}>
       <Input
         {...injectFormProps('phone')}
         phone
         label={I18n.t('mobile')}
-        height={7} borderRadius={0} size={6.5}
-        borderWidth={0.5} bc="#D9D9D9"
+        height={7}
+        borderRadius={0}
+        size={6.5}
+        borderWidth={0.5}
+        bc="#D9D9D9"
         rightItems={
           // <Icon
           //   name="mobile-alt"
@@ -168,20 +169,35 @@ class Login extends Component {
           //   pr={5}
           //   color={colors.secondaryText}
           // />
-          <View row mh={3} onPress={() => {
-            this.setState({ countryModalVisible: true });
-          }}>
-            <Icon name="keyboard-arrow-down" type="MaterialIcons" color="thirdly" size={10} pt={1} />
+          <View
+            row
+            mh={3}
+            onPress={() => {
+              this.setState({countryModalVisible: true});
+            }}>
+            <Icon
+              name="keyboard-arrow-down"
+              type="MaterialIcons"
+              color="thirdly"
+              size={10}
+              pt={1}
+            />
             <View mh={0.5} />
-            <Text color="thirdly" size={6}>{this.state.countryCode}</Text>
+            <Text color="thirdly" size={6}>
+              {this.state.countryCode}
+            </Text>
           </View>
         }
       />
       <Input
         {...injectFormProps('password')}
-        label={I18n.t('password')} marginTop={6}
-        height={7} borderRadius={0} size={6.5}
-        borderWidth={0.5} bc="#D9D9D9"
+        label={I18n.t('password')}
+        marginTop={6}
+        height={7}
+        borderRadius={0}
+        size={6.5}
+        borderWidth={0.5}
+        bc="#D9D9D9"
         secure
         showSecureEye
       />
@@ -189,17 +205,18 @@ class Login extends Component {
         <View row stretch>
           <Checkbox
             status={this.state.remember ? true : false}
-            color={"primaryText"}
+            color={'primaryText'}
             onPress={() => {
-              this.setState({ remember: !this.state.remember });
+              this.setState({remember: !this.state.remember});
             }}
           />
           <Text
             color={colors.primaryText}
             pb={2}
-            bold size={6}
+            bold
+            size={6}
             onPress={() => {
-              this.setState({ remember: !this.state.remember });
+              this.setState({remember: !this.state.remember});
             }}>
             {I18n.t('Remember me')}
           </Text>
@@ -243,11 +260,12 @@ class Login extends Component {
 
       <Button
         title={I18n.t('noAccount')}
-        color={"primary"}
-        bw={1} bc="primary"
+        color={'primary'}
+        bw={1}
+        bc="primary"
         ph={5}
         size={7}
-        backgroundColor={"white"}
+        backgroundColor={'white'}
         stretch
         onPress={() =>
           Navigation.push({
@@ -285,7 +303,8 @@ class Login extends Component {
                 source={require('../../assets/images/logo.png')}
                 equalSize={30}
                 resizeMode={'stretch'}
-                mb={5} mh={10}
+                mb={5}
+                mh={10}
               />
             </View>
             <Text bold color="thirdly" mt={5}>
@@ -324,7 +343,16 @@ class Login extends Component {
                 </View>
               ) : null}
               <View row spaceBetween={false} stretch mv={8} center>
-                <View mr={6} backgroundColor='white' stretch ph={13} pv={3} borderRadius={8} bw={1} bc="#E3E3E3" center>
+                <View
+                  mr={6}
+                  backgroundColor="white"
+                  stretch
+                  ph={13}
+                  pv={3}
+                  borderRadius={8}
+                  bw={1}
+                  bc="#E3E3E3"
+                  center>
                   {loadingFacebook ? (
                     <Indicator size={12} />
                   ) : (
@@ -335,7 +363,7 @@ class Login extends Component {
                       onPress={() => {
                         facebookLogin(
                           data => {
-                            this.setState({ loadingFacebook: true });
+                            this.setState({loadingFacebook: true});
                             this.onSubmitSocialMedia({
                               ...data,
                             });
@@ -348,7 +376,15 @@ class Login extends Component {
                     />
                   )}
                 </View>
-                <View backgroundColor='white' stretch ph={13} pv={3} borderRadius={8} bw={1} bc="#E3E3E3" center>
+                <View
+                  backgroundColor="white"
+                  stretch
+                  ph={13}
+                  pv={3}
+                  borderRadius={8}
+                  bw={1}
+                  bc="#E3E3E3"
+                  center>
                   {loadingGoogle ? (
                     <Indicator size={12} />
                   ) : (
@@ -359,7 +395,7 @@ class Login extends Component {
                       onPress={() => {
                         googleLogin(
                           data => {
-                            this.setState({ loadingGoogle: true });
+                            this.setState({loadingGoogle: true});
                             this.onSubmitSocialMedia({
                               ...data,
                             });
@@ -384,10 +420,13 @@ class Login extends Component {
             excludeCountries={['IL']}
             preferredCountries={['SA', 'EG']}
             onSelect={country => {
-              this.setState({ countryCode: `${country.callingCode}`, countryKey: `${country.cca2}` });
+              this.setState({
+                countryCode: `${country.callingCode}`,
+                countryKey: `${country.cca2}`,
+              });
             }}
             onClose={() => {
-              this.setState({ countryModalVisible: false });
+              this.setState({countryModalVisible: false});
             }}
           />
         )}
@@ -412,7 +451,4 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(
-  mapStateToProps,
-  { UserData },
-)(Login);
+export default connect(mapStateToProps, {UserData})(Login);

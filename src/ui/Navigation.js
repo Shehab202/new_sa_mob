@@ -1,17 +1,17 @@
 /* eslint-disable prettier/prettier */
 import React from 'react';
-import { BackHandler, Platform, Dimensions, Keyboard } from 'react-native';
-import { Navigation as NativeNavigation } from 'react-native-navigation';
-import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
+import {BackHandler, Platform, Dimensions, Keyboard} from 'react-native';
+import {Navigation as NativeNavigation} from 'react-native-navigation';
+import {gestureHandlerRootHOC} from 'react-native-gesture-handler';
 import store from '../store';
-import { Provider } from 'react-redux';
+import {Provider} from 'react-redux';
 import colors from './defaults/colors';
-import { showInfo, showSuccess } from './utils/localNotifications';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import {showInfo, showSuccess} from './utils/localNotifications';
+import {QueryClient, QueryClientProvider} from 'react-query';
 // import I18n from 'react-native-i18n';
 // import {CHANGE_MENU_STATUS} from '../actions/types';
 
-const { width } = Dimensions.get('window');
+const {width} = Dimensions.get('window');
 const client = new QueryClient();
 
 class Navigation {
@@ -76,7 +76,7 @@ class Navigation {
         // fontWeight:"bold",
         fontSize: 12,
         iconColor: colors.secondaryText,
-        fontFamily: 'Helvetica_Neue_LT_Arabic',
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
       },
       bottomTabs: {
         titleDisplayMode: 'alwaysShow', //alwaysHide ،showWhenActive, alwaysShow
@@ -121,7 +121,7 @@ class Navigation {
   static hideOverlay() {
     if (this.overlayCompId) {
       NativeNavigation.dismissOverlay(this.overlayCompId);
-      this.overlayCompId = null
+      this.overlayCompId = null;
     }
   }
 
@@ -138,7 +138,7 @@ class Navigation {
     //   store,
     // );
 
-    NativeNavigation.registerComponent(`${name}`, () => (props) => {
+    NativeNavigation.registerComponent(`${name}`, () => props => {
       const Hoc = gestureHandlerRootHOC(() => (
         <Provider store={store}>
           <QueryClientProvider client={client}>
@@ -147,7 +147,7 @@ class Navigation {
         </Provider>
       ));
       return <Hoc />;
-    })
+    });
   }
   // static registerComponent(name, component) {
   //   NativeNavigation.registerComponent(
@@ -184,8 +184,6 @@ class Navigation {
     });
   };
 
-
-
   static clearBackHandlerListener = () => {
     if (Navigation.backHandler) {
       this.backHandler.removeEventListener();
@@ -193,24 +191,25 @@ class Navigation {
   };
 
   static registerDidAppearListener = () => {
-    Navigation.didAppearListener = NativeNavigation.events().registerComponentDidAppearListener(
-      ({ componentId, componentName }) => {
-        // if(componentName === "Home" ||
-        //  componentName === "Products" || 
-        //  componentName === "Help" ||
-        //  componentName === "More" 
-        //  ){
+    Navigation.didAppearListener =
+      NativeNavigation.events().registerComponentDidAppearListener(
+        ({componentId, componentName}) => {
+          // if(componentName === "Home" ||
+          //  componentName === "Products" ||
+          //  componentName === "Help" ||
+          //  componentName === "More"
+          //  ){
 
-        //    this.showOverlay()
-        // }
-        // else{
-        //   this.hideOverlay()
-        // }
+          //    this.showOverlay()
+          // }
+          // else{
+          //   this.hideOverlay()
+          // }
 
-        Navigation.currentScreen = componentName;
-        this.currentComponentId = componentId;
-      },
-    );
+          Navigation.currentScreen = componentName;
+          this.currentComponentId = componentId;
+        },
+      );
   };
 
   static clearDidAppearListener = () => {
@@ -220,12 +219,13 @@ class Navigation {
   };
 
   static registerDidDisappearListener = () => {
-    Navigation.didDisappearListener = NativeNavigation.events().registerComponentDidDisappearListener(
-      ({ componentName }) => {
-        console.log("comp disappera listner :", componentName)
-        Navigation.prevScreen = componentName;
-      },
-    );
+    Navigation.didDisappearListener =
+      NativeNavigation.events().registerComponentDidDisappearListener(
+        ({componentName}) => {
+          console.log('comp disappera listner :', componentName);
+          Navigation.prevScreen = componentName;
+        },
+      );
   };
 
   static clearDidDisappearListener = () => {
@@ -235,20 +235,21 @@ class Navigation {
   };
 
   static registerCommandCompletedListener = () => {
-    Navigation.commandCompletedListener = NativeNavigation.events().registerCommandCompletedListener(
-      ({ commandId }) => {
-        Navigation.lastCommand = commandId.replace(/[0-9]/g, '');
+    Navigation.commandCompletedListener =
+      NativeNavigation.events().registerCommandCompletedListener(
+        ({commandId}) => {
+          Navigation.lastCommand = commandId.replace(/[0-9]/g, '');
 
-        if (Navigation.lastCommand === 'showModal') {
-          Navigation.modalIsOn = true;
-        } else if (
-          Navigation.lastCommand === 'dismissModal' ||
-          Navigation.lastCommand === 'dismissAllModals'
-        ) {
-          Navigation.modalIsOn = false;
-        }
-      },
-    );
+          if (Navigation.lastCommand === 'showModal') {
+            Navigation.modalIsOn = true;
+          } else if (
+            Navigation.lastCommand === 'dismissModal' ||
+            Navigation.lastCommand === 'dismissAllModals'
+          ) {
+            Navigation.modalIsOn = false;
+          }
+        },
+      );
   };
 
   static clearCommandCompletedListener = () => {
@@ -311,18 +312,18 @@ class Navigation {
                 name: tab.screen,
                 options: layout.options
                   ? {
-                    bottomTab: {
-                      ...layout.options.bottomTab,
-                      icon: tab.icon,
-                      text: tab.text,
-                    },
-                  }
+                      bottomTab: {
+                        ...layout.options.bottomTab,
+                        icon: tab.icon,
+                        text: tab.text,
+                      },
+                    }
                   : {
-                    bottomTab: {
-                      icon: tab.icon,
-                      text: tab.text,
+                      bottomTab: {
+                        icon: tab.icon,
+                        text: tab.text,
+                      },
                     },
-                  },
               },
             },
           ],
@@ -357,7 +358,6 @@ class Navigation {
       bottomTabs: {
         id: 'bottomTabs',
         children: children,
-
       },
     };
   };
@@ -378,7 +378,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
+              statusBar: {backgroundColor: colors.statusBar, style: 'dark'},
             },
           },
         };
@@ -388,7 +388,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
+              statusBar: {backgroundColor: colors.statusBar, style: 'dark'},
             },
           },
         };
@@ -400,7 +400,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
+              statusBar: {backgroundColor: colors.statusBar, style: 'dark'},
             },
           },
         };
@@ -409,7 +409,7 @@ class Navigation {
           component: {
             name: layout.sideMenu,
             options: {
-              statusBar: { backgroundColor: colors.statusBar, style: 'dark' },
+              statusBar: {backgroundColor: colors.statusBar, style: 'dark'},
             },
           },
         };
@@ -427,7 +427,7 @@ class Navigation {
         id: `MAIN_SIDE_MENU${Navigation.menuComponentId}`,
         center: {
           stack: {
-            children: [{ ...MainLayout }],
+            children: [{...MainLayout}],
           },
         },
         ...menu,
@@ -454,8 +454,8 @@ class Navigation {
       this.clearCommandCompletedListener();
       this.clearDidAppearListener();
       this.clearDidDisappearListener();
-      this.keyboardDidShowListener.remove()
-      this.keyboardDidHideListener.remove()
+      this.keyboardDidShowListener.remove();
+      this.keyboardDidHideListener.remove();
     }
     Navigation.modalIsOn = false;
     this.initialStack = initialStack;
@@ -468,18 +468,24 @@ class Navigation {
     this.registerCommandCompletedListener();
     this.registerDidAppearListener();
     this.registerDidDisappearListener();
-    this.keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
-      if (this.reshowOverlay) {
-        // this.showOverlay()
-        this.reshowOverlay = null;
-      }
-    });
-    this.keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
-      if (this.overlayCompId) {
-        this.reshowOverlay = true;
-        // this.hideOverlay()
-      }
-    });
+    this.keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        if (this.reshowOverlay) {
+          // this.showOverlay()
+          this.reshowOverlay = null;
+        }
+      },
+    );
+    this.keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        if (this.overlayCompId) {
+          this.reshowOverlay = true;
+          // this.hideOverlay()
+        }
+      },
+    );
 
     this.mainLayoutRaw = layout;
     this.mainLayout = Navigation.getLayout(layout, bt);
@@ -499,8 +505,8 @@ class Navigation {
           children: [this.mainLayout],
         },
       },
-    }).then((stackName) => {
-      if (stackName === "Home") {
+    }).then(stackName => {
+      if (stackName === 'Home') {
         // this.showOverlay()
       }
     });
@@ -552,7 +558,7 @@ class Navigation {
 
   static updateProps = async (compId, passProps) => {
     NativeNavigation.updateProps(compId, passProps);
-  }
+  };
   static push = async (layout, bt, go, modal) => {
     if (layout.bottomTabs) {
       let bottomTabsLayout = Navigation.getLayout(layout);
@@ -570,7 +576,7 @@ class Navigation {
       await NativeNavigation.push(componentId, bottomTabsLayout);
       return;
     }
-    this.hideOverlay()
+    this.hideOverlay();
     const screenName = typeof layout === 'string' ? layout : layout.name;
     const passProps = typeof layout === 'string' ? {} : layout.passProps;
     const stackName = typeof layout === 'object' ? layout.stackName : null;
@@ -932,7 +938,6 @@ class Navigation {
   static navigateToAuth = () => {
     Navigation.init(Navigation.MAIN_STACK, 'Home');
   };
-
 }
 
 export default Navigation;
