@@ -1,24 +1,25 @@
+/* eslint-disable radix */
+/* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useState } from 'react';
-import { View, Wrapper, Text, List, Icon, Navigation } from '../../ui';
-import { connect } from 'react-redux';
+import React, {useEffect, useState} from 'react';
+import {View, Wrapper, Text, List, Icon, Navigation} from '../../ui';
+import {connect} from 'react-redux';
 import I18n from 'react-native-i18n';
-import { getSlider } from '../../actions/slider';
+import {getSlider} from '../../actions/slider';
 import Header from '../../components/Header';
-import { API_ENDPOINT } from '../../configs';
+import {API_ENDPOINT} from '../../configs';
 import ProductItemGrid from '../../components/ProductItemGrid';
 import ProductItem from '../../components/ProductItem';
 import ModalFilter from '../../components/Modal/ModalFilter';
 import ModalArrange from '../../components/Modal/ModalArrange';
-import { Linking } from 'react-native';
+import {Linking} from 'react-native';
 import colors from '../../ui/defaults/colors';
 import Communications from 'react-native-communications';
-import { Navigation as RNN } from 'react-native-navigation';
+import {Navigation as RNN} from 'react-native-navigation';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 
 function Category(props) {
-  console.log("***** in category ", props.category)
-  let { cartPrice, company, token } = props;
+  let {cartPrice, company, token} = props;
   const [grid, setGrid] = useState(false);
   const [ModalOrderVisible, setModalOrderVisible] = useState(false);
   const [modalFilterVisible, setModalFilterVisible] = useState(false);
@@ -40,16 +41,24 @@ function Category(props) {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 0, to: 500000 });
+  const [range, setRange] = useState({from: 0, to: 500000});
 
   // send offer modal states
-  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+  const [modalSendOfferVisible, setModalSendOfferVisible] = useState({
+    visible: false,
+    brand: null,
+    classId: null,
+    carType: null,
+    model: null,
+    phone: null,
+    prodId: null,
+  });
 
   let OrderFilterVals = [
-    { name: I18n.t('recently arrived'), id: 3 },
-    { name: I18n.t('From the least price'), id: 1 },
-    { name: I18n.t('From the highest price'), id: -1 },
-    { name: I18n.t('Best seller'), id: 2 },
+    {name: I18n.t('recently arrived'), id: 3},
+    {name: I18n.t('From the least price'), id: 1},
+    {name: I18n.t('From the highest price'), id: -1},
+    {name: I18n.t('Best seller'), id: 2},
   ];
   let timeout = '';
   useEffect(() => {
@@ -58,7 +67,7 @@ function Category(props) {
       setMinimumPurchase(true);
       timeout = setTimeout(() => {
         setMinimumPurchase(false);
-      }, 1000);
+      }, 5000);
     } else {
       setNotFirst(true);
     }
@@ -67,40 +76,15 @@ function Category(props) {
   return (
     <Wrapper>
       <View flex stretch centerX backgroundColor="bg">
-        <Header backgroundColor="white" showSearch showCart title={props.name} longTitle />
-        <View
-          style={{
-            position: 'absolute',
-            bottom: 10,
-            right: props.rtl ? undefined : 20,
-            left: props.rtl ? 20 : undefined,
-            zIndex: 201,
-          }}>
-          {company.socialLinks.findIndex(x => x.key === "WHATSAPP") !== -1 ? <View
-            circleRadius={12}
-            center
-            backgroundColor="#38C94C"
-            elevation={4}
-            onPress={() => {
-              Linking.openURL(
-                'whatsapp://send?phone=' + (company.socialLinks.find(x => x.key === "WHATSAPP"))?.value,
-              );
-            }}>
-            <Icon name="whatsapp" type="FontAwesome" size={12} color="white" />
-          </View> : null}
-          {company.phones && company.phones.length > 0 ? <View
-            mt={4}
-            circleRadius={12}
-            center
-            backgroundColor="secondary"
-            elevation={4}
-            onPress={() => {
-              Communications.phonecall(`${company.phones[0]}`, true);
-            }}>
-            <Icon name="phone" type="FontAwesome" size={11} color="white" />
-          </View> : null}
-        </View>
-        {/* {minimumPurchase && notFirst ? (
+        <Header
+          backgroundColor="white"
+          showSearch
+          showCart
+          title={props.name}
+          longTitle
+        />
+
+        {minimumPurchase && notFirst ? (
           <View stretch mh={5}>
             <View row spaceBetween stretch>
               <Text color="green" size={7}>{`${I18n.t('Minimum purchase')} ${
@@ -130,15 +114,9 @@ function Category(props) {
               />
             </View>
           </View>
-        ) : null} */}
+        ) : null}
         <View stretch row mh={4}>
-          <View
-            flex={0.2}
-            height={7}
-            row
-            backgroundColor={colors.white}
-            mv={4}
-          >
+          <View flex={0.2} height={7} row backgroundColor={colors.white} mv={4}>
             <View
               flex
               row
@@ -171,13 +149,7 @@ function Category(props) {
             </View>
           </View>
           <View mh={2} stretch />
-          <View
-            flex={0.8}
-            height={7}
-            row
-            backgroundColor={colors.white}
-            mv={4}
-          >
+          <View flex={0.8} height={7} row backgroundColor={colors.white} mv={4}>
             <View
               flex
               row
@@ -241,7 +213,9 @@ function Category(props) {
               <Text
                 bold
                 mh={2}
-                color={modalFilterVisible ? 'secondaryText' : 'secondaryText'}>{`${I18n.t('search')}`}</Text>
+                color={
+                  modalFilterVisible ? 'secondaryText' : 'secondaryText'
+                }>{`${I18n.t('search')}`}</Text>
             </View>
             <View stretch bw={1} bc={'secondaryText'} mv={4} />
             <View
@@ -261,7 +235,9 @@ function Category(props) {
               <Text
                 bold
                 mh={2}
-                color={ModalOrderVisible ? 'secondaryText' : 'secondaryText'}>{`${I18n.t('order')}`}</Text>
+                color={
+                  ModalOrderVisible ? 'secondaryText' : 'secondaryText'
+                }>{`${I18n.t('order')}`}</Text>
             </View>
           </View>
         </View>
@@ -269,6 +245,7 @@ function Category(props) {
         <List
           flatlist
           ph={4}
+          flex
           backgroundColor="transparent"
           columns={grid ? 2 : undefined}
           key={grid ? 'gridView' : 'listView'}
@@ -276,13 +253,52 @@ function Category(props) {
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} cat={true} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
-                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
-              }} />
+              <ProductItemGrid
+                data={data}
+                cat={true}
+                home={true}
+                openOfferModal={(
+                  phone,
+                  brand,
+                  pClass,
+                  carType,
+                  model,
+                  prodId,
+                ) => {
+                  setModalSendOfferVisible({
+                    visible: true,
+                    brand: brand,
+                    classId: pClass,
+                    carType: carType,
+                    model: model,
+                    phone: phone,
+                    prodId: prodId,
+                  });
+                }}
+              />
             ) : (
-              <ProductItem data={data} cat={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
-                setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
-              }} />
+              <ProductItem
+                data={data}
+                cat={true}
+                openOfferModal={(
+                  phone,
+                  brand,
+                  pClass,
+                  carType,
+                  model,
+                  prodId,
+                ) => {
+                  setModalSendOfferVisible({
+                    visible: true,
+                    brand: brand,
+                    classId: pClass,
+                    carType: carType,
+                    model: model,
+                    phone: phone,
+                    prodId: prodId,
+                  });
+                }}
+              />
             )
           }
           apiRequest={{
@@ -314,13 +330,11 @@ function Category(props) {
             responseResolver: response => {
               if (response.data?.data.length > 0) {
                 const min = response.data?.data.reduce((prev, current) => {
-                  return (prev.price < current.price) ? prev : current
-                })
+                  return prev.price < current.price ? prev : current;
+                });
                 const max = response.data?.data.reduce((prev, current) => {
-                  return (prev.price > current.price) ? prev : current
-                })
-                console.log("min ", parseInt(min.price))
-                console.log("max ", parseInt(max.price))
+                  return prev.price > current.price ? prev : current;
+                });
                 setMaxPrice(parseInt(max.price));
                 setMinPrice(parseInt(min.price));
               }
@@ -335,115 +349,179 @@ function Category(props) {
           }}
           noResultsLabel={I18n.t('No products')}
         />
-        <ModalArrange
-          title={I18n.t('order')}
-          visible={ModalOrderVisible}
-          changeState={val => {
-            setModalOrderVisible(val);
-          }}
-          onDone={sortByPrice1 => {
-            setModalOrderVisible(false);
-            if (sortByPrice1 === 3) {
-              setLastProducts(true);
-              setTopSelling(null);
-              setSortByPrice(null);
-            }
-            else if (sortByPrice1 === 2) {
-              setLastProducts(null);
-              setTopSelling(true);
-              setSortByPrice(null);
-            }
-            else if (sortByPrice1 === 1) {
-              setLastProducts(null);
-              setTopSelling(null);
-              setSortByPrice(1)
-            }
-            else if (sortByPrice1 === -1) {
-              setLastProducts(null);
-              setTopSelling(null);
-              setSortByPrice(-1)
-            }
-            else {
-              setLastProducts(null);
-              setTopSelling(null);
-              setSortByPrice(null);
-            }
-          }}
-          filterObjects={OrderFilterVals}
-        />
 
-        <ModalFilter
-          visible={modalFilterVisible}
-          changeState={val => {
-            setModalFilterVisible(val);
-          }}
-          onDone={(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId, range) => {
-            if (type) {
-              setType(type.id);
-            }
-            else if (!type) {
-              setType(null);
-            }
-            if (brandId) {
-              setBrandId(brandId.id);
-            }
-            else if (!brandId) {
-              setBrandId(null);
-            }
-            if (classId) {
-              setClassId(classId.id);
-            }
-            else if (!classId) {
-              setClassId(null);
-            }
-            if (strTypeId) {
-              setStrTypeId(strTypeId.id);
-            }
-            else if (!strTypeId) {
-              setStrTypeId(null);
-            }
-            if (status) {
-              setStatus(status.id);
-            }
-            if (extColorId) {
-              setExtColorId(extColorId.id);
-            }
-            else if (!extColorId) {
-              setExtColorId(null);
-            }
-            if (inColorId) {
-              setInColorId(inColorId.id);
-            }
-            else if (!inColorId) {
-              setInColorId(null);
-            }
-            if (cityId) {
-              setCityId(cityId.id);
-            }
-            else if (!cityId) {
-              setCityId(null);
-            }
-            if (range && range.from && range.to) {
-              setRange(range);
-            }
-            setModalFilterVisible(false);
-          }}
-        />
-        <ModalSendOffer
-          visible={modalSendOfferVisible.visible}
-          brand={modalSendOfferVisible.brand}
-          classId={modalSendOfferVisible.classId}
-          carType={modalSendOfferVisible.carType}
-          model={modalSendOfferVisible.model}
-          phone={modalSendOfferVisible.phone}
-          prodId={modalSendOfferVisible.prodId}
-          changeState={() => {
-            setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
-          }}
-          onDone={() => {
-            setModalSendOfferVisible({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
-          }}
-        />
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 10,
+            right: props.rtl ? undefined : 20,
+            left: props.rtl ? 20 : undefined,
+            zIndex: 201,
+          }}>
+          {company.socialLinks.findIndex(x => x.key === 'WHATSAPP') !== -1 ? (
+            <View
+              circleRadius={12}
+              center
+              backgroundColor="#38C94C"
+              elevation={4}
+              onPress={() => {
+                Linking.openURL(
+                  'whatsapp://send?phone=' +
+                    company.socialLinks.find(x => x.key === 'WHATSAPP')?.value,
+                );
+              }}>
+              <Icon
+                name="whatsapp"
+                type="FontAwesome"
+                size={12}
+                color="white"
+              />
+            </View>
+          ) : null}
+          {company.phones && company.phones.length > 0 ? (
+            <View
+              mt={4}
+              circleRadius={12}
+              center
+              backgroundColor="secondary"
+              elevation={4}
+              onPress={() => {
+                Communications.phonecall(`${company.phones[0]}`, true);
+              }}>
+              <Icon name="phone" type="FontAwesome" size={11} color="white" />
+            </View>
+          ) : null}
+        </View>
+        {ModalOrderVisible ? (
+          <ModalArrange
+            title={I18n.t('order')}
+            visible={ModalOrderVisible}
+            changeState={val => {
+              setModalOrderVisible(val);
+            }}
+            onDone={sortByPrice1 => {
+              setModalOrderVisible(false);
+              if (sortByPrice1 === 3) {
+                setLastProducts(true);
+                setTopSelling(null);
+                setSortByPrice(null);
+              } else if (sortByPrice1 === 2) {
+                setLastProducts(null);
+                setTopSelling(true);
+                setSortByPrice(null);
+              } else if (sortByPrice1 === 1) {
+                setLastProducts(null);
+                setTopSelling(null);
+                setSortByPrice(1);
+              } else if (sortByPrice1 === -1) {
+                setLastProducts(null);
+                setTopSelling(null);
+                setSortByPrice(-1);
+              } else {
+                setLastProducts(null);
+                setTopSelling(null);
+                setSortByPrice(null);
+              }
+            }}
+            filterObjects={OrderFilterVals}
+          />
+        ) : null}
+
+        {modalFilterVisible ? (
+          <ModalFilter
+            visible={modalFilterVisible}
+            changeState={val => {
+              setModalFilterVisible(val);
+            }}
+            onDone={(
+              type,
+              brandId,
+              classId,
+              strTypeId,
+              status,
+              extColorId,
+              inColorId,
+              cityId,
+              range,
+            ) => {
+              if (type) {
+                setType(type.id);
+              } else if (!type) {
+                setType(null);
+              }
+              if (brandId) {
+                setBrandId(brandId.id);
+              } else if (!brandId) {
+                setBrandId(null);
+              }
+              if (classId) {
+                setClassId(classId.id);
+              } else if (!classId) {
+                setClassId(null);
+              }
+              if (strTypeId) {
+                setStrTypeId(strTypeId.id);
+              } else if (!strTypeId) {
+                setStrTypeId(null);
+              }
+              if (status) {
+                setStatus(status.id);
+              }
+              if (extColorId) {
+                setExtColorId(extColorId.id);
+              } else if (!extColorId) {
+                setExtColorId(null);
+              }
+              if (inColorId) {
+                setInColorId(inColorId.id);
+              } else if (!inColorId) {
+                setInColorId(null);
+              }
+              if (cityId) {
+                setCityId(cityId.id);
+              } else if (!cityId) {
+                setCityId(null);
+              }
+              if (range && range.from && range.to) {
+                setRange(range);
+              }
+              setModalFilterVisible(false);
+            }}
+          />
+        ) : null}
+        {modalSendOfferVisible.visible ? (
+          <ModalSendOffer
+            visible={modalSendOfferVisible.visible}
+            brand={modalSendOfferVisible.brand}
+            classId={modalSendOfferVisible.classId}
+            carType={modalSendOfferVisible.carType}
+            model={modalSendOfferVisible.model}
+            phone={modalSendOfferVisible.phone}
+            prodId={modalSendOfferVisible.prodId}
+            changeState={() => {
+              setModalSendOfferVisible({
+                visible: false,
+                brand: null,
+                classId: null,
+                carType: null,
+                model: null,
+                phone: null,
+                prodId: null,
+              });
+            }}
+            onDone={() => {
+              setModalSendOfferVisible({
+                visible: false,
+                brand: null,
+                classId: null,
+                carType: null,
+                model: null,
+                phone: null,
+                prodId: null,
+              });
+            }}
+          />
+        ) : null}
       </View>
     </Wrapper>
   );
@@ -463,7 +541,4 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(
-  mapStateToProps,
-  { getSlider },
-)(Category);
+export default connect(mapStateToProps, {getSlider})(Category);

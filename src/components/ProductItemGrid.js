@@ -1,15 +1,27 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable no-shadow */
 /* eslint-disable radix */
 /* eslint-disable react-native/no-inline-styles */
-import React, { useEffect, useState } from 'react';
-import { View, Text, Navigation, Icon, Image, showInfo, SoundEffect, responsiveWidth, showError, showSuccess } from '../ui';
-import { connect } from 'react-redux';
+import React, {useEffect, useState} from 'react';
+import {
+  View,
+  Text,
+  Navigation,
+  Icon,
+  Image,
+  showInfo,
+  SoundEffect,
+  responsiveWidth,
+  showError,
+  showSuccess,
+} from '../ui';
+import {connect} from 'react-redux';
 import I18n from 'react-native-i18n';
 import ModalLogin from './Modal/ModalLogin';
-import { API_ENDPOINT } from '../configs';
-import { modifyCart } from '../actions/cart';
-import { Favourite } from './Favourite';
-import { refreshList } from '../actions/list';
+import {API_ENDPOINT} from '../configs';
+import {modifyCart} from '../actions/cart';
+import {Favourite} from './Favourite';
+import {refreshList} from '../actions/list';
 import ModalDelete from './Modal/ModalDelete';
 import ModalWarning from './Modal/ModalWarning';
 import colors from '../ui/defaults/colors';
@@ -20,7 +32,16 @@ import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 
 const ProductItemGrid = props => {
-  const { home, rtl, data, openOfferModal, user, token, cartProducts, modifyCart } = props;
+  const {
+    home,
+    rtl,
+    data,
+    openOfferModal,
+    user,
+    token,
+    cartProducts,
+    modifyCart,
+  } = props;
 
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
   const [loadingFav, setLoadingFav] = useState(false);
@@ -36,21 +57,28 @@ const ProductItemGrid = props => {
     setFav(props.fav ? props.fav : data.favorite);
     setShareOptions({
       title: '',
-        message:
-          I18n.t('orderYourCar') + " - " + `${data.name}` + " - " + I18n.t('model') + ` "${data.model.name}"` + '\n' +
-          I18n.t('thePrice') + ` ${data.price} ${I18n.t('EG')} ` + I18n.t('through1') +
-          '\n' +
-          `https://www.syartkadmin.net/Syartk/Product/${data.id}`,
-        url: '',
-        subject: 'Share Link',
+      message:
+        I18n.t('orderYourCar') +
+        ' - ' +
+        `${data.name}` +
+        ' - ' +
+        I18n.t('model') +
+        ` "${data.model.name}"` +
+        '\n' +
+        I18n.t('thePrice') +
+        ` ${data.price} ${I18n.t('EG')} ` +
+        I18n.t('through1') +
+        '\n' +
+        `https://www.syartkadmin.net/Syartk/Product/${data.id}`,
+      url: '',
+      subject: 'Share Link',
     });
   }, [data]);
 
   useEffect(() => {
     if (cartProducts.findIndex(x => x.id === data.id) !== -1) {
       setInCart(true);
-    }
-    else {
+    } else {
       setInCart(false);
     }
   }, [cartProducts]);
@@ -58,7 +86,7 @@ const ProductItemGrid = props => {
   let share = async () => {
     setLoadingShare(true);
     let filePath = null;
-    const configOptions = { fileCache: true };
+    const configOptions = {fileCache: true};
     RNFetchBlob.config(configOptions)
       .fetch('GET', `${API_ENDPOINT}${data.image}`)
       .then(resp => {
@@ -82,7 +110,7 @@ const ProductItemGrid = props => {
       .catch(error => {
         setLoadingShare(false);
       });
-  }
+  };
 
   let addToCart = (add = false) => {
     if (!add) {
@@ -92,84 +120,132 @@ const ProductItemGrid = props => {
         prods.splice(index, 1);
         modifyCart(prods, 0);
       }
-    }
-    else {
+    } else {
       if (cartProducts.length > 0) {
         setModalExistCartVisible(true);
-        return; 
+        return;
       }
       let prods = cartProducts.slice();
-      prods.push({ id: data.id, product: data, quantity: 1, price: data.priceAfterOffer * 1 });
+      prods.push({
+        id: data.id,
+        product: data,
+        quantity: 1,
+        price: data.priceAfterOffer * 1,
+      });
       modifyCart(prods, 0);
       showSuccess(I18n.t('Added successfully'));
     }
-  }
+  };
 
   let addRemoveFav = (isFav = false) => {
     setLoadingFav(true);
     if (fav) {
-      axios.delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } }).then(res => {
-        setLoadingFav(false);
-        setFav(false);
-        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
-        showSuccess(I18n.t('Done remove to favorite successfully'));
-      }).catch(error => {
-        console.log("ERROR::: ", error);
-        setLoadingFav(false);
-        if (!error.response) {
-          showError(I18n.t('ui-networkConnectionError'));
-          return;
-        }
-        else if (Array.isArray(error.response.data.errors)) {
-          showError(error.response.data.errors[0].msg);
-        } else {
-          showError(error.response.data.errors);
-        }
-      })
+      axios
+        .delete(`${API_ENDPOINT}/favorites`, {data: {product: data.id}})
+        .then(res => {
+          setLoadingFav(false);
+          setFav(false);
+          props.refreshList([
+            'favList',
+            'second',
+            'first',
+            'serList',
+            'catList',
+          ]);
+          showSuccess(I18n.t('Done remove to favorite successfully'));
+        })
+        .catch(error => {
+          console.log('ERROR::: ', error);
+          setLoadingFav(false);
+          if (!error.response) {
+            showError(I18n.t('ui-networkConnectionError'));
+            return;
+          } else if (Array.isArray(error.response.data.errors)) {
+            showError(error.response.data.errors[0].msg);
+          } else {
+            showError(error.response.data.errors);
+          }
+        });
+    } else {
+      axios
+        .post(`${API_ENDPOINT}/favorites`, {product: data.id})
+        .then(res => {
+          setLoadingFav(false);
+          setFav(res.data.favorite);
+          props.refreshList([
+            'favList',
+            'second',
+            'first',
+            'serList',
+            'catList',
+          ]);
+          showSuccess(I18n.t('Done add to favorite successfully'));
+        })
+        .catch(error => {
+          console.log('ERROR::: ', error);
+          setLoadingFav(false);
+          if (!error.response) {
+            showError(I18n.t('ui-networkConnectionError'));
+            return;
+          } else if (Array.isArray(error.response.data.errors)) {
+            showError(error.response.data.errors[0].msg);
+          } else {
+            showError(error.response.data.errors);
+          }
+        });
     }
-    else {
-      axios.post(`${API_ENDPOINT}/favorites`, { product: data.id }).then(res => {
-        setLoadingFav(false);
-        setFav(res.data.favorite);
-        props.refreshList(['favList', 'second', 'first', 'serList', 'catList']);
-        showSuccess(I18n.t('Done add to favorite successfully'));
-      }).catch(error => {
-        console.log("ERROR::: ", error);
-        setLoadingFav(false);
-        if (!error.response) {
-          showError(I18n.t('ui-networkConnectionError'));
-          return;
-        }
-        else if (Array.isArray(error.response.data.errors)) {
-          showError(error.response.data.errors[0].msg);
-        } else {
-          showError(error.response.data.errors);
-        }
-      })
-    }
-  }
+  };
 
   let renderOffer = () => {
     if (data.offer) {
       return (
-        <View style={{ position: 'absolute', top: 0, right: rtl ? undefined : 0, left: rtl ? 0 : undefined, zIndex: 201 }}
-          backgroundColor='thirdly' center borderRadius={8} ph={3} m={1}>
-          <Text color="white" size={5.5} bold pb={1} mt={-1}>{`${data.offer}%`}</Text>
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: rtl ? undefined : 0,
+            left: rtl ? 0 : undefined,
+            zIndex: 201,
+          }}
+          backgroundColor="thirdly"
+          center
+          borderRadius={8}
+          ph={3}
+          m={1}>
+          <Text
+            color="white"
+            size={5.5}
+            bold
+            pb={1}
+            mt={-1}>{`${data.offer}%`}</Text>
         </View>
       );
     }
-  }
+  };
 
   let renderState = () => {
     if (data.status !== 'NEW') {
       return (
-        <View style={{ position: 'absolute', bottom: 0, right: rtl ? 0 : undefined, left: rtl ? undefined : 0, zIndex: 201 }}
-          backgroundColor='thirdly' center borderRadius={8} ph={6} m={1}>
-          <Text color="white" size={5.5} pb={1} mt={-1} bold>{data.status === 'SOLD' ? I18n.t('sold') : I18n.t('reserved')}</Text>
+        <View
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            right: rtl ? 0 : undefined,
+            left: rtl ? undefined : 0,
+            zIndex: 201,
+          }}
+          backgroundColor="thirdly"
+          center
+          borderRadius={8}
+          ph={6}
+          m={1}>
+          <Text color="white" size={5.5} pb={1} mt={-1} bold>
+            {data.status === 'SOLD' ? I18n.t('sold') : I18n.t('reserved')}
+          </Text>
         </View>
       );
     }
-  }
+  };
 
   let renderIncExMessage = () => {
     // return (
@@ -186,111 +262,183 @@ const ProductItemGrid = props => {
     // );
     if (data.includingTaxesAndPlatesExceptInsurance) {
       return (
-        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>{I18n.t('incTaxAndPlateExInsurance')}</Text>
+        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>
+          {I18n.t('incTaxAndPlateExInsurance')}
+        </Text>
       );
     }
     if (data.includingTransferAndOwnershipExceptInsurance) {
       return (
-        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>{I18n.t('incTransferAndOwnerExInsurance')}</Text>
+        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>
+          {I18n.t('incTransferAndOwnerExInsurance')}
+        </Text>
       );
     }
     if (data.includingAndExceptCustomsAndTaxes) {
       return (
-        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>{I18n.t('incAndExCustomsAndTaxes')}</Text>
+        <Text color="secondaryText" size={4} numberOfLines={1} mt={-1}>
+          {I18n.t('incAndExCustomsAndTaxes')}
+        </Text>
       );
     }
-  }
+  };
 
   let renderViews = () => {
     return (
-      <Text color="secondaryText" mt={-2} size={4.5}>{`${I18n.t('viewsCount')}: ${data.numberOfViews}`}</Text>
+      <Text color="secondaryText" mt={-2} size={4.5}>{`${I18n.t(
+        'viewsCount',
+      )}: ${data.numberOfViews}`}</Text>
     );
-  }
+  };
 
   let renderButton = () => {
     if (data.category.sendOffers) {
       return (
-        <View ph={3} pv={1} mt={1} backgroundColor='secondary' center borderRadius={8} onPress={() => {
-          if (openOfferModal) {
-            openOfferModal(user.phone, data.brand.id, data.class.id, data.carType.id, data.model.id, data.id);
-          }
-        }}>
-          <Text size={5} color="white" mt={-2}>{I18n.t('sendOtherOffers')}</Text>
+        <View
+          ph={3}
+          pv={1}
+          mt={1}
+          backgroundColor="secondary"
+          center
+          borderRadius={8}
+          onPress={() => {
+            if (openOfferModal) {
+              openOfferModal(
+                user.phone,
+                data.brand.id,
+                data.class.id,
+                data.carType.id,
+                data.model.id,
+                data.id,
+              );
+            }
+          }}>
+          <Text size={5} color="white" mt={-2}>
+            {I18n.t('sendOtherOffers')}
+          </Text>
         </View>
       );
+    } else {
+      return <View pv={5} />;
     }
-    else {
-      return (
-        <View pv={5} />
-      );
-    }
-  }
+  };
 
   let renderFav = () => {
     return (
-      <View center onPress={() => {
-        if (!token) {
-          setModalLoginVisible(true);
-        }
-        else {
-          addRemoveFav(props.fav);
-        }
-      }}>
+      <View
+        center
+        onPress={() => {
+          if (!token) {
+            setModalLoginVisible(true);
+          } else {
+            addRemoveFav(props.fav);
+          }
+        }}>
         {loadingFav ? <Indicator /> : null}
-        {loadingFav ? null : fav ? <Icon name="heart" type="FontAwesome" color="thirdly" size={9} /> : <Icon name="heart-o" type="FontAwesome" color="primary" size={9} />}
+        {loadingFav ? null : fav ? (
+          <Icon name="heart" type="FontAwesome" color="thirdly" size={9} />
+        ) : (
+          <Icon name="heart-o" type="FontAwesome" color="primary" size={9} />
+        )}
       </View>
     );
-  }
+  };
 
   let renderCart = () => {
     return (
-      <View center mh={2} onPress={() => {
-        if (!token) {
-          setModalLoginVisible(true);
-          return;
-        }
-        if (data.status !== 'NEW') {
-          setModalWarningVisible(true);
-          return;
-        }
-        if (inCart) {
-          setModalRemoveFromCart(true);
-        }
-        else {
-          addToCart(true);
-        }
-      }}>
-        <Icon name={inCart ? "shopping-bag" : "handbag"} type={inCart ? "FontAwesome" : "SimpleLineIcons"} color="primary" size={8} />
+      <View
+        center
+        mh={2}
+        onPress={() => {
+          if (!token) {
+            setModalLoginVisible(true);
+            return;
+          }
+          if (data.status !== 'NEW') {
+            setModalWarningVisible(true);
+            return;
+          }
+          if (inCart) {
+            setModalRemoveFromCart(true);
+          } else {
+            addToCart(true);
+          }
+        }}>
+        <Icon
+          name={inCart ? 'shopping-bag' : 'handbag'}
+          type={inCart ? 'FontAwesome' : 'SimpleLineIcons'}
+          color="primary"
+          size={8}
+        />
       </View>
     );
-  }
+  };
 
   let renderShare = () => {
     return (
-      <View center onPress={() => {
-        share();
-      }}>
-        {loadingShare ? <Indicator /> : <Icon name="share" type="Entypo" color="primary" size={9} />}
+      <View
+        center
+        onPress={() => {
+          share();
+        }}>
+        {loadingShare ? (
+          <Indicator />
+        ) : (
+          <Icon name="share" type="Entypo" color="primary" size={9} />
+        )}
       </View>
     );
-  }
+  };
 
   return (
     <View flex stretch center>
-      <View stretch ml={home || (props.inFav && !rtl) ? 4 : props.cat ? 2 : 0} mr={props.cat || (props.inFav && rtl) ? 4 : 0}
-        style={(home && rtl) || (props.inFav && rtl) ? { transform: [{ scaleX: -1 }] } : undefined}
-        backgroundColor='white' borderRadius={10} mb={3} pb={4} width={props.cat || props.inFav ? 45 : 40} onPress={() => {
-          Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
+      <View
+        stretch
+        ml={home || (props.inFav && !rtl) ? 4 : props.cat ? 2 : 0}
+        mr={props.cat || (props.inFav && rtl) ? 4 : 0}
+        style={
+          (home && rtl) || (props.inFav && rtl)
+            ? {transform: [{scaleX: -1}]}
+            : undefined
+        }
+        backgroundColor="white"
+        borderRadius={10}
+        mb={3}
+        pb={4}
+        width={props.cat || props.inFav ? 45 : 40}
+        onPress={() => {
+          Navigation.push({name: 'ProductDetails', passProps: {id: data.id}});
         }}>
-        <View flex={props.cat ? 1 : undefined} width={props.cat || props.inFav ? 45 : 40} height={20} style={{ borderRadius: 10, overflow: 'hidden', alignSelf: 'flex-start' }}>
-          <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ borderRadius: 10, overflow: 'hidden' }} flex stretch height={20} resizeMode="stretch" />
+        <View
+          flex={props.cat ? 1 : undefined}
+          width={props.cat || props.inFav ? 45 : 40}
+          height={20}
+          style={{
+            borderRadius: 10,
+            overflow: 'hidden',
+            alignSelf: 'flex-start',
+          }}>
+          <Image
+            source={{uri: `${API_ENDPOINT}${data.image}`}}
+            style={{borderRadius: 10, overflow: 'hidden'}}
+            flex
+            stretch
+            height={20}
+            resizeMode="stretch"
+          />
           {renderOffer()}
           {renderState()}
         </View>
         <View flex stretch ph={3}>
-          <Text bold size={6.5}>{data.name}</Text>
-          <Text size={6} color="secondaryText" mt={-2}>{data.brand.name}</Text>
-          <Text color="secondary" size={6} bold mt={-2}>{`${data.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+          <Text bold size={6.5}>
+            {data.name}
+          </Text>
+          <Text size={6} color="secondaryText" mt={-2}>
+            {data.brand.name}
+          </Text>
+          <Text color="secondary" size={6} bold mt={-2}>{`${
+            data.priceAfterOffer
+          } ${I18n.t('EG')}`}</Text>
           {renderIncExMessage()}
           {renderViews()}
           <View row center mv={1}>
@@ -301,38 +449,50 @@ const ProductItemGrid = props => {
           {renderButton()}
         </View>
       </View>
-      <ModalLogin
-        visible={modalLoginVisible}
-        changeState={() => {
-          setModalLoginVisible(false);
-        }}
-      />
-      <ModalDelete
-        visible={modalRemoveFromCart}
-        changeState={() => {
-          setModalRemoveFromCart(false);
-        }}
-        title={I18n.t('sureRemoveFromCart')}
-        onDone={() => {
-          setModalRemoveFromCart(false);
-          addToCart(false);
-        }}
-      />
-      <ModalWarning
-        visible={modalWarningVisible}
-        changeState={() => {
-          setModalWarningVisible(false);
-        }}
-        title={data.status === 'SOLD' ? I18n.t('sorryCarSold') : I18n.t('sorryCarReserved')}
-        subtitle={I18n.t('cantAddToCart')}
-      />
-      <ModalWarning
-        visible={modalExistCartVisible}
-        changeState={() => {
-          setModalExistCartVisible(false);
-        }}
-        title={I18n.t('youHaveReservedAlready')}
-      />
+      {modalLoginVisible ? (
+        <ModalLogin
+          visible={modalLoginVisible}
+          changeState={() => {
+            setModalLoginVisible(false);
+          }}
+        />
+      ) : null}
+      {modalRemoveFromCart ? (
+        <ModalDelete
+          visible={modalRemoveFromCart}
+          changeState={() => {
+            setModalRemoveFromCart(false);
+          }}
+          title={I18n.t('sureRemoveFromCart')}
+          onDone={() => {
+            setModalRemoveFromCart(false);
+            addToCart(false);
+          }}
+        />
+      ) : null}
+      {modalWarningVisible ? (
+        <ModalWarning
+          visible={modalWarningVisible}
+          changeState={() => {
+            setModalWarningVisible(false);
+          }}
+          title={
+            data.status === 'SOLD'
+              ? I18n.t('sorryCarSold')
+              : I18n.t('sorryCarReserved')
+          }
+          subtitle={I18n.t('cantAddToCart')}
+        />
+      ) : null}
+      {modalExistCartVisible ? (
+        <ModalWarning
+          visible={modalExistCartVisible}
+          changeState={() => {
+            setModalExistCartVisible(false);
+          }}
+          title={I18n.t('youHaveReservedAlready')}
+        />
+      ) : null}
     </View>
   );
 };
@@ -348,7 +508,6 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(
-  mapStateToProps,
-  { modifyCart, refreshList },
-)(ProductItemGrid);
+export default connect(mapStateToProps, {modifyCart, refreshList})(
+  ProductItemGrid,
+);

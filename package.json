@@ -51,7 +51,7 @@
     "react-native-maps-directions": "^1.8.0",
     "react-native-modal": "^11.10.0",
     "react-native-modal-datetime-picker": "^10.0.0",
-    "react-native-navigation": "^7.25.0",
+    "react-native-navigation": "^7.22.3",
     "react-native-permissions": "^3.0.4",
     "react-native-popup-menu": "^0.15.11",
     "react-native-pose": "^0.9.1",
