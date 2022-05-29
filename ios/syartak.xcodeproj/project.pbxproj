@@ -8,11 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* syartakTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* syartakTests.m */; };
-		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		290AC7B2EF65142CCF35B51F /* libPods-syartak-syartakTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 760FF099284A5E2061B050DE /* libPods-syartak-syartakTests.a */; };
 		94329CDF4C2CDD2D11273BD0 /* libPods-syartak.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D8D225A99BCDB825BC5CD776 /* libPods-syartak.a */; };
+		FA32E7802843CB4000ABF84A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		FAE862EF283DAF9E00501B97 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FAE862EE283DAF9E00501B97 /* GoogleService-Info.plist */; };
 		FAE862F2283DAFA700501B97 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAE862F0283DAFA700501B97 /* LaunchScreen.xib */; };
 		FAE8632D283DAFC000501B97 /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE8632C283DAFBF00501B97 /* logo.png */; };
@@ -463,7 +463,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
+				FA32E7802843CB4000ABF84A /* AppDelegate.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

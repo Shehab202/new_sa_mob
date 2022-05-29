@@ -124,7 +124,7 @@ export const selfLayoutStyles = props => {
   alignSelf = centerSelf ? 'center' : alignSelf;
   alignSelf = stretch ? 'stretch' : alignSelf;
   const f = flex ? (typeof flex === 'number' ? flex : 1) : null;
-  const h = hide ? { display: 'none' } : {};
+  const h = hide ? {display: 'none'} : {};
 
   return {
     flex: f,
@@ -200,15 +200,11 @@ export const fontFamilyStyles = props => {
     fontFamily:
       font ||
       (bold ? getFonts().bold : medium ? getFonts().medium : getFonts().normal),
-    // fontWeight:
-    //   getFonts().boldIsStyle && Platform.OS === 'ios'
-    //     ? bold
-    //       ? 'bold'
-    //       : 'normal'
-    //     : null,
     fontWeight:
       getFonts().boldIsStyle && Platform.OS === 'ios'
         ? bold
+          ? 'bold'
+          : 'normal'
         : null,
   };
 };
@@ -295,16 +291,8 @@ export const elevationStyles = props => {
 
 export const paddingStyles = props => {
   const {row, rtl} = props;
-  let {
-    padding,
-    p,
-    paddingVertical,
-    paddingTop,
-    paddingBottom,
-    pv,
-    pt,
-    pb,
-  } = props;
+  let {padding, p, paddingVertical, paddingTop, paddingBottom, pv, pt, pb} =
+    props;
   let {paddingHorizontal, paddingLeft, paddingRight, ph, pl, pr} = props;
 
   padding = padding || p;

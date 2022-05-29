@@ -74,9 +74,10 @@ class Navigation {
         selectedTextColor: colors.secondary,
         textColor: colors.secondaryText,
         // fontWeight:"bold",
-        fontSize: 12,
+        fontSize: Platform.OS === 'ios' ? 9 : 12,
         iconColor: colors.secondaryText,
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+        fontFamily:
+          Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
       },
       bottomTabs: {
         titleDisplayMode: 'alwaysShow', //alwaysHide ،showWhenActive, alwaysShow

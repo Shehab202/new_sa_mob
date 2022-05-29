@@ -54,6 +54,14 @@
 	<true/>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	<!-- </dict>
+	<dict> -->
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>applinks:www.syartkadmin.net</key>
