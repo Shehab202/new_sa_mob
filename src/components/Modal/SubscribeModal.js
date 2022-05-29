@@ -99,11 +99,13 @@ const SubscribeModal = (props) => {
         props.changeState(false);
       }}
       useNativeDriver
+      avoidKeyboard
       onBackdropPress={() => props.changeState(false)}
       onBackButtonPress={() => props.changeState(false)}
       style={{
         alignItems: 'center',
         justifyContent: 'center',
+        margin: 0,
       }}>
       <View
         stretch

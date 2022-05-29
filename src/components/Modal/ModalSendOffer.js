@@ -279,12 +279,13 @@ export default function ModalSendOffer(props) {
                 props.changeState(false);
             }}
             useNativeDriver
+            avoidKeyboard
             onBackdropPress={() => props.changeState(false)}
             onBackButtonPress={() => props.changeState(false)}
             style={{
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginBottom: 0,
+                margin: 0,
             }}>
             <View
                 stretch

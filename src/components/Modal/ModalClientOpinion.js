@@ -46,12 +46,14 @@ class ModalClientOpinion extends Component {
                 onRequestClose={() => {
                     this.props.changeState(false);
                 }}
+                avoidKeyboard
                 useNativeDriver
                 onBackdropPress={() => this.props.changeState(false)}
                 onBackButtonPress={() => this.props.changeState(false)}
                 style={{
                     alignItems: 'center',
                     justifyContent: 'center',
+                    margin: 0,
                 }}>
                 <View
                     stretch
