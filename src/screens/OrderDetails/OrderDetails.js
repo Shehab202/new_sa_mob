@@ -143,8 +143,9 @@ function OrderDetails(props) {
         <Header
           backgroundColor="white"
           size={6.5}
-          title={`${I18n.t('Order number')}: ${data.orderNumber ? data.orderNumber : ''
-            }`}
+          title={`${I18n.t('Order number')}:`}
+          subTitleColor={true}
+          subTitle={`${data.orderNumber ? data.orderNumber : ''}`}
         />
         {loadingData || error ? (
           <View flex stretch center>

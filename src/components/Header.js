@@ -424,7 +424,7 @@ class Header extends Component {
                         numberOfLines={this.props.longTitle ? 2 : 1}>
                         {title}
                       </Text>
-                      {subTitle ? <Text size={6}>{subTitle}</Text> : null}
+                      {subTitle ? <Text bold={this.props.subTitleColor} size={6}>{subTitle}</Text> : null}
                     </View>
                   )}
                 </View>
