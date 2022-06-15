@@ -129,7 +129,7 @@ const ModalFilter = (props) => {
 
   async function getCitiesFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/city?all=true`);
+      let response = await axios.get(`${API_ENDPOINT}/city?type=CAR&all=true`);
       return response.data.data;
     }
     catch (error) {

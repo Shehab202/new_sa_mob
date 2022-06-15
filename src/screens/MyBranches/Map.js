@@ -6,6 +6,7 @@ import { Icon, showError, View, Text } from '../../ui';
 import colors from '../../ui/defaults/colors';
 import { PERMISSIONS, request } from 'react-native-permissions';
 import Geolocation from '@react-native-community/geolocation';
+import { GOOGLE_PLACES_APIKEY } from '../../configs';
 
 const Map = props => {
     const [initialRegion, setInitialRegion] = useState({
@@ -120,6 +121,7 @@ const Map = props => {
             provider="google"
             rotateEnabled={false}
             region={initialRegion}
+            key={GOOGLE_PLACES_APIKEY}
             ref={ref}
             onMapReady={() => {
                 setMapReady(true);

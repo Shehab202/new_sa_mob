@@ -164,9 +164,9 @@ function Search(props) {
             params: {
               userId: props.user.id,
               name: name,
-              branch: props.country.id,
-              city: props.city.id,
-              region: props.region.id,
+              // branch: props.country.id,
+              // city: props.city.id,
+              // region: props.region.id,
             },
             lang: props.lang,
             responseResolver: response => {

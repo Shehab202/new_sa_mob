@@ -21,7 +21,7 @@ import { connect, useSelector } from 'react-redux';
 import I18n from 'react-native-i18n';
 import { validationSchema } from './validation';
 import Header from '../../components/Header';
-import { API_ENDPOINT } from '../../configs';
+import { API_ENDPOINT, GOOGLE_PLACES_APIKEY } from '../../configs';
 import axios from 'axios';
 import { refreshList } from '../../actions/list';
 import colors from '../../ui/defaults/colors';
@@ -199,7 +199,7 @@ function AddAddress(props) {
           showSearchFilter
           isObject
           apiRequest={{
-            url: `${API_ENDPOINT}/country`,
+            url: `${API_ENDPOINT}/country?type=ADDRESS`,
             headers: {
               'Accept-Language': lang,
             },
@@ -244,7 +244,7 @@ function AddAddress(props) {
           showSearchFilter
           isObject
           apiRequest={{
-            url: `${API_ENDPOINT}/city`,
+            url: `${API_ENDPOINT}/city?type=ADDRESS`,
             headers: {
               'Accept-Language': lang,
             },
@@ -312,6 +312,7 @@ function AddAddress(props) {
             <MapView
               style={{ ...StyleSheet.absoluteFillObject }}
               provider="google"
+              key={GOOGLE_PLACES_APIKEY}
               rotateEnabled={false}
               initialRegion={{
                 latitude: lat ? lat : 30.044384,
