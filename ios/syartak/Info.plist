@@ -38,7 +38,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
 	<string>650287955983190</string>
 	<key>FacebookDisplayName</key>
@@ -60,8 +60,6 @@
 		<true/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
-	<!-- </dict>
-	<dict> -->
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>applinks:www.syartkadmin.net</key>
