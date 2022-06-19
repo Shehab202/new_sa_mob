@@ -43,7 +43,7 @@ const ModalFilter = (props) => {
   const [classId, setClassId] = useState(null);
   const [brandId, setBrandId] = useState(null);
   const [strTypeId, setStrTypeId] = useState(null);
-  const [status, setStatus] = useState({ id: 'NEW', name: I18n.t('name') });
+  const [status, setStatus] = useState(null);
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
@@ -279,7 +279,7 @@ const ModalFilter = (props) => {
         }}>
           <View flex stretch centerY>
             <Text bold size={6.5} mt={-1}>{I18n.t('status')}</Text>
-            {status && !statusOpen ? <Text color="secondaryText" size={6.5} mt={-1}>{status.id === 'NEW' ? I18n.t('new') : I18n.t('used')}</Text> : null}
+            {status && !statusOpen ? <Text color="secondaryText" size={6.5} mt={-1}>{status.id === 'NEW' ? I18n.t('new') : status.id === 'USED' ? I18n.t('used') : I18n.t('unspecified')}</Text> : null}
           </View>
           <View>
             {statusOpen ? <Icon name="keyboard-arrow-up" type="MaterialIcons" color="primary" size={12} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color="#6B6B6B" size={12} />}

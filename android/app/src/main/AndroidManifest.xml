@@ -99,7 +99,7 @@
 
                 <data
                     android:scheme="https"
-                    android:host="www.syartkadmin.net"
+                    android:host="www.yourcar-d.com"
                     android:pathPrefix="/" />
             </intent-filter>
       </activity>

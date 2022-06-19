@@ -513,5 +513,6 @@
   "BACK": "Back camera",
   "360": "360",
   "SUNROOF": "Sunroof",
-  "PANORAMA": "Panorama"
+  "PANORAMA": "Panorama",
+  "unspecified": "N/A"
 }

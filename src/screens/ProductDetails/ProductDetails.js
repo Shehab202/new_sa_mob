@@ -87,7 +87,7 @@ function productDetails(props) {
           I18n.t('orderYourCar') + " - " + `${_data.name}` + " - " + I18n.t('model') + ` "${_data.model.name}"` + '\n' +
           I18n.t('thePrice') + ` ${_data.price} ${I18n.t('EG')} ` + I18n.t('through1') +
           '\n' +
-          `https://www.syartkadmin.net/Syartk/Product/${id}`,
+          `https://www.yourcar-d.com/car/Product/${id}`,
         url: '',
         subject: 'Share Link',
       });
