@@ -582,6 +582,9 @@ function Home(props) {
               pt={3}
               key={'gridView'}
               horizontal
+              stopRefresh
+              noFlex
+              limitData
               refreshControl={second}
               idPathInData={'id'}
               rowRenderer={(data, index) => (

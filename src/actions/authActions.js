@@ -28,7 +28,7 @@ export const autoLogin = () => async (dispatch) => {
   // if (company) {
   //   dispatch({type: Company, payload: JSON.parse(company)});
   // } else {
-  const resp = await axios.get(`${API_ENDPOINT}/companies`);
+  const resp = await axios.get(`${API_ENDPOINT}/companies?removeLanguage=true`);
   if (resp.data) {
     dispatch({type: Company, payload: resp.data.data[0]});
     await AsyncStorage.setItem('company', JSON.stringify(resp.data.data[0]));

@@ -1,6 +1,6 @@
 import React, { Component, useState } from 'react';
 import Header from '../../components/Header';
-import { List, View } from '../../ui';
+import { List, View, Wrapper } from '../../ui';
 import I18n from 'react-native-i18n';
 import Map from './Map';
 import Row from './Row';
@@ -12,6 +12,7 @@ const MyBranches = () => {
     const [goMap, setGoMap] = useState(null);
 
     return (
+        <Wrapper>
         <View flex stretch backgroundColor="bg">
             <Header backgroundColor="white" title={I18n.t('Our branches')} />
             <Map data={data} selected={selected} goMap={goMap} />
@@ -46,6 +47,7 @@ const MyBranches = () => {
                 }}
             />
         </View>
+        </Wrapper>
     );
 };
 
