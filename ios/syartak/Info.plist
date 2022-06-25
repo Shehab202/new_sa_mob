@@ -62,7 +62,7 @@
 		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
-			<key>applinks:www.syartkadmin.net</key>
+			<key>applinks:www.yourcar-d.com</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
