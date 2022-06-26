@@ -84,7 +84,7 @@ function Category(props) {
           longTitle
         />
 
-        {minimumPurchase && notFirst ? (
+        {/* {minimumPurchase && notFirst ? (
           <View stretch mh={5}>
             <View row spaceBetween stretch>
               <Text color="green" size={7}>{`${I18n.t('Minimum purchase')} ${
@@ -114,7 +114,7 @@ function Category(props) {
               />
             </View>
           </View>
-        ) : null}
+        ) : null} */}
         <View stretch row mh={4}>
           <View flex={0.2} height={7} row backgroundColor={colors.white} mv={4}>
             <View
@@ -427,7 +427,7 @@ function Category(props) {
           />
         ) : null}
 
-        {modalFilterVisible ? (
+        {/* {modalFilterVisible ? ( */}
           <ModalFilter
             visible={modalFilterVisible}
             changeState={val => {
@@ -488,7 +488,7 @@ function Category(props) {
               setModalFilterVisible(false);
             }}
           />
-        ) : null}
+        {/* ) : null} */}
         {modalSendOfferVisible.visible ? (
           <ModalSendOffer
             visible={modalSendOfferVisible.visible}

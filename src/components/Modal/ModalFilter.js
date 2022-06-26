@@ -175,6 +175,9 @@ const ModalFilter = (props) => {
   }
 
   let renderClass = () => {
+    if (!brandId) {
+      return null;
+    }
     return (
       <View mh={4} backgroundColor={"bg"} mt={3} stretch ph={4} pv={2}>
         <View stretch row spaceBetween touchableOpacity onPress={() => {
@@ -208,6 +211,9 @@ const ModalFilter = (props) => {
   }
 
   let renderType = () => {
+    if (!classId) {
+      return null;
+    }
     return (
       <View mh={4} backgroundColor={"bg"} mt={3} stretch ph={4} pv={2}>
         <View stretch row spaceBetween touchableOpacity onPress={() => {
