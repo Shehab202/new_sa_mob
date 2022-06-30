@@ -427,7 +427,7 @@ function Category(props) {
           />
         ) : null}
 
-        {modalFilterVisible ? (
+        {/* {modalFilterVisible ? ( */}
           <ModalFilter
             visible={modalFilterVisible}
             changeState={val => {
@@ -488,7 +488,7 @@ function Category(props) {
               setModalFilterVisible(false);
             }}
           />
-        ) : null}
+        {/* ) : null} */}
         {modalSendOfferVisible.visible ? (
           <ModalSendOffer
             visible={modalSendOfferVisible.visible}
