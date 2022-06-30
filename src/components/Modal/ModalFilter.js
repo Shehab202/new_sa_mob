@@ -47,7 +47,7 @@ const ModalFilter = (props) => {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 0, to: 500000 });
+  const [range, setRange] = useState({ from: 1000, to: 500000 });
   const [brandOpen, setBrandOpen] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
   const [typeOpen, setTypeOpen] = useState(false);
@@ -423,7 +423,7 @@ const ModalFilter = (props) => {
           </View>
           <RangeSlider
             style={{ alignSelf: 'stretch', marginHorizontal: moderateScale(4) }}
-            min={0}
+            min={1000}
             renderThumb={() => <View circleRadius={5} backgroundColor='white' bw={2} bc="thirdly" />}
             renderRail={() => <View flex backgroundColor='#C5C5C5' height={0.8} />}
             renderRailSelected={() => <View stretch backgroundColor='thirdly' height={0.8} />}
