@@ -92,7 +92,7 @@ function Payment(props) {
         setLoading(false);
         console.log("RESULT ORDER:::: ", res.data);
         if (paymentMethod !== 'CASH' && paymentMethod !== 'BANK_TRANSFER' && paymentMethod !== 'SADAD') {
-          Navigation.push({ name: 'PaymentVisa', passProps: { data: res.data, order: data } });
+          Navigation.push({ name: 'PaymentVisa', passProps: { data: res.data, order: data, paymentMethod: paymentMethod } });
           return;
         }
         rtl
@@ -189,59 +189,16 @@ function Payment(props) {
               {I18n.t('choosePayMethod')}
             </Text>
 
-            <View stretch mh={4}>
-              <View
-                stretch
-                pv={3}
-                center
-                row
-                borderRadius={3}
-                backgroundColor={'white'}
-              >
-                <View flex row mh={4}>
-                  <Image source={require('../../assets/images/transfer.png')} width={10} height={4} resizeMode="contain" />
-                  <Text
-                    size={6.5}
-                    mt={-2}
-                    bold
-                    mh={3}
-                    color={paymentMethod === 'BANK_TRANSFER' ? 'secondary' : 'secondaryText'}
-                  >
-                    {I18n.t('bankTransfer')}
-                  </Text>
-                </View>
-                <View stretch center>
-                  <RadioButton
-                    onPress={val => {
-                      setPaymentMethod('BANK_TRANSFER');
-                    }}
-                    status={paymentMethod === 'BANK_TRANSFER'}
-                    value={paymentMethod === 'BANK_TRANSFER'}
-                    color={paymentMethod === 'BANK_TRANSFER' ? colors.secondary : 'secondaryText'}
-                  />
-                </View>
-              </View>
-
-              <View stretch mh={1}>
-                <Text bold size={6} color="primary">{`${I18n.t('bankName')} : ${typeof company.bankTransferName === 'object' ? rtl ? company.bankTransferName.ar : company.bankTransferName.en : company.bankTransferName}`}</Text>
-                <Text bold size={6} color="primary">{`${I18n.t('accountNo')} : ${company.bankTransferAccountNumber}`}</Text>
-                <Text bold size={6} color="primary">{`${I18n.t('iban')} : ${company.bankTransferIBAN}`}</Text>
-                <Text bold size={6} color="primary">{`${I18n.t('receiverName')} : ${typeof company.bankTransferBeneficiaryName === 'object' ? rtl ? company.bankTransferBeneficiaryName.ar : company.bankTransferBeneficiaryName.en : company.bankTransferBeneficiaryName}`}</Text>
-              </View>
-            </View>
-
             <View
               stretch
               mh={4}
               pv={3}
-              mt={4}
               center
               row
               borderRadius={3}
               backgroundColor={'white'}
             >
               <View flex row mh={4}>
-                <Image source={require('../../assets/images/mada.png')} width={12} height={5} resizeMode="contain" />
                 <Text
                   size={6.5}
                   mt={-2}
@@ -251,6 +208,7 @@ function Payment(props) {
                 >
                   {I18n.t('madaCard')}
                 </Text>
+                <Image source={require('../../assets/images/mada.png')} width={12} height={5} resizeMode="contain" />
               </View>
               <View stretch center>
                 <RadioButton
@@ -317,7 +275,6 @@ function Payment(props) {
               backgroundColor={'white'}
             >
               <View flex row mh={4}>
-                <Image source={require('../../assets/images/visa.png')} width={12} height={5} resizeMode="contain" />
                 <Text
                   size={6.5}
                   mt={-2}
@@ -327,6 +284,7 @@ function Payment(props) {
                 >
                   {I18n.t('visaMasterCard')}
                 </Text>
+                <Image source={require('../../assets/images/visa.png')} width={12} height={5} resizeMode="contain" />
               </View>
               <View stretch center>
                 <RadioButton
@@ -351,7 +309,6 @@ function Payment(props) {
               backgroundColor={'white'}
             >
               <View flex row mh={4}>
-                <Image source={require('../../assets/images/sadad.png')} width={12} height={5} resizeMode="contain" />
                 <Text
                   size={6.5}
                   mt={-2}
@@ -361,6 +318,7 @@ function Payment(props) {
                 >
                   {I18n.t('sadadService')}
                 </Text>
+                <Image source={require('../../assets/images/sadad.png')} width={12} height={5} resizeMode="contain" />
               </View>
               <View stretch center>
                 <RadioButton
@@ -371,6 +329,47 @@ function Payment(props) {
                   value={paymentMethod === 'SADAD'}
                   color={paymentMethod === 'SADAD' ? colors.secondary : 'secondaryText'}
                 />
+              </View>
+            </View>
+
+            <View stretch mh={4} mt={4}>
+              <View
+                stretch
+                pv={3}
+                center
+                row
+                borderRadius={3}
+                backgroundColor={'white'}
+              >
+                <View flex row mh={4}>
+                  <Text
+                    size={6.5}
+                    mt={-2}
+                    bold
+                    mh={3}
+                    color={paymentMethod === 'BANK_TRANSFER' ? 'secondary' : 'secondaryText'}
+                  >
+                    {I18n.t('bankTransfer')}
+                  </Text>
+                  <Image source={require('../../assets/images/transfer.png')} width={10} height={4} resizeMode="contain" />
+                </View>
+                <View stretch center>
+                  <RadioButton
+                    onPress={val => {
+                      setPaymentMethod('BANK_TRANSFER');
+                    }}
+                    status={paymentMethod === 'BANK_TRANSFER'}
+                    value={paymentMethod === 'BANK_TRANSFER'}
+                    color={paymentMethod === 'BANK_TRANSFER' ? colors.secondary : 'secondaryText'}
+                  />
+                </View>
+              </View>
+
+              <View stretch mh={1}>
+                <Text bold size={6} color="primary">{`${I18n.t('bankName')} : ${typeof company.bankTransferName === 'object' ? rtl ? company.bankTransferName.ar : company.bankTransferName.en : company.bankTransferName}`}</Text>
+                <Text bold size={6} color="primary">{`${I18n.t('accountNo')} : ${company.bankTransferAccountNumber}`}</Text>
+                <Text bold size={6} color="primary">{`${I18n.t('iban')} : ${company.bankTransferIBAN}`}</Text>
+                <Text bold size={6} color="primary">{`${I18n.t('receiverName')} : ${typeof company.bankTransferBeneficiaryName === 'object' ? rtl ? company.bankTransferBeneficiaryName.ar : company.bankTransferBeneficiaryName.en : company.bankTransferBeneficiaryName}`}</Text>
               </View>
             </View>
 

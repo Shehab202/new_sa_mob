@@ -26,8 +26,8 @@ class ModalError extends Component {
         <View stretch backgroundColor="white" borderRadius={5} p={10} center>
           <Text mb={10} stretch center size={7} style={{ textAlign: 'center' }}>
             {this.props.rtl
-              ? 'حدثت مشكله ما خلال الدفع'
-              : 'A problem occurred during payment'}
+              ? this.props.isMada ? 'عذرا يرجى اختيار خيار الدفع "مدى" لإتمام عملية الشراء بنجاح' : 'حدثت مشكله ما خلال الدفع'
+              : this.props.isMada ? 'Sorry! please select "mada" payment option in order to be able to complete your purhcase successfully' : 'A problem occurred during payment'}
           </Text>
 
           <Button

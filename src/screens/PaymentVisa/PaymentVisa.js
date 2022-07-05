@@ -121,6 +121,7 @@ function PaymentVisa(props) {
           )}
           <ModalError
             visible={visibleModalError}
+            // isMada={props.paymentMethod === 'MADA'}
             changeState={() => {
               setVisibleModalError(false);
               Navigation.pop();
