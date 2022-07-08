@@ -471,13 +471,14 @@ const ModalFilter = (props) => {
           size={6.5}
           circleRadius={6}
           color="secondaryText"
-          pt={Platform.OS === 'ios' ? 3 : undefined}
+          pt={Platform.OS === 'ios' ? 2 : undefined}
           backgroundColor="rgba(114,124,142,0.2)"
           m={4}
           style={{
             position: 'absolute',
             top: 0,
             left: 0,
+            zIndex:5000,
           }}
           onPress={() => {
             props.changeState(false);
