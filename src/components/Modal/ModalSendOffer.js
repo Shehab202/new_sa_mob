@@ -109,10 +109,10 @@ export default function ModalSendOffer(props) {
                 />
             </View>
 
-            <View stretch pt={3}>
+            {brandSt ? <View stretch pt={3}>
                 <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
                     backgroundColor='white' center>
-                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('carType')}</Text>
+                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('class')}</Text>
                 </View>
                 <Picker
                     // setInitialValueAfterFetch={classSt ? classSt : classId}
@@ -160,12 +160,12 @@ export default function ModalSendOffer(props) {
                         }),
                     }}
                 />
-            </View>
+            </View> : null}
 
-            <View stretch pt={3}>
+            {classSt ? <View stretch pt={3}>
                 <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}
                     backgroundColor='white' center>
-                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('class')}</Text>
+                    <Text color="primaryText" size={6.5} ph={2} bold>{I18n.t('carType')}</Text>
                 </View>
                 <Picker
                     // setInitialValueAfterFetch={carTypeSt ? carTypeSt : carType}
@@ -209,7 +209,7 @@ export default function ModalSendOffer(props) {
                         }),
                     }}
                 />
-            </View>
+            </View> : null}
 
             <View stretch pt={3}>
                 <View style={{ position: 'absolute', left: rtl ? undefined : 10, right: rtl ? 10 : undefined, top: 0, zIndex: 500 }}

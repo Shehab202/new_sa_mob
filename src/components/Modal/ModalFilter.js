@@ -47,7 +47,7 @@ const ModalFilter = (props) => {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 1000, to: 500000 });
+  const [range, setRange] = useState({ from: 70000, to: 700000, edited: false });
   const [brandOpen, setBrandOpen] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
   const [typeOpen, setTypeOpen] = useState(false);
@@ -410,7 +410,7 @@ const ModalFilter = (props) => {
         }}>
           <View flex stretch centerY>
             <Text bold size={6.5} mt={-1}>{I18n.t('price')}</Text>
-            {range.to && range.from && !rangeOpen ? <Text color="secondaryText" size={6} mt={-1}>{`${I18n.t('from')}: ${range.from} ${I18n.t('EG')} ${I18n.t('to')} ${range.to} ${I18n.t('EG')}`}</Text> : null}
+            {range.to && range.from && range.edited && !rangeOpen ? <Text color="secondaryText" size={6} mt={-1}>{`${I18n.t('from')}: ${range.from} ${I18n.t('EG')} ${I18n.t('to')} ${range.to} ${I18n.t('EG')}`}</Text> : null}
           </View>
           <View>
             {rangeOpen ? <Icon name="keyboard-arrow-up" type="MaterialIcons" color="primary" size={12} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color="#6B6B6B" size={12} />}
@@ -423,7 +423,7 @@ const ModalFilter = (props) => {
           </View>
           <RangeSlider
             style={{ alignSelf: 'stretch', marginHorizontal: moderateScale(4) }}
-            min={1000}
+            min={70000}
             renderThumb={() => <View circleRadius={5} backgroundColor='white' bw={2} bc="thirdly" />}
             renderRail={() => <View flex backgroundColor='#C5C5C5' height={0.8} />}
             renderRailSelected={() => <View stretch backgroundColor='thirdly' height={0.8} />}
@@ -432,13 +432,17 @@ const ModalFilter = (props) => {
             // </View>}
             onValueChanged={(low, high, fromUser) => {
               if (fromUser) {
-                setRange({ from: low, to: high });
+                let edited = true;
+                if (low === 70000 && high === 700000) {
+                  edited = false;
+                }
+                setRange({ from: low, to: high, edited });
               }
             }}
             low={range.from}
             high={range.to}
             step={1000}
-            max={500000} />
+            max={700000} />
         </View> : null}
       </View>
     );

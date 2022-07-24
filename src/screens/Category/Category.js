@@ -41,7 +41,7 @@ function Category(props) {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({from: 1000, to: 500000});
+  const [range, setRange] = useState({from: 70000, to: 700000, edited: false });
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({
@@ -321,8 +321,8 @@ function Category(props) {
               // region: props.region.id,
               // color: color,
               // size: size,
-              fromPrice: range.from,
-              toPrice: range.to,
+              fromPrice: range.edited ? range.from : undefined,
+              toPrice: range.edited ? range.to : undefined,
               lastProducts: lastProducts,
               topSelling: topSelling,
               // hasOffer: props.hasOffer,
@@ -427,7 +427,7 @@ function Category(props) {
           />
         ) : null}
 
-        {modalFilterVisible ? (
+        {/* {modalFilterVisible ? ( */}
           <ModalFilter
             visible={modalFilterVisible}
             changeState={val => {
@@ -488,7 +488,7 @@ function Category(props) {
               setModalFilterVisible(false);
             }}
           />
-        ) : null}
+        {/* ) : null} */}
         {modalSendOfferVisible.visible ? (
           <ModalSendOffer
             visible={modalSendOfferVisible.visible}

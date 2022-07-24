@@ -45,7 +45,7 @@ function TypeShow(props) {
   const [inColorId, setInColorId] = useState(null);
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
-  const [range, setRange] = useState({ from: 1000, to: 500000 });
+  const [range, setRange] = useState({ from: 70000, to: 700000, edited: false });
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
@@ -290,8 +290,8 @@ function TypeShow(props) {
               // region: props.region.id,
               // color: color,
               // size: size,
-              fromPrice: range.from,
-              toPrice: range.to,
+              fromPrice: range.edited ? range.from : undefined,
+              toPrice: range.edited ? range.to : undefined,
               lastProducts: lastProducts,
               topSelling: topSelling,
               // hasOffer: props.hasOffer,
