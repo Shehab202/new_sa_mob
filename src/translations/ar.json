@@ -513,5 +513,7 @@
   "360": "360",
   "SUNROOF": "فتحة سقف",
   "PANORAMA": "بانوراما",
-  "unspecified": "غير محددة"
+  "unspecified": "غير محددة",
+  "deleteAccount": "حذف الحساب",
+  "sureDeleteAccount": "هل أنت متأكد من حذف الحساب ؟"
 }
