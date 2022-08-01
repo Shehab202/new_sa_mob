@@ -99,7 +99,7 @@ function PaymentVisa(props) {
             <WebView
               useWebKit={true}
               style={{width: responsiveWidth(100)}}
-              source={{uri: `https://www.yourcardf.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
+              source={{uri: `https://www.yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
               startInLoadingState={false}
               onNavigationStateChange={(res) => {
                 console.log(
