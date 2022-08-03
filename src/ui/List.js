@@ -507,6 +507,7 @@ class List extends Network {
       // })}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
+      bounces={false}
       initialNumToRender={27}
       maxToRenderPerBatch={30}
       nestedScrollEnabled={this.props.nestedScrollEnabled}

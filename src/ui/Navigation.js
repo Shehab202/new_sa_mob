@@ -832,7 +832,7 @@ class Navigation {
             screen: 'Home',
             icon:
               Platform.OS === 'ios'
-                ? require('../assets/images/Tabs/homeIos.png')
+                ? require('../assets/images/Tabs/homeIos1.png')
                 : require('../assets/images/Tabs/home.png'),
             text: 'Home',
           },
@@ -840,7 +840,7 @@ class Navigation {
             screen: 'Categories',
             icon:
               Platform.OS === 'ios'
-                ? require('../assets/images/Tabs/shopIos.png')
+                ? require('../assets/images/Tabs/shopIos1.png')
                 : require('../assets/images/Tabs/shop.png'),
             text: 'Categories',
           },
@@ -848,7 +848,7 @@ class Navigation {
             screen: 'MyOrders',
             icon:
               Platform.OS === 'ios'
-                ? require('../assets/images/Tabs/repairingIos.png')
+                ? require('../assets/images/Tabs/repairingIos1.png')
                 : require('../assets/images/Tabs/repairing.png'),
             text: 'My Orders',
           },
@@ -856,7 +856,7 @@ class Navigation {
             screen: 'Favorite',
             icon:
               Platform.OS === 'ios'
-                ? require('../assets/images/Tabs/auctionIos.png')
+                ? require('../assets/images/Tabs/auctionIos1.png')
                 : require('../assets/images/Tabs/auction.png'),
             text: 'Favorite',
           },
@@ -864,7 +864,7 @@ class Navigation {
             screen: 'MyAccount',
             icon:
               Platform.OS === 'ios'
-                ? require('../assets/images/Tabs/dotIos.png')
+                ? require('../assets/images/Tabs/dotIos1.png')
                 : require('../assets/images/Tabs/dot.png'),
             text: 'My Account',
           },
@@ -890,7 +890,7 @@ class Navigation {
           screen: 'MyAccount',
           icon:
             Platform.OS === 'ios'
-              ? require('../assets/images/Tabs/dotIos.png')
+              ? require('../assets/images/Tabs/dotIos1.png')
               : require('../assets/images/Tabs/dot.png'),
           text: 'حسابي',
         },
@@ -898,7 +898,7 @@ class Navigation {
           screen: 'Favorite',
           icon:
             Platform.OS === 'ios'
-              ? require('../assets/images/Tabs/auctionIos.png')
+              ? require('../assets/images/Tabs/auctionIos1.png')
               : require('../assets/images/Tabs/auction.png'),
           text: 'المفضلة',
         },
@@ -906,7 +906,7 @@ class Navigation {
           screen: 'MyOrders',
           icon:
             Platform.OS === 'ios'
-              ? require('../assets/images/Tabs/repairingIos.png')
+              ? require('../assets/images/Tabs/repairingIos1.png')
               : require('../assets/images/Tabs/repairing.png'),
           text: 'طلباتي',
         },
@@ -914,7 +914,7 @@ class Navigation {
           screen: 'Categories',
           icon:
             Platform.OS === 'ios'
-              ? require('../assets/images/Tabs/shopIos.png')
+              ? require('../assets/images/Tabs/shopIos1.png')
               : require('../assets/images/Tabs/shop.png'),
           text: 'الأقسام',
         },
@@ -922,7 +922,7 @@ class Navigation {
           screen: 'Home',
           icon:
             Platform.OS === 'ios'
-              ? require('../assets/images/Tabs/homeIos.png')
+              ? require('../assets/images/Tabs/homeIos1.png')
               : require('../assets/images/Tabs/home.png'),
           text: 'الرئيسية',
         },

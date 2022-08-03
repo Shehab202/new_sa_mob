@@ -734,15 +734,15 @@ function Home(props) {
                 onPress={() => {
                   if (error) {
                     props.getSlider();
-                  } else if (setErrorFList) {
+                  } else if (errorFList) {
                     setLoadingFList(true);
                     setErrorFList(false);
                     props.refreshList(['first']);
-                  } else if (setErrorSList) {
+                  } else if (errorSList) {
                     setLoadingSList(true);
                     setErrorSList(false);
                     props.refreshList(['second']);
-                  } else if (setErrorTList) {
+                  } else if (errorTList) {
                     setLoadingTList(true);
                     setErrorTList(false);
                     props.refreshList(['third']);
