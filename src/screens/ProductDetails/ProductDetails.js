@@ -3,7 +3,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Wrapper,
@@ -22,35 +22,36 @@ import {
   showSuccess,
   showError,
 } from '../../ui';
-import {connect, useSelector} from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import I18n from 'react-native-i18n';
 import ModalLogin from '../../components/Modal/ModalLogin';
 import Header from '../../components/Header';
-import {API_ENDPOINT} from '../../configs';
+import { API_ENDPOINT } from '../../configs';
 import ProductItemGrid from '../../components/ProductItemGrid';
 import axios from 'axios';
 import Indicator from '../../ui/Indicator';
-import {modifyCart} from '../../actions/cart';
-import {Favourite} from '../../components/Favourite';
+import { modifyCart } from '../../actions/cart';
+import { Favourite } from '../../components/Favourite';
 import ModalRate from './ModalRate';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 import colors from '../../ui/defaults/colors';
-import {Linking} from 'react-native';
-import {isInCart} from '../../actions/cart';
+import { Linking } from 'react-native';
+import { isInCart } from '../../actions/cart';
 import RNSwiper from 'react-native-swiper';
-import {FlatList} from 'react-native';
+import { FlatList } from 'react-native';
 import GetOneFree from '../../components/Modal/GetOneFree';
-import {useQuery, useQueryClient} from 'react-query';
-import {refreshList} from '../../actions/list';
+import { useQuery, useQueryClient } from 'react-query';
+import { refreshList } from '../../actions/list';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 import Row from './VideoRow';
 import ModalWarning from '../../components/Modal/ModalWarning';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 
 function productDetails(props) {
-  const {id, user, token, rtl, cartProducts, modifyCart} = props;
+  const { id, user, token, rtl, cartProducts, modifyCart } = props;
 
-  const {data, isLoading, isFetching, error} = useQuery(
+  const { data, isLoading, isFetching, error } = useQuery(
     ['getProduct', id],
     () => fetch(id),
   );
@@ -92,6 +93,22 @@ function productDetails(props) {
       console.log('RESPONSE DATA::: ', response.data);
       let _data = response.data[0] ? response.data[0] : response.data;
       incViews();
+      let link1 = `https://syartak/share?id=${id}`;
+      const link = await dynamicLinks().buildShortLink(
+        {
+          link: link1,
+          // domainUriPrefix is created in your Firebase console
+          domainUriPrefix: 'https://syartak.page.link',
+          android: {
+            packageName: 'com.syartak',
+          },
+          ios: {
+            bundleId: 'org.ots.syartak',
+            appStoreId: '1626728467',
+          },
+        },
+        'SHORT',
+      );
       setShareOptions({
         title: '',
         message:
@@ -105,8 +122,9 @@ function productDetails(props) {
           I18n.t('thePrice') +
           ` ${_data.price} ${I18n.t('EG')} ` +
           I18n.t('through1') +
-          '\n' +
-          `https://www.yourcar-d.com/car/Product/${id}`,
+          '\n' + 'Android: ' + '\n' +
+          `https://www.yourcar-d.com/car/Product/${id}` + '\n' +
+          'iOS: ' + '\n' + link,
         url: '',
         subject: 'Share Link',
       });
@@ -130,7 +148,7 @@ function productDetails(props) {
     setLoadingFav(true);
     if (fav) {
       axios
-        .delete(`${API_ENDPOINT}/favorites`, {data: {product: data.id}})
+        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } })
         .then(res => {
           setLoadingFav(false);
           showSuccess(I18n.t('Done remove to favorite successfully'));
@@ -157,7 +175,7 @@ function productDetails(props) {
         });
     } else {
       axios
-        .post(`${API_ENDPOINT}/favorites`, {product: data.id})
+        .post(`${API_ENDPOINT}/favorites`, { product: data.id })
         .then(res => {
           setLoadingFav(false);
           setFav(res.data.favorite);
@@ -188,7 +206,7 @@ function productDetails(props) {
   let share = async () => {
     setLoadingShare(true);
     let filePath = null;
-    const configOptions = {fileCache: true};
+    const configOptions = { fileCache: true };
     RNFetchBlob.config(configOptions)
       .fetch('GET', `${API_ENDPOINT}${data.image}`)
       .then(resp => {
@@ -394,9 +412,8 @@ function productDetails(props) {
         <Text color="secondaryText" size={6.5} mt={-2}>
           {data.brand.name}
         </Text>
-        <Text color="secondary" size={6.5} bold mt={-2}>{`${
-          data.priceAfterOffer
-        } ${I18n.t('EG')}`}</Text>
+        <Text color="secondary" size={6.5} bold mt={-2}>{`${data.priceAfterOffer
+          } ${I18n.t('EG')}`}</Text>
         {renderIncExMessage()}
         <View stretch row spaceBetween>
           <View flex stretch>
@@ -638,18 +655,18 @@ function productDetails(props) {
           }}>
           <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
             {data.additionalSpecifications &&
-            data.additionalSpecifications.length > 0
+              data.additionalSpecifications.length > 0
               ? data.additionalSpecifications[0].name
               : I18n.t('NA')}
           </Text>
           {data.additionalSpecifications &&
-          data.additionalSpecifications.length > 1 ? (
+            data.additionalSpecifications.length > 1 ? (
             <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
               {data.additionalSpecifications[1].name}
             </Text>
           ) : null}
           {data.additionalSpecifications &&
-          data.additionalSpecifications.length > 2 ? (
+            data.additionalSpecifications.length > 2 ? (
             <Text color="secondary" size={6}>{`${I18n.t('showAll')}...`}</Text>
           ) : null}
         </View>
@@ -752,10 +769,10 @@ function productDetails(props) {
             {count > 0
               ? I18n.t('unReserve')
               : data.category.type === 'CARS_FOR_SALE'
-              ? I18n.t('reserveNow')
-              : data.category.type === 'CARS_FOR_IMPORT'
-              ? I18n.t('orderNow')
-              : I18n.t('reserve')}
+                ? I18n.t('reserveNow')
+                : data.category.type === 'CARS_FOR_IMPORT'
+                  ? I18n.t('orderNow')
+                  : I18n.t('reserve')}
           </Text>
         </View>
       </View>
@@ -953,6 +970,6 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(mapStateToProps, {modifyCart, isInCart, refreshList})(
+export default connect(mapStateToProps, { modifyCart, isInCart, refreshList })(
   productDetails,
 );

@@ -30,6 +30,7 @@ import Indicator from '../ui/Indicator';
 import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 
 const ProductItemGrid = props => {
   const {
@@ -53,8 +54,23 @@ const ProductItemGrid = props => {
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
 
-  useEffect(() => {
-    setFav(props.fav ? props.fav : data.favorite);
+  let shareSetup = async () => {
+    let link1 = `https://syartak/share?id=${data.id}`;
+    const link = await dynamicLinks().buildShortLink(
+      {
+        link: link1,
+        // domainUriPrefix is created in your Firebase console
+        domainUriPrefix: 'https://syartak.page.link',
+        android: {
+          packageName: 'com.syartak',
+        },
+        ios: {
+          bundleId: 'org.ots.syartak',
+          appStoreId: '1626728467',
+        },
+      },
+      'SHORT',
+    );
     setShareOptions({
       title: '',
       message:
@@ -68,11 +84,17 @@ const ProductItemGrid = props => {
         I18n.t('thePrice') +
         ` ${data.price} ${I18n.t('EG')} ` +
         I18n.t('through1') +
-        '\n' +
-        `https://www.yourcar-d.com/car/Product/${data.id}`,
+        '\n' + 'Android: ' + '\n' +
+        `https://www.yourcar-d.com/car/Product/${data.id}` + '\n' +
+        'iOS: ' + '\n' + link,
       url: '',
       subject: 'Share Link',
     });
+  }
+
+  useEffect(() => {
+    setFav(props.fav ? props.fav : data.favorite);
+    shareSetup();
   }, [data]);
 
   useEffect(() => {

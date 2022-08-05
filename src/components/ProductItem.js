@@ -2,7 +2,7 @@
 /* eslint-disable no-shadow */
 /* eslint-disable radix */
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -15,13 +15,13 @@ import {
   showError,
   showSuccess,
 } from '../ui';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
 import ModalLogin from './Modal/ModalLogin';
-import {API_ENDPOINT} from '../configs';
-import {modifyCart} from '../actions/cart';
-import {Favourite} from './Favourite';
-import {refreshList} from '../actions/list';
+import { API_ENDPOINT } from '../configs';
+import { modifyCart } from '../actions/cart';
+import { Favourite } from './Favourite';
+import { refreshList } from '../actions/list';
 import ModalDelete from './Modal/ModalDelete';
 import ModalWarning from './Modal/ModalWarning';
 import colors from '../ui/defaults/colors';
@@ -30,6 +30,7 @@ import Indicator from '../ui/Indicator';
 import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 
 const ProductItem = props => {
   const {
@@ -53,8 +54,23 @@ const ProductItem = props => {
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
 
-  useEffect(() => {
-    setFav(props.fav ? props.fav : data.favorite);
+  let shareSetup = async () => {
+    let link1 = `https://syartak/share?id=${data.id}`;
+    const link = await dynamicLinks().buildShortLink(
+      {
+        link: link1,
+        // domainUriPrefix is created in your Firebase console
+        domainUriPrefix: 'https://syartak.page.link',
+        android: {
+          packageName: 'com.syartak',
+        },
+        ios: {
+          bundleId: 'org.ots.syartak',
+          appStoreId: '1626728467',
+        },
+      },
+      'SHORT',
+    );
     setShareOptions({
       title: '',
       message:
@@ -68,11 +84,17 @@ const ProductItem = props => {
         I18n.t('thePrice') +
         ` ${data.price} ${I18n.t('EG')} ` +
         I18n.t('through1') +
-        '\n' +
-        `https://www.yourcar-d.com/car/Product/${data.id}`,
+        '\n' + 'Android: ' + '\n' +
+        `https://www.yourcar-d.com/car/Product/${data.id}` + '\n' +
+        'iOS: ' + '\n' + link,
       url: '',
       subject: 'Share Link',
     });
+  }
+
+  useEffect(() => {
+    setFav(props.fav ? props.fav : data.favorite);
+    shareSetup();
   }, [data]);
 
   useEffect(() => {
@@ -86,7 +108,7 @@ const ProductItem = props => {
   let share = async () => {
     setLoadingShare(true);
     let filePath = null;
-    const configOptions = {fileCache: true};
+    const configOptions = { fileCache: true };
     RNFetchBlob.config(configOptions)
       .fetch('GET', `${API_ENDPOINT}${data.image}`)
       .then(resp => {
@@ -116,7 +138,7 @@ const ProductItem = props => {
     setLoadingFav(true);
     if (fav) {
       axios
-        .delete(`${API_ENDPOINT}/favorites`, {data: {product: data.id}})
+        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } })
         .then(res => {
           setLoadingFav(false);
           showSuccess(I18n.t('Done remove to favorite successfully'));
@@ -143,7 +165,7 @@ const ProductItem = props => {
         });
     } else {
       axios
-        .post(`${API_ENDPOINT}/favorites`, {product: data.id})
+        .post(`${API_ENDPOINT}/favorites`, { product: data.id })
         .then(res => {
           setLoadingFav(false);
           setFav(res.data.favorite);
@@ -289,9 +311,8 @@ const ProductItem = props => {
 
   let renderViews = () => {
     return (
-      <Text color="secondaryText" mt={-2} size={5}>{`${I18n.t('viewsCount')}: ${
-        data.numberOfViews
-      }`}</Text>
+      <Text color="secondaryText" mt={-2} size={5}>{`${I18n.t('viewsCount')}: ${data.numberOfViews
+        }`}</Text>
     );
   };
 
@@ -399,13 +420,13 @@ const ProductItem = props => {
       stretch
       ml={home ? 3 : props.fav ? 4 : 0}
       mr={props.fav ? 4 : 0}
-      style={home && rtl ? {transform: [{scaleX: -1}]} : undefined}
+      style={home && rtl ? { transform: [{ scaleX: -1 }] } : undefined}
       backgroundColor="white"
       borderRadius={10}
       mb={4}
       pb={3}
       onPress={() => {
-        Navigation.push({name: 'ProductDetails', passProps: {id: data.id}});
+        Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
       }}>
       <View stretch row spaceBetween>
         <View
@@ -417,7 +438,7 @@ const ProductItem = props => {
             alignSelf: 'flex-start',
           }}>
           <Image
-            source={{uri: `${API_ENDPOINT}${data.image}`}}
+            source={{ uri: `${API_ENDPOINT}${data.image}` }}
             style={{
               borderRadius: 10,
               borderBottomLeftRadius: 0,
@@ -436,9 +457,8 @@ const ProductItem = props => {
           <Text size={6} color="secondaryText" mt={-2}>
             {data.brand.name}
           </Text>
-          <Text color="secondary" size={6} bold mt={-2}>{`${
-            data.priceAfterOffer
-          } ${I18n.t('EG')}`}</Text>
+          <Text color="secondary" size={6} bold mt={-2}>{`${data.priceAfterOffer
+            } ${I18n.t('EG')}`}</Text>
           {renderIncExMessage()}
           {renderViews()}
           {renderButton()}
@@ -508,4 +528,4 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(mapStateToProps, {modifyCart, refreshList})(ProductItem);
+export default connect(mapStateToProps, { modifyCart, refreshList })(ProductItem);

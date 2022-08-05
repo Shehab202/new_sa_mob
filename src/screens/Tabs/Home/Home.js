@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-native/no-inline-styles */
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Wrapper,
@@ -16,24 +16,24 @@ import {
   Button,
   showInfo,
 } from '../../../ui';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import Indicator from '../../../ui/Indicator';
 import I18n from 'react-native-i18n';
-import {getSlider} from '../../../actions/slider';
+import { getSlider } from '../../../actions/slider';
 import Header from '../../../components/Header';
-import {API_ENDPOINT} from '../../../configs';
+import { API_ENDPOINT } from '../../../configs';
 import Row from './Row';
 import RowCategry from '../Categories/Row';
 import ModalLogin from '../../../components/Modal/ModalLogin';
 import ModalAddOrder from '../../../components/Modal/ModalAddOrder';
-import {refreshList} from '../../../actions/list';
+import { refreshList } from '../../../actions/list';
 import ModalDoneSent from '../../../components/Modal/ModalDoneSent';
 import colors from '../../../ui/defaults/colors';
 import ProductItemGrid from '../../../components/ProductItemGrid';
 import ProductItem from '../../../components/ProductItem';
 import SubscribeModal from '../../../components/Modal/SubscribeModal';
 import SplashScreen from 'react-native-splash-screen';
-import {Platform, Linking} from 'react-native';
+import { Platform, Linking } from 'react-native';
 
 import PushNotification from 'react-native-push-notification';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
@@ -42,6 +42,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import Communications from 'react-native-communications';
 import ModalSoon from '../../../components/Modal/ModalSoon';
 import ModalSendOffer from '../../../components/Modal/ModalSendOffer';
+import dynamicLinks from '@react-native-firebase/dynamic-links';
 
 let _notificationId = '';
 
@@ -118,8 +119,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.data.subjectId},
-              onCancel: () => {},
+              data: { id: notification.data.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (
@@ -129,8 +130,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.data.subjectId},
-              onCancel: () => {},
+              data: { id: notification.data.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (
@@ -167,8 +168,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.subjectId},
-              onCancel: () => {},
+              data: { id: notification.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (
@@ -179,8 +180,8 @@ function Home(props) {
           Navigation.push({
             name: 'OrderDetails',
             passProps: {
-              data: {id: notification.subjectId},
-              onCancel: () => {},
+              data: { id: notification.subjectId },
+              onCancel: () => { },
             },
           });
         } else if (!notification.userInteraction && !notification.foreground) {
@@ -219,7 +220,7 @@ function Home(props) {
         // user has permissions
         await messaging().requestPermission();
         messaging().onMessage(async remoteMessage => {
-          const {title, body, data, messageId} = remoteMessage.notification;
+          const { title, body, data, messageId } = remoteMessage.notification;
           let _notificationId1 = _notificationId;
           _notificationId = messageId;
           if (_notificationId1 !== messageId) {
@@ -235,14 +236,36 @@ function Home(props) {
       } else {
         try {
           await messaging().requestPermission();
-        } catch (error) {}
+        } catch (error) { }
       }
     }
+  };
+
+  const handleDynamicLink = link => {
+    // Handle dynamic link inside your own application
+    console.log('LINK in::: ', link.url);
+    const url = link.url;
+    const parsed = url.replace(/.*?:\/\//g, '');
+    let params = (parsed.split('?'))[1].split('&');
+    console.log("PARAMS LINK::::: ", params);
+    let id = params[0].split('=')[1];
+    console.log("ID PARAMS LINK:::: ", id);
+    Navigation.push({ name: 'ProductDetails', passProps: { id: id } });
   };
 
   useEffect(() => {
     configurePushNotification();
     configureDeepLinking();
+
+    const unsubscribe = dynamicLinks().onLink(handleDynamicLink);
+
+    dynamicLinks()
+      .getInitialLink()
+      .then(link => {
+        handleDynamicLink(link);
+      });
+
+    return () => unsubscribe();
     // console.log("COMPANY:::: ", props.user);
   }, []);
 
@@ -281,7 +304,7 @@ function Home(props) {
             if (data[2] === 'Product') {
               Navigation.push({
                 name: 'ProductDetails',
-                passProps: {id: data[3] + ''},
+                passProps: { id: data[3] + '' },
               });
             }
           }
@@ -301,7 +324,7 @@ function Home(props) {
     if (data[2] === 'Product') {
       Navigation.push({
         name: 'ProductDetails',
-        passProps: {id: data[3]},
+        passProps: { id: data[3] },
       });
     }
   };
@@ -347,7 +370,7 @@ function Home(props) {
               onPress={() => {
                 Linking.openURL(
                   'whatsapp://send?phone=' +
-                    company.socialLinks.find(x => x.key === 'WHATSAPP')?.value,
+                  company.socialLinks.find(x => x.key === 'WHATSAPP')?.value,
                 );
               }}>
               <Icon
@@ -379,7 +402,7 @@ function Home(props) {
           showMenu
           showSearch
           showCart
-          // showTakePhoto
+        // showTakePhoto
         />
         <View stretch center>
           <View
@@ -705,11 +728,11 @@ function Home(props) {
         </ScrollView>
       </View>
       {loading ||
-      loadingFList ||
-      loadingSList ||
-      error ||
-      errorFList ||
-      errorSList ? (
+        loadingFList ||
+        loadingSList ||
+        error ||
+        errorFList ||
+        errorSList ? (
         <View
           backgroundColor="white"
           center
@@ -724,7 +747,7 @@ function Home(props) {
             : null}
           {error || errorFList || errorSList || errorTList ? (
             <View stretch center>
-              {console.log({error, errorFList, errorSList})}
+              {console.log({ error, errorFList, errorSList })}
               <Text color="red">{I18n.t('ui-error-happened')}</Text>
               <Button
                 backgroundColor={colors.primary}
@@ -773,4 +796,4 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(mapStateToProps, {getSlider, refreshList})(Home);
+export default connect(mapStateToProps, { getSlider, refreshList })(Home);
