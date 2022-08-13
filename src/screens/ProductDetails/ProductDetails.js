@@ -122,9 +122,7 @@ function productDetails(props) {
           I18n.t('thePrice') +
           ` ${_data.price} ${I18n.t('EG')} ` +
           I18n.t('through1') +
-          '\n' + 'Android: ' + '\n' +
-          `https://www.yourcar-d.com/car/Product/${id}` + '\n' +
-          'iOS: ' + '\n' + link,
+          '\n' + link,
         url: '',
         subject: 'Share Link',
       });
