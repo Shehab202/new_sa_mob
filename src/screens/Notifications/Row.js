@@ -90,7 +90,7 @@ class Row extends Component {
                     color="thirdly">
                     {data.description}
                   </Text>
-                  {!data.order.deliveryType && data.order.status === 'READY_TO_DELIVER' ?
+                  {!data.order.deliveryType && data.showPaymentMethod && data.order.status === 'READY_TO_DELIVER' ?
                     <View stretch mt={4}>
                       <View stretch row onPress={data.order.deliveryType ? undefined : () => {
                         this.setState({ deliveryType: 'FROM_STORE' });
@@ -114,7 +114,7 @@ class Row extends Component {
                     data.subjectType === 'ORDER' ||
                       data.subjectType === 'CHANGE_ORDER_STATUS'
                       ? () => {
-                        if (!data.order.deliveryType && data.order.status === 'READY_TO_DELIVER') {
+                        if (!data.order.deliveryType && data.showPaymentMethod && data.order.status === 'READY_TO_DELIVER') {
                           this.setDeliveryType();
                         }
                         else {
@@ -130,11 +130,12 @@ class Row extends Component {
                       }
                       : null
                   }>
-                    <Text color="white" size={6} mt={-2} ph={10}>{!data.order.deliveryType && data.order.status === 'READY_TO_DELIVER' ? I18n.t('Confirm') : I18n.t('details')}</Text>
+                    <Text color="white" size={6} mt={-2} ph={10}>{!data.order.deliveryType && data.showPaymentMethod && data.order.status === 'READY_TO_DELIVER' ? I18n.t('Confirm') : I18n.t('details')}</Text>
                   </View>
                 </View> :
                 <Text
                   stretch
+                  mr={10}
                   size={6.5}
                   color="primary">
                   {data.description}
