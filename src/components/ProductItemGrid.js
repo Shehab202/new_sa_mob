@@ -31,6 +31,7 @@ import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
+import { Platform } from 'react-native';
 
 const ProductItemGrid = props => {
   const {
@@ -450,7 +451,7 @@ const ProductItemGrid = props => {
           {renderState()}
         </View>
         <View flex stretch ph={3}>
-          <Text bold size={6.5}>
+          <Text bold size={6.5} numberOfLines={Platform.OS === 'ios' ? 1 : 2}>
             {data.name}
           </Text>
           <Text size={6} color="secondaryText" mt={-2}>

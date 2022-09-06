@@ -92,7 +92,7 @@ class SideMenu extends Component {
             },
           },
         ],
-        { cancelable: false },
+        { cancelable: false, userInterfaceStyle: 'light' },
       )
       : Alert.alert(
         'Logout',
@@ -110,7 +110,7 @@ class SideMenu extends Component {
             },
           },
         ],
-        { cancelable: false },
+        { cancelable: false, userInterfaceStyle: 'light' },
       );
   }
 

@@ -39,6 +39,7 @@ function OrderDetails(props) {
   const [loadingData, setLoadingData] = useState(true);
   const [error, setError] = useState(false);
   const [deliveryTypeS, setDeliveryTypeS] = useState('');
+  const [deliveryTypeData, setDeliveryTypeData] = useState('');
   const [loadingSetType, setLoadingSetType] = useState(false);
 
   useEffect(() => {
@@ -62,6 +63,7 @@ function OrderDetails(props) {
         // console.log("ORDER DATA::: ", res.data);
         if (res.data.deliveryType) {
           setDeliveryTypeS(res.data.deliveryType);
+          setDeliveryTypeData(res.data.deliveryType);
         }
         setLoadingData(false);
         setError(false);
@@ -103,12 +105,15 @@ function OrderDetails(props) {
       return;
     }
     setLoadingSetType(true);
-    axios.post(`${API_ENDPOINT}/order/${data.id}/deliveryType`, {
+    let _data = {
       deliveryType: deliveryTypeS,
-      // address: data.address.id
-    }).then(res => {
+    }
+    if (deliveryTypeS === 'TO_HOME') {
+      _data.address = data.address.id;
+    }
+    axios.post(`${API_ENDPOINT}/order/${data.id}/deliveryType`, _data).then(res => {
       console.log("RES::: ", res);
-      props.refreshList(['orders']);
+      props.refreshList(['orders', 'notificationList']);
       showSuccess(I18n.t('deliveryTypeSetSuccess'));
       setLoadingSetType(false);
       fetchData();
@@ -202,7 +207,7 @@ function OrderDetails(props) {
             <View stretch mh={15} btw={1} bc="#E2E2E2" mt={4} />
 
             {
-              data.status === 'READY_TO_DELIVER' && !data.deliveryType ?
+              data.status === 'READY_TO_DELIVER' && !deliveryTypeData ?
                 // data.status === 'WAITING' ?
                 <View stretch mh={5} mt={4}>
                   <View stretch row onPress={data.deliveryType ? undefined : () => {
