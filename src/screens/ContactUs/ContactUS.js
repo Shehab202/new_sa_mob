@@ -137,7 +137,7 @@ const ContactUs = (props) => {
             bc={'#E2E2E2'}
             stretch
           />
-          <Text bold color="priamryText" size={7}>{I18n.t('through')}</Text>
+          <Text bold size={7}>{I18n.t('through')}</Text>
 
           <View flex stretch row mt={5} center pv={2} ph={10}>
             {company.socialLinks.map((item) => {

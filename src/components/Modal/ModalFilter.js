@@ -42,6 +42,7 @@ const ModalFilter = (props) => {
   const [type, setType] = useState(null);
   const [classId, setClassId] = useState(null);
   const [brandId, setBrandId] = useState(null);
+  const [modelId, setModelId] = useState(null);
   const [strTypeId, setStrTypeId] = useState(null);
   const [status, setStatus] = useState(null);
   const [inColorId, setInColorId] = useState(null);
@@ -51,6 +52,7 @@ const ModalFilter = (props) => {
   const [brandOpen, setBrandOpen] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
   const [typeOpen, setTypeOpen] = useState(false);
+  const [modelOpen, setModelOpen] = useState(false);
   const [strTypeOpen, setStrTypeOpen] = useState(false);
   const [statusOpen, setStatusOpen] = useState(false);
   const [inColorOpen, setInColorOpen] = useState(false);
@@ -62,6 +64,7 @@ const ModalFilter = (props) => {
   const brand = useQuery(['getBrand'], getBrandFn);
   const carType = useQuery(['getType', classId], () => getCarTypeFn(classId));
   const carClass = useQuery(['getClass', brandId], () => getClassFn(brandId));
+  const model = useQuery('getModel', getModelFn);
   const strType = useQuery('getStrType', getStrTypeFn);
   const inColor = useQuery('getInColor', getInColorFn);
   const extColor = useQuery('getExtColor', getExtColorFn);
@@ -90,6 +93,16 @@ const ModalFilter = (props) => {
   async function getClassFn(brandId) {
     try {
       let response = await axios.get(`${API_ENDPOINT}/class?all=true${brandId ? `&brand=${brandId.id}` : ''}`);
+      return response.data.data;
+    }
+    catch (error) {
+      throw new Error(error);
+    }
+  }
+
+  async function getModelFn() {
+    try {
+      let response = await axios.get(`${API_ENDPOINT}/model`);
       return response.data.data;
     }
     catch (error) {
@@ -241,6 +254,38 @@ const ModalFilter = (props) => {
                 setType(val);
               }} />
             )} data={carType.data} /> : carType.error ? <View stretch center><Text color="thirdly" size={6}>{I18n.t('ui-error')}</Text></View> : null}
+      </View>
+    );
+  }
+
+  let renderModel = () => {
+    return (
+      <View mh={4} backgroundColor={"bg"} mt={3} stretch ph={4} pv={2}>
+        <View stretch row spaceBetween touchableOpacity onPress={() => {
+          setModelOpen(!modelOpen);
+        }}>
+          <View flex stretch centerY>
+            <Text bold size={6.5} mt={-1}>{I18n.t('model')}</Text>
+            {modelId && !modelOpen ? <Text color="secondaryText" size={6.5} mt={-1}>{modelId.name}</Text> : null}
+          </View>
+          <View>
+            {modelOpen ? <Icon name="keyboard-arrow-up" type="MaterialIcons" color="primary" size={12} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color="#6B6B6B" size={12} />}
+          </View>
+        </View>
+        {!modelOpen ? null : model.isFetching ? <View stretch center><Indicator /></View> : model.data ?
+          <List flatlist
+            backgroundColor="transparent"
+            nestedScrollEnabled={true}
+            // noLottie
+            viewStyle={{ maxHeight: responsiveHeight(25) }}
+            noFlex
+            pb={1}
+            pt={2}
+            rowRenderer={(data, index) => (
+              <Row data={data} index={index} checked={modelId} onCheck={(val) => {
+                setModelId(val);
+              }} />
+            )} data={model.data} /> : model.error ? <View stretch center><Text color="thirdly" size={6}>{I18n.t('ui-error')}</Text></View> : null}
       </View>
     );
   }
@@ -482,7 +527,7 @@ const ModalFilter = (props) => {
             position: 'absolute',
             top: 0,
             left: 0,
-            zIndex:5000,
+            zIndex: 5000,
           }}
           onPress={() => {
             props.changeState(false);
@@ -494,6 +539,7 @@ const ModalFilter = (props) => {
             {renderBrands()}
             {renderClass()}
             {renderType()}
+            {renderModel()}
             {renderStrType()}
             {renderStatus()}
             {renderExtColor()}
@@ -512,7 +558,7 @@ const ModalFilter = (props) => {
           mb={6} mt={5}
           bw={0}
           onPress={() => {
-            props.onDone(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, range);
+            props.onDone(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, range, modelId);
           }}
         />
       </View>

@@ -373,87 +373,6 @@ function Payment(props) {
               </View>
             </View>
 
-            <View width={70} bw={1} bc={'#E2E2E2'} mt={7} mb={3} />
-
-            {address ? (
-              <View stretch mh={4}>
-                <Row
-                  data={address}
-                  payment={true}
-                  onClick={() => {
-                    Navigation.push({
-                      name: 'AddressesList',
-                      passProps: {
-                        payment: true,
-                        selectAddress: data => setAddress(data),
-                      },
-                    });
-                  }}
-                  onUpdate={data1 => {
-                    setAddress(data1);
-                  }}
-                  onDelete={() => {
-                    setAddress(false);
-                  }}
-                />
-              </View>
-            ) : <View
-              stretch
-              center
-              mt={4}
-              mh={4}
-              backgroundColor={'primary'}
-              elevation={5}
-              onPress={() => {
-                //
-                Navigation.push({
-                  name: 'AddressesList',
-                  passProps: {
-                    payment: true,
-                    selectAddress: data => setAddress(data),
-                  },
-                });
-              }}>
-              <View row center mv={4}>
-                <Icon
-                  type={'Feather'}
-                  name={'plus'}
-                  size={10}
-                  color={'white'}
-                />
-                <Text size={6.5} mt={-1} color={'white'} bold>
-                  {I18n.t('Add address')}
-                </Text>
-              </View>
-            </View>}
-
-            <View width={70} bw={1} bc={'#E2E2E2'} mt={8} mb={3} />
-
-            {/* <Text size={9} mh={2} mv={5}>
-              {I18n.t('specialNotes')}
-            </Text> */}
-
-            <View stretch mh={4}>
-              <View style={{ position: 'absolute', left: rtl ? undefined : 8, right: rtl ? 8 : undefined, top: 0, zIndex: 201 }}>
-                <Text ph={3} size={6.5} bold backgroundColor="bg">{I18n.t('specialNotes')}</Text>
-              </View>
-              <TextArea
-                mt={7}
-                backgroundColor={'transparent'}
-                color="primary"
-                placeholderColor="#959595"
-                borderRadius={3}
-                mb={4}
-                size={6.5}
-                bw={1}
-                bc="#D9D9D9"
-                height={20}
-                placeholder={I18n.t('writeYourNotes')}
-                onChangeText={text => {
-                  setNotes(text);
-                }}
-              />
-            </View>
             <View width={70} bw={1} bc={'#E2E2E2'} mt={6} mb={3} />
 
             <View stretch mt={4} mh={4} backgroundColor={'white'} pb={3}>
@@ -619,6 +538,88 @@ function Payment(props) {
                   }
               }
             />
+
+            <View width={70} bw={1} bc={'#E2E2E2'} mt={2} mb={3} />
+
+            {address ? (
+              <View stretch mh={4}>
+                <Row
+                  data={address}
+                  payment={true}
+                  onClick={() => {
+                    Navigation.push({
+                      name: 'AddressesList',
+                      passProps: {
+                        payment: true,
+                        selectAddress: data => setAddress(data),
+                      },
+                    });
+                  }}
+                  onUpdate={data1 => {
+                    setAddress(data1);
+                  }}
+                  onDelete={() => {
+                    setAddress(false);
+                  }}
+                />
+              </View>
+            ) : <View
+              stretch
+              center
+              mt={4}
+              mh={10}
+              backgroundColor={'primary'}
+              elevation={5}
+              onPress={() => {
+                //
+                Navigation.push({
+                  name: 'AddressesList',
+                  passProps: {
+                    payment: true,
+                    selectAddress: data => setAddress(data),
+                  },
+                });
+              }}>
+              <View row center mv={4}>
+                <Icon
+                  type={'Feather'}
+                  name={'plus'}
+                  size={10}
+                  color={'white'}
+                />
+                <Text size={6.5} mt={-1} color={'white'} bold>
+                  {I18n.t('Add address')}
+                </Text>
+              </View>
+            </View>}
+
+            <View width={70} bw={1} bc={'#E2E2E2'} mt={8} mb={3} />
+
+            {/* <Text size={9} mh={2} mv={5}>
+              {I18n.t('specialNotes')}
+            </Text> */}
+
+            <View stretch mh={4}>
+              <View style={{ position: 'absolute', left: rtl ? undefined : 8, right: rtl ? 8 : undefined, top: 0, zIndex: 201 }}>
+                <Text ph={3} size={6.5} bold backgroundColor="bg">{I18n.t('specialNotes')}</Text>
+              </View>
+              <TextArea
+                mt={7}
+                backgroundColor={'transparent'}
+                color="primary"
+                placeholderColor="#959595"
+                borderRadius={3}
+                mb={4}
+                size={6.5}
+                bw={1}
+                bc="#D9D9D9"
+                height={20}
+                placeholder={I18n.t('writeYourNotes')}
+                onChangeText={text => {
+                  setNotes(text);
+                }}
+              />
+            </View>
           </ScrollView>
         </View>
         <ModalReject

@@ -23,5 +23,6 @@
   "today": "Today",
   "yesterday": "Yesterday",
   "noConversations": "No converstions",
-  "search": "Search"
+  "search": "Search",
+  "doneSuccess": "Done successfully"
 }

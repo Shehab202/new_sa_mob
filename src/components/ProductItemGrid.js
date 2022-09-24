@@ -218,6 +218,30 @@ const ProductItemGrid = props => {
   };
 
   let renderOffer = () => {
+    if (props.various && data.variousInteriorColor) {
+      return (
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: !rtl ? undefined : 0,
+            left: !rtl ? 0 : undefined,
+            zIndex: 201,
+          }}
+          backgroundColor="thirdly"
+          center
+          borderRadius={8}
+          ph={3}
+          m={1}>
+          <Text
+            color="white"
+            size={5.5}
+            bold
+            pb={1}
+            mt={-1}>{`${data.variousInteriorColor.name}`}</Text>
+        </View>
+      );
+    }
     if (data.offer) {
       return (
         <View
@@ -467,7 +491,7 @@ const ProductItemGrid = props => {
             {renderCart()}
             {renderShare()}
           </View>
-          {renderButton()}
+          {/* {renderButton()} */}
         </View>
       </View>
       {modalLoginVisible ? (

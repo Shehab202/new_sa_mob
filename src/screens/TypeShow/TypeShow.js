@@ -40,6 +40,7 @@ function TypeShow(props) {
   const [type, setType] = useState(null);
   const [classId, setClassId] = useState(null);
   const [brandId, setBrandId] = useState(null);
+  const [modelId, setModelId] = useState(null);
   const [strTypeId, setStrTypeId] = useState(null);
   const [status, setStatus] = useState(null);
   const [inColorId, setInColorId] = useState(null);
@@ -261,11 +262,11 @@ function TypeShow(props) {
           idPathInData={'id'}
           rowRenderer={(data, index) =>
             grid ? (
-              <ProductItemGrid data={data} cat={true} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+              <ProductItemGrid data={data} cat={true} home={true} various={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                 setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
               }} />
             ) : (
-              <ProductItem data={data} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+              <ProductItem data={data} various={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                 setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
               }} />
             )
@@ -277,7 +278,8 @@ function TypeShow(props) {
               userId: props.user.id,
               carStatus: status,
               brand: brandId,
-              class: classId,
+              classId: classId,
+              model: modelId,
               carType: type,
               structureType: strTypeId,
               sortByPrice: sortByPrice,
@@ -296,6 +298,7 @@ function TypeShow(props) {
               topSelling: topSelling,
               // hasOffer: props.hasOffer,
               hasOffer: props.hasOffer,
+              hasVariousInteriorColor: props.various,
               buyOneGetOne: props.buyOneGetOne,
             },
             responseResolver: response => {
@@ -364,7 +367,7 @@ function TypeShow(props) {
           changeState={val => {
             setModalFilterVisible(val);
           }}
-          onDone={(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId, range) => {
+          onDone={(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId, range, modelId) => {
             if (type) {
               setType(type.id);
             }
@@ -412,6 +415,9 @@ function TypeShow(props) {
             }
             if (range && range.from && range.to) {
               setRange(range);
+            }
+            if (modelId) {
+              setModelId(modelId);
             }
             setModalFilterVisible(false);
           }}

@@ -135,6 +135,17 @@ function Home(props) {
             },
           });
         } else if (
+          notification.userInteraction === true &&
+          notification.data.subjectType === 'ALERT_PRODUCT'
+        ) {
+          Navigation.push({
+            name: 'ProductDetails',
+            passProps: {
+              id: notification.data.subjectId,
+              onCancel: () => { },
+            },
+          });
+        } else if (
           !notification.userInteraction &&
           !notification.foreground &&
           notification.subjectType === 'ADMIN'
@@ -181,6 +192,18 @@ function Home(props) {
             name: 'OrderDetails',
             passProps: {
               data: { id: notification.subjectId },
+              onCancel: () => { },
+            },
+          });
+        } else if (
+          !notification.userInteraction &&
+          !notification.foreground &&
+          notification.subjectType === 'ALERT_PRODUCT'
+        ) {
+          Navigation.push({
+            name: 'ProductDetails',
+            passProps: {
+              id: notification.subjectId,
               onCancel: () => { },
             },
           });
@@ -466,7 +489,7 @@ function Home(props) {
           <View flews stretch mh={3}>
             <View flex stretch row spaceBetween>
               <Text size={7.5} bold>
-                {I18n.t('newOffers')}
+                {I18n.t('interiorColorOffers')}
               </Text>
               <Text
                 size={6.5}
@@ -475,9 +498,10 @@ function Home(props) {
                   Navigation.push({
                     name: 'TypeShow',
                     passProps: {
-                      name: I18n.t('newOffers'),
+                      name: I18n.t('interiorColorOffers'),
                       // type: 'THIRD_CATEGORY',
-                      hasOffer: true,
+                      // hasOffer: true,
+                      various: true,
                     },
                   });
                 }}>
@@ -498,6 +522,7 @@ function Home(props) {
                   data={data}
                   home={true}
                   index={index}
+                  various={true}
                   openOfferModal={(
                     phone,
                     brand,
@@ -523,7 +548,8 @@ function Home(props) {
                 params: {
                   // type: 'THIRD_CATEGORY',
                   userId: props.user.id,
-                  hasOffer: true,
+                  // hasOffer: true,
+                  hasVariousInteriorColor: true,
                   // sortByPrice: sortByPrice,
                   // tradeMark: tradeMark,
                   // branch: props.country.id,
@@ -531,6 +557,7 @@ function Home(props) {
                   // region: props.region.id,
                 },
                 responseResolver: response => {
+                  console.log("RESPONSE:::: ", response);
                   setErrorFList(false);
                   setLoadingFList(false);
                   console.log('------------------999');

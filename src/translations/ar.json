@@ -515,5 +515,7 @@
   "PANORAMA": "بانوراما",
   "unspecified": "غير محددة",
   "deleteAccount": "حذف الحساب",
-  "sureDeleteAccount": "هل أنت متأكد من حذف الحساب ؟"
+  "sureDeleteAccount": "هل أنت متأكد من حذف الحساب ؟",
+  "subOffers": "تتبع عروض اخرى",
+  "interiorColorOffers": "عروض الألوان الداخلية المنوعة"
 }

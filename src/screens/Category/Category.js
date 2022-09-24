@@ -36,6 +36,7 @@ function Category(props) {
   const [type, setType] = useState(null);
   const [classId, setClassId] = useState(null);
   const [brandId, setBrandId] = useState(null);
+  const [modelId, setModelId] = useState(null);
   const [strTypeId, setStrTypeId] = useState(null);
   const [status, setStatus] = useState(null);
   const [inColorId, setInColorId] = useState(null);
@@ -308,8 +309,9 @@ function Category(props) {
               userId: props.user.id,
               carStatus: status,
               brand: brandId,
-              class: classId,
+              classId: classId,
               carType: type,
+              model: modelId,
               structureType: strTypeId,
               sortByPrice: sortByPrice,
               city: cityId,
@@ -443,6 +445,7 @@ function Category(props) {
               inColorId,
               cityId,
               range,
+              modelId,
             ) => {
               if (type) {
                 setType(type.id);
@@ -484,6 +487,9 @@ function Category(props) {
               }
               if (range && range.from && range.to) {
                 setRange(range);
+              }
+              if (modelId) {
+                setModelId(modelId);
               }
               setModalFilterVisible(false);
             }}

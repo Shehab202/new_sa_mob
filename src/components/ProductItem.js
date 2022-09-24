@@ -217,6 +217,30 @@ const ProductItem = props => {
   };
 
   let renderOffer = () => {
+    if (props.various && data.variousInteriorColor) {
+      return (
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: rtl ? 0 : undefined,
+            left: rtl ? undefined : 0,
+            zIndex: 201,
+          }}
+          backgroundColor="thirdly"
+          center
+          borderRadius={8}
+          ph={3}
+          m={1}>
+          <Text
+            color="white"
+            size={5.5}
+            bold
+            pb={1}
+            mt={-1}>{`${data.variousInteriorColor.name}`}</Text>
+        </View>
+      );
+    }
     if (data.offer) {
       return (
         <View
@@ -459,7 +483,7 @@ const ProductItem = props => {
             } ${I18n.t('EG')}`}</Text>
           {renderIncExMessage()}
           {renderViews()}
-          {renderButton()}
+          {/* {renderButton()} */}
         </View>
         <View center mr={5}>
           {renderFav()}

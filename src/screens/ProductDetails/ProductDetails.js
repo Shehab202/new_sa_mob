@@ -36,7 +36,7 @@ import ModalRate from './ModalRate';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 import colors from '../../ui/defaults/colors';
-import { Linking } from 'react-native';
+import { Linking, Switch } from 'react-native';
 import { isInCart } from '../../actions/cart';
 import RNSwiper from 'react-native-swiper';
 import { FlatList } from 'react-native';
@@ -75,6 +75,8 @@ function productDetails(props) {
   const [shareOptions, setShareOptions] = useState({});
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
+  const [subscription, setSubscription] = useState(false);
+  const [loadingSub, setLoadingSub] = useState(false);
 
   useEffect(() => {
     let index = cartProducts.findIndex(x => x.id === id);
@@ -127,12 +129,14 @@ function productDetails(props) {
         subject: 'Share Link',
       });
       if (user.id) {
-        setFav(response.data[0].favorite);
-        return response.data[0];
+        setFav(_data.favorite);
+        setSubscription(_data.subscription);
+        return _data;
       }
-      setFav(response.data.favorite);
-      return response.data;
+      setFav(_data.favorite);
+      return _data;
     } catch (error) {
+      console.log("Error::: ", error);
       throw new Error(error);
     }
   }
@@ -200,6 +204,66 @@ function productDetails(props) {
         });
     }
   };
+
+  let subscribe = (val) => {
+    if (!token) {
+      setModalLoginVisible(true);
+      return;
+    }
+    setLoadingSub(true);
+    if (subscription) {
+      axios.delete(`${API_ENDPOINT}/subscription`, { data: {
+        product: data.id,
+      }}).then(res => {
+        setSubscription(false);
+        showSuccess(I18n.t('doneSuccess'));
+        setLoadingSub(false);
+        props.refreshList([
+          'favList',
+          'second',
+          'first',
+          'serList',
+          'catList',
+        ]);
+      }).catch(error => {
+        console.log("ERROR::: ", error);
+        setLoadingSub(false);
+        if (!error.response) {
+          showError(I18n.t('ui-networkConnectionError'));
+          return;
+        } else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
+        } else {
+          showError(error.response.data.errors);
+        }
+      })
+    }
+    else {
+      axios.post(`${API_ENDPOINT}/subscription`, { user: user.id, product: data.id }).then(res => {
+        setSubscription(true);
+        showSuccess(I18n.t('doneSuccess'));
+        setLoadingSub(false);
+        props.refreshList([
+          'favList',
+          'second',
+          'first',
+          'serList',
+          'catList',
+        ]);
+      }).catch(error => {
+        console.log("ERROR::: ", error);
+        setLoadingSub(false);
+        if (!error.response) {
+          showError(I18n.t('ui-networkConnectionError'));
+          return;
+        } else if (Array.isArray(error.response.data.errors)) {
+          showError(error.response.data.errors[0].msg);
+        } else {
+          showError(error.response.data.errors);
+        }
+      })
+    }
+  }
 
   let share = async () => {
     setLoadingShare(true);
@@ -320,27 +384,35 @@ function productDetails(props) {
   let renderButton = () => {
     if (data.category.sendOffers) {
       return (
-        <View
-          ph={4}
-          pv={1}
-          mt={1}
-          backgroundColor="secondary"
-          center
-          borderRadius={8}
-          onPress={() => {
-            setModalSendOfferVisible({
-              visible: true,
-              brand: data.brand.id,
-              classId: data.class.id,
-              carType: data.carType.id,
-              model: data.model.id,
-              phone: user.phone,
-              prodId: data.id,
-            });
-          }}>
-          <Text size={5} color="white" mt={-2}>
-            {I18n.t('sendOtherOffers')}
-          </Text>
+        // <View
+        //   ph={4}
+        //   pv={1}
+        //   mt={1}
+        //   backgroundColor="secondary"
+        //   center
+        //   borderRadius={8}
+        //   onPress={() => {
+        //     setModalSendOfferVisible({
+        //       visible: true,
+        //       brand: data.brand.id,
+        //       classId: data.class.id,
+        //       carType: data.carType.id,
+        //       model: data.model.id,
+        //       phone: user.phone,
+        //       prodId: data.id,
+        //     });
+        //   }}>
+        //   <Text size={5} color="white" mt={-2}>
+        //     {I18n.t('sendOtherOffers')}
+        //   </Text>
+        // </View>
+        <View row stretch centerY>
+          <Text color="secondary" size={6} mh={2}>{I18n.t('subOffers')}</Text>
+          <Switch value={subscription} onChange={(val) => subscribe(val)} style={{ alignSelf: 'center', justifyContent: 'center' }}
+            trackColor={{ false: "#767577", true: colors.secondary }} />
+          {loadingSub ? <View style={{ position: 'absolute', flex: 1, zIndex: 201, backgroundColor: 'rgba(255,255,255,0.7)' }} center flex>
+            <Indicator />
+          </View> : null}
         </View>
       );
     }

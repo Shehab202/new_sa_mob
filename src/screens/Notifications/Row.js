@@ -27,16 +27,34 @@ class Row extends Component {
     // console.log("NOTIF ROW:::: ", this.props.data);
   }
 
-  setDeliveryType() {
+  setDeliveryType(address = null) {
     if (!this.state.deliveryType) {
       showInfo(I18n.t('deliveryTypeMustBeSet'));
       return;
     }
-    this.setState({ loading: true });
-    axios.post(`${API_ENDPOINT}/order/${this.props.data.order.id}/deliveryType`, {
+    let _data = {
       deliveryType: this.state.deliveryType,
-      // address: this.props.data.order.address.id ? this.props.data.order.address.id : this.props.data.order.address
-    }).then(res => {
+    }
+    if (this.state.deliveryType === 'TO_HOME') {
+      if (!this.props.data.order.address && !address) {
+        showInfo(I18n.t('Should select address'));
+        Navigation.push({
+          name: 'AddressesList',
+          passProps: {
+            payment: true,
+            selectAddress: data => {
+              this.setDeliveryType(data);
+            },
+          },
+        });
+        return;
+      }
+      else {
+        _data.address = address ? address.id : Object.keys(this.props.data.order.address).length > 0 ? this.props.data.order.address.id : this.props.data.order.address;
+      }
+    }
+    this.setState({ loading: true });
+    axios.post(`${API_ENDPOINT}/order/${this.props.data.order.id}/deliveryType`, _data).then(res => {
       console.log("RES:::: ", res);
       this.setState({ loading: false });
       this.props.refreshList(['orders', 'notificationList']);
@@ -118,14 +136,24 @@ class Row extends Component {
                           this.setDeliveryType();
                         }
                         else {
-                          Navigation.push({
-                            name: 'OrderDetails',
-                            passProps: {
-                              data: data.order,
-                              id: data.order.id,
-                              onCancel: data1 => { },
-                            },
-                          });
+                          if (data.subjectType === 'ALERT_PRODUCT') {
+                            Navigation.push({
+                              name: 'ProductDetails',
+                              passProps: {
+                                id: data.subject,
+                              },
+                            });
+                          }
+                          else {
+                            Navigation.push({
+                              name: 'OrderDetails',
+                              passProps: {
+                                data: data.order,
+                                id: data.order.id,
+                                onCancel: data1 => { },
+                              },
+                            });
+                          }
                         }
                       }
                       : null

@@ -13,6 +13,7 @@ import {
   showError,
   Image,
   showInfo,
+  Navigation,
 } from '../../ui';
 import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
@@ -41,6 +42,7 @@ function OrderDetails(props) {
   const [deliveryTypeS, setDeliveryTypeS] = useState('');
   const [deliveryTypeData, setDeliveryTypeData] = useState('');
   const [loadingSetType, setLoadingSetType] = useState(false);
+  const [address, setAddress] = useState(null);
 
   useEffect(() => {
     fetchData();
@@ -99,7 +101,7 @@ function OrderDetails(props) {
       });
   };
 
-  let submitDeliveryType = () => {
+  let submitDeliveryType = (address = null) => {
     if (!deliveryTypeS) {
       showInfo(I18n.t('deliveryTypeMustBeSet'));
       return;
@@ -109,7 +111,23 @@ function OrderDetails(props) {
       deliveryType: deliveryTypeS,
     }
     if (deliveryTypeS === 'TO_HOME') {
-      _data.address = data.address.id;
+      if (!data.address && !address) {
+        showInfo(I18n.t('Should select address'));
+        setLoadingSetType(false);
+        Navigation.push({
+          name: 'AddressesList',
+          passProps: {
+            payment: true,
+            selectAddress: data => {
+              submitDeliveryType(data);
+            },
+          },
+        });
+        return;
+      }
+      else {
+        _data.address = address ? address.id : data.address.id;
+      }
     }
     axios.post(`${API_ENDPOINT}/order/${data.id}/deliveryType`, _data).then(res => {
       console.log("RES::: ", res);

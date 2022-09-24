@@ -516,5 +516,7 @@
   "PANORAMA": "Panorama",
   "unspecified": "N/A",
   "deleteAccount": "Delete account",
-  "sureDeleteAccount": "Are you sure you want to delete the account ?"
+  "sureDeleteAccount": "Are you sure you want to delete the account ?",
+  "subOffers": "Follow other offers",
+  "interiorColorOffers": "Various interior color offers"
 }
