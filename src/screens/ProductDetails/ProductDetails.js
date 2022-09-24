@@ -949,6 +949,7 @@ function productDetails(props) {
                 resizeMode="cover"
                 borderRadius={15}
                 press={true}
+                imageViewer
               />
             </View>
 

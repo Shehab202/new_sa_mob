@@ -7,7 +7,7 @@ import { connect } from 'react-redux';
 import axios from 'axios';
 import { API_ENDPOINT } from '../configs';
 import { responsiveWidth, responsiveHeight } from './utils/responsiveDimensions';
-// import ImageViewer from 'react-native-image-zoom-viewer';
+import ImageViewer from 'react-native-image-zoom-viewer';
 
 class MySwiper extends Component {
   constructor(props) {
@@ -88,6 +88,7 @@ class MySwiper extends Component {
                   borderRadius={
                     this.props.borderRadius ? this.props.borderRadius : 0
                   }
+                  imageViewer
                   onPress={
                     this.props.press
                       ? () => {
@@ -128,6 +129,7 @@ class MySwiper extends Component {
                   borderRadius={
                     this.props.borderRadius ? this.props.borderRadius : 0
                   }
+                  imageViewer
                 />
               );
             }

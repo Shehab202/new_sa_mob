@@ -4,6 +4,7 @@ import {View as NativeView, StyleSheet} from 'react-native';
 
 import ImageViewer from 'react-native-image-zoom-viewer';
 import {Modal, Icon, View, moderateScale} from '../ui';
+import Indicator from './Indicator';
 
 export default class LightBox extends Component {
   state = {
@@ -59,6 +60,7 @@ export default class LightBox extends Component {
             ...StyleSheet.absoluteFill,
           }}>
           <ImageViewer
+            loadingRender={() => <Indicator color="white" />}
             enableSwipeDown
             onSwipeDown={() => {
               this.toggleModal(false);
