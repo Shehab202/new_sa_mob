@@ -215,7 +215,7 @@ class Header extends Component {
         )}
         {showSearch && (
           <Icon
-            ph={4}
+            ph={this.props.homeIcon ? 10 : 4}
             name="search"
             type="Feather"
             // color="secondary"
@@ -410,7 +410,7 @@ class Header extends Component {
                       source={require('../assets/images/logo.png')}
                       stretch
                       resizeMode="contain"
-                      equalSize={11}
+                      equalSize={16}
                     />
                   ) : (
                     <View stretch flex center>

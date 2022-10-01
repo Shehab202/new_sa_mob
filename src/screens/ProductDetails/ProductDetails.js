@@ -47,6 +47,7 @@ import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 import Row from './VideoRow';
 import ModalWarning from '../../components/Modal/ModalWarning';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
+import { ImageViewer } from '../../ui';
 
 function productDetails(props) {
   const { id, user, token, rtl, cartProducts, modifyCart } = props;
@@ -77,6 +78,9 @@ function productDetails(props) {
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
   const [subscription, setSubscription] = useState(false);
   const [loadingSub, setLoadingSub] = useState(false);
+  const [imageViewerVisible, setImageViewerVisible] = useState(false);
+
+  const imageViewerRef = useRef();
 
   useEffect(() => {
     let index = cartProducts.findIndex(x => x.id === id);
@@ -949,7 +953,10 @@ function productDetails(props) {
                 resizeMode="cover"
                 borderRadius={15}
                 press={true}
-                imageViewer
+                overridePress={() => {
+                  imageViewerRef.current.toggleModal(true);
+                  setImageViewerVisible(true);
+                }}
               />
             </View>
 
@@ -961,6 +968,13 @@ function productDetails(props) {
             {renderBuy()}
             {similarProducts()}
           </ScrollView>
+          {data.slider ? 
+          <ImageViewer
+            ref={imageViewerRef}
+            data={data.slider}
+            imageComp={imageViewerVisible}
+            appendURL
+          /> : null}
         </View>
       ) : null}
       <ModalLogin

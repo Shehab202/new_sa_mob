@@ -88,8 +88,9 @@ class MySwiper extends Component {
                   borderRadius={
                     this.props.borderRadius ? this.props.borderRadius : 0
                   }
-                  imageViewer
+                  // imageViewer
                   onPress={
+                    this.props.overridePress ? this.props.overridePress() :
                     this.props.press
                       ? () => {
                         elemnet.product
@@ -129,7 +130,8 @@ class MySwiper extends Component {
                   borderRadius={
                     this.props.borderRadius ? this.props.borderRadius : 0
                   }
-                  imageViewer
+                  onPress={this.props.overridePress ? () => this.props.overridePress() : undefined}
+                  // imageViewer
                 />
               );
             }

@@ -217,7 +217,7 @@ const ProductItem = props => {
   };
 
   let renderOffer = () => {
-    if (props.various && data.variousInteriorColor) {
+    if (data.variousInteriorColor) {
       return (
         <View
           style={{
@@ -227,7 +227,7 @@ const ProductItem = props => {
             left: rtl ? undefined : 0,
             zIndex: 201,
           }}
-          backgroundColor="thirdly"
+          backgroundColor="secondary"
           center
           borderRadius={8}
           ph={3}

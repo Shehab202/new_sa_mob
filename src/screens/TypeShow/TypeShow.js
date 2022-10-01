@@ -14,6 +14,7 @@ import colors from '../../ui/defaults/colors';
 import { Linking } from 'react-native';
 import Communications from 'react-native-communications';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
+import LoadMoreComp from '../../components/LoadMoreComp';
 // import { Navigation } from 'react-native-navigation';
 
 function TypeShow(props) {
@@ -47,6 +48,9 @@ function TypeShow(props) {
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
   const [range, setRange] = useState({ from: 70000, to: 700000, edited: false });
+
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
@@ -260,6 +264,20 @@ function TypeShow(props) {
           key={grid ? 'gridView' : 'listView'}
           refreshControl={props.catList}
           idPathInData={'id'}
+          limitData={true}
+          limit={10}
+          page={page}
+          pagination
+          footer={() => {
+            if (page < pageCount) {
+              return (
+                <LoadMoreComp onPress={() => setPage(page + 1)} />
+              )
+            }
+            else {
+              return null;
+            }
+          }}
           rowRenderer={(data, index) =>
             grid ? (
               <ProductItemGrid data={data} cat={true} home={true} various={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
@@ -273,6 +291,8 @@ function TypeShow(props) {
           }
           apiRequest={{
             url: `${API_ENDPOINT}/product`,
+            paging: true,
+            page: page,
             params: {
               type: props.type,
               userId: props.user.id,
@@ -313,6 +333,9 @@ function TypeShow(props) {
                 console.log("max ", parseInt(max.price))
                 setMaxPrice(parseInt(max.price));
                 setMinPrice(parseInt(min.price));
+              }
+              if (response.data) {
+                setPageCount(response.data.pageCount);
               }
               return {
                 data: response.data.data,

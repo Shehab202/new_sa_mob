@@ -422,12 +422,13 @@ function Home(props) {
           homeImage
           backgroundColor="white"
           hideBack
+          homeIcon
           showMenu
           showSearch
           showCart
         // showTakePhoto
         />
-        <View stretch center>
+        {/* <View stretch center>
           <View
             style={{
               position: 'absolute',
@@ -464,7 +465,7 @@ function Home(props) {
               </Text>
             </View>
           </View>
-        </View>
+        </View> */}
         <ScrollView
           flex
           stretch

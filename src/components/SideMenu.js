@@ -122,20 +122,20 @@ class SideMenu extends Component {
       message: this.props.rtl
         ? `${typeof this.props.company.inviteText === 'object' ? this.props.company.inviteText.ar : this.props.company.inviteText}` +
         '\n' +
-        'android : ' +
+        I18n.t('android') +
         '\n' +
         this.props.company.androidUrl +
         '\n' +
-        'ios : ' +
+        I18n.t('ios') +
         '\n' +
         this.props.company.iosUrl
         : `${typeof this.props.company.inviteText === 'object' ? this.props.company.inviteText.en : this.props.company.inviteText}` +
         '\n' +
-        'android : ' +
+        I18n.t('android') +
         '\n' +
         this.props.company.androidUrl +
         '\n' +
-        'ios : ' +
+        I18n.t('ios') +
         '\n' +
         this.props.company.iosUrl,
       url: '',

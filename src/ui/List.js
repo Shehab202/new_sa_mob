@@ -111,6 +111,9 @@ class List extends Network {
       }
       this.reload();
     }
+    if (this.props.pagination && nextProps.page !== this.props.page) {
+      this.fetch('loading');
+    }
   }
 
   componentWillUnmount() {

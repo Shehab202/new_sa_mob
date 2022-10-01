@@ -17,6 +17,7 @@ import colors from '../../ui/defaults/colors';
 import Communications from 'react-native-communications';
 import {Navigation as RNN} from 'react-native-navigation';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
+import LoadMoreComp from '../../components/LoadMoreComp';
 
 function Category(props) {
   let {cartPrice, company, token} = props;
@@ -43,6 +44,8 @@ function Category(props) {
   const [extColorId, setExtColorId] = useState(null);
   const [cityId, setCityId] = useState(null);
   const [range, setRange] = useState({from: 70000, to: 700000, edited: false });
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({
@@ -252,6 +255,20 @@ function Category(props) {
           key={grid ? 'gridView' : 'listView'}
           refreshControl={props.catList}
           idPathInData={'id'}
+          limitData={true}
+          limit={10}
+          page={page}
+          pagination
+          footer={() => {
+            if (page < pageCount) {
+              return (
+                <LoadMoreComp onPress={() => setPage(page + 1)} />
+              )
+            }
+            else {
+              return null;
+            }
+          }}
           rowRenderer={(data, index) =>
             grid ? (
               <ProductItemGrid
@@ -304,6 +321,8 @@ function Category(props) {
           }
           apiRequest={{
             url: `${API_ENDPOINT}/product`,
+            paging: true,
+            page: page,
             params: {
               category: props.id,
               userId: props.user.id,
@@ -339,6 +358,9 @@ function Category(props) {
                 });
                 setMaxPrice(parseInt(max.price));
                 setMinPrice(parseInt(min.price));
+              }
+              if (response.data) {
+                setPageCount(response.data.pageCount);
               }
               return {
                 data: response.data.data,

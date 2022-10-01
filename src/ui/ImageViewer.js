@@ -3,6 +3,7 @@ import React, {Component} from 'react';
 import {View as NativeView, StyleSheet} from 'react-native';
 
 import ImageViewer from 'react-native-image-zoom-viewer';
+import { API_ENDPOINT } from '../configs';
 import {Modal, Icon, View, moderateScale} from '../ui';
 import Indicator from './Indicator';
 
@@ -18,7 +19,7 @@ export default class LightBox extends Component {
   };
 
   render() {
-    const {index, data, isVisible, imageComp, arrayImageServer} = this.props;
+    const {index, data, isVisible, imageComp, arrayImageServer, appendURL} = this.props;
     // const {isVisible} = this.state;
     const arrows =
       data.length > 1
@@ -30,7 +31,7 @@ export default class LightBox extends Component {
                 backgroundColor="black"
                 marginHorizontal={5}
                 width={8}
-                borderRadius={10}>
+                borderRadius={1}>
                 <Icon name="ios-arrow-back" type="Ionicons" color="white" />
               </View>
             ),
@@ -41,7 +42,7 @@ export default class LightBox extends Component {
                 backgroundColor="black"
                 marginHorizontal={5}
                 width={8}
-                borderRadius={10}>
+                borderRadius={1}>
                 <Icon name="ios-arrow-forward" type="Ionicons" color="white" />
               </View>
             ),
@@ -69,6 +70,11 @@ export default class LightBox extends Component {
               if(arrayImageServer){
                 return {
                   url: i,
+                };
+              }
+              if (appendURL) {
+                return {
+                  url: `${API_ENDPOINT}${i}`,
                 };
               }
               else if (i.uri) {

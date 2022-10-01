@@ -10,6 +10,7 @@ import ProductItemGrid from '../../components/ProductItemGrid';
 import ProductItem from '../../components/ProductItem';
 import colors from '../../ui/defaults/colors';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
+import LoadMoreComp from '../../components/LoadMoreComp';
 
 function Search(props) {
   let { cartPrice, company } = props;
@@ -22,6 +23,9 @@ function Search(props) {
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
+
+  const [page, setPage] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
 
   useEffect(() => {
     if (notFirst) {
@@ -148,6 +152,20 @@ function Search(props) {
           key={grid ? 'gridView' : 'listView'}
           refreshControl={props.serList}
           idPathInData={'id'}
+          limitData={true}
+          limit={10}
+          page={page}
+          pagination
+          footer={() => {
+            if (page < pageCount) {
+              return (
+                <LoadMoreComp onPress={() => setPage(page + 1)} />
+              )
+            }
+            else {
+              return null;
+            }
+          }}
           rowRenderer={(data, index) =>
             grid ? (
               <ProductItemGrid data={data} cat={true} home={true} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
@@ -161,6 +179,8 @@ function Search(props) {
           }
           apiRequest={{
             url: `${API_ENDPOINT}/product`,
+            paging: true,
+            page: page,
             params: {
               userId: props.user.id,
               name: name,
@@ -170,6 +190,9 @@ function Search(props) {
             },
             lang: props.lang,
             responseResolver: response => {
+              if (response.data) {
+                setPageCount(response.data.pageCount);
+              }
               return {
                 data: response.data.data,
                 pageCount: response.data.pageCount,
