@@ -233,7 +233,7 @@ class SideMenu extends Component {
             11,
           )}
 
-          {this.renderItem(
+          {/* {this.renderItem(
             I18n.t('importSteps'),
             'touch-app',
             'MaterialIcons',
@@ -243,7 +243,7 @@ class SideMenu extends Component {
             true,
             0,
             11,
-          )}
+          )} */}
 
           {this.renderItem(
             I18n.t('commonQuestions'),

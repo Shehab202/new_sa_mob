@@ -101,6 +101,7 @@ function PaymentVisa(props) {
               style={{width: responsiveWidth(100)}}
               source={{uri: `https://www.yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
               startInLoadingState={false}
+              enableApplePay={true}
               onNavigationStateChange={(res) => {
                 console.log(
                   'onNavigationStateChange =======================',

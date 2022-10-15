@@ -328,7 +328,7 @@ function Category(props) {
               userId: props.user.id,
               carStatus: status,
               brand: brandId,
-              classId: classId,
+              class: classId ? [classId] : [],
               carType: type,
               model: modelId,
               structureType: strTypeId,

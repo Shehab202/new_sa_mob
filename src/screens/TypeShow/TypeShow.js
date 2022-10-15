@@ -298,7 +298,7 @@ function TypeShow(props) {
               userId: props.user.id,
               carStatus: status,
               brand: brandId,
-              classId: classId,
+              class: classId ? [classId] : [],
               model: modelId,
               carType: type,
               structureType: strTypeId,

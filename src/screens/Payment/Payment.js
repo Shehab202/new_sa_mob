@@ -25,6 +25,7 @@ import ModalReject from '../../components/Modal/ModalReject';
 import axios from 'axios';
 import { modifyCart } from '../../actions/cart';
 import colors from '../../ui/defaults/colors';
+import { Platform } from 'react-native';
 
 function Payment(props) {
   const { rtl, cartProducts, cartPrice, cartCount, company, discount } = props;
@@ -331,6 +332,40 @@ function Payment(props) {
                 />
               </View>
             </View>
+
+            {/* {Platform.OS === 'ios' ? <View
+              stretch
+              mh={4}
+              mt={4}
+              pv={3}
+              center
+              row
+              borderRadius={3}
+              backgroundColor={'white'}
+            >
+              <View flex row mh={4}>
+                <Text
+                  size={6.5}
+                  mt={-2}
+                  bold
+                  mh={3}
+                  color={paymentMethod === 'APPLE_PAY' ? 'secondary' : 'secondaryText'}
+                >
+                  {I18n.t('applePay')}
+                </Text>
+                <Image source={require('../../assets/images/applePay.png')} width={14} height={5} resizeMode="contain" />
+              </View>
+              <View stretch center>
+                <RadioButton
+                  onPress={val => {
+                    setPaymentMethod('APPLE_PAY');
+                  }}
+                  status={paymentMethod === 'APPLE_PAY'}
+                  value={paymentMethod === 'APPLE_PAY'}
+                  color={paymentMethod === 'APPLE_PAY' ? colors.secondary : 'secondaryText'}
+                />
+              </View>
+            </View> : null} */}
 
             <View stretch mh={4} mt={4}>
               <View
