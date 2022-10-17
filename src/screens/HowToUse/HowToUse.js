@@ -22,25 +22,35 @@ const HowToUse = props => {
             resizeMode={'stretch'}
             mv={8}
           />
-          <Text bold size={7} center color="primaryText">
+          <Text bold size={8} center color="primaryText">
             {I18n.t('How to use the application')}
           </Text>
           <View btw={1} bc="#E2E2E2" mh={15} mt={8} pb={6} stretch />
-          <View stretch>
-            <Text
-              color={'secondaryText'}
-              bold
-              size={6.5}
-              style={{textAlign: rtl ? 'right' : 'left'}}>
-              {company.instructionsForUse
-                ? company.instructionsForUse.ar
-                  ? rtl
-                    ? company.instructionsForUse.ar
-                    : company.instructionsForUse.en
-                  : company.instructionsForUse
-                : ''}
-            </Text>
-          </View>
+          {company.instructionsForUse && company.instructionsForUse.length > 0 ? company.instructionsForUse.map((item, index) => (
+            <View stretch mb={6}>
+              <Text color="primary" bold size={7.5} style={{ textAlign: rtl ? 'right' : 'left' }}>{typeof item.title === 'object' ? rtl ? item.title.ar : item.title.en : item.title}</Text>
+              <Text
+                color={'secondaryText'}
+                bold
+                mt={4}
+                size={6.5}
+                style={{ textAlign: rtl ? 'right' : 'left' }}>
+                {typeof item.description === 'object' ? rtl ? item.description.ar : item.description.en : item.description}
+              </Text>
+            </View>
+          )) : <Text
+            color={'secondaryText'}
+            bold
+            size={6.5}
+            style={{ textAlign: rtl ? 'right' : 'left' }}>
+            {company.instructionsForUse
+              ? company.instructionsForUse.ar
+                ? rtl
+                  ? company.instructionsForUse.ar
+                  : company.instructionsForUse.en
+                : company.instructionsForUse
+              : ''}
+          </Text>}
         </ScrollView>
       </View>
     </Wrapper>

@@ -25,7 +25,12 @@ const TermsAndConditions = (props) => {
             stretch
             center
           />
-          <Text stretch color={'#959595'} size={7}>
+          {company.privacy && company.privacy.length > 0 ? company.privacy.map((item, index) => (
+            <View stretch mb={6}>
+              <Text stretch color="primary" size={7.5}>{typeof item.title === 'object' ? rtl ? item.title.ar : item.title.en : item.title}</Text>
+              <Text stretch color="#959595" size={6.5} mt={4}>{typeof item.description === 'object' ? rtl ? item.description.ar : item.description.en : item.description}</Text>
+            </View>
+          )) : <Text stretch color={'#959595'} size={7}>
             {company.privacy
               ? company.privacy.ar
                 ? rtl
@@ -33,7 +38,7 @@ const TermsAndConditions = (props) => {
                   : company.privacy.en
                 : company.privacy
               : ''}
-          </Text>
+          </Text>}
         </ScrollView>
       </View>
     </Wrapper>

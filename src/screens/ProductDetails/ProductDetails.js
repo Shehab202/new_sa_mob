@@ -761,17 +761,22 @@ function productDetails(props) {
               },
             });
           }}>
-          <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
+          <Text color="primary" size={6} numberOfLines={4}>
             {data.warrantyCoverage && data.warrantyCoverage.length > 0
-              ? data.warrantyCoverage[0]
+              ? data.warrantyCoverage[0].title
               : I18n.t('NA')}
           </Text>
-          {data.warrantyCoverage && data.warrantyCoverage.length > 1 ? (
-            <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
-              {data.warrantyCoverage[1]}
-            </Text>
+          {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0].description.length > 0 ? (
+            <View stretch mt={2}>
+              <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
+                {data.warrantyCoverage[0].description[0]}
+              </Text>
+              {data.warrantyCoverage[0].description.length > 1 ? <Text color="secondaryText" size={6} mt={-2}>
+                {data.warrantyCoverage[0].description[1]}
+              </Text> : null}
+            </View>
           ) : null}
-          {data.warrantyCoverage && data.warrantyCoverage.length > 2 ? (
+          {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0].description.length > 0 ? (
             <Text color="secondary" size={6}>{`${I18n.t('showAll')}...`}</Text>
           ) : null}
         </View>

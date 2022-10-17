@@ -330,7 +330,7 @@ function Category(props) {
               brand: brandId,
               class: classId ? [classId] : [],
               carType: type,
-              model: modelId,
+              model: modelId ? [modelId] : [],
               structureType: strTypeId,
               sortByPrice: sortByPrice,
               city: cityId,
@@ -511,7 +511,7 @@ function Category(props) {
                 setRange(range);
               }
               if (modelId) {
-                setModelId(modelId);
+                setModelId(modelId.id);
               }
               setModalFilterVisible(false);
             }}

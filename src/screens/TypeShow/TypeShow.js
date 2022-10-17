@@ -299,7 +299,7 @@ function TypeShow(props) {
               carStatus: status,
               brand: brandId,
               class: classId ? [classId] : [],
-              model: modelId,
+              model: modelId ? [modelId] : [],
               carType: type,
               structureType: strTypeId,
               sortByPrice: sortByPrice,
@@ -440,7 +440,7 @@ function TypeShow(props) {
               setRange(range);
             }
             if (modelId) {
-              setModelId(modelId);
+              setModelId(modelId.id);
             }
             setModalFilterVisible(false);
           }}

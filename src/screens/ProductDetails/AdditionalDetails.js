@@ -11,8 +11,11 @@ const AdditionalDetails = (props) => {
         if (props.details && props.details.length > 0) {
             let all = props.details.map((item, index) => {
                 return (
-                    <View stretch>
-                        <Text color="secondaryText" size={6.5}>{item}</Text>
+                    <View stretch mb={6}>
+                        <Text color="primary" size={7}>{item.title}</Text>
+                        {props.details[index].description.map((item2, index2) => (
+                            <Text color="secondaryText" size={6.5} mt={2}>{item2}</Text>
+                        ))}
                     </View>
                 );
             });

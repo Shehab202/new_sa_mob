@@ -28,9 +28,31 @@ const WhoAreWe = (props) => {
                         mh={15} mt={3} pb={2}
                         stretch
                     />
-                    <Text color={'secondaryText'} stretch size={6.5}>
-                        {company.aboutUs ? company.aboutUs.ar ? rtl ? company.aboutUs.ar : company.aboutUs.en : company.aboutUs : ''}
-                    </Text>
+                    {company.aboutUs && company.aboutUs.length > 0 ? company.aboutUs.map((item, index) => (
+                        <View stretch mb={6}>
+                            <Text color="primary" bold size={7.5} style={{ textAlign: rtl ? 'right' : 'left' }}>{typeof item.title === 'object' ? rtl ? item.title.ar : item.title.en : item.title}</Text>
+                            <Text
+                                color={'secondaryText'}
+                                bold
+                                mt={4}
+                                size={6.5}
+                                style={{ textAlign: rtl ? 'right' : 'left' }}>
+                                {typeof item.description === 'object' ? rtl ? item.description.ar : item.description.en : item.description}
+                            </Text>
+                        </View>
+                    )) : <Text
+                        color={'secondaryText'}
+                        bold
+                        size={6.5}
+                        style={{ textAlign: rtl ? 'right' : 'left' }}>
+                        {company.aboutUs
+                            ? company.aboutUs.ar
+                                ? rtl
+                                    ? company.aboutUs.ar
+                                    : company.aboutUs.en
+                                : company.aboutUs
+                            : ''}
+                    </Text>}
                 </ScrollView>
             </View>
         </Wrapper>
