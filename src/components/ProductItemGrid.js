@@ -218,27 +218,32 @@ const ProductItemGrid = props => {
   };
 
   let renderOffer = () => {
-    if (data.variousInteriorColor) {
+    if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2)) {
       return (
         <View
           style={{
             position: 'absolute',
-            top: 0,
-            right: !rtl ? undefined : 0,
-            left: !rtl ? 0 : undefined,
+            bottom: 0,
+            right: !rtl ? 0 : undefined,
+            left: !rtl ? undefined : 0,
             zIndex: 201,
           }}
-          backgroundColor="secondary"
+          backgroundColor="transparent"
           center
+          bw={1} bc="#ADADAD"
           borderRadius={8}
-          ph={3}
-          m={1}>
-          <Text
+          height={2.5} width={10}
+          m={2}>
+          {/* <Text
             color="white"
             size={5.5}
             bold
             pb={1}
-            mt={-1}>{`${data.variousInteriorColor.name}`}</Text>
+            mt={-1}>{`${data.variousInteriorColor.name}`}</Text> */}
+            <View stretch flex row>
+              {data.variousInteriorColor.code ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}`} /> : null}
+              {data.variousInteriorColor.code2 ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}`} /> : null}
+            </View>
         </View>
       );
     }

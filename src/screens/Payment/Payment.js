@@ -333,7 +333,7 @@ function Payment(props) {
               </View>
             </View>
 
-            {/* {Platform.OS === 'ios' ? <View
+            {Platform.OS === 'ios' ? <View
               stretch
               mh={4}
               mt={4}
@@ -365,7 +365,7 @@ function Payment(props) {
                   color={paymentMethod === 'APPLE_PAY' ? colors.secondary : 'secondaryText'}
                 />
               </View>
-            </View> : null} */}
+            </View> : null}
 
             <View stretch mh={4} mt={4}>
               <View

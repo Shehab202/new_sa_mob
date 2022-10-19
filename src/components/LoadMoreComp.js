@@ -21,7 +21,7 @@ import Indicator from '../ui/Indicator';
 const LoadMoreComp = (props) => {
 
     return (
-        <View stretch center pt={3} pb={12}>
+        <View stretch center pt={3} pb={12} style={props.grid && props.rtl ? { transform: [{ scaleX: -1 }] } : null}>
             <View ph={6} center backgroundColor='secondary' pv={1} borderRadius={10} onPress={props.onPress ? () => { props.onPress() } : undefined}>
                 <Text color="white" size={6}>{I18n.t('moreOffers')}</Text>
             </View>

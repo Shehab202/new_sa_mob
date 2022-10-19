@@ -271,7 +271,7 @@ function TypeShow(props) {
           footer={() => {
             if (page < pageCount) {
               return (
-                <LoadMoreComp onPress={() => setPage(page + 1)} />
+                <LoadMoreComp grid={grid} onPress={() => setPage(page + 1)} />
               )
             }
             else {

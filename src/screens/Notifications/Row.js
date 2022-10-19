@@ -95,6 +95,14 @@ class Row extends Component {
             ph={4}
             spaceBetween
             backgroundColor="white"
+            onPress={data.subjectType === 'ALERT_PRODUCT' ? () => {
+              Navigation.push({
+                name: 'ProductDetails',
+                passProps: {
+                  id: data.subject,
+                },
+              });
+            } : null}
           >
             <View stretch flex>
               {data.subjectType === 'ORDER' ||
@@ -136,24 +144,14 @@ class Row extends Component {
                           this.setDeliveryType();
                         }
                         else {
-                          if (data.subjectType === 'ALERT_PRODUCT') {
-                            Navigation.push({
-                              name: 'ProductDetails',
-                              passProps: {
-                                id: data.subject,
-                              },
-                            });
-                          }
-                          else {
-                            Navigation.push({
-                              name: 'OrderDetails',
-                              passProps: {
-                                data: data.order,
-                                id: data.order.id,
-                                onCancel: data1 => { },
-                              },
-                            });
-                          }
+                          Navigation.push({
+                            name: 'OrderDetails',
+                            passProps: {
+                              data: data.order,
+                              id: data.order.id,
+                              onCancel: data1 => { },
+                            },
+                          });
                         }
                       }
                       : null
