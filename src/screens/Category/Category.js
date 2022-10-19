@@ -328,7 +328,7 @@ function Category(props) {
               userId: props.user.id,
               carStatus: status,
               brand: brandId,
-              class: classId ? [classId] : [],
+              classId: classId ? [classId] : [],
               carType: type,
               model: modelId ? [modelId] : [],
               structureType: strTypeId,
@@ -491,6 +491,8 @@ function Category(props) {
               }
               if (status) {
                 setStatus(status.id);
+              } else if (!status) {
+                setStatus(null);
               }
               if (extColorId) {
                 setExtColorId(extColorId.id);
@@ -512,6 +514,8 @@ function Category(props) {
               }
               if (modelId) {
                 setModelId(modelId.id);
+              } else if (!modelId) {
+                setModelId(null);
               }
               setModalFilterVisible(false);
             }}

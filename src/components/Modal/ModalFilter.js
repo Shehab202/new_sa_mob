@@ -30,7 +30,7 @@ const Row = (props) => {
         noMargin
         onPress={() => {
           setActive(!active);
-          onCheck(data);
+          onCheck(checked && (checked.id === data.id) ? null : data);
         }} />
       <Text color={active ? "thirdly" : "secondaryText"} size={6.5} ph={3} mt={-1}>{data.name}</Text>
     </View>
@@ -102,7 +102,7 @@ const ModalFilter = (props) => {
 
   async function getModelFn() {
     try {
-      let response = await axios.get(`${API_ENDPOINT}/model`);
+      let response = await axios.get(`${API_ENDPOINT}/model?all=true`);
       return response.data.data;
     }
     catch (error) {

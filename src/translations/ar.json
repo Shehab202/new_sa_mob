@@ -479,6 +479,7 @@
   "CANCELED_ACCEPTED": "تم الموافقة على إلغاء الطلب",
   "CANCELED_REJECTED": "تم رفض إلغاء الطلب",
   "DELIVERED": "تم التسليم",
+  "NOT_AVALIABLE": "السيارة غير متاحة",
   "rejectReason": "سبب الرفض",
   "CARS_FOR_SALE": "سيارات للبيع بمعارضنا بالسعودية",
   "CARS_FOR_IMPORT": "سيارات للإستيراد من خارج السعودية",

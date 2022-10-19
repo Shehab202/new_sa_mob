@@ -480,6 +480,7 @@
   "CANCELED_ACCEPTED": "Request canceled",
   "CANCELED_REJECTED": "Cancellation of the request is denied",
   "DELIVERED": "Delivered",
+  "NOT_AVALIABLE": "Car is not available",
   "rejectReason": "Reject reason",
   "CARS_FOR_SALE": "Cars for sale in our showrooms",
   "CARS_FOR_IMPORT": "Cars for import from outside",

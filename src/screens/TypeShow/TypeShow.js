@@ -298,7 +298,7 @@ function TypeShow(props) {
               userId: props.user.id,
               carStatus: status,
               brand: brandId,
-              class: classId ? [classId] : [],
+              classId: classId ? [classId] : [],
               model: modelId ? [modelId] : [],
               carType: type,
               structureType: strTypeId,
@@ -418,6 +418,9 @@ function TypeShow(props) {
             if (status) {
               setStatus(status.id);
             }
+            else if (status) {
+              setStatus(null);
+            }
             if (extColorId) {
               setExtColorId(extColorId.id);
             }
@@ -441,6 +444,9 @@ function TypeShow(props) {
             }
             if (modelId) {
               setModelId(modelId.id);
+            }
+            else if (modelId) {
+              setModelId(null);
             }
             setModalFilterVisible(false);
           }}
