@@ -232,7 +232,7 @@ const ProductItemGrid = props => {
           center
           bw={1} bc="#ADADAD"
           borderRadius={8}
-          height={2.5} width={10}
+          height={2} width={8}
           m={2}>
           {/* <Text
             color="white"

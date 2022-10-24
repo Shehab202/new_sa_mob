@@ -99,7 +99,8 @@ function PaymentVisa(props) {
             <WebView
               useWebKit={true}
               style={{width: responsiveWidth(100)}}
-              source={{uri: `https://www.yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
+              source={{uri: props.paymentMethod === 'APPLE_PAY' ? `https://www.yourcar-d.com/SyartkAdmin/ApplePayPayment/${checkoutId}?en&${props.order.paymentMethod}` 
+              : `https://www.yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
               startInLoadingState={false}
               enableApplePay={true}
               onNavigationStateChange={(res) => {

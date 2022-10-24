@@ -717,24 +717,26 @@ function productDetails(props) {
           mh={5}
           stretch
           pv={3}
-          onPress={() => {
-            Navigation.push({
-              name: 'AdditionalDetails',
-              passProps: {
-                title: I18n.t('additionalSpecs'),
-                details: data.additionalSpecifications,
-                type: 'specs',
-              },
-            });
-          }}>
+          onPress={data.additionalSpecifications &&
+            data.additionalSpecifications.length > 0
+            && data.additionalSpecifications[0] ? () => {
+              Navigation.push({
+                name: 'AdditionalDetails',
+                passProps: {
+                  title: I18n.t('additionalSpecs'),
+                  details: data.additionalSpecifications,
+                  type: 'specs',
+                },
+              });
+            } : null}>
           <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
             {data.additionalSpecifications &&
               data.additionalSpecifications.length > 0
-              ? data.additionalSpecifications[0].name
+              && data.additionalSpecifications[0] ? data.additionalSpecifications[0].name
               : I18n.t('NA')}
           </Text>
           {data.additionalSpecifications &&
-            data.additionalSpecifications.length > 1 ? (
+            data.additionalSpecifications.length > 1 && data.additionalSpecifications[0] ? (
             <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
               {data.additionalSpecifications[1].name}
             </Text>
@@ -763,10 +765,10 @@ function productDetails(props) {
           }}>
           <Text color="primary" size={6} numberOfLines={4}>
             {data.warrantyCoverage && data.warrantyCoverage.length > 0
-              ? data.warrantyCoverage[0].title
+              && data.warrantyCoverage[0] ? data.warrantyCoverage[0].title
               : I18n.t('NA')}
           </Text>
-          {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0].description.length > 0 ? (
+          {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0] && data.warrantyCoverage[0].description.length > 0 ? (
             <View stretch mt={2}>
               <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
                 {data.warrantyCoverage[0].description[0]}
@@ -776,7 +778,7 @@ function productDetails(props) {
               </Text> : null}
             </View>
           ) : null}
-          {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0].description.length > 0 ? (
+          {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0] && data.warrantyCoverage[0].description.length > 0 ? (
             <Text color="secondary" size={6}>{`${I18n.t('showAll')}...`}</Text>
           ) : null}
         </View>

@@ -33,7 +33,7 @@ const AdditionalDetails = (props) => {
             let all = props.details.map((item, index) => {
                 return (
                     <View stretch>
-                        <Text color="secondaryText" size={6.5}>{item.name}</Text>
+                        <Text color="secondaryText" size={6.5}>{item ? item.name : ''}</Text>
                     </View>
                 );
             });
