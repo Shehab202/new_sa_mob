@@ -139,8 +139,8 @@ dexOptions {
         applicationId "com.syartak"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 27
-        versionName "1.0.27"
+        versionCode 26
+        versionName "1.0.26"
         multiDexEnabled true
     }
     splits {
