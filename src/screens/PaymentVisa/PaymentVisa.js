@@ -99,7 +99,7 @@ function PaymentVisa(props) {
             <WebView
               useWebKit={true}
               style={{width: responsiveWidth(100)}}
-              source={{uri: props.paymentMethod === 'APPLE_PAY' ? `https://www.yourcar-d.com/SyartkAdmin/ApplePayPayment/${checkoutId}?en&${props.order.paymentMethod}` 
+              source={{uri: props.paymentMethod === 'APPLE_PAY' ? `https://sayartk-applepay.vercel.app/payment/ApplePay/${checkoutId}?en` 
               : `https://www.yourcar-d.com/SyartkAdmin/payment/${checkoutId}?en&${props.order.paymentMethod}` }} //`https://www.aliscafi.net/payment/${checkoutId}` }}
               startInLoadingState={false}
               enableApplePay={true}
