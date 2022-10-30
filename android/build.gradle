@@ -43,6 +43,10 @@ allprojects {
 
         google()
         maven { url 'https://www.jitpack.io' }
-        jcenter()
+        jcenter() {
+            content {
+                includeModule("com.yqritc", "android-scalablevideoview")
+            }
+        }
     }
 }
