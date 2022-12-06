@@ -25,7 +25,6 @@ function PaymentVisa(props) {
   const [visibleModalError, setVisibleModalError] = useState(false);
   console.log('props.data ', props.data.order.id);
   const [checkoutId, setCheckoutId] = useState(props.data.checkoutId);
-  const [url, setUrl] = useState('');
 
   useEffect(() => {
     BackHandler.addEventListener('hardwareBackPress1', async () => {
@@ -75,7 +74,6 @@ function PaymentVisa(props) {
       })
       .catch((error) => {
         console.log('errr ', error.response);
-        setUrl(JSON.stringify(error.response));
         setVisibleModalError(true);
         if (!error.response) {
           //   showError(I18n.t('ui-networkConnectionError'));
@@ -97,9 +95,6 @@ function PaymentVisa(props) {
           }}
           backgroundColor="white"
         />
-        <View stretch centerY>
-          <Text size={7} color="black">{url}</Text>
-        </View>
         <View flex stretch center>
           {!loading ? (
             <WebView
@@ -115,7 +110,6 @@ function PaymentVisa(props) {
                   res,
                 );
                 let uri = res.url;
-                setUrl(res.url);
                 if (uri.includes('SUCCESS?')) {
                   console.log(
                     '🚀 ~ file: PaymentVisa.js ~ line 109 ~ uri',

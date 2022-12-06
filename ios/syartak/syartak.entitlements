@@ -17,6 +17,7 @@
 	<key>com.apple.developer.in-app-payments</key>
 	<array>
 		<string>merchant.com.yourcar-d.com.testApplyPay</string>
+		<string>merchant.live.syartak</string>
 	</array>
 </dict>
 </plist>
