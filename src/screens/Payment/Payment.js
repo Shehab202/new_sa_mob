@@ -202,7 +202,7 @@ function Payment(props) {
               <View flex row mh={4}>
                 <Text
                   size={6.5}
-                  mt={-2}
+                  mt={Platform.OS === 'ios' ? 0 : -2}
                   bold
                   mh={3}
                   color={paymentMethod === 'MADA' ? 'secondary' : 'secondaryText'}
@@ -278,7 +278,7 @@ function Payment(props) {
               <View flex row mh={4}>
                 <Text
                   size={6.5}
-                  mt={-2}
+                  mt={Platform.OS === 'ios' ? 0 : -2}
                   bold
                   mh={3}
                   color={paymentMethod === 'VISA_MASTERCARD' ? 'secondary' : 'secondaryText'}
@@ -312,7 +312,7 @@ function Payment(props) {
               <View flex row mh={4}>
                 <Text
                   size={6.5}
-                  mt={-2}
+                  mt={Platform.OS === 'ios' ? 0 : -2}
                   bold
                   mh={3}
                   color={paymentMethod === 'SADAD' ? 'secondary' : 'secondaryText'}
@@ -346,7 +346,6 @@ function Payment(props) {
               <View flex row mh={4}>
                 <Text
                   size={6.5}
-                  mt={-2}
                   bold
                   mh={3}
                   color={paymentMethod === 'APPLE_PAY' ? 'secondary' : 'secondaryText'}
@@ -379,14 +378,14 @@ function Payment(props) {
                 <View flex row mh={4}>
                   <Text
                     size={6.5}
-                    mt={-2}
+                    mt={Platform.OS === 'ios' ? 0 : -2}
                     bold
                     mh={3}
                     color={paymentMethod === 'BANK_TRANSFER' ? 'secondary' : 'secondaryText'}
                   >
                     {I18n.t('bankTransfer')}
                   </Text>
-                  <Image source={require('../../assets/images/transfer.png')} width={10} height={4} resizeMode="contain" />
+                  <Image source={require('../../assets/images/transfer.png')} width={10} height={4.5} resizeMode="contain" />
                 </View>
                 <View stretch center>
                   <RadioButton
