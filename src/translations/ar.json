@@ -522,5 +522,20 @@
   "android": "جهاز اندرويد: ",
   "ios": "جهاز ايفون: ",
   "moreOffers": "المزيد من العروض",
-  "applePay": "أبل باي"
+  "applePay": "أبل باي",
+  "toSendAMessage": "لارسال رسالة",
+  "choose": "اختر",
+  "chooseS": "اختر الموضوع",
+  "ENQUIRY": "استفسار",
+  "COMPLAINT": "شكوى",
+  "SUGGESTION": "اقتراح",
+  "OTHER": "اخرى",
+  "subjectText": "نص الموضوع",
+  "senTComplaintSuccess": "تم إرسال الرسالة بنجاح",
+  "subjectRequired": "الموضوع مطلوب",
+  "accept": "أوافق على",
+  "terms and conditions1": "الشروط والأحكام وسياسة الخصوصية",
+  "totalResults": "إجمالي النتائج",
+  "followedOffers": "العروض المتتبعة",
+  "followOfferCanceled": "تم إلغاء التتبع بنجاح"
 }

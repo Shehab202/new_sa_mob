@@ -523,5 +523,20 @@
   "android": "Android: ",
   "ios": "iOS: ",
   "moreOffers": "More offers",
-  "applePay": "Apple Pay"
+  "applePay": "Apple Pay",
+  "toSendAMessage": "Send a message",
+  "choose": "Choose",
+  "chooseS": "Choose subject",
+  "ENQUIRY": "Enquiry",
+  "COMPLAINT": "Complaint",
+  "SUGGESTION": "Suggestion",
+  "OTHER": "Other",
+  "subjectText": "Subject text",
+  "senTComplaintSuccess": "Message sent successfully",
+  "subjectRequired": "Subject required",
+  "accept": "Agree to",
+  "terms and conditions1": "Terms and conditions and privacy policy",
+  "totalResults": "Total results",
+  "followedOffers": "Followed offers",
+  "followOfferCanceled": "Follow canceled successfully"
 }

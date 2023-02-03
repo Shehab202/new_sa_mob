@@ -42,6 +42,8 @@ const ProductItem = props => {
     token,
     cartProducts,
     modifyCart,
+    lang,
+    subscription,
   } = props;
 
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
@@ -53,6 +55,7 @@ const ProductItem = props => {
   const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
+  const [loadingSub, setLoadingSub] = useState(false);
 
   let shareSetup = async () => {
     let link1 = `https://syartak/share?id=${data.id}`;
@@ -76,10 +79,10 @@ const ProductItem = props => {
       message:
         I18n.t('orderYourCar') +
         ' - ' +
-        `${data.name}` +
+        `${typeof data.name === 'object' ? data.name[lang] : data.name}` +
         ' - ' +
         I18n.t('model') +
-        ` "${data.model.name}"` +
+        ` "${typeof data.model.name === 'object' ? data.model.name[lang] : data.model.name}"` +
         '\n' +
         I18n.t('thePrice') +
         ` ${data.price} ${I18n.t('EG')} ` +
@@ -216,6 +219,25 @@ const ProductItem = props => {
     }
   };
 
+  const cancelSub = () => {
+    setLoadingSub(true);
+    axios.delete(`${API_ENDPOINT}/subscription/${props.id}`).then(res => {
+      setLoadingSub(false);
+      props.refreshList(['subList']);
+      showSuccess(I18n.t('followOfferCanceled'));
+    }).catch(error => {
+      setLoadingSub(false);
+      if (!error.response) {
+        showError(I18n.t('ui-networkConnectionError'));
+        return;
+      } else if (Array.isArray(error.response.data.errors)) {
+        showError(error.response.data.errors[0].msg);
+      } else {
+        showError(error.response.data.errors);
+      }
+    })
+  }
+
   let renderOffer = () => {
     if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2)) {
       return (
@@ -239,10 +261,10 @@ const ProductItem = props => {
             bold
             pb={1}
             mt={-1}>{`${data.variousInteriorColor.name}`}</Text> */}
-            <View stretch flex row>
-              {data.variousInteriorColor.code ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}`} /> : null}
-              {data.variousInteriorColor.code2 ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}`} /> : null}
-            </View>
+          <View stretch flex row>
+            {data.variousInteriorColor.code ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}`} /> : null}
+            {data.variousInteriorColor.code2 ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}`} /> : null}
+          </View>
         </View>
       );
     }
@@ -442,6 +464,17 @@ const ProductItem = props => {
     );
   };
 
+  let renderRemoveFromSub = () => {
+    return (
+      <View style={{ position: 'absolute', left: rtl ? 3 : undefined, right: rtl ? undefined : 3, top: 3, zIndex: 401 }} circleRadius={6} center
+        backgroundColor='#D8D8D8' onPress={loadingSub ? undefined : () => {
+          cancelSub();
+        }}>
+        {loadingSub ? <Indicator color={colors.primaryText} /> : <Icon name="close" type="AntDesign" color="primaryText" size={8} />}
+      </View>
+    );
+  }
+
   return (
     <View
       stretch
@@ -455,6 +488,7 @@ const ProductItem = props => {
       onPress={() => {
         Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
       }}>
+      {subscription ? renderRemoveFromSub() : null}
       <View stretch row spaceBetween>
         <View
           equalSize={28}
@@ -479,10 +513,10 @@ const ProductItem = props => {
         </View>
         <View flex stretch ph={3}>
           <Text bold size={6.5}>
-            {data.name}
+            {typeof data.name === 'object' ? data.name[lang] : data.name}
           </Text>
           <Text size={6} color="secondaryText" mt={-2}>
-            {data.brand.name}
+            {typeof data.brand.name === 'object' ? data.brand.name[lang] : data.brand.name}
           </Text>
           <Text color="secondary" size={6} bold mt={-2}>{`${data.priceAfterOffer
             } ${I18n.t('EG')}`}</Text>
@@ -491,7 +525,7 @@ const ProductItem = props => {
           {/* {renderButton()} */}
         </View>
         <View center mr={5}>
-          {renderFav()}
+          {subscription ? null : renderFav()}
           {renderCart()}
           {renderShare()}
         </View>
@@ -549,6 +583,7 @@ const mapStateToProps = state => {
     user: state.auth.user,
     token: state.auth.token,
     rtl: state.lang.rtl,
+    lang: state.lang.lang,
     cartPrice: state.cart.price,
     cartProducts: state.cart.products,
     cartCount: state.cart.productsCount,

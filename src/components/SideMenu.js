@@ -258,6 +258,18 @@ class SideMenu extends Component {
           )}
 
           {token ? this.renderItem(
+            I18n.t('followedOffers'),
+            'file-edit-outline',
+            'MaterialCommunityIcons',
+            () => {
+              Navigation.push('Subscriptions');
+            },
+            true,
+            0,
+            11,
+          ) : null}
+
+          {token ? this.renderItem(
             I18n.t('Notifications'),
             'bell',
             'SimpleLineIcons',

@@ -2,7 +2,7 @@
 /* eslint-disable no-shadow */
 /* eslint-disable radix */
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -15,13 +15,13 @@ import {
   showError,
   showSuccess,
 } from '../ui';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
 import ModalLogin from './Modal/ModalLogin';
-import {API_ENDPOINT} from '../configs';
-import {modifyCart} from '../actions/cart';
-import {Favourite} from './Favourite';
-import {refreshList} from '../actions/list';
+import { API_ENDPOINT } from '../configs';
+import { modifyCart } from '../actions/cart';
+import { Favourite } from './Favourite';
+import { refreshList } from '../actions/list';
 import ModalDelete from './Modal/ModalDelete';
 import ModalWarning from './Modal/ModalWarning';
 import colors from '../ui/defaults/colors';
@@ -43,6 +43,8 @@ const ProductItemGrid = props => {
     token,
     cartProducts,
     modifyCart,
+    lang,
+    subscription,
   } = props;
 
   const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
@@ -54,6 +56,7 @@ const ProductItemGrid = props => {
   const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
+  const [loadingSub, setLoadingSub] = useState(false);
 
   let shareSetup = async () => {
     let link1 = `https://syartak/share?id=${data.id}`;
@@ -77,10 +80,10 @@ const ProductItemGrid = props => {
       message:
         I18n.t('orderYourCar') +
         ' - ' +
-        `${data.name}` +
+        `${typeof data.name === 'object' ? data.name[lang] : data.name}` +
         ' - ' +
         I18n.t('model') +
-        ` "${data.model.name}"` +
+        ` "${typeof data.model.name === 'object' ? data.model.name[lang] : data.model.name}"` +
         '\n' +
         I18n.t('thePrice') +
         ` ${data.price} ${I18n.t('EG')} ` +
@@ -107,7 +110,7 @@ const ProductItemGrid = props => {
   let share = async () => {
     setLoadingShare(true);
     let filePath = null;
-    const configOptions = {fileCache: true};
+    const configOptions = { fileCache: true };
     RNFetchBlob.config(configOptions)
       .fetch('GET', `${API_ENDPOINT}${data.image}`)
       .then(resp => {
@@ -162,7 +165,7 @@ const ProductItemGrid = props => {
     setLoadingFav(true);
     if (fav) {
       axios
-        .delete(`${API_ENDPOINT}/favorites`, {data: {product: data.id}})
+        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } })
         .then(res => {
           setLoadingFav(false);
           setFav(false);
@@ -189,7 +192,7 @@ const ProductItemGrid = props => {
         });
     } else {
       axios
-        .post(`${API_ENDPOINT}/favorites`, {product: data.id})
+        .post(`${API_ENDPOINT}/favorites`, { product: data.id })
         .then(res => {
           setLoadingFav(false);
           setFav(res.data.favorite);
@@ -217,6 +220,25 @@ const ProductItemGrid = props => {
     }
   };
 
+  const cancelSub = () => {
+    setLoadingSub(true);
+    axios.delete(`${API_ENDPOINT}/subscription/${props.id}`).then(res => {
+      setLoadingSub(false);
+      props.refreshList(['subList']);
+      showSuccess(I18n.t('followOfferCanceled'));
+    }).catch(error => {
+      setLoadingSub(false);
+      if (!error.response) {
+        showError(I18n.t('ui-networkConnectionError'));
+        return;
+      } else if (Array.isArray(error.response.data.errors)) {
+        showError(error.response.data.errors[0].msg);
+      } else {
+        showError(error.response.data.errors);
+      }
+    })
+  }
+
   let renderOffer = () => {
     if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2)) {
       return (
@@ -240,10 +262,10 @@ const ProductItemGrid = props => {
             bold
             pb={1}
             mt={-1}>{`${data.variousInteriorColor.name}`}</Text> */}
-            <View stretch flex row>
-              {data.variousInteriorColor.code ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}`} /> : null}
-              {data.variousInteriorColor.code2 ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}`} /> : null}
-            </View>
+          <View stretch flex row>
+            {data.variousInteriorColor.code ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}`} /> : null}
+            {data.variousInteriorColor.code2 ? <View flex stretch backgroundColor={`${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}`} /> : null}
+          </View>
         </View>
       );
     }
@@ -440,6 +462,17 @@ const ProductItemGrid = props => {
     );
   };
 
+  let renderRemoveFromSub = () => {
+    return (
+      <View style={{ position: 'absolute', left: rtl ? 3 : undefined, right: rtl ? undefined : 3, top: 3, zIndex: 401 }} circleRadius={6} center
+        backgroundColor='#D8D8D8' onPress={loadingSub ? undefined : () => {
+          cancelSub();
+        }}>
+        {loadingSub ? <Indicator color={colors.primaryText} /> : <Icon name="close" type="AntDesign" color="primaryText" size={8} />}
+      </View>
+    );
+  }
+
   return (
     <View flex stretch center>
       <View
@@ -448,7 +481,7 @@ const ProductItemGrid = props => {
         mr={props.cat || (props.inFav && rtl) ? 4 : 0}
         style={
           (home && rtl) || (props.inFav && rtl)
-            ? {transform: [{scaleX: -1}]}
+            ? { transform: [{ scaleX: -1 }] }
             : undefined
         }
         backgroundColor="white"
@@ -457,7 +490,7 @@ const ProductItemGrid = props => {
         pb={4}
         width={props.cat || props.inFav ? 45 : 40}
         onPress={() => {
-          Navigation.push({name: 'ProductDetails', passProps: {id: data.id}});
+          Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
         }}>
         <View
           flex={props.cat ? 1 : undefined}
@@ -469,30 +502,30 @@ const ProductItemGrid = props => {
             alignSelf: 'flex-start',
           }}>
           <Image
-            source={{uri: `${API_ENDPOINT}${data.image}`}}
-            style={{borderRadius: 10, overflow: 'hidden'}}
+            source={{ uri: `${API_ENDPOINT}${data.image}` }}
+            style={{ borderRadius: 10, overflow: 'hidden' }}
             flex
             stretch
             height={20}
             resizeMode="stretch"
           />
+          {subscription ? renderRemoveFromSub() : null}
           {renderOffer()}
           {renderState()}
         </View>
         <View flex stretch ph={3}>
           <Text bold size={6.5} numberOfLines={Platform.OS === 'ios' ? 1 : 2}>
-            {data.name}
+            {typeof data.name === 'object' ? data.name[lang] : data.name}
           </Text>
           <Text size={6} color="secondaryText" mt={-2}>
-            {data.brand.name}
+            {typeof data.brand.name === 'object' ? data.brand.name[lang] : data.brand.name}
           </Text>
-          <Text color="secondary" size={6} bold mt={-2}>{`${
-            data.priceAfterOffer
-          } ${I18n.t('EG')}`}</Text>
+          <Text color="secondary" size={6} bold mt={-2}>{`${data.priceAfterOffer
+            } ${I18n.t('EG')}`}</Text>
           {renderIncExMessage()}
           {renderViews()}
           <View row center mv={1}>
-            {renderFav()}
+            {subscription ? null : renderFav()}
             {renderCart()}
             {renderShare()}
           </View>
@@ -552,12 +585,13 @@ const mapStateToProps = state => {
     user: state.auth.user,
     token: state.auth.token,
     rtl: state.lang.rtl,
+    lang: state.lang.lang,
     cartPrice: state.cart.price,
     cartProducts: state.cart.products,
     cartCount: state.cart.productsCount,
   };
 };
 
-export default connect(mapStateToProps, {modifyCart, refreshList})(
+export default connect(mapStateToProps, { modifyCart, refreshList })(
   ProductItemGrid,
 );

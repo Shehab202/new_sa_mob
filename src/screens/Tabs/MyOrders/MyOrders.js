@@ -19,12 +19,14 @@ import Header from '../../../components/Header';
 import { API_ENDPOINT } from '../../../configs';
 import moment from 'moment';
 import { Linking } from 'react-native';
+import { ResultShow } from '../../../components/ResultShow';
 
 function MyOrders(props) {
   const [formDate, setFormDate] = useState('');
   const [toDate, setToDate] = useState('');
   const [minDate, setMinDate] = useState('');
   const [orderNumber, setOrderNumber] = useState();
+  const [totalCount, setTotalCount] = useState(0);
   let seTimer = '';
 
   useEffect(() => { }, []);
@@ -64,6 +66,7 @@ function MyOrders(props) {
             </View>
           ) : (
               <View flex stretch centerX>
+                {totalCount && totalCount > 0 ? <ResultShow count={totalCount} mh={4} mt={2} /> : null}
                 <List
                   flatlist
                   backgroundColor="transparent"
@@ -81,6 +84,9 @@ function MyOrders(props) {
                       // orderNumber: orderNumber,
                     },
                     responseResolver: response => {
+                      if (response.data) {
+                        setTotalCount(response.data.totalCount);
+                      }
                       return {
                         data: response.data.data,
                         pageCount: response.data.pageCount,

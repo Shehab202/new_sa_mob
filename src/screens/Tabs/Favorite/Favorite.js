@@ -19,9 +19,11 @@ import { API_ENDPOINT } from '../../../configs';
 import { Linking } from 'react-native';
 import colors from '../../../ui/defaults/colors';
 import ModalSendOffer from '../../../components/Modal/ModalSendOffer';
+import { ResultShow } from '../../../components/ResultShow';
 
 function Favorite(props) {
   const [grid, setGrid] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
@@ -61,7 +63,7 @@ function Favorite(props) {
         ) : (
           <View flex stretch>
             <View stretch>
-              <View row backgroundColor={colors.white} mv={4} ph={3} mh={4}>
+              <View row backgroundColor={colors.white} mt={4} mb={1} ph={3} mh={4}>
                 <View
                   pv={4}
                   ph={3}
@@ -92,6 +94,8 @@ function Favorite(props) {
                 </View>
               </View>
             </View>
+
+            {totalCount && totalCount > 0 ? <ResultShow count={totalCount} mh={4} mb={2} /> : null}
             <List
               flatlist
               backgroundColor="transparent"
@@ -127,6 +131,9 @@ function Favorite(props) {
                   user: props.user.id,
                 },
                 responseResolver: response => {
+                  if (response.data) {
+                    setTotalCount(response.data.totalCount);
+                  }
                   return {
                     data: response.data.data,
                     pageCount: response.data.pageCount,

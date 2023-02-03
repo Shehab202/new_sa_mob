@@ -24,6 +24,7 @@ import Header from '../../components/Header';
 import { SetCountry } from '../../actions/authActions';
 import colors from '../../ui/defaults/colors';
 import CountryPicker from 'react-native-country-picker-modal';
+import Checkbox from '../../components/Checkbox';
 
 class SignUp extends Component {
   constructor(props) {
@@ -33,6 +34,7 @@ class SignUp extends Component {
       countryModalVisible: false,
       countryCode: '966',
       countryKey: 'SA',
+      agree: false,
     };
   }
 
@@ -148,7 +150,24 @@ class SignUp extends Component {
         secure requiredIcon
         showSecureEye
       />
+      <View stretch row centerX mv={2}>
+        <Checkbox
+          status={this.state.agree ? true : false}
+          color={'primaryText'}
+          onPress={() => {
+            this.setState({ agree: !this.state.agree });
+          }}
+        />
+        <View stretch row mt={-2}>
+          <Text size={6.5}>{I18n.t('accept')}</Text>
+          <Text size={6.5} color="thirdly" line mh={2} onPress={() => {
+            Navigation.push('TermsAndConditions');
+          }}>{I18n.t('terms and conditions1')}</Text>
+        </View>
+      </View>
+
       <Button
+        disabled={!this.state.agree}
         backgroundColor={colors.primary}
         mt={5}
         title={I18n.t('registration')}

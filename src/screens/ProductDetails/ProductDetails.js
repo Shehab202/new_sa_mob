@@ -228,6 +228,7 @@ function productDetails(props) {
           'first',
           'serList',
           'catList',
+          'subList',
         ]);
       }).catch(error => {
         console.log("ERROR::: ", error);

@@ -18,6 +18,7 @@ import Communications from 'react-native-communications';
 import {Navigation as RNN} from 'react-native-navigation';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 import LoadMoreComp from '../../components/LoadMoreComp';
+import { ResultShow } from '../../components/ResultShow';
 
 function Category(props) {
   let {cartPrice, company, token} = props;
@@ -46,6 +47,7 @@ function Category(props) {
   const [range, setRange] = useState({from: 70000, to: 700000, edited: false });
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({
@@ -246,6 +248,8 @@ function Category(props) {
           </View>
         </View>
 
+        <ResultShow count={totalCount} mh={5} mb={4} />
+
         <List
           flatlist
           ph={4}
@@ -361,6 +365,7 @@ function Category(props) {
               }
               if (response.data) {
                 setPageCount(response.data.pageCount);
+                setTotalCount(response.data.totalCount);
               }
               return {
                 data: response.data.data,

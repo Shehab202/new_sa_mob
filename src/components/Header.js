@@ -215,7 +215,7 @@ class Header extends Component {
         )}
         {showSearch && (
           <Icon
-            ph={this.props.homeIcon ? 10 : 4}
+            ph={this.props.homeIcon ? 8 : 4}
             name="search"
             type="Feather"
             // color="secondary"

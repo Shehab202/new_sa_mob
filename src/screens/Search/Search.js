@@ -11,6 +11,7 @@ import ProductItem from '../../components/ProductItem';
 import colors from '../../ui/defaults/colors';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 import LoadMoreComp from '../../components/LoadMoreComp';
+import { ResultShow } from '../../components/ResultShow';
 
 function Search(props) {
   let { cartPrice, company } = props;
@@ -18,6 +19,7 @@ function Search(props) {
   const [name, setName] = useState('');
   const [minimumPurchase, setMinimumPurchase] = useState(false);
   const [notFirst, setNotFirst] = useState(false);
+  const [totalCount, setTotalCount] = useState(0);
   let timeout = '';
   let seTimer = '';
 
@@ -121,6 +123,7 @@ function Search(props) {
           placeholder={I18n.t('Search')}
           stretch
           height={7}
+          marginBottom={1}
           backgroundColor={'white'}
           placeholderColor={'secondaryText'}
           size={6}
@@ -143,6 +146,8 @@ function Search(props) {
             }, 1000);
           }}
         />
+
+        <ResultShow count={totalCount} mh={5} mb={4} />
 
         <List
           flatlist
@@ -192,6 +197,8 @@ function Search(props) {
             responseResolver: response => {
               if (response.data) {
                 setPageCount(response.data.pageCount);
+                setTotalCount(response.data.totalCount);
+
               }
               return {
                 data: response.data.data,
