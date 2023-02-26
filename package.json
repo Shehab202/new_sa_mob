@@ -32,6 +32,7 @@
     "prop-types": "^15.7.2",
     "react": "17.0.2",
     "react-native": "0.66.4",
+    "react-native-appsflyer": "^6.9.4",
     "react-native-communications": "^2.2.1",
     "react-native-confirmation-code-input": "^1.0.4",
     "react-native-countdown-circle-timer": "^2.5.4",

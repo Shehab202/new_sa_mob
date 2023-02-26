@@ -11,6 +11,7 @@ import { getSlider, getSliderCatrgory } from './actions/slider';
 import { AppState, Platform } from 'react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { getCartData } from './actions/cart';
+import appsFlyer from 'react-native-appsflyer';
 
 const _handleAppStateChange = (nextAppState) => {
   console.log(' nextAppState ', nextAppState);
@@ -19,6 +20,22 @@ const _handleAppStateChange = (nextAppState) => {
       PushNotificationIOS.setApplicationIconBadgeNumber(0);
   }
 };
+
+const initializeAppFlyer = () => {
+  appsFlyer.initSdk(
+    {
+      devKey: 'h229hQJKqndqBwaic2S9uN',
+      isDebug: __DEV__ ? true : false, // set to true if you want to see data in the logs 
+      appId: '1626728467', // iOS app id
+    },
+    (result) => {
+      console.log("APPFLYER:::: ", result);
+    },
+    (error) => {
+      console.error("APPFLYER ERROR::: ", error);
+    }
+  );
+}
 
 export const startApp = () => {
   registerScreens();
@@ -56,6 +73,8 @@ export const startApp = () => {
     await initLang('ar', true)(store.dispatch);
     await getSlider()(store.dispatch);
     await getSliderCatrgory()(store.dispatch);
+
+    initializeAppFlyer();
 
     if (!store.getState().company.company.hideBranchesPage) {
       store.getState().lang.rtl

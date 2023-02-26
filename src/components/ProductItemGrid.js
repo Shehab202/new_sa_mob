@@ -32,6 +32,7 @@ import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
 import { Platform } from 'react-native';
+import { calculatePrice } from '../ui/utils/calculatePrice';
 
 const ProductItemGrid = props => {
   const {
@@ -57,8 +58,10 @@ const ProductItemGrid = props => {
   const [modalWarningVisible, setModalWarningVisible] = useState(false);
   const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
   const [loadingSub, setLoadingSub] = useState(false);
+  const [totalPrice, setTotalPrice] = useState(0);
+  const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
-  let shareSetup = async () => {
+  let shareSetup = async (price) => {
     let link1 = `https://syartak/share?id=${data.id}`;
     const link = await dynamicLinks().buildShortLink(
       {
@@ -86,7 +89,7 @@ const ProductItemGrid = props => {
         ` "${typeof data.model.name === 'object' ? data.model.name[lang] : data.model.name}"` +
         '\n' +
         I18n.t('thePrice') +
-        ` ${data.price} ${I18n.t('EG')} ` +
+        ` ${price} ${I18n.t('EG')} ` +
         I18n.t('through1') +
         '\n' + link,
       url: '',
@@ -95,8 +98,14 @@ const ProductItemGrid = props => {
   }
 
   useEffect(() => {
+    let prices = calculatePrice(data, props.company);
+    if (prices[0] === 0 && prices[1] === 0) {
+      prices[0] = data.price; prices[1] = data.priceAfterOffer;
+    }
+    setTotalPrice(prices[0]);
+    setPriceAfterOffer(prices[1]);
     setFav(props.fav ? props.fav : data.favorite);
-    shareSetup();
+    shareSetup(prices[1]);
   }, [data]);
 
   useEffect(() => {
@@ -154,7 +163,7 @@ const ProductItemGrid = props => {
         id: data.id,
         product: data,
         quantity: 1,
-        price: data.priceAfterOffer * 1,
+        price: priceAfterOffer * 1,
       });
       modifyCart(prods, 0);
       showSuccess(I18n.t('Added successfully'));
@@ -520,7 +529,7 @@ const ProductItemGrid = props => {
           <Text size={6} color="secondaryText" mt={-2}>
             {typeof data.brand.name === 'object' ? data.brand.name[lang] : data.brand.name}
           </Text>
-          <Text color="secondary" size={6} bold mt={-2}>{`${data.priceAfterOffer
+          <Text color="secondary" size={6} bold mt={-2}>{`${priceAfterOffer
             } ${I18n.t('EG')}`}</Text>
           {renderIncExMessage()}
           {renderViews()}
@@ -589,6 +598,7 @@ const mapStateToProps = state => {
     cartPrice: state.cart.price,
     cartProducts: state.cart.products,
     cartCount: state.cart.productsCount,
+    company: state.company.company,
   };
 };
 

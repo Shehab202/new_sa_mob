@@ -18,28 +18,28 @@ import Indicator from '../ui/Indicator';
 import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
+import { calculatePrice } from '../ui/utils/calculatePrice';
 
 const ProductItemCart = props => {
     const { home, rtl, data, openOfferModal, user, token, cartProducts, modifyCart } = props;
 
     const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
     const [count, setCount] = useState(data.quantity);
+    const [priceAfterOffer, setPriceAfterOffer] = useState(0);
+
+    useEffect(() => {
+        let prices = calculatePrice(data.product, props.company);
+        if (prices[0] === 0 && prices[1] === 0) {
+            prices[0] = data.product.price; prices[1] = data.product.priceAfterOffer;
+          }
+          setPriceAfterOffer(prices[1]);
+    }, []);
 
     let removeFromCart = () => {
         let index = cartProducts.findIndex(x => x.id === data.id);
         let prods = cartProducts.slice();
         if (index !== -1) {
             prods.splice(index, 1);
-        }
-        modifyCart(prods, 0);
-    }
-
-    let editCart = (quantity) => {
-        setCount(quantity);
-        let index = cartProducts.findIndex(x => x.id === data.id);
-        let prods = cartProducts.slice();
-        if (index !== -1) {
-            prods[index] = { ...prods[index], quantity: quantity, price: data.product.priceAfterOffer * quantity };
         }
         modifyCart(prods, 0);
     }
@@ -57,28 +57,8 @@ const ProductItemCart = props => {
                 <View flex stretch centerY mh={3}>
                     <Text bold size={6.5}>{data.product.name}</Text>
                     <Text size={6} color="secondaryText" mt={-2}>{data.product.brand.name}</Text>
-                    <Text color="secondary" size={6} bold mt={-2}>{`${data.product.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+                    <Text color="secondary" size={6} bold mt={-2}>{`${priceAfterOffer} ${I18n.t("EG")}`}</Text>
                 </View>
-                {/* <View stretch center mh={4} pv={2}>
-                    <View center circleRadius={6} backgroundColor="#D8D8D8" onPress={() => {
-                        editCart(count + 1);
-                    }}>
-                        <Icon name="plus" type="Entypo" color="primaryText" size={8} />
-                    </View>
-                    <View center mv={2}>
-                        <Text color="secondaryText" bold size={6.5} mt={-1}>{count}</Text>
-                    </View>
-                    <View center circleRadius={6} backgroundColor="#D8D8D8" onPress={() => {
-                        if (count - 1 <= 0) {
-                            setModalRemoveFromCart(true);
-                        }
-                        else {
-                            editCart(count - 1);
-                        }
-                    }}>
-                        <Icon name="minus" type="Entypo" color="primaryText" size={8} />
-                    </View>
-                </View> */}
             </View>
             <ModalDelete
                 visible={modalRemoveFromCart}
@@ -104,6 +84,7 @@ const mapStateToProps = state => {
         cartPrice: state.cart.price,
         cartProducts: state.cart.products,
         cartCount: state.cart.productsCount,
+        company: state.company.company,
     };
 };
 

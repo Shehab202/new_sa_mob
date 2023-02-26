@@ -28,6 +28,7 @@ import Indicator from '../../ui/Indicator';
 import colors from '../../ui/defaults/colors';
 import ProductItemCart from '../../components/ProductItemCart';
 import { refreshList } from '../../actions/list';
+import { calculatePriceOrder } from '../../ui/utils/calculatePrice';
 
 function OrderDetails(props) {
   const { rtl, order, company } = props;
@@ -43,6 +44,7 @@ function OrderDetails(props) {
   const [deliveryTypeData, setDeliveryTypeData] = useState('');
   const [loadingSetType, setLoadingSetType] = useState(false);
   const [address, setAddress] = useState(null);
+  const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
   useEffect(() => {
     fetchData();
@@ -63,6 +65,7 @@ function OrderDetails(props) {
       .then((res) => {
         setData(res.data);
         // console.log("ORDER DATA::: ", res.data);
+        setPriceAfterOffer(calculatePriceOrder(res.data));
         if (res.data.deliveryType) {
           setDeliveryTypeS(res.data.deliveryType);
           setDeliveryTypeData(res.data.deliveryType);
@@ -289,7 +292,7 @@ function OrderDetails(props) {
                 <View flex stretch centerY mh={3}>
                   <Text bold size={6.5}>{data.product.name}</Text>
                   <Text size={6} color="secondaryText" mt={-2}>{data.product.brand.name}</Text>
-                  <Text color="secondary" size={6} bold mt={-2}>{`${data.product.priceAfterOffer} ${I18n.t("EG")}`}</Text>
+                  <Text color="secondary" size={6} bold mt={-2}>{`${priceAfterOffer} ${I18n.t("EG")}`}</Text>
                 </View>
               </View>
             </View>
@@ -375,7 +378,7 @@ function OrderDetails(props) {
                 mh={4}
                 numberOfLines={1} bold
                 color={'primaryText'}>{`${I18n.t('The amount')} : ${parseFloat(
-                  data.product.priceAfterOffer,
+                  priceAfterOffer,
                 ).toFixed(2)} ${I18n.t('EG')}`}</Text>
             </View>
             {data.promoCode ? (
@@ -386,7 +389,7 @@ function OrderDetails(props) {
                   }`}</Text>
                 <Text size={6.5} mh={4} bold color={'primaryText'} numberOfLines={1}>{`${I18n.t(
                   'discount value',
-                )} : ${(parseFloat(data.product.priceAfterOffer).toFixed(2) * data.promoCode.discount) / 100
+                )} : ${(parseFloat(priceAfterOffer).toFixed(2) * data.promoCode.discount) / 100
                   } ${I18n.t('EG')}`}</Text>
               </View>
             ) : null}

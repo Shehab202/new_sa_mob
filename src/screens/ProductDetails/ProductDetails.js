@@ -48,6 +48,7 @@ import Row from './VideoRow';
 import ModalWarning from '../../components/Modal/ModalWarning';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
 import { ImageViewer } from '../../ui';
+import { calculatePrice } from '../../ui/utils/calculatePrice';
 
 function productDetails(props) {
   const { id, user, token, rtl, cartProducts, modifyCart } = props;
@@ -79,6 +80,8 @@ function productDetails(props) {
   const [subscription, setSubscription] = useState(false);
   const [loadingSub, setLoadingSub] = useState(false);
   const [imageViewerVisible, setImageViewerVisible] = useState(false);
+  const [totalPrice, setTotalPrice] = useState(0);
+  const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
   const imageViewerRef = useRef();
 
@@ -98,6 +101,12 @@ function productDetails(props) {
       );
       console.log('RESPONSE DATA::: ', response.data);
       let _data = response.data[0] ? response.data[0] : response.data;
+      let prices = calculatePrice(_data, props.company);
+      if (prices[0] === 0 && prices[1] === 0) {
+        prices[0] = _data.price; prices[1] = _data.priceAfterOffer;
+      }
+      setTotalPrice(prices[0]);
+      setPriceAfterOffer(prices[1]);
       incViews();
       let link1 = `https://syartak/share?id=${id}`;
       const link = await dynamicLinks().buildShortLink(
@@ -126,7 +135,7 @@ function productDetails(props) {
           ` "${_data.model.name}"` +
           '\n' +
           I18n.t('thePrice') +
-          ` ${_data.price} ${I18n.t('EG')} ` +
+          ` ${prices[1]} ${I18n.t('EG')} ` +
           I18n.t('through1') +
           '\n' + link,
         url: '',
@@ -311,7 +320,7 @@ function productDetails(props) {
           id: id,
           product: data,
           quantity: 1,
-          price: data.priceAfterOffer * 1,
+          price: priceAfterOffer * 1,
         });
         if (
           data.category.type === 'CARS_FOR_SALE' ||
@@ -487,7 +496,7 @@ function productDetails(props) {
         <Text color="secondaryText" size={6.5} mt={-2}>
           {data.brand.name}
         </Text>
-        <Text color="secondary" size={6.5} bold mt={-2}>{`${data.priceAfterOffer
+        <Text color="secondary" size={6.5} bold mt={-2}>{`${priceAfterOffer
           } ${I18n.t('EG')}`}</Text>
         {renderIncExMessage()}
         <View stretch row spaceBetween>

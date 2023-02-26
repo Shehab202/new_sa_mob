@@ -15,6 +15,7 @@ import { Linking } from 'react-native';
 import Communications from 'react-native-communications';
 import ModalSendOffer from '../../components/Modal/ModalSendOffer';
 import LoadMoreComp from '../../components/LoadMoreComp';
+import { ResultShow } from '../../components/ResultShow';
 // import { Navigation } from 'react-native-navigation';
 
 function TypeShow(props) {
@@ -51,6 +52,8 @@ function TypeShow(props) {
 
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
+
+  const [totalCount, setTotalCount] = useState(0);
 
   // send offer modal states
   const [modalSendOfferVisible, setModalSendOfferVisible] = useState({ visible: false, brand: null, classId: null, carType: null, model: null, phone: null, prodId: null });
@@ -255,6 +258,8 @@ function TypeShow(props) {
           </View>
         </View>
 
+        <ResultShow count={totalCount} mh={5} mb={4} />
+
         <List
           flatlist
           backgroundColor="transparent"
@@ -336,6 +341,7 @@ function TypeShow(props) {
               }
               if (response.data) {
                 setPageCount(response.data.pageCount);
+                setTotalCount(response.data.totalCount);
               }
               return {
                 data: response.data.data,

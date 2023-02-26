@@ -478,6 +478,7 @@
   "CANCELED": "تم طلب الإلغاء",
   "CANCELED_ACCEPTED": "تم الموافقة على إلغاء الطلب",
   "CANCELED_REJECTED": "تم رفض إلغاء الطلب",
+  "GOT_TO_CENTER_OF_UPHOLSTERY": "وصلت الى مركز التنجيد",
   "DELIVERED": "تم التسليم",
   "NOT_AVALIABLE": "السيارة غير متاحة",
   "rejectReason": "سبب الرفض",
@@ -536,6 +537,6 @@
   "accept": "أوافق على",
   "terms and conditions1": "الشروط والأحكام وسياسة الخصوصية",
   "totalResults": "إجمالي النتائج",
-  "followedOffers": "العروض المتتبعة",
+  "followedOffers": "تتبع العروض",
   "followOfferCanceled": "تم إلغاء التتبع بنجاح"
 }

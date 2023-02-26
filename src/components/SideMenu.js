@@ -38,15 +38,16 @@ class SideMenu extends Component {
     num,
     iconSize,
     iconColor,
+    image,
   ) => (
     <View flex stretch ph={5} row onPress={onPress}>
       <View stretch center pv={4}>
-        <Icon
+        {image ? <Image source={require('../assets/images/offers.png')} equalSize={7} /> : <Icon
           name={iconName}
           type={iconType}
           color={iconColor ? iconColor : colors.primaryText}
           size={iconSize ? iconSize : 10}
-        />
+        />}
       </View>
       <View
         flex
@@ -267,6 +268,8 @@ class SideMenu extends Component {
             true,
             0,
             11,
+            null,
+            true
           ) : null}
 
           {token ? this.renderItem(
