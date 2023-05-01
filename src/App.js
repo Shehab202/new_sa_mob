@@ -29,7 +29,7 @@ const initializeAppFlyer = () => {
       appId: '1626728467', // iOS app id
     },
     (result) => {
-      console.log("APPFLYER:::: ", result);
+      console.log("APPFLYER CONNECTED:::: ", result);
     },
     (error) => {
       console.error("APPFLYER ERROR::: ", error);

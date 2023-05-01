@@ -5,11 +5,12 @@ import I18n from 'react-native-i18n';
 import { View, Text, Button, Icon, Form, Input, Picker, showSuccess, showError } from '../../ui';
 import RadioButton from '../RadioButton';
 import colors from '../../ui/defaults/colors';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Platform } from 'react-native';
 import { validationSchema } from './validationSendOffer';
 import { API_ENDPOINT } from '../../configs';
 import axios from 'axios';
+import { refreshList } from '../../actions/list';
 
 export default function ModalSendOffer(props) {
     const { brand, classId, model, phone, carType, prodId } = props;
@@ -23,14 +24,21 @@ export default function ModalSendOffer(props) {
     // const [modelSt, setModelSt] = useState(model ? model : null);
     const [modelSt, setModelSt] = useState(null);
 
-    const { rtl, lang } = useSelector(state => state.lang);
+    const { rtl, lang, user } = useSelector(state => ({
+        rtl: state.lang.rtl,
+        lang: state.lang.lang,
+        user: state.auth.user,
+    }));
+
+    const dispatch = useDispatch();
 
     let onSubmit = (values) => {
-        console.log("VALUES:::: ", { ...values, product: prodId });
+        console.log("VALUES:::: ", { ...values, user: user.id });
         setLoading(true);
-        axios.post(`${API_ENDPOINT}/subscription`, { ...values, product: prodId }).then(res => {
+        axios.post(`${API_ENDPOINT}/subscription`, { ...values, user: user.id }).then(res => {
             setLoading(false);
             showSuccess(I18n.t('doneSentSuccessfully'));
+            dispatch(refreshList('subList'));
             setTimeout(() => {
                 props.onDone();
             }, 500);

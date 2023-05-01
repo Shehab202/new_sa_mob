@@ -377,7 +377,7 @@
   "and": "و",
   "except": "ماعدا",
   "viewsCount": "عدد المشاهدات",
-  "sendOtherOffers": "إرسال عروض أخرى",
+  "sendOtherOffers": "تتبع عروض أخرى",
   "categories": "الأقسام",
   "mostViews": "الأكثر مشاهدة",
   "noCategories": "لا يوجد أقسام",
@@ -418,7 +418,7 @@
   "model": "الموديل",
   "doneSentSuccessfully": "تم الإرسال بنجاح",
   "adNo": "رقم الإعلان",
-  "used": "مستعملة - سليمة لايوجد حوادث",
+  "used": "مستعملة",
   "speedometer": "العداد",
   "fuelType": "نوع الوقود",
   "cylinders": "عدد السلندرات بالمحرك",
@@ -524,6 +524,7 @@
   "ios": "جهاز ايفون: ",
   "moreOffers": "المزيد من العروض",
   "applePay": "أبل باي",
+  "googlePay": "جوجل باي",
   "toSendAMessage": "لارسال رسالة",
   "choose": "اختر",
   "chooseS": "اختر الموضوع",
@@ -538,5 +539,7 @@
   "terms and conditions1": "الشروط والأحكام وسياسة الخصوصية",
   "totalResults": "إجمالي النتائج",
   "followedOffers": "تتبع العروض",
-  "followOfferCanceled": "تم إلغاء التتبع بنجاح"
+  "followOfferCanceled": "تم إلغاء التتبع بنجاح",
+  "follow": "تتبع",
+  "followDataNeeded": "تفاصيل السيارة مطلوبة"
 }

@@ -26,6 +26,7 @@ import axios from 'axios';
 import { modifyCart } from '../../actions/cart';
 import colors from '../../ui/defaults/colors';
 import { Platform } from 'react-native';
+import { GooglePay } from 'react-native-google-pay';
 
 function Payment(props) {
   const { rtl, cartProducts, cartPrice, cartCount, company, discount } = props;
@@ -46,6 +47,58 @@ function Payment(props) {
     });
     setPriceCalculated(price);
   }, [cartProducts]);
+
+  const payWithGooglePay = () => {
+    const allowedCardNetworks = ['VISA', 'MASTERCARD'];
+    const allowedCardAuthMethods = ['PAN_ONLY', 'CRYPTOGRAM_3DS'];
+
+    const requestData = {
+      cardPaymentMethod: {
+        tokenizationSpecification: {
+          type: 'PAYMENT_GATEWAY',
+          // stripe (see Example):
+          gateway: 'stripe',
+          gatewayMerchantId: '775068913982217429',
+          stripe: {
+            // pk_test_TYooMQauvdEDq54NiTphI7jx
+            publishableKey: 'pk_sbox_mcpmiwewzywc5i47xnmdftu7wq5',
+            version: '2018-11-08',
+          },
+          // other:
+          gateway: 'example',
+          gatewayMerchantId: '775068913982217429',
+        },
+        allowedCardNetworks,
+        allowedCardAuthMethods,
+      },
+      transaction: {
+        totalPrice: '10',
+        totalPriceStatus: 'FINAL',
+        currencyCode: 'EGP',
+      },
+      merchantName: 'yourcar different',
+    };
+
+    GooglePay.setEnvironment(GooglePay.ENVIRONMENT_TEST);
+
+    // Check if Google Pay is available
+    GooglePay.isReadyToPay(allowedCardNetworks, allowedCardAuthMethods)
+      .then((ready) => {
+        if (ready) {
+          // Request payment token
+          GooglePay.requestPayment(requestData)
+            .then((token) => {
+              // Send a token to your payment gateway
+              console.log("TOKEN:::: ", token);
+              setLoading(false);
+            })
+            .catch((error) => {
+              console.log(error.code, error.message)
+              setLoading(false);
+            });
+        }
+      })
+  }
 
   let onSubmit = async () => {
     // if (!address) {
@@ -83,6 +136,9 @@ function Payment(props) {
     // data.ifNotAvailable = select;
     data.product = product;
     setLoading(true);
+    if (paymentMethod === 'GOOGLE_PAY') {
+      return payWithGooglePay();
+    }
     axios
       .post(`${API_ENDPOINT}/order`, data, {
         headers: {
@@ -365,6 +421,39 @@ function Payment(props) {
                 />
               </View>
             </View> : null}
+
+            {/* {Platform.OS === 'android' ? <View
+              stretch
+              mh={4}
+              mt={4}
+              pv={3}
+              center
+              row
+              borderRadius={3}
+              backgroundColor={'white'}
+            >
+              <View flex row mh={4}>
+                <Text
+                  size={6.5}
+                  bold
+                  mh={3}
+                  color={paymentMethod === 'GOOGLE_PAY' ? 'secondary' : 'secondaryText'}
+                >
+                  {I18n.t('googlePay')}
+                </Text>
+                <Image source={require('../../assets/images/googlePay.png')} width={14} height={5} resizeMode="contain" />
+              </View>
+              <View stretch center>
+                <RadioButton
+                  onPress={val => {
+                    setPaymentMethod('GOOGLE_PAY');
+                  }}
+                  status={paymentMethod === 'GOOGLE_PAY'}
+                  value={paymentMethod === 'GOOGLE_PAY'}
+                  color={paymentMethod === 'GOOGLE_PAY' ? colors.secondary : 'secondaryText'}
+                />
+              </View>
+            </View> : null} */}
 
             <View stretch mh={4} mt={4}>
               <View

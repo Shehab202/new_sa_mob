@@ -8406,6 +8406,11 @@
     "invariant" "^2.2.4"
     "prop-types" "^15.7.2"
 
+"react-native-google-pay@^2.1.0":
+  "integrity" "sha512-MAz0pKx3tZLkdhEteG/p1eZMO9I6MREth3TZnxw/puAg90vFQVP6e26dIph5IJlIhaXEOdchFZDHnioHf48gUA=="
+  "resolved" "https://registry.npmjs.org/react-native-google-pay/-/react-native-google-pay-2.1.0.tgz"
+  "version" "2.1.0"
+
 "react-native-i18n@^2.0.15":
   "integrity" "sha512-V8VwUP0TLda3oJvgt5tdnFaOV7WXPhTjCTLO7sXI3C2SHggSbD4bCUryMzNJhesimJidH21V2Owvj4zAylHoQQ=="
   "resolved" "https://registry.npmjs.org/react-native-i18n/-/react-native-i18n-2.0.15.tgz"

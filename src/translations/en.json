@@ -378,7 +378,7 @@
   "and": "and",
   "except": "except",
   "viewsCount": "Views count",
-  "sendOtherOffers": "Send other offers",
+  "sendOtherOffers": "Follow other offers",
   "categories": "Categories",
   "mostViews": "Most views",
   "noCategories": "No categories",
@@ -419,7 +419,7 @@
   "model": "Model",
   "doneSentSuccessfully": "Sent successfully",
   "adNo": "Advertisment #",
-  "used": "Used - in good condition, no accidents",
+  "used": "Used",
   "speedometer": "Speedometer",
   "fuelType": "Fuel type",
   "cylinders": "Cylinders count",
@@ -525,6 +525,7 @@
   "ios": "iOS: ",
   "moreOffers": "More offers",
   "applePay": "Apple Pay",
+  "googlePay": "Google Pay",
   "toSendAMessage": "Send a message",
   "choose": "Choose",
   "chooseS": "Choose subject",
@@ -539,5 +540,7 @@
   "terms and conditions1": "Terms and conditions and privacy policy",
   "totalResults": "Total results",
   "followedOffers": "Followed offers",
-  "followOfferCanceled": "Follow canceled successfully"
+  "followOfferCanceled": "Follow canceled successfully",
+  "follow": "Follow",
+  "followDataNeeded": "Car details required"
 }
