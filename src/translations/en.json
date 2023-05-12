@@ -439,7 +439,7 @@
   "carSell": "Car sell request",
   "incTaxAndPlateExInsurance": "Including taxes and plates except insurance",
   "incTransferAndOwnerExInsurance": "Including transfer of ownership except insurance",
-  "incAndExCustomsAndTaxes": "Inclusive except customs and taxes",
+  "incAndExCustomsAndTaxes": "Inclusive except customs, taxes and insurance",
   "NA": "N/A",
   "showAll": "Show all",
   "sureRemoveFromCart": "Are you sure you want to remove product from cart?",

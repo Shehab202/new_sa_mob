@@ -438,7 +438,7 @@
   "carSell": "طلب بيع سيارة",
   "incTaxAndPlateExInsurance": "شامل الضريبة واللوحات ماعدا التأمين",
   "incTransferAndOwnerExInsurance": "شامل نقل الملكية ماعدا التأمين",
-  "incAndExCustomsAndTaxes": "شامل ماعدا الجمرك والضريبة",
+  "incAndExCustomsAndTaxes": "شامل ماعدا الجمرك والضريبة و التأمين",
   "NA": "لا يوجد",
   "showAll": "عرض الكل",
   "sureRemoveFromCart": "هل أنت متأكد من حذف المنتج من السلة؟",
