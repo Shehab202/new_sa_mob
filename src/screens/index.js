@@ -40,6 +40,7 @@ import ClientOpinion from './ClientOpinion/ClientOpinion';
 import AdditionalDetails from './ProductDetails/AdditionalDetails';
 import WhoAreWe from './WhoAreWe/WhoAreWe';
 import Subscriptions from './Subscriptions/Subscriptions';
+import NeedUpdate from './NeedUpdate/NeedUpdate';
 
 export default function () {
   Navigation.registerScreen('SideMenu', SideMenu);
@@ -82,4 +83,5 @@ export default function () {
   Navigation.registerScreen('AdditionalDetails', AdditionalDetails);
   Navigation.registerScreen('WhoAreWe', WhoAreWe);
   Navigation.registerScreen('Subscriptions', Subscriptions);
+  Navigation.registerScreen('NeedUpdate', NeedUpdate);
 }

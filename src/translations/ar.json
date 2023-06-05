@@ -541,5 +541,7 @@
   "followedOffers": "تتبع العروض",
   "followOfferCanceled": "تم إلغاء التتبع بنجاح",
   "follow": "تتبع",
-  "followDataNeeded": "تفاصيل السيارة مطلوبة"
+  "followDataNeeded": "تفاصيل السيارة مطلوبة",
+  "update": "تحديث",
+  "updateNeeded": "يوجد تحديثات للتطبيق، يرجى التحديث"
 }

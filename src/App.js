@@ -3,7 +3,7 @@ import axios from 'axios';
 import store from './store';
 import registerScreens from './screens';
 import { Navigation as nv } from './ui';
-import { initInternetConnection } from './actions/network';
+import { initInternetConnection, isOldVersion } from './actions/network';
 import { initLang, existLang } from './actions/lang';
 import { autoLogin } from './actions/authActions';
 import SplashScreen from 'react-native-splash-screen';
@@ -68,9 +68,17 @@ export const startApp = () => {
     const exist = await existLang()(store.dispatch);
     // startComponentDidAppearListener(store.getState().lang.rtl);
     initInternetConnection(store.dispatch);
+    await initLang('ar', true)(store.dispatch);
+    let needed = await isOldVersion();
+    if (needed) {
+      nv.init('MAIN_STACK', {
+        rtl: store.getState().lang.rtl,
+        name: 'NeedUpdate',
+      });
+      return;
+    }
     await autoLogin()(store.dispatch, store.getState);
     await getCartData()(store.dispatch, store.getState);
-    await initLang('ar', true)(store.dispatch);
     await getSlider()(store.dispatch);
     await getSliderCatrgory()(store.dispatch);
 

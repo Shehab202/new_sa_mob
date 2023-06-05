@@ -542,5 +542,7 @@
   "followedOffers": "Followed offers",
   "followOfferCanceled": "Follow canceled successfully",
   "follow": "Follow",
-  "followDataNeeded": "Car details required"
+  "followDataNeeded": "Car details required",
+  "update": "Update",
+  "updateNeeded": "There are updates for the app, please update"
 }
