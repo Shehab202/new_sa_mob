@@ -1,4 +1,5 @@
 import io from 'socket.io-client';
+import { Platform } from 'react-native';
 import {API_SOKET} from '../../configs';
 import {
   Company,
@@ -9,6 +10,7 @@ import {
 } from '../types';
 import {logout} from '../authActions';
 import AsyncStorage from '@react-native-community/async-storage';
+import VersionCheck from 'react-native-version-check';
 
 let socketUtils = null;
 export function openUtilsSocket() {
@@ -17,6 +19,8 @@ export function openUtilsSocket() {
       query: getState().auth.token
         ? {
             id: getState().auth.user.id,
+            version: VersionCheck.getCurrentVersion(),
+            versionType: Platform.OS === 'ios' ? 'ios' : 'android',
           }
         : {},
     });

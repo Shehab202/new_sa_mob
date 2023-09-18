@@ -1,5 +1,5 @@
 /* eslint-disable radix */
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 import {
   Form,
   Text,
@@ -13,15 +13,15 @@ import {
   Wrapper,
   Icon,
 } from '../../ui';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import I18n from 'react-native-i18n';
-import {validationSchema} from './validationLogin';
-import {UserData} from '../../actions/authActions';
-import {API_ENDPOINT} from '../../configs';
+import { validationSchema } from './validationLogin';
+import { UserData } from '../../actions/authActions';
+import { API_ENDPOINT } from '../../configs';
 import axios from 'axios';
 import Header from '../../components/Header';
 import Indicator from '../../ui/Indicator';
-import {facebookLogin, googleLogin} from '../../ui/Social';
+import { facebookLogin, googleLogin } from '../../ui/Social';
 // twitterSignIn
 import appleAuth, {
   AppleButton,
@@ -31,9 +31,10 @@ import appleAuth, {
 import Checkbox from '../../components/Checkbox';
 
 import DeviceInfo from 'react-native-device-info';
-import {Platform, Dimensions, StyleSheet} from 'react-native';
+import { Platform, Dimensions, StyleSheet } from 'react-native';
 import colors from '../../ui/defaults/colors';
 import CountryPicker from 'react-native-country-picker-modal';
+import VersionCheck from 'react-native-version-check';
 
 class Login extends Component {
   constructor(props) {
@@ -56,7 +57,7 @@ class Login extends Component {
     if (Platform.OS === 'ios') {
       let parts = DeviceInfo.getSystemVersion().split('.');
       if (parseInt(parts[0]) >= 13) {
-        this.setState({isEmulator: true});
+        this.setState({ isEmulator: true });
       }
     }
   }
@@ -86,9 +87,10 @@ class Login extends Component {
         appleAuthRequestResponse.fullName.givenName +
         ' ' +
         appleAuthRequestResponse.fullName.familyName;
-
+      data.version = VersionCheck.getCurrentVersion();
+      data.type = Platform.OS;
       if (appleAuthRequestResponse.identityToken) {
-        this.setState({loadingApple: true});
+        this.setState({ loadingApple: true });
         this.onSubmitSocialMedia(data);
       } else {
         showError(I18n.t('Authentication problem with apple'));
@@ -99,19 +101,21 @@ class Login extends Component {
   };
 
   onSubmit = values => {
-    this.setState({loading: true});
-    let data = {...values};
+    this.setState({ loading: true });
+    let data = { ...values };
     data.countryCode = this.state.countryCode;
     data.countryKey = this.state.countryKey;
+    data.version = VersionCheck.getCurrentVersion();
+    data.type = Platform.OS;
     axios
       .post(`${API_ENDPOINT}/signin`, data)
       .then(res => {
         this.props.UserData(res.data, this.state.remember);
-        this.setState({loading: false});
+        this.setState({ loading: false });
         Navigation.pop();
       })
       .catch(error => {
-        this.setState({loading: false});
+        this.setState({ loading: false });
         if (!error.response) {
           showError(I18n.t('ui-networkConnectionError'));
           return;
@@ -150,7 +154,7 @@ class Login extends Component {
       });
   };
 
-  renderForm = ({injectFormProps, handleSubmit}) => (
+  renderForm = ({ injectFormProps, handleSubmit }) => (
     <View stretch mt={6} mh={4}>
       <Input
         {...injectFormProps('phone')}
@@ -173,7 +177,7 @@ class Login extends Component {
             row
             mh={3}
             onPress={() => {
-              this.setState({countryModalVisible: true});
+              this.setState({ countryModalVisible: true });
             }}>
             <Icon
               name="keyboard-arrow-down"
@@ -207,7 +211,7 @@ class Login extends Component {
             status={this.state.remember ? true : false}
             color={'primaryText'}
             onPress={() => {
-              this.setState({remember: !this.state.remember});
+              this.setState({ remember: !this.state.remember });
             }}
           />
           <Text
@@ -216,7 +220,7 @@ class Login extends Component {
             bold
             size={6}
             onPress={() => {
-              this.setState({remember: !this.state.remember});
+              this.setState({ remember: !this.state.remember });
             }}>
             {I18n.t('Remember me')}
           </Text>
@@ -363,9 +367,11 @@ class Login extends Component {
                       onPress={() => {
                         facebookLogin(
                           data => {
-                            this.setState({loadingFacebook: true});
+                            this.setState({ loadingFacebook: true });
                             this.onSubmitSocialMedia({
                               ...data,
+                              version: VersionCheck.getCurrentVersion(),
+                              type: Platform.OS
                             });
                           },
                           error => {
@@ -395,9 +401,11 @@ class Login extends Component {
                       onPress={() => {
                         googleLogin(
                           data => {
-                            this.setState({loadingGoogle: true});
+                            this.setState({ loadingGoogle: true });
                             this.onSubmitSocialMedia({
                               ...data,
+                              version: VersionCheck.getCurrentVersion(),
+                              type: Platform.OS
                             });
                           },
                           error => {
@@ -426,7 +434,7 @@ class Login extends Component {
               });
             }}
             onClose={() => {
-              this.setState({countryModalVisible: false});
+              this.setState({ countryModalVisible: false });
             }}
           />
         )}
@@ -451,4 +459,4 @@ const mapStateToProps = state => {
   };
 };
 
-export default connect(mapStateToProps, {UserData})(Login);
+export default connect(mapStateToProps, { UserData })(Login);
