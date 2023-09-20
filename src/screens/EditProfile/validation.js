@@ -25,7 +25,7 @@ export const validationSchema = values => {
           `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
         )
         .max(
-          9,
+          14,
           `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`
         )
       : yup.string().required(`${I18n.t('required')}`)
@@ -34,7 +34,7 @@ export const validationSchema = values => {
           `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`,
         )
         .max(
-          9,
+          14,
           `${I18n.t('Telephone number')} ${I18n.t('not_valid')}`
         ),
   });
