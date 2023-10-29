@@ -110,11 +110,11 @@ function Subscriptions(props) {
                             style={grid ? {} : { marginHorizontal: moderateScale(4) }}
                             refreshControl={props.subList}
                             idPathInData={'id'}
-                            rowRenderer={(data, index) => grid ? <ProductItemGrid data={data.product} cat={true} home={true} subscription={true} id={data.id} index={index}
+                            rowRenderer={(data, index) => grid ? <ProductItemGrid data={data.product} cat={true} home={true} subscription={true} id={data.id ? data.id : data._id} index={index}
                                 openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                                     setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
                                 }} />
-                                : <ProductItem data={data.product} subscription={true} id={data.id} cat={true} index={index} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
+                                : <ProductItem data={data.product} subscription={true} id={data.id ? data.id : data._id} cat={true} index={index} openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                                     setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
                                 }} />}
                             apiRequest={{

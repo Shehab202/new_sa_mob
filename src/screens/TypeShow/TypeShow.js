@@ -295,7 +295,7 @@ function TypeShow(props) {
             )
           }
           apiRequest={{
-            url: `${API_ENDPOINT}/product`,
+            url: `${API_ENDPOINT}/product/deepFilterProducts`,
             paging: true,
             page: page,
             params: {
@@ -307,7 +307,7 @@ function TypeShow(props) {
               model: modelId ? [modelId] : [],
               carType: type,
               structureType: strTypeId,
-              sortByPrice: sortByPrice,
+              sortByPriceExchange: sortByPrice,
               city: cityId,
               interiorColor: inColorId,
               exteriorColor: extColorId,
@@ -317,8 +317,8 @@ function TypeShow(props) {
               // region: props.region.id,
               // color: color,
               // size: size,
-              fromPrice: range.edited ? range.from : undefined,
-              toPrice: range.edited ? range.to : undefined,
+              fromPriceExchange: range.edited ? range.from : undefined,
+              toPriceExchange: range.edited ? range.to : undefined,
               lastProducts: lastProducts,
               topSelling: topSelling,
               // hasOffer: props.hasOffer,

@@ -108,7 +108,7 @@ function Favorite(props) {
                 grid ? (
                   <ProductItemGrid
                     data={data.product}
-                    id={data.id}
+                    id={data.id ? data.id : data._id}
                     fav={true} inFav={true}
                     openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                       setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
@@ -118,7 +118,7 @@ function Favorite(props) {
                   <ProductItem
                     data={data.product}
                     fav={true}
-                    id={data.id} inFav={true}
+                    id={data.id ? data.id : data._id} inFav={true}
                     openOfferModal={(phone, brand, pClass, carType, model, prodId) => {
                       setModalSendOfferVisible({ visible: true, brand: brand, classId: pClass, carType: carType, model: model, phone: phone, prodId: prodId });
                     }}

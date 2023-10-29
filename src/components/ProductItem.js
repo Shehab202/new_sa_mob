@@ -61,7 +61,7 @@ const ProductItem = props => {
   const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
   let shareSetup = async (price) => {
-    let link1 = `https://syartak/share?id=${data.id}`;
+    let link1 = `https://syartak/share?id=${data.id ? data.id : data._id}`;
     const link = await dynamicLinks().buildShortLink(
       {
         link: link1,
@@ -108,7 +108,7 @@ const ProductItem = props => {
   }, [data]);
 
   useEffect(() => {
-    if (cartProducts.findIndex(x => x.id === data.id) !== -1) {
+    if (cartProducts.findIndex(x => x.id === (data.id ? data.id : data._id)) !== -1) {
       setInCart(true);
     } else {
       setInCart(false);
@@ -148,7 +148,7 @@ const ProductItem = props => {
     setLoadingFav(true);
     if (fav) {
       axios
-        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } })
+        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id ? data.id : data._id } })
         .then(res => {
           setLoadingFav(false);
           showSuccess(I18n.t('Done remove to favorite successfully'));
@@ -175,7 +175,7 @@ const ProductItem = props => {
         });
     } else {
       axios
-        .post(`${API_ENDPOINT}/favorites`, { product: data.id })
+        .post(`${API_ENDPOINT}/favorites`, { product: data.id ? data.id : data._id })
         .then(res => {
           setLoadingFav(false);
           setFav(res.data.favorite);
@@ -206,7 +206,7 @@ const ProductItem = props => {
   let addToCart = (add = false) => {
     if (!add) {
       let prods = cartProducts.slice();
-      let index = prods.findIndex(x => x.id === data.id);
+      let index = prods.findIndex(x => x.id === (data.id ? data.id : data._id));
       if (index !== -1) {
         prods.splice(index, 1);
         modifyCart(prods, 0);
@@ -218,7 +218,7 @@ const ProductItem = props => {
       }
       let prods = cartProducts.slice();
       prods.push({
-        id: data.id,
+        id: data.id ? data.id : data._id,
         product: data,
         quantity: 1,
         price: priceAfterOffer * 1,
@@ -392,7 +392,7 @@ const ProductItem = props => {
                 data.class.id,
                 data.carType.id,
                 data.model.id,
-                data.id,
+                data.id ? data.id : data._id,
               );
             }
           }}>
@@ -495,7 +495,8 @@ const ProductItem = props => {
       mb={4}
       pb={3}
       onPress={() => {
-        Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
+        // console.log("CONSOLE DATA ID::: ", data);
+        Navigation.push({ name: 'ProductDetails', passProps: { id: data.id ? data.id : data._id } });
       }}>
       {subscription ? renderRemoveFromSub() : null}
       <View stretch row spaceBetween>

@@ -324,7 +324,7 @@ function Category(props) {
             )
           }
           apiRequest={{
-            url: `${API_ENDPOINT}/product`,
+            url: `${API_ENDPOINT}/product/deepFilterProducts`,
             paging: true,
             page: page,
             params: {
@@ -336,7 +336,7 @@ function Category(props) {
               carType: type,
               model: modelId ? [modelId] : [],
               structureType: strTypeId,
-              sortByPrice: sortByPrice,
+              sortByPriceExchange: sortByPrice,
               city: cityId,
               interiorColor: inColorId,
               exteriorColor: extColorId,
@@ -346,8 +346,8 @@ function Category(props) {
               // region: props.region.id,
               // color: color,
               // size: size,
-              fromPrice: range.edited ? range.from : undefined,
-              toPrice: range.edited ? range.to : undefined,
+              fromPriceExchange: range.edited ? range.from : undefined,
+              toPriceExchange: range.edited ? range.to : undefined,
               lastProducts: lastProducts,
               topSelling: topSelling,
               // hasOffer: props.hasOffer,

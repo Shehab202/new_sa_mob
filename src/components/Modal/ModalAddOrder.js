@@ -13,10 +13,10 @@ import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 
 const Row = (props) => {
   const { data, choice, setChoice } = props;
-  const [active, setActive] = useState(choice.id === data.id);
+  const [active, setActive] = useState(choice.id === (data.id ? data.id : data._id));
 
   useEffect(() => {
-    setActive(choice.id === data.id);
+    setActive(choice.id === (data.id ? data.id : data._id));
   }, [choice]);
 
   return (

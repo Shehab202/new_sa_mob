@@ -62,7 +62,7 @@ const ProductItemGrid = props => {
   const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
   let shareSetup = async (price) => {
-    let link1 = `https://syartak/share?id=${data.id}`;
+    let link1 = `https://syartak/share?id=${data.id ? data.id : data._id}`;
     const link = await dynamicLinks().buildShortLink(
       {
         link: link1,
@@ -109,7 +109,7 @@ const ProductItemGrid = props => {
   }, [data]);
 
   useEffect(() => {
-    if (cartProducts.findIndex(x => x.id === data.id) !== -1) {
+    if (cartProducts.findIndex(x => x.id === (data.id ? data.id : data._id)) !== -1) {
       setInCart(true);
     } else {
       setInCart(false);
@@ -148,7 +148,7 @@ const ProductItemGrid = props => {
   let addToCart = (add = false) => {
     if (!add) {
       let prods = cartProducts.slice();
-      let index = prods.findIndex(x => x.id === data.id);
+      let index = prods.findIndex(x => x.id === (data.id ? data.id : data._id));
       if (index !== -1) {
         prods.splice(index, 1);
         modifyCart(prods, 0);
@@ -160,7 +160,7 @@ const ProductItemGrid = props => {
       }
       let prods = cartProducts.slice();
       prods.push({
-        id: data.id,
+        id: data.id ? data.id : data._id,
         product: data,
         quantity: 1,
         price: priceAfterOffer * 1,
@@ -174,7 +174,7 @@ const ProductItemGrid = props => {
     setLoadingFav(true);
     if (fav) {
       axios
-        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } })
+        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id ? data.id : data._id } })
         .then(res => {
           setLoadingFav(false);
           setFav(false);
@@ -201,7 +201,7 @@ const ProductItemGrid = props => {
         });
     } else {
       axios
-        .post(`${API_ENDPOINT}/favorites`, { product: data.id })
+        .post(`${API_ENDPOINT}/favorites`, { product: data.id ? data.id : data._id })
         .then(res => {
           setLoadingFav(false);
           setFav(res.data.favorite);
@@ -390,7 +390,7 @@ const ProductItemGrid = props => {
                 data.class.id,
                 data.carType.id,
                 data.model.id,
-                data.id,
+                data.id ? data.id : data._id,
               );
             }
           }}>
@@ -499,7 +499,7 @@ const ProductItemGrid = props => {
         pb={4}
         width={props.cat || props.inFav ? 45 : 40}
         onPress={() => {
-          Navigation.push({ name: 'ProductDetails', passProps: { id: data.id } });
+          Navigation.push({ name: 'ProductDetails', passProps: { id: data.id ? data.id : data._id } });
         }}>
         <View
           flex={props.cat ? 1 : undefined}

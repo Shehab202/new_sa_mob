@@ -163,7 +163,7 @@ function productDetails(props) {
     setLoadingFav(true);
     if (fav) {
       axios
-        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id } })
+        .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id ? data.id : data._id } })
         .then(res => {
           setLoadingFav(false);
           showSuccess(I18n.t('Done remove to favorite successfully'));
@@ -190,7 +190,7 @@ function productDetails(props) {
         });
     } else {
       axios
-        .post(`${API_ENDPOINT}/favorites`, { product: data.id })
+        .post(`${API_ENDPOINT}/favorites`, { product: data.id ? data.id : data._id })
         .then(res => {
           setLoadingFav(false);
           setFav(res.data.favorite);
@@ -225,9 +225,11 @@ function productDetails(props) {
     }
     setLoadingSub(true);
     if (subscription) {
-      axios.delete(`${API_ENDPOINT}/subscription`, { data: {
-        product: data.id,
-      }}).then(res => {
+      axios.delete(`${API_ENDPOINT}/subscription`, {
+        data: {
+          product: data.id ? data.id : data._id,
+        }
+      }).then(res => {
         setSubscription(false);
         showSuccess(I18n.t('doneSuccess'));
         setLoadingSub(false);
@@ -253,7 +255,7 @@ function productDetails(props) {
       })
     }
     else {
-      axios.post(`${API_ENDPOINT}/subscription`, { user: user.id, product: data.id }).then(res => {
+      axios.post(`${API_ENDPOINT}/subscription`, { user: user.id, product: data.id ? data.id : data._id }).then(res => {
         setSubscription(true);
         showSuccess(I18n.t('doneSuccess'));
         setLoadingSub(false);
@@ -523,7 +525,7 @@ function productDetails(props) {
             {I18n.t('brand')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.brand.name}
+            {typeof data.brand.name === 'object' ? rtl ? data.brand.name.ar : data.brand.name.en : data.brand.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -531,7 +533,7 @@ function productDetails(props) {
             {I18n.t('carType')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.class.name}
+            {typeof data.class.name === 'object' ? rtl ? data.class.name.ar : data.class.name.en : data.class.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -539,7 +541,7 @@ function productDetails(props) {
             {I18n.t('class')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.carType.name}
+            {typeof data.carType.name === 'object' ? rtl ? data.carType.name.ar : data.carType.name.en : data.carType.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -547,7 +549,7 @@ function productDetails(props) {
             {I18n.t('model')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.model.name}
+            {typeof data.model.name === 'object' ? rtl ? data.model.name.ar : data.model.name.en : data.model.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -555,7 +557,7 @@ function productDetails(props) {
             {I18n.t('structureType')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.structureType.name}
+            {typeof data.structureType.name === 'object' ? rtl ? data.structureType.name.ar : data.structureType.name.en : data.structureType.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -571,7 +573,7 @@ function productDetails(props) {
             {I18n.t('speedometer')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.counter}
+            {typeof data.counter === 'object' ? rtl ? data.counter.ar : data.counter.en : data.counter}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -579,7 +581,7 @@ function productDetails(props) {
             {I18n.t('fuelType')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.fuelType}
+            {typeof data.fuelType === 'object' ? rtl ? data.fuelType.ar : data.fuelType.en : data.fuelType}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -595,7 +597,7 @@ function productDetails(props) {
             {I18n.t('transmission')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.transmission}
+            {typeof data.transmission === 'object' ? rtl ? data.transmission.ar : data.transmission.en : data.transmission}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -603,7 +605,7 @@ function productDetails(props) {
             {I18n.t('inColor')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.interiorColor.name}
+            {typeof data.interiorColor.name === 'object' ? rtl ? data.interiorColor.name.ar : data.interiorColor.name.en : data.interiorColor.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -611,7 +613,7 @@ function productDetails(props) {
             {I18n.t('extColor')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.exteriorColor.name}
+            {typeof data.exteriorColor.name === 'object' ? rtl ? data.exteriorColor.name.ar : data.exteriorColor.name.en : data.exteriorColor.name}
           </Text>
         </View>
         <View stretch row spaceBetween mt={2}>
@@ -635,7 +637,7 @@ function productDetails(props) {
             {I18n.t('carLocation')}
           </Text>
           <Text bold size={6} color="secondaryText" mt={-2}>
-            {data.city.name}
+            {typeof data.city.name === 'object' ? rtl ? data.city.name.ar : data.city.name.en : data.city.name}
           </Text>
         </View>
         {data.supplyPeriod ? (
@@ -644,7 +646,7 @@ function productDetails(props) {
               {I18n.t('carImportTime')}
             </Text>
             <Text bold size={6} color="secondaryText" mt={-2}>
-              {data.supplyPeriod}
+              {typeof data.supplyPeriod === 'object' ? rtl ? data.supplyPeriod.ar : data.supplyPeriod.en : data.supplyPeriod}
             </Text>
           </View>
         ) : null}
@@ -654,7 +656,7 @@ function productDetails(props) {
               {I18n.t('carWarranty')}
             </Text>
             <Text bold size={6} color="secondaryText" mt={-2}>
-              {data.insurancePeriod}
+              {typeof data.insurancePeriod === 'object' ? rtl ? data.insurancePeriod.ar : data.insurancePeriod.en : data.insurancePeriod}
             </Text>
           </View>
         ) : null}
@@ -742,13 +744,14 @@ function productDetails(props) {
           <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
             {data.additionalSpecifications &&
               data.additionalSpecifications.length > 0
-              && data.additionalSpecifications[0] ? data.additionalSpecifications[0].name
+              && data.additionalSpecifications[0] ? typeof data.additionalSpecifications[0].name === 'object' ?
+              rtl ? data.additionalSpecifications[0].name.ar : data.additionalSpecifications[0].name.en : data.additionalSpecifications[0].name
               : I18n.t('NA')}
           </Text>
           {data.additionalSpecifications &&
             data.additionalSpecifications.length > 1 && data.additionalSpecifications[0] ? (
             <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
-              {data.additionalSpecifications[1].name}
+              {typeof data.additionalSpecifications[1].name === 'object' ? rtl ? data.additionalSpecifications[1].name.ar : data.additionalSpecifications[1].name.en : data.additionalSpecifications[1].name}
             </Text>
           ) : null}
           {data.additionalSpecifications &&
@@ -775,16 +778,17 @@ function productDetails(props) {
           }}>
           <Text color="primary" size={6} numberOfLines={4}>
             {data.warrantyCoverage && data.warrantyCoverage.length > 0
-              && data.warrantyCoverage[0] ? data.warrantyCoverage[0].title
+              && data.warrantyCoverage[0] ? typeof data.warrantyCoverage[0].title === 'object' ?
+              rtl ? data.warrantyCoverage[0].title.ar : data.warrantyCoverage[0].title.en : data.warrantyCoverage[0].title
               : I18n.t('NA')}
           </Text>
           {data.warrantyCoverage && data.warrantyCoverage.length > 0 && data.warrantyCoverage[0] && data.warrantyCoverage[0].description.length > 0 ? (
             <View stretch mt={2}>
               <Text color="secondaryText" size={6} numberOfLines={4} mt={-2}>
-                {data.warrantyCoverage[0].description[0]}
+                {typeof data.warrantyCoverage[0].description[0] === 'object' ? rtl ? data.warrantyCoverage[0].description[0].ar : data.warrantyCoverage[0].description[0].en : data.warrantyCoverage[0].description[0]}
               </Text>
               {data.warrantyCoverage[0].description.length > 1 ? <Text color="secondaryText" size={6} mt={-2}>
-                {data.warrantyCoverage[0].description[1]}
+                {typeof data.warrantyCoverage[0].description[1] === 'object' ? rtl ? data.warrantyCoverage[0].description[1].ar : data.warrantyCoverage[0].description[1].en : data.warrantyCoverage[0].description[1]}
               </Text> : null}
             </View>
           ) : null}
@@ -985,13 +989,13 @@ function productDetails(props) {
             {renderBuy()}
             {similarProducts()}
           </ScrollView>
-          {data.slider ? 
-          <ImageViewer
-            ref={imageViewerRef}
-            data={data.slider}
-            imageComp={imageViewerVisible}
-            appendURL
-          /> : null}
+          {data.slider ?
+            <ImageViewer
+              ref={imageViewerRef}
+              data={data.slider}
+              imageComp={imageViewerVisible}
+              appendURL
+            /> : null}
         </View>
       ) : null}
       <ModalLogin

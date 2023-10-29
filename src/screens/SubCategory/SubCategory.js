@@ -55,11 +55,11 @@ function SubCategory(props) {
               // columns={2}
               // refreshControl={props.auction}
               idPathInData={'id'}
-              rowRenderer={(data1, index) => <Row data={data1} index={index} parentId={props.data.id} />}
+              rowRenderer={(data1, index) => <Row data={data1} index={index} parentId={props.data.id ? props.data.id : props.data._id} />}
               apiRequest={{
                 url: `${API_ENDPOINT}/sub-category`,
                 params: {
-                  parent: props.data.id,
+                  parent: props.data.id ? props.data.id : props.data._id,
                 },
                 responseResolver: response => {
                   return {

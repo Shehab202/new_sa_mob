@@ -36,7 +36,7 @@ const ProductItemCart = props => {
     }, []);
 
     let removeFromCart = () => {
-        let index = cartProducts.findIndex(x => x.id === data.id);
+        let index = cartProducts.findIndex(x => x.id === (data.id ? data.id : data._id));
         let prods = cartProducts.slice();
         if (index !== -1) {
             prods.splice(index, 1);

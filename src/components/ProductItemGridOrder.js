@@ -45,7 +45,7 @@ const ProductItem = props => {
           {
             name: 'ProductDetails',
             passProps: {
-              id: data.id,
+              id: data.id ? data.id : data._id,
               color: color,
               size: size,
               onFav: fav => {
