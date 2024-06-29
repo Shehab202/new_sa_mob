@@ -2,10 +2,15 @@ import { MODIFY_CART, IN_CART } from './types';
 import AsyncStorage from '@react-native-community/async-storage';
 
 export const getCartData = () => async (dispatch) => {
-  const cartData = await AsyncStorage.getItem('cartData');
-  if (cartData) {
-    const parseDate = JSON.parse(cartData);
-    dispatch({ type: MODIFY_CART, payload: parseDate.products, price: parseDate.price });
+  try {
+    const cartData = await AsyncStorage.getItem('cartData');
+    if (cartData) {
+      const parseDate = JSON.parse(cartData);
+      dispatch({ type: MODIFY_CART, payload: parseDate.products, price: parseDate.price });
+    }
+  }
+  catch (error) {
+
   }
 }
 

@@ -7,11 +7,11 @@ import {
   Company,
   VISITOR_TOkEN,
 } from './types';
-import {API_ENDPOINT} from '../configs';
+import { API_ENDPOINT } from '../configs';
 import axios from 'axios';
-import {Platform} from 'react-native';
+import { Platform } from 'react-native';
 import store from '../store';
-import {utils, closeSocket} from './Socket/socket';
+import { utils, closeSocket } from './Socket/socket';
 import AsyncStorage from '@react-native-community/async-storage';
 import messaging from '@react-native-firebase/messaging';
 import { clearCart, getCartData } from './cart';
@@ -28,15 +28,20 @@ export const autoLogin = () => async (dispatch) => {
   // if (company) {
   //   dispatch({type: Company, payload: JSON.parse(company)});
   // } else {
-  const resp = await axios.get(`${API_ENDPOINT}/companies?removeLanguage=true`);
-  if (resp.data) {
-    dispatch({type: Company, payload: resp.data.data[0]});
-    await AsyncStorage.setItem('company', JSON.stringify(resp.data.data[0]));
-  } else {
-    var company = await AsyncStorage.getItem('company');
-    if (company) {
-      dispatch({type: Company, payload: JSON.parse(company)});
+  try {
+    const resp = await axios.get(`${API_ENDPOINT}/companies?removeLanguage=true`);
+    if (resp.data) {
+      dispatch({ type: Company, payload: resp.data.data[0] });
+      await AsyncStorage.setItem('company', JSON.stringify(resp.data.data[0]));
+    } else {
+      var company = await AsyncStorage.getItem('company');
+      if (company) {
+        dispatch({ type: Company, payload: JSON.parse(company) });
+      }
     }
+  }
+  catch (error) {
+    
   }
   if (user) {
     initFirebase(token);
@@ -50,10 +55,10 @@ export const autoLogin = () => async (dispatch) => {
     axios
       .get(`${API_ENDPOINT}/store/vendor/get-info`)
       .then((response) => {
-        dispatch({type: UPDATE_INFO, payload: response.data.data});
+        dispatch({ type: UPDATE_INFO, payload: response.data.data });
         AsyncStorage.setItem('User', JSON.stringify(response.data.data));
       })
-      .catch((error) => {});
+      .catch((error) => { });
     return true;
   }
   dispatch(utils());
@@ -62,11 +67,11 @@ export const autoLogin = () => async (dispatch) => {
 
 export const UserData = (data, remeber, update) => async (dispatch) => {
   if (update) {
-    dispatch({type: UPDATE_INFO, payload: data});
+    dispatch({ type: UPDATE_INFO, payload: data });
     await AsyncStorage.setItem('User', JSON.stringify(data));
     return;
   }
-  dispatch({type: LOGIN_SUCCESS, payload: data.user, token: data.token});
+  dispatch({ type: LOGIN_SUCCESS, payload: data.user, token: data.token });
   dispatch(utils());
   if (remeber) {
     await AsyncStorage.setItem('User', JSON.stringify(data.user));
@@ -76,7 +81,7 @@ export const UserData = (data, remeber, update) => async (dispatch) => {
 };
 
 export const VisitorData = (data) => async (dispatch) => {
-  dispatch({type: VISITOR_TOkEN, visitorToken: data.token});
+  dispatch({ type: VISITOR_TOkEN, visitorToken: data.token });
   // await AsyncStorage.setItem('User', JSON.stringify(data.user));
   // await AsyncStorage.setItem('VisitorToken', JSON.stringify(data.token));
 };
@@ -89,10 +94,10 @@ export const logout = () => async (dispatch, getState) => {
     await AsyncStorage.removeItem('Token');
     dispatch(closeSocket());
     dispatch(clearCart());
-    dispatch({type: CLEAR_SOCKET});
+    dispatch({ type: CLEAR_SOCKET });
     axios.post(
       `${API_ENDPOINT}/logout`,
-      {token: deviceToken},
+      { token: deviceToken },
       {
         headers: {
           Authorization: 'Bearer ' + getState().auth.token,
@@ -101,8 +106,8 @@ export const logout = () => async (dispatch, getState) => {
         },
       },
     );
-  } catch (error) {}
-  dispatch({type: LOGOUT});
+  } catch (error) { }
+  dispatch({ type: LOGOUT });
 };
 
 const initFirebase = async (token) => {
@@ -123,7 +128,7 @@ const initFirebase = async (token) => {
           },
         },
       );
-    } catch (error) {}
+    } catch (error) { }
   }
 };
 
@@ -136,12 +141,12 @@ export const getToken = async () => {
         type: Platform.OS === 'ios' ? 'ios' : 'android',
       };
       return data;
-    } catch (error) {}
+    } catch (error) { }
   }
 };
 
 export const SetCountry = (country, city, region) => async (dispatch) => {
-  dispatch({type: Set_Country, country: country, city: city, region: region});
+  dispatch({ type: Set_Country, country: country, city: city, region: region });
   await AsyncStorage.setItem('Country', JSON.stringify(country));
   await AsyncStorage.setItem('City', JSON.stringify(city));
   await AsyncStorage.setItem('Region', JSON.stringify(region));
@@ -164,6 +169,6 @@ export const GetCountry = () => async (dispatch) => {
   if (Region) {
     region = JSON.parse(Region);
   }
-  dispatch({type: Set_Country, country: country, city: city, region: region});
+  dispatch({ type: Set_Country, country: country, city: city, region: region });
   return;
 };

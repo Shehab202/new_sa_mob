@@ -447,7 +447,7 @@ PODS:
     - Google-Maps-iOS-Utils (= 2.1.0)
     - GoogleMaps (= 3.5.0)
     - React-Core
-  - react-native-image-picker (4.7.0):
+  - react-native-image-picker (5.0.1):
     - React-Core
   - react-native-maps (0.28.1):
     - React-Core
@@ -466,7 +466,7 @@ PODS:
     - React-Core
   - react-native-viewpager (5.0.11):
     - React-Core
-  - react-native-webview (11.16.0):
+  - react-native-webview (12.0.2):
     - React-Core
   - React-perflogger (0.66.4)
   - React-RCTActionSheet (0.66.4):
@@ -533,13 +533,13 @@ PODS:
     - React-jsi (= 0.66.4)
     - React-logger (= 0.66.4)
     - React-perflogger (= 0.66.4)
-  - ReactNativeNavigation (7.25.0):
+  - ReactNativeNavigation (7.30.1):
     - HMSegmentedControl
     - React-Core
     - React-RCTImage
     - React-RCTText
-    - ReactNativeNavigation/Core (= 7.25.0)
-  - ReactNativeNavigation/Core (7.25.0):
+    - ReactNativeNavigation/Core (= 7.30.1)
+  - ReactNativeNavigation/Core (7.30.1):
     - HMSegmentedControl
     - React-Core
     - React-RCTImage
@@ -581,7 +581,7 @@ PODS:
     - React
   - RNPermissions (3.2.0):
     - React-Core
-  - RNShare (6.5.0):
+  - RNShare (8.1.0):
     - React-Core
   - RNSnackbar (2.4.0):
     - React-Core
@@ -975,7 +975,7 @@ SPEC CHECKSUMS:
   react-native-geolocation: c956aeb136625c23e0dce0467664af2c437888c9
   react-native-geolocation-service: c0efb872258ed9240f1003a70fca9e9757e5c785
   react-native-google-maps: 915cea64470a6e7581b782d8659bf8a7e2dee302
-  react-native-image-picker: 4b090b73077c3a71b91fddc739a594feebd00184
+  react-native-image-picker: 8cb4280e2c1efc3daeb2d9d597f9429a60472e40
   react-native-maps: 60a75aa547d576fdb91be1f95113665215b59461
   react-native-netinfo: 3d3769f0d65de15c83a9bf1346f8be71de5a24bf
   react-native-slider: 6e9b86e76cce4b9e35b3403193a6432ed07e0c81
@@ -983,7 +983,7 @@ SPEC CHECKSUMS:
   react-native-version-check: 6cd36aad4e30b8e3216747e3b4ddeb09e0647af8
   react-native-video: a4c2635d0802f983594b7057e1bce8f442f0ad28
   react-native-viewpager: b99b53127d830885917ef84809c5065edd614a78
-  react-native-webview: 28a8636d97ee641f2ee8f20492d7a6c269c1d703
+  react-native-webview: 203b6a1c7507737f777c91d7e10c30e7e67c1a17
   React-perflogger: 93075d8931c32cd1fce8a98c15d2d5ccc4d891bd
   React-RCTActionSheet: 7d3041e6761b4f3044a37079ddcb156575fb6d89
   React-RCTAnimation: 743e88b55ac62511ae5c2e22803d4f503f2a3a13
@@ -996,7 +996,7 @@ SPEC CHECKSUMS:
   React-RCTVibration: e3ffca672dd3772536cb844274094b0e2c31b187
   React-runtimeexecutor: dec32ee6f2e2a26e13e58152271535fadff5455a
   ReactCommon: 57b69f6383eafcbd7da625bfa6003810332313c4
-  ReactNativeNavigation: 0a768a3eb149e808ca28e12ffbca9b3efecb4ddf
+  ReactNativeNavigation: 92cfdca69ce2b1047fbbb55beeb78e91e1925809
   RNAppleAuthentication: 473b2c076f1a48a537610580a168c1fb6d0a90c6
   RNCAsyncStorage: b03032fdbdb725bea0bd9e5ec5a7272865ae7398
   RNCClipboard: 41d8d918092ae8e676f18adada19104fa3e68495
@@ -1011,7 +1011,7 @@ SPEC CHECKSUMS:
   RNGoogleSignin: ad866d4c4af2651e36801dd3b7771d7715353499
   RNI18n: e2f7e76389fcc6e84f2c8733ea89b92502351fd8
   RNPermissions: f7ebe52db07c00901127966ca080b4ec6a6ceb0a
-  RNShare: 047d42214f875d731bde73a2b67418638af85ad9
+  RNShare: 48b3113cd089a2be8ff0515c3ae7a46a4db8a76b
   RNSnackbar: be3333a21a453ccc272f41a8add5a71f7d44dfcd
   RNSVG: 551acb6562324b1d52a4e0758f7ca0ec234e278f
   RNToasty: 7e83e74086ac39913662ceaba36de22631c8eaa4
@@ -1023,4 +1023,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: efb6b263166384fb8134646893767f650526e8b4
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.15.2

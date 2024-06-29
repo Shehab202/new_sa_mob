@@ -27,7 +27,7 @@ export const setLang = (lang, rtl, start = false) => async dispatch => {
       .then(res => {
         dispatch(UserData(res.data, false, true));
       })
-      .catch(error => { 
+      .catch(error => {
         console.log("ERRORR:::: ", error);
       });
   }
@@ -49,10 +49,17 @@ export const initLang = (lang, rtl) => async (dispatch, store) => {
 };
 
 export const existLang = () => async (dispatch, store) => {
-  const l = await AsyncStorage.getItem('lang');
-  if (l) {
-    return true;
-  } else {
+  try {
+    const l = await AsyncStorage.getItem('lang');
+    if (l) {
+      return true;
+    } else {
+      moment.locale('en');
+      I18n.locale = 'en';
+      return false;
+    }
+  }
+  catch (error) {
     moment.locale('en');
     I18n.locale = 'en';
     return false;

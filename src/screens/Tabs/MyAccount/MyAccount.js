@@ -15,7 +15,7 @@ import Header from '../../../components/Header';
 import I18n from 'react-native-i18n';
 import ModalLogin from '../../../components/Modal/ModalLogin';
 import ModalDelete from '../../../components/Modal/ModalDelete';
-import { Linking } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import axios from 'axios';
 import { API_ENDPOINT } from '../../../configs';
 import { logout } from '../../../actions/authActions';
@@ -176,6 +176,9 @@ function MyAccount(props) {
               deleteAccount();
             }} />
         </ScrollView>
+        <View stretch center style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }} mb={5}>
+          <Text color="secondaryText" size={6}>{`v${Platform.OS === 'ios' ? company.iosVersion : company.androidVersion}`}</Text>
+        </View>
       </View>
     </Wrapper>
   );

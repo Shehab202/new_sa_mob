@@ -299,6 +299,7 @@ function productDetails(props) {
               url: base64Data,
             }).catch(error => {
               // user didn't share
+              console.log("SHARE ERROR::: ", error);
             });
           })
           .catch(error => {
