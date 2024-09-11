@@ -205,8 +205,6 @@ dexOptions {
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
     //noinspection GradleDynamicVersion
-    implementation "com.facebook.react:react-native:+"  // From node_modules
-
     implementation 'com.android.support:multidex:1.0.3'  //with support libraries
     implementation "com.facebook.react:react-native:+"  // From node_modules
     

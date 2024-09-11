@@ -482,6 +482,7 @@
   "GOT_TO_CENTER_OF_UPHOLSTERY": "Got to the center of upholstery",
   "DELIVERED": "Delivered",
   "NOT_AVALIABLE": "Car is not available",
+  "NOTFOUND": "Not found",
   "rejectReason": "Reject reason",
   "CARS_FOR_SALE": "Cars for sale in our showrooms",
   "CARS_FOR_IMPORT": "Cars for import from outside",

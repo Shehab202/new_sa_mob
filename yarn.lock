@@ -2901,7 +2901,7 @@
   "version" "1.0.2"
 
 "base-64@0.1.0":
-  "integrity" "sha1-eAqZyE59YAJgNhURxId2E78k9rs="
+  "integrity" "sha512-Y5gU45svrR5tI2Vt/X9GPd3L0HNIKzGu202EjxrXMpuc2V2CiKgemAbUUsqYmZJvPtCXoUKjNZwBJzsNScUbXA=="
   "resolved" "https://registry.npmjs.org/base-64/-/base-64-0.1.0.tgz"
   "version" "0.1.0"
 
@@ -5113,7 +5113,7 @@
     "path-is-absolute" "^1.0.0"
 
 "glob@7.0.6":
-  "integrity" "sha1-IRuvr0nlJbjNkyYNFKsTYVKz9Xo="
+  "integrity" "sha512-f8c0rE8JiCxpa52kWPAOa3ZaYEnzofDzCQLCn3Vdk0Z5OVLq3BsRFJI4S4ykpeVW6QMGBUkMeUpoEgWnMTnw5Q=="
   "resolved" "https://registry.npmjs.org/glob/-/glob-7.0.6.tgz"
   "version" "7.0.6"
   dependencies:
@@ -8506,7 +8506,7 @@
   "version" "3.0.0"
 
 "react-native-fetch-blob@^0.10.8":
-  "integrity" "sha1-T8JWq64MtfEOfEHyjBGz/zMNcqk="
+  "integrity" "sha512-+zE/VjBO9HTjqNXL1KgtgS3ZTH8CNuxg9rJDml+GsO1UbIe4EgdRiCy/sIV9X8lVYimKfep8iJsVMTsjJvQHmA=="
   "resolved" "https://registry.npmjs.org/react-native-fetch-blob/-/react-native-fetch-blob-0.10.8.tgz"
   "version" "0.10.8"
   dependencies:
