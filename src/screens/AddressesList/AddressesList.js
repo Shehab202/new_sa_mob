@@ -37,7 +37,7 @@ function AddressesList(props) {
                   right: 0,
                   bottom: 0,
                 }}
-                width={100}>
+                width={110}>
                 <View flex={0.5} backgroundColor="white" stretch />
                 <View flex={0.5} backgroundColor="bg" stretch />
               </View>

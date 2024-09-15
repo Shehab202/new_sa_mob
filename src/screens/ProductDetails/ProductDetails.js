@@ -671,7 +671,7 @@ function productDetails(props) {
         <View stretch btw={1} bc="#E2E2E2" mh={5} />
         <View stretch row mh={5} pt={2}>
           <View
-            flex={0.35}
+            flex={rtl ? 0.35 : 0.45}
             stretch
             onPress={() => {
               setTab('warranty');
@@ -684,7 +684,8 @@ function productDetails(props) {
             </Text>
           </View>
           <View
-            flex={0.65}
+            flex={rtl ? 0.65 : 0.6}
+            ml={rtl ? 0 : 3}
             stretch
             onPress={() => {
               setTab('specs');
@@ -699,7 +700,7 @@ function productDetails(props) {
         </View>
 
         <View stretch row mh={5} pt={3}>
-          <View flex={0.35} stretch>
+          <View flex={rtl ? 0.35 : 0.45} stretch>
             <View
               backgroundColor={tab === 'warranty' ? 'thirdly' : 'transparent'}
               stretch
@@ -708,7 +709,7 @@ function productDetails(props) {
               ml={6}
             />
           </View>
-          <View flex={0.65} stretch>
+          <View flex={rtl ? 0.65 : 0.6} stretch>
             <View
               backgroundColor={tab === 'specs' ? 'thirdly' : 'transparent'}
               stretch

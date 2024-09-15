@@ -127,7 +127,7 @@ const Map = props => {
           <Marker coordinate={{latitude: item.lat, longitude: item.long}}>
             <View center>
               <View center elevation={6} borderRadius={10} pv={1} ph={6} mb={2}>
-                <Text color="priamryText" size={5.5} mt={-2}>
+                <Text color="black" size={5.5} mt={-2}>
                   {item.name}
                 </Text>
               </View>
