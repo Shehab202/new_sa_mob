@@ -1,0 +1,186 @@
+import AsyncStorage from "@react-native-community/async-storage";
+import { createSlice } from "@reduxjs/toolkit";
+import { getCompanyData, getUserInfo, logoutApi, setBearerAuth, setNotifToken } from "../Utils/api";
+import { store } from "./store";
+import messaging from '@react-native-firebase/messaging';
+import { clearCart, getCartData } from "./cart";
+import { closeSocket, startSocket } from "../Utils/socket";
+import { clearSocketState } from "./socket";
+
+const authReducer = createSlice({
+    name: 'auth',
+    initialState: {
+        user: {},
+        init: false,
+        token: '',
+        facebook: false,
+        gmail: false,
+        country: {},
+        city: {},
+        region: {},
+        company: {},
+    },
+    reducers: {
+        setLoginSocial: (state, action) => {
+            state.facebook = action.payload.facebook;
+            state.gmail = action.payload.gmail;
+        },
+        initialized: (state, action = { payload: true }) => {
+            state.init = action.payload;
+        },
+        setUser: (state, action) => {
+            state.user = action.payload.user;
+            state.token = action.payload.token;
+        },
+        updateUser: (state, action) => {
+            state.user = action.payload.user;
+        },
+        setCompany: (state, action) => {
+            state.company = action.payload;
+        },
+        setFcmToken: (state, action) => {
+            state.fcmToken = action.payload;
+        },
+        setNotifCount: (state, action) => {
+            state.notifCount = action.payload;
+        },
+        setCountry: (state, action) => {
+            state.country = action.payload;
+        },
+        setCity: (state, action) => {
+            state.city = action.payload;
+        },
+        setRegion: (state, action) => {
+            state.region = action.payload;
+        },
+        logout: state => {
+            state.user = {};
+            state.token = null;
+        }
+    }
+});
+
+export const autoLogin = async () => {
+    GetCountry();
+    try {
+        const user = await AsyncStorage.getItem('User');
+        const token = await AsyncStorage.getItem('Token');
+        let init = await AsyncStorage.getItem('initialized');
+        store.dispatch(initialized(init ? JSON.parse(init) : false));
+        const resp = await getCompanyData();
+        if (resp.data) {
+            store.dispatch(setCompany(resp.data.data[0]));
+            await AsyncStorage.setItem('company', JSON.stringify(resp.data.data[0]));
+        } else {
+            var company = await AsyncStorage.getItem('company');
+            if (company) {
+                store.dispatch(setCompany(JSON.parse(company)));
+            }
+        }
+        if (user) {
+            initFirebase(token);
+            store.dispatch(setUser({ user: JSON.parse(user), token: JSON.parse(token) }));
+            startSocket();
+            getCartData();
+            try {
+                let userRes = await getUserInfo();
+                store.dispatch(updateUser({ user: userRes.data.data }));
+                AsyncStorage.setItem('User', JSON.stringify(userRes.data.data));
+            }
+            catch (error) {
+    
+            }
+            return true;
+        }
+        return false;
+    }
+    catch (error) {
+
+    }
+};
+
+export const UserData = async (data, remeber, update) => {
+    if (update) {
+        store.dispatch(updateUser({ user: data }));
+        await AsyncStorage.setItem('User', JSON.stringify(data));
+        return;
+    }
+    store.dispatch(setUser({ user: data.user, token: data.token }))
+    startSocket();
+    if (remeber) {
+        await AsyncStorage.setItem('User', JSON.stringify(data.user));
+        await AsyncStorage.setItem('Token', JSON.stringify(data.token));
+    }
+    initFirebase(data.token);
+};
+
+export const logoutFn = async () => {
+    try {
+        const deviceToken = await AsyncStorage.getItem('deviceToken');
+        await AsyncStorage.removeItem('deviceToken');
+        await AsyncStorage.removeItem('User');
+        await AsyncStorage.removeItem('Token');
+        closeSocket();
+        clearCart();
+        store.dispatch(clearSocketState());
+        logoutApi();
+    } catch (error) { }
+    store.dispatch(logout());
+};
+
+const initFirebase = async (token) => {
+    const fcmToken = await messaging().getToken();
+    setBearerAuth(token);
+    if (fcmToken) {
+        store.dispatch(setFcmToken(fcmToken));
+        AsyncStorage.setItem('deviceToken', fcmToken);
+        setNotifToken(fcmToken);
+    }
+};
+
+export const SetCountry = async (country, city, region) => {
+    store.dispatch(setCountry(country));
+    store.dispatch(setCity(city));
+    store.dispatch(setRegion(region));
+    await AsyncStorage.setItem('Country', JSON.stringify(country));
+    await AsyncStorage.setItem('City', JSON.stringify(city));
+    await AsyncStorage.setItem('Region', JSON.stringify(region));
+    return;
+};
+
+export const GetCountry = async () => {
+    const Country = await AsyncStorage.getItem('Country');
+    let country = {};
+    if (Country) {
+        country = JSON.parse(Country);
+    }
+    const City = await AsyncStorage.getItem('City');
+    let city = {};
+    if (City) {
+        city = JSON.parse(City);
+    }
+    const Region = await AsyncStorage.getItem('Region');
+    let region = {};
+    if (Region) {
+        region = JSON.parse(Region);
+    }
+    store.dispatch(setCountry(country));
+    store.dispatch(setCity(city));
+    store.dispatch(setRegion(region));
+    return;
+};
+
+export const setInitialized = async () => {
+    try {
+        await AsyncStorage.setItem('initialized', JSON.stringify(true));
+        store.dispatch(initialized());
+    }
+    catch (error) {
+
+    }
+}
+
+
+export const { setLoginSocial, initialized, setUser, updateUser, setFcmToken,
+    setCompany, setCountry, setCity, setRegion, logout } = authReducer.actions;
+export default authReducer.reducer;

@@ -1,0 +1,108 @@
+import Images from "../Assets/Images";
+import colors from "./colors";
+import { responsiveFontSize, scale, scaledHeight } from "./responsiveUtils";
+import { Platform } from 'react-native';
+import { SafeAreaView, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+
+export default {
+    statusBarPrimary: {
+        headerShown: false,
+        statusBarStyle: 'light',
+        statusBarColor: colors.statusBarPrimary
+    },
+    text: {
+        fontSize: responsiveFontSize(7),
+        color: colors.textPrimary,
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+        // paddingTop: Platform.OS === 'ios' ? 0 : scale(2),
+        paddingBottom: Platform.OS === 'ios' ? 0 : scale(2),
+    },
+    textBold: {
+        fontSize: responsiveFontSize(7),
+        color: colors.textPrimary,
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Bold' : 'helvetica-neue-w23-for-sky-bd',
+    },
+    textSemiBold: {
+        fontSize: responsiveFontSize(7),
+        color: colors.textPrimary,
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+    },
+    button: {
+        borderRadius: scale(15),
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingVertical: scale(6),
+        paddingHorizontal: scale(4),
+    },
+    buttonLoading: "white",
+    icon: {
+        color: 'white'
+    },
+    imageDefaultIcon: Images.homeInactiveImg,
+    inputTitleText: {
+        fontSize: responsiveFontSize(6.5),
+        color: colors.textPrimary,
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic'
+    },
+    inputContainer: {
+        borderWidth: 0,
+        backgroundColor: 'transparent',
+        paddingHorizontal: scale(10),
+    },
+    input: {
+        flex: 1,
+        color: "black",
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+        paddingTop: scale(10),
+        paddingBottom: scale(8)
+    },
+    inputPlaceholderColor: colors.textFourth,
+    inputError: {
+        paddingHorizontal: scale(5),
+        fontSize: responsiveFontSize(5.5),
+        color: colors.highlight,
+        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic'
+    },
+    toastSuccess: 'white',
+    toastFailure: 'white',
+    toastInfo: 'white',
+    headerContainer: {
+        height: scaledHeight(7.5),
+        backgroundColor: "transparent",
+        flexDirection: 'row',
+    },
+    elevationGame: (opacity = 0.1, shadowColor = 'black', shadowRadius = 10) => {
+        return {
+            shadowOpacity: Platform.OS === 'ios' && opacity > 0.3 ? opacity - 0.35 : opacity,
+            shadowColor: shadowColor,
+            shadowRadius: shadowRadius,
+            shadowOffset: { width: 0, height: 6 }
+        }
+    },
+    iosMargin: () => { 
+        if (Platform.OS === 'ios') {
+            const insets = useSafeAreaInsets();
+            return { marginTop: insets.top };
+        }
+        return {};
+    },
+    iosPadding: () => {
+        if (Platform.OS === 'ios') {
+            const insets = useSafeAreaInsets();
+            return { paddingTop: insets.top };
+        }
+        return {};
+    },
+    iosBottomMargin: () => {
+        if (Platform.OS === 'ios') {
+            const insets = useSafeAreaInsets();
+            return { paddingBottom: insets.bottom + scaledHeight(2) };
+        }
+        return {};
+    },
+    insetTop: () => {
+        const insets = useSafeAreaInsets();
+        return insets.top;
+    },
+    marginTab: scaledHeight(13),
+}

@@ -3,31 +3,29 @@
 #import <RNSplashScreen.h>
 #import <Firebase.h>
 #import <GoogleMaps/GoogleMaps.h>
-#import <ReactNativeNavigation/ReactNativeNavigation.h>
 
+#import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
+#import <React/RCTRootView.h>
 
 
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  self.moduleName = @"syartak";
+  
   if ([FIRApp defaultApp] == nil) {
       [FIRApp configure];
   }
   [GMSServices provideAPIKey:@"AIzaSyAIPdQDlkHItPSXz1Vy2nyhbKIaV29qroY"];
 
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
-  [ReactNativeNavigation bootstrapWithBridge:bridge];
   
+  [super application:application didFinishLaunchingWithOptions:launchOptions];
   [RNSplashScreen show];
-  self.moduleName = @"syartak";
 //  return [super application:application didFinishLaunchingWithOptions:launchOptions];
   return YES;
-}
-
-- (NSArray<id<RCTBridgeModule>> *)extraModulesForBridge:(RCTBridge *)bridge {
-  return [ReactNativeNavigation extraModulesForBridge:bridge];
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
