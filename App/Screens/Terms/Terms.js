@@ -23,9 +23,9 @@ const Terms = (props) => {
                 {company.privacy && company.privacy.length > 0 ? company.privacy.map((item, index) => (
                     <View style={{ alignSelf: 'stretch', marginBottom: scale(6) }}>
                         <Text color={colors.textPrimary} bold size={7.5}>{typeof item.title === 'object' ? rtl ? item.title.ar : item.title.en : item.title}</Text>
-                        <Text color="#636270" size={6.5} style={{ marginTop: scale(4) }}>{typeof item.description === 'object' ? rtl ? item.description.ar : item.description.en : item.description}</Text>
+                        <Text color="#636270" size={6} style={{ marginTop: scale(4) }}>{typeof item.description === 'object' ? rtl ? item.description.ar : item.description.en : item.description}</Text>
                     </View>
-                )) : <Text color={'#636270'} size={7}>
+                )) : <Text color={'#636270'} size={6.5}>
                     {company.privacy
                         ? company.privacy.ar
                             ? rtl
