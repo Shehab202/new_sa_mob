@@ -38,5 +38,5 @@ export const isOldVersion = async () => {
   }
 }
 
-export const { setIsConnected } = networkReducer.actions;
+export const { setIsConnected, setVersion } = networkReducer.actions;
 export default networkReducer.reducer;

@@ -96,7 +96,7 @@ const Intro = (props) => {
             <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: scale(20), paddingBottom: scaledHeight(17) }}>
                 <Button elevation={2} backgroundColor={colors.buttonPrimary} style={{
                     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-                    borderWidth: 2, borderColor: "white", alignSelf: 'stretch', marginHorizontal: scale(5)
+                    alignSelf: 'stretch', marginHorizontal: scale(5)
                 }} radius={30} color={"white"} size={7.5} onPress={() => {
                     setInitialized();
                     props.navigation.dispatch(

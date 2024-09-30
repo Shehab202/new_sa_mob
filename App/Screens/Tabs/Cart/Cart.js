@@ -14,7 +14,7 @@ const Cart = (props) => {
             <Header title={t('cart')} navigation={props.navigation} overrideBack={() => {
                 props.navigation.dispatch(CommonActions.reset({
                     index: 0,
-                    routes: [{ name: "AppScreenNavigation" }]
+                    routes: [{ name: "Intro" }]
                     // AppScreenNavigation
                     // Intro
                 }))

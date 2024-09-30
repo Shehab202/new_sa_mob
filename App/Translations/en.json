@@ -578,6 +578,11 @@
         "update": "Update",
         "updateNeeded": "There are updates for the app, please update",
         "enterAsVisitor": "Enter as a visitor",
-        "My ordersLong": "My Orders"
+        "My ordersLong": "My Orders",
+        "moreLong": "More",
+        "trackOffers": "Track new offers",
+        "addresses": "Addresses",
+        "aboutSyartak": "About Syartak",
+        "supportAndHelp": "Support and help"
     }
 }

@@ -577,6 +577,11 @@
         "update": "تحديث",
         "updateNeeded": "يوجد تحديثات للتطبيق، يرجى التحديث",
         "enterAsVisitor": "الدخول كزائر للتطبيق",
-        "My ordersLong": "طـلبــــاتـي"
+        "My ordersLong": "طـلبــــاتـي",
+        "moreLong": "المـزيــــد",
+        "trackOffers": "تتبع العروض الجديدة",
+        "addresses": "العناوين",
+        "aboutSyartak": "عن سيارتك غير",
+        "supportAndHelp": "الدعم والمساعدة"
     }
 }

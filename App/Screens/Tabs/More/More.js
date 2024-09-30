@@ -1,18 +1,99 @@
 import React, { useState, useEffect } from 'react';
-import { TouchableOpacity, View } from 'react-native';
-import { Image, Text } from '../../../Components';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View, ScrollView } from 'react-native';
+import { useSelector } from 'react-redux';
+import Images from '../../../Assets/Images';
+import { Button, Header, Icon, Image, Text } from '../../../Components';
+import colors from '../../../Utils/colors';
+import defaultStyles from '../../../Utils/defaultStyles';
+import { lineScale, scale, scaledWidth } from '../../../Utils/responsiveUtils';
+import OptionRow from './OptionRow';
 
 const More = (props) => {
+    const { t, i18n } = useTranslation();
+    const { token, version } = useSelector(state => ({
+        token: state.auth.token,
+        version: state.network.version,
+    }))
     return (
-        <View style={{ 
-            flex: 1, backgroundColor: "white"
+        <View style={{
+            flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
-            
-            <TouchableOpacity style={{ paddingTop: 70 }} onPress={() => {
-                props.navigation.navigate('Terms');
-            }}>
-                <Text>{"CLICK"}</Text>
-            </TouchableOpacity>
+
+            <Header titleBig={t('moreLong')} noBack navigation={props.navigation} />
+
+            <View style={{ flexDirection: 'row', alignItems: "center", justifyContent: "space-between", paddingHorizontal: scale(20) }}>
+                <Image source={Images.avatar} equalSize={18} resizeMode="contain" />
+                <View style={{ flex: 1, paddingHorizontal: scale(8), justifyContent: 'center' }}>
+                    {token ? <View style={{ alignSelf: 'stretch' }}>
+                        <Text bold size={8} color={colors.textSecondary}>{"محمد خالد"}</Text>
+                        <Text size={7} color={"#AFAFAF"} style={{ lineHeight: lineScale(9) }}>{"+966552258876"}</Text>
+                    </View> : <Button title={t('Login')} radius={20} size={7.5} color="white" backgroundColor={colors.buttonPrimary}
+                        style={{ width: scaledWidth(40), paddingTop: scale(1), paddingBottom: scale(2) }} />}
+                </View>
+                <View style={{ alignItems: 'center', justifyContent: "space-between", flexDirection: 'row' }}>
+                    {token ? <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+                    }}
+                        style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
+                        <Icon name="edit-3" type="Feather" color="white" size={8} />
+                    </TouchableOpacity> : null}
+                    <View style={{ marginHorizontal: scale(4) }} />
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+                    }}
+                        style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
+                        <Icon name="settings" type="Feather" color="white" size={8} />
+                    </TouchableOpacity>
+                </View>
+            </View>
+
+            <View style={{ flex: 1, marginTop: scale(14), backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, }}>
+                <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}
+                    contentContainerStyle={{ paddingTop: scale(3) }}>
+                    <OptionRow image={Images.track} text={t('trackOffers')} />
+                    <OptionRow image={Images.location} text={t('addresses')} />
+
+                    <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
+                    <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('aboutSyartak')}</Text>
+
+                    <OptionRow image={Images.services} text={t('ourService')} big />
+                    <OptionRow image={Images.branches} text={t('Our branches')} />
+                    <OptionRow image={Images.info} text={t('whoAreWe')} small />
+
+                    <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
+                    <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('supportAndHelp')}</Text>
+
+                    <OptionRow image={Images.terms} text={t('terms and conditions')} />
+                    <OptionRow image={Images.privacy} text={t('Privacy policy')} />
+                    <OptionRow image={Images.faq} text={t('commonQuestions')} />
+                    <OptionRow image={Images.contact} text={t('contactUs')} />
+                    <OptionRow image={Images.share} text={t('shareApp')} share small />
+
+                    {!token ? null : <>
+                        <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
+                        <OptionRow image={Images.logout} text={t('sign out')} logout />
+                        <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
+                    </>}
+
+                    <View style={{
+                        alignSelf: "stretch", alignItems: "center", justifyContent: "space-between", backgroundColor: "rgba(46, 124, 190, 0.09)",
+                        borderRadius: 15, paddingVertical: scale(10), paddingHorizontal: scale(15), marginVertical: scale(10), flexDirection: "row", marginHorizontal: scale(20),
+                    }}>
+                        <Image source={Images.sbc} width={30} height={8} resizeMode="contain" />
+                        <Image source={Images.vat} width={20} height={8} resizeMode="contain" />
+                        <Image source={Images.mci} width={30} height={8} resizeMode="contain" />
+                    </View>
+
+                    <View style={{
+                        alignSelf: "stretch", borderTopLeftRadius: 15, borderTopRightRadius: 15, backgroundColor: "#F1F1F1",
+                        paddingHorizontal: scale(10), paddingVertical: scale(10),
+                    }}>
+                        <Text size={6.5} style={{ textAlignVertical: "center", textAlign: "center" }}>{`${t('appRegister')} ${t('appRegisterNumber')}`}</Text>
+                        <Text size={6.5} style={{ textAlignVertical: "center", textAlign: "center" }} color="#7D7D7D">{version}</Text>
+                    </View>
+                </ScrollView>
+            </View>
         </View>
     );
 }

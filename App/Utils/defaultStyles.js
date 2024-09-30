@@ -1,6 +1,6 @@
 import Images from "../Assets/Images";
 import colors from "./colors";
-import { responsiveFontSize, scale, scaledHeight } from "./responsiveUtils";
+import { responsiveFontSize, scale, scaledHeight, scaledWidth } from "./responsiveUtils";
 import { Platform } from 'react-native';
 import { SafeAreaView, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -28,11 +28,13 @@ export default {
         fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
     },
     button: {
-        borderRadius: scale(15),
+        borderRadius: scale(20),
         justifyContent: 'center',
         alignItems: 'center',
-        paddingVertical: scale(6),
+        paddingTop: scale(2),
+        paddingBottom: scale(4),
         paddingHorizontal: scale(4),
+        borderWidth: 2, borderColor: "white",
     },
     buttonLoading: "white",
     icon: {
@@ -105,4 +107,11 @@ export default {
         return insets.top;
     },
     marginTab: scaledHeight(13),
+    circle: (size) => {
+        return {
+            width: scaledWidth(size),
+            height: scaledWidth(size),
+            borderRadius: scaledWidth(size) / 2,
+        }
+    }
 }
