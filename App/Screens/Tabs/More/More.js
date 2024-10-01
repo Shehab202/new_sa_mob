@@ -40,7 +40,7 @@ const More = (props) => {
                     </TouchableOpacity> : null}
                     <View style={{ marginHorizontal: scale(4) }} />
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                        props.navigation.navigate("Settings");
                     }}
                         style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
                         <Icon name="settings" type="Feather" color="white" size={8} />

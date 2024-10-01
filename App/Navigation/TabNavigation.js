@@ -40,7 +40,11 @@ const TabNavigation = (props) => {
                     }
                 },
                 tabBarLabelStyle: { display: "none" },
-                tabBarStyle: route.name === 'Cart' ? { display: "none" } : { height: scaledHeight(10) + insets.bottom, paddingHorizontal: scale(8), elevation: 2 },
+                tabBarStyle: route.name === 'Cart' ? { display: "none" } : {
+                    height: scaledHeight(10) + insets.bottom, paddingHorizontal: scale(8), elevation: 2,
+                    shadowColor: "black", shadowOffset: { height: 10 }, shadowRadius: 10, shadowOpacity: 0.4, borderWidth: 0
+                },
+                tabBarHideOnKeyboard: true,
             })}
         >
             <Tab.Screen name="Home" component={Home} options={defaultStyles.statusBarPrimary} />

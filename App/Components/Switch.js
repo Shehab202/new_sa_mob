@@ -14,7 +14,7 @@ const Switch = (props) => {
     const moveCircle = (active) => {
         if (active) {
             Animated.timing(anim.current, {
-                toValue: parseInt(rtl ? -scaledWidth(13 - 4.5) + scale(3) : scaledWidth(13 - 4.5) - scale(3)),
+                toValue: parseInt(rtl ? -scaledWidth(12 - 4.5) + scale(3) : scaledWidth(12 - 4.5) - scale(3)),
                 duration: 250,
             }).start();
         }
@@ -29,12 +29,12 @@ const Switch = (props) => {
     return (
         <TouchableOpacity activeOpacity={1}
             style={{
-                width: scaledWidth(13), height: scaledWidth(5.5), borderRadius: scaledWidth(5.5) / 2, justifyContent: 'center',
-                backgroundColor: props.active ? "rgba(108, 193, 101, 0.27)" : "rgba(156, 156, 156, 0.27)",
+                width: scaledWidth(12), height: scaledWidth(5.5), borderRadius: scaledWidth(5.5) / 2, justifyContent: 'center',
+                backgroundColor: props.active ? "#2E7CBE" : "rgba(156, 156, 156, 0.27)",
             }} disabled={props.disabled} onPress={() => { props.onPress() }}>
             <Animated.View style={{
                 width: scaledWidth(4.5), height: scaledWidth(4.5), borderRadius: scaledWidth(4.5) / 2,
-                backgroundColor: props.active ? "rgb(108, 193, 101)" : "rgb(156, 156, 156)",
+                backgroundColor: props.active ? "white" : "rgb(156, 156, 156)",
                 transform: [{ translateX: anim.current }]
             }}>
 

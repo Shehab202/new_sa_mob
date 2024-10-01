@@ -12,6 +12,7 @@ export default Images = {
 
     // Images
     lottieImg: require('./loading.json'),
+    logo: require('./logo.png'),
     carGif: require('./car.gif'),
     logoWithTextImg: require('./logoWithText.png'),
     avatar: require('./avatar.png'),
@@ -36,4 +37,6 @@ export default Images = {
     emptyOffers: require('./emptyOffers.png'),
     emptyOrders: require('./emptyOrder.png'),
     emptySearch: require('./emptySearch.png'),
+    langImg: require('./lang.png'),
+    notifImg: require('./notif.png'),
 };

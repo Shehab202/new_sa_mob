@@ -22,7 +22,7 @@ const RadioButton = (props) => {
 
     return (
         <TouchableOpacity style={[{
-            borderRadius: borderRadius || 6, borderWidth: borderWidth || 1.5, borderColor: isActive ? borderColor ? borderColor : colors.buttonPrimary : '#929292',
+            borderRadius: borderRadius || 6, borderWidth: borderWidth || 1.5, borderColor: isActive ? borderColor ? borderColor : colors.buttonPrimary : '#D0D0D0',
             alignItems: 'center', justifyContent: 'center', width: scaledWidth(_size), height: scaledWidth(_size)
         }, circle && { width: scaledWidth(_size), height: scaledWidth(_size), borderRadius: scaledWidth(_size) / 2, borderWidth: borderWidth || 1 }, backgroundColor && { backgroundColor: backgroundColor }, style]}
             disabled={disabled} onPress={() => {

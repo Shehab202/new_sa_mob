@@ -188,7 +188,7 @@
         "Done edit Profile successfully": "Profile is edited successfully",
         "Done change password Successfully": "Password is changed successfully",
         "Edit profile": "Edit profile",
-        "Application language": "Application language",
+        "Application language": "App language",
         "Type": "Type",
         "Male": "Male",
         "female": "Female",
@@ -584,6 +584,21 @@
         "addresses": "Addresses",
         "aboutSyartak": "About Syartak",
         "supportAndHelp": "Support and help",
-        "favLong": "Favorite"
+        "favLong": "Favorite",
+        "noSearchFound": "There are no current search results",
+        "noCarsFound": "There are no cars added currently",
+        "noNotifsFound": "There are no current notifications",
+        "noOrdersFound": "Sorry, there are no current requests",
+        "noOffersFound": "Sorry, there are no current offers",
+        "noAddressesFound": "Sorry, there are no current addresses",
+        "pleaseTryAgain": "Please try again",
+        "browseAndChooseCar": "Shop and add your car",
+        "browseCarToAddOrders": "Browse cars to add new requests",
+        "browseCarToAddOffers": "Browse cars to add new offers",
+        "addAddressesToView": "Add addresses to display",
+        "myCurrentOrders": "Current orders",
+        "myFinishedOrders": "Finished orders",
+        "allOrders": "All orders",
+        "searchWithOrderId": "Search with order number..."
     }
 }

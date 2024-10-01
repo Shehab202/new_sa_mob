@@ -40,7 +40,7 @@ export default {
     icon: {
         color: 'white'
     },
-    imageDefaultIcon: Images.homeInactiveImg,
+    imageDefaultIcon: Images.logo,
     inputTitleText: {
         fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6 : 6.5),
         color: colors.textPrimary,
@@ -53,12 +53,12 @@ export default {
     },
     input: {
         flex: 1,
-        color: "black",
+        color: "white",
         fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic',
-        paddingTop: scale(10),
-        paddingBottom: scale(8)
+        paddingTop: Platform.OS === 'ios' ? scale(5) : scale(4),
+        paddingBottom: Platform.OS === 'ios' ? scale(7) : scale(8)
     },
-    inputPlaceholderColor: colors.textFourth,
+    inputPlaceholderColor: "#8D8D8D",
     inputError: {
         paddingHorizontal: scale(5),
         fontSize: responsiveFontSize(Platform.OS === 'ios' ? 5 : 5.5),

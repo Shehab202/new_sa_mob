@@ -49,7 +49,7 @@ const Header = (props) => {
         }}>
             {renderRight()}
             <View style={{ alignItems: 'center', justifyContent: 'center', flex: 0.4 }}>
-                {title ? <Text size={7} bold color="white">{title}</Text> : null}
+                {title ? <Text size={8} bold color="white">{title}</Text> : null}
             </View>
             {renderLeft()}
         </View>

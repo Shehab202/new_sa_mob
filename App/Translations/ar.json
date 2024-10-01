@@ -589,6 +589,15 @@
         "noNotifsFound": "لا يوجد اشعارات حالية",
         "noOrdersFound": "عفواً لا يوجد طلبات حالية",
         "noOffersFound": "عفواً لا يوجد عروض حالية",
-        "noAddressesFound": "عفواً لا يوجد عناوين حالية"
+        "noAddressesFound": "عفواً لا يوجد عناوين حالية",
+        "pleaseTryAgain": "يرجى المحاولة مرة أخرى",
+        "browseAndChooseCar": "تسوق واضف سيارتك",
+        "browseCarToAddOrders": "تصفح السيارات لإضافة طلبات جديدة",
+        "browseCarToAddOffers": "تصفح السيارات لإضافة عروض جديدة",
+        "addAddressesToView": "قم بإضافة عناوين لعرضها",
+        "myCurrentOrders": "طلباتي الحالية",
+        "myFinishedOrders": "طلباتي المنتهية",
+        "allOrders": "جميع الطلبات",
+        "searchWithOrderId": "ابحث برقم الطلب..."
     }
 }
