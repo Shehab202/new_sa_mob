@@ -29,4 +29,11 @@ export default Images = {
     terms: require('./terms.png'),
     track: require('./track.png'),
     vat: require('./vat.png'),
+    emptyAddresses: require('./emptyAddresses.png'),
+    emptyCart: require('./emptyCart.png'),
+    emptyFav: require('./emptyFav.png'),
+    emptyNotif: require('./emptyNotif.png'),
+    emptyOffers: require('./emptyOffers.png'),
+    emptyOrders: require('./emptyOrder.png'),
+    emptySearch: require('./emptySearch.png'),
 };

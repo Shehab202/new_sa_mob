@@ -11,21 +11,21 @@ export default {
         statusBarColor: colors.statusBarPrimary
     },
     text: {
-        fontSize: responsiveFontSize(7),
+        fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6.5 : 7),
         color: colors.textPrimary,
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic',
         // paddingTop: Platform.OS === 'ios' ? 0 : scale(2),
         paddingBottom: Platform.OS === 'ios' ? 0 : scale(2),
     },
     textBold: {
-        fontSize: responsiveFontSize(7),
+        fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6.5 : 7),
         color: colors.textPrimary,
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Bold' : 'helvetica-neue-w23-for-sky-bd',
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Bold' : 'helvetica-neue-w23-for-sky-bd',
     },
     textSemiBold: {
-        fontSize: responsiveFontSize(7),
+        fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6.5 : 7),
         color: colors.textPrimary,
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic',
     },
     button: {
         borderRadius: scale(20),
@@ -42,9 +42,9 @@ export default {
     },
     imageDefaultIcon: Images.homeInactiveImg,
     inputTitleText: {
-        fontSize: responsiveFontSize(6.5),
+        fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6 : 6.5),
         color: colors.textPrimary,
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic'
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic'
     },
     inputContainer: {
         borderWidth: 0,
@@ -54,16 +54,16 @@ export default {
     input: {
         flex: 1,
         color: "black",
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic',
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic',
         paddingTop: scale(10),
         paddingBottom: scale(8)
     },
     inputPlaceholderColor: colors.textFourth,
     inputError: {
         paddingHorizontal: scale(5),
-        fontSize: responsiveFontSize(5.5),
+        fontSize: responsiveFontSize(Platform.OS === 'ios' ? 5 : 5.5),
         color: colors.highlight,
-        fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic'
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic'
     },
     toastSuccess: 'white',
     toastFailure: 'white',

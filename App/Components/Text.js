@@ -18,9 +18,9 @@ const Text = (props) => {
     return (
         <NText {...rest} style={[{ ...defaultStyles.text }, 
             { textAlign: 'left' },
-            bold ? { fontFamily: Platform.OS === 'ios' ? 'Dubai-Bold' : 'helvetica-neue-w23-for-sky-bd' } : { fontFamily: Platform.OS === 'ios' ? 'Dubai-Medium' : 'Helvetica_Neue_LT_Arabic' },
+            bold ? { fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Bold' : 'helvetica-neue-w23-for-sky-bd' } : { fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic' },
             color ? { color: color } : null,
-            size ? { fontSize: responsiveFontSize(size) } : {}, style]}>
+            size ? { fontSize: responsiveFontSize(Platform.OS === 'ios' ? size - 0.5 : size) } : {}, style]}>
             {props.children}
         </NText>
     );

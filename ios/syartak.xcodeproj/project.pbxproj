@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* syartakTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* syartakTests.m */; };
+		04BB00BA2CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04BB00B82CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf */; };
+		04BB00BB2CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04BB00B92CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf */; };
 		04F9CDC82C2F1C0800AEA767 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 04F9CDC72C2F1C0800AEA767 /* PrivacyInfo.xcprivacy */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
@@ -19,7 +21,6 @@
 		FAE8632D283DAFC000501B97 /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE8632C283DAFBF00501B97 /* logo.png */; };
 		FAE8632F283DB00100501B97 /* LinkPresentation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FAE8632E283DB00100501B97 /* LinkPresentation.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		FAE86353283DB4CD00501B97 /* Dubai-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE86336283DB4CC00501B97 /* Dubai-Medium.ttf */; };
-		FAE86355283DB4CD00501B97 /* SST-Arabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE86338283DB4CC00501B97 /* SST-Arabic-Bold.ttf */; };
 		FAE86358283DB4CD00501B97 /* HelveticaM.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8633B283DB4CC00501B97 /* HelveticaM.ttf */; };
 		FAE86359283DB4CD00501B97 /* Cairo-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8633C283DB4CC00501B97 /* Cairo-SemiBold.ttf */; };
 		FAE8635B283DB4CD00501B97 /* helvetica-neue-w23-for-sky-reg.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8633E283DB4CC00501B97 /* helvetica-neue-w23-for-sky-reg.ttf */; };
@@ -28,9 +29,7 @@
 		FAE86363283DB4CD00501B97 /* Helvetica_Neue_LT_Arabic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE86346283DB4CD00501B97 /* Helvetica_Neue_LT_Arabic.ttf */; };
 		FAE86366283DB4CD00501B97 /* Cairo-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE86349283DB4CD00501B97 /* Cairo-Bold.ttf */; };
 		FAE86367283DB4CD00501B97 /* Sky-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8634A283DB4CD00501B97 /* Sky-Bold.ttf */; };
-		FAE86369283DB4CD00501B97 /* SST-Arabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8634C283DB4CD00501B97 /* SST-Arabic-Medium.ttf */; };
 		FAE8636A283DB4CD00501B97 /* Dubai-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8634D283DB4CD00501B97 /* Dubai-Bold.ttf */; };
-		FAE8636C283DB4CD00501B97 /* SST-Arabic-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FAE8634F283DB4CD00501B97 /* SST-Arabic-Light.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,6 +46,8 @@
 		00E356EE1AD99517003FC87E /* syartakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = syartakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* syartakTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = syartakTests.m; sourceTree = "<group>"; };
+		04BB00B82CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoKufiArabic-Bold.ttf"; sourceTree = "<group>"; };
+		04BB00B92CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoKufiArabic-Regular.ttf"; sourceTree = "<group>"; };
 		04F9CDC72C2F1C0800AEA767 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* syartak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = syartak.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = syartak/AppDelegate.h; sourceTree = "<group>"; };
@@ -67,7 +68,6 @@
 		FAE8632C283DAFBF00501B97 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = ../android/app/src/main/res/drawable/logo.png; sourceTree = "<group>"; };
 		FAE8632E283DB00100501B97 /* LinkPresentation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = LinkPresentation.framework; path = System/Library/Frameworks/LinkPresentation.framework; sourceTree = SDKROOT; };
 		FAE86336283DB4CC00501B97 /* Dubai-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Dubai-Medium.ttf"; sourceTree = "<group>"; };
-		FAE86338283DB4CC00501B97 /* SST-Arabic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SST-Arabic-Bold.ttf"; sourceTree = "<group>"; };
 		FAE8633B283DB4CC00501B97 /* HelveticaM.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = HelveticaM.ttf; sourceTree = "<group>"; };
 		FAE8633C283DB4CC00501B97 /* Cairo-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Cairo-SemiBold.ttf"; sourceTree = "<group>"; };
 		FAE8633E283DB4CC00501B97 /* helvetica-neue-w23-for-sky-reg.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "helvetica-neue-w23-for-sky-reg.ttf"; sourceTree = "<group>"; };
@@ -76,9 +76,7 @@
 		FAE86346283DB4CD00501B97 /* Helvetica_Neue_LT_Arabic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Helvetica_Neue_LT_Arabic.ttf; sourceTree = "<group>"; };
 		FAE86349283DB4CD00501B97 /* Cairo-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Cairo-Bold.ttf"; sourceTree = "<group>"; };
 		FAE8634A283DB4CD00501B97 /* Sky-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sky-Bold.ttf"; sourceTree = "<group>"; };
-		FAE8634C283DB4CD00501B97 /* SST-Arabic-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SST-Arabic-Medium.ttf"; sourceTree = "<group>"; };
 		FAE8634D283DB4CD00501B97 /* Dubai-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Dubai-Bold.ttf"; sourceTree = "<group>"; };
-		FAE8634F283DB4CD00501B97 /* SST-Arabic-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SST-Arabic-Light.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -193,8 +191,9 @@
 		FAE86332283DB4CC00501B97 /* fonts */ = {
 			isa = PBXGroup;
 			children = (
+				04BB00B82CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf */,
+				04BB00B92CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf */,
 				FAE86336283DB4CC00501B97 /* Dubai-Medium.ttf */,
-				FAE86338283DB4CC00501B97 /* SST-Arabic-Bold.ttf */,
 				FAE8633B283DB4CC00501B97 /* HelveticaM.ttf */,
 				FAE8633C283DB4CC00501B97 /* Cairo-SemiBold.ttf */,
 				FAE8633E283DB4CC00501B97 /* helvetica-neue-w23-for-sky-reg.ttf */,
@@ -203,9 +202,7 @@
 				FAE86346283DB4CD00501B97 /* Helvetica_Neue_LT_Arabic.ttf */,
 				FAE86349283DB4CD00501B97 /* Cairo-Bold.ttf */,
 				FAE8634A283DB4CD00501B97 /* Sky-Bold.ttf */,
-				FAE8634C283DB4CD00501B97 /* SST-Arabic-Medium.ttf */,
 				FAE8634D283DB4CD00501B97 /* Dubai-Bold.ttf */,
-				FAE8634F283DB4CD00501B97 /* SST-Arabic-Light.ttf */,
 			);
 			name = fonts;
 			path = ../android/app/src/main/assets/fonts;
@@ -308,11 +305,10 @@
 			files = (
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				FAE86361283DB4CD00501B97 /* Sky-Regular.ttf in Resources */,
+				04BB00BA2CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf in Resources */,
 				FAE8635C283DB4CD00501B97 /* helvetica-neue-w23-for-sky-bd.ttf in Resources */,
-				FAE86369283DB4CD00501B97 /* SST-Arabic-Medium.ttf in Resources */,
 				FAE86367283DB4CD00501B97 /* Sky-Bold.ttf in Resources */,
 				FAE8632D283DAFC000501B97 /* logo.png in Resources */,
-				FAE86355283DB4CD00501B97 /* SST-Arabic-Bold.ttf in Resources */,
 				FAE8636A283DB4CD00501B97 /* Dubai-Bold.ttf in Resources */,
 				FAE86359283DB4CD00501B97 /* Cairo-SemiBold.ttf in Resources */,
 				FAE862F2283DAFA700501B97 /* LaunchScreen.xib in Resources */,
@@ -320,10 +316,10 @@
 				FAE862EF283DAF9E00501B97 /* GoogleService-Info.plist in Resources */,
 				04F9CDC82C2F1C0800AEA767 /* PrivacyInfo.xcprivacy in Resources */,
 				FAE86363283DB4CD00501B97 /* Helvetica_Neue_LT_Arabic.ttf in Resources */,
-				FAE8636C283DB4CD00501B97 /* SST-Arabic-Light.ttf in Resources */,
 				FAE8635B283DB4CD00501B97 /* helvetica-neue-w23-for-sky-reg.ttf in Resources */,
 				FAE86358283DB4CD00501B97 /* HelveticaM.ttf in Resources */,
 				FAE86353283DB4CD00501B97 /* Dubai-Medium.ttf in Resources */,
+				04BB00BB2CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

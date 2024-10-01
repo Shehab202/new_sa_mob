@@ -582,6 +582,13 @@
         "trackOffers": "تتبع العروض الجديدة",
         "addresses": "العناوين",
         "aboutSyartak": "عن سيارتك غير",
-        "supportAndHelp": "الدعم والمساعدة"
+        "supportAndHelp": "الدعم والمساعدة",
+        "favLong": "الـمفضـلـــة",
+        "noSearchFound": "لا يوجد نتائج بحث حالية",
+        "noCarsFound": "لا يوجد سيارات مضافة حالياً",
+        "noNotifsFound": "لا يوجد اشعارات حالية",
+        "noOrdersFound": "عفواً لا يوجد طلبات حالية",
+        "noOffersFound": "عفواً لا يوجد عروض حالية",
+        "noAddressesFound": "عفواً لا يوجد عناوين حالية"
     }
 }

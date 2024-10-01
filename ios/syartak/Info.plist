@@ -143,6 +143,8 @@
 		<string>HelveticaM.ttf</string>
 		<string>Dubai-Medium.ttf</string>
 		<string>Dubai-Bold.ttf</string>
+		<string>NotoKufiArabic-Bold.ttf</string>
+		<string>NotoKufiArabic-Regular.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

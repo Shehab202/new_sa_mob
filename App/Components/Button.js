@@ -59,7 +59,7 @@ const Button = (props) => {
             onPress={loading ? undefined : onPress} activeOpacity={0.9}>
             {loading ? <ActivityIndicator color={defaultStyles.buttonLoading} size={responsiveFontSize(7)} /> :
                 <>
-                    {title && <Text style={[bold ? defaultStyles.textBold : semiBold ? defaultStyles.textSemiBold : defaultStyles.text, color && { color: color }, size && { fontSize: responsiveFontSize(size) }]}>{title}</Text>}
+                    {title && <Text style={[bold ? defaultStyles.textBold : semiBold ? defaultStyles.textSemiBold : defaultStyles.text, color && { color: color }, size && { fontSize: responsiveFontSize(Platform.OS === 'ios' ? size - 0.5 : size) }]}>{title}</Text>}
                     {children}
                 </>}
         </TouchableOpacity>
