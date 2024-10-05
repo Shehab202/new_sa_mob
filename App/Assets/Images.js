@@ -13,6 +13,7 @@ export default Images = {
     // Images
     lottieImg: require('./loading.json'),
     logo: require('./logo.png'),
+    logoBorder: require('./logoBorder.png'),
     carGif: require('./car.gif'),
     logoWithTextImg: require('./logoWithText.png'),
     avatar: require('./avatar.png'),
@@ -39,4 +40,10 @@ export default Images = {
     emptySearch: require('./emptySearch.png'),
     langImg: require('./lang.png'),
     notifImg: require('./notif.png'),
+    facebook: require('./facebook.png'),
+    google: require('./google.png'),
+    apple: require('./apple.png'),
+    lock: require('./lock.png'),
+    phoneCode: require('./phoneCode.png'),
+    bell: require('./bell.png'),
 };

@@ -1,16 +1,21 @@
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Platform } from 'react-native';
 import { useSelector } from "react-redux";
 import Images from "../Assets/Images";
 import { Text, Image } from '../Components';
 import colors from "../Utils/colors";
 import defaultStyles from "../Utils/defaultStyles";
-import { scale, scaledHeight, scaledWidth } from "../Utils/responsiveUtils";
+import { lineScale, scale, scaledHeight, scaledWidth } from "../Utils/responsiveUtils";
 import Icon from "./Icon";
 
 const Header = (props) => {
-    const { rtl } = useSelector(state => state.lang);
-    const { titleBig, imgBig, title, noBack, search, notif, navigation, fixed } = props;
+    const { rtl, notifCount } = useSelector(state => ({
+        rtl: state.lang.rtl,
+        notifCount: state.socket.notifCount,
+    }));
+    const navigation = useNavigation();
+    const { titleBig, imgBig, title, noBack, search, notif, fixed } = props;
 
     const renderRight = () => {
         return (
@@ -29,15 +34,37 @@ const Header = (props) => {
                     }
                 }}>
                     <Icon name="arrowright" type="AntDesign" color="white" size={9} reverse />
-                    </TouchableOpacity>}
+                </TouchableOpacity>}
             </View>
         );
     }
 
     const renderLeft = () => {
         return (
-            <View style={{ alignItems: 'center', flexDirection: fixed ? rtl ? 'row' : 'row-reverse' : 'row', flex: 0.3 }}>
+            <View style={{ alignItems: 'center', flexDirection: 'row-reverse', flex: 0.3 }}>
+                {notif ? <TouchableOpacity activeOpacity={0.8} style={{
+                    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryOpacity,
+                    width: scaledWidth(10), height: scaledWidth(10), borderRadius: scaledWidth(10) / 2,
+                }} onPress={() => {
 
+                }}>
+                    <Image source={Images.bell} equalSize={5} resizeMode="contain" />
+                    {notifCount ? <View style={{
+                        alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary,
+                        position: 'absolute', top: 5, left: 5, ...defaultStyles.circle(3.5), zIndex: 201
+                    }}>
+                        <Text color="white" size={4.5} bold style={Platform.OS === 'ios' ? { } : { lineHeight: lineScale(6.5) }}>{notifCount > 9 ? `9+` : notifCount}</Text>
+                    </View> : null}
+                </TouchableOpacity> : null}
+                {notif && search ? <View style={{ marginHorizontal: scale(4) }} /> : null}
+                {search ? <TouchableOpacity activeOpacity={0.8} style={{
+                    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryOpacity,
+                    width: scaledWidth(10), height: scaledWidth(10), borderRadius: scaledWidth(10) / 2,
+                }} onPress={() => {
+
+                }}>
+                    <Icon name="search1" type="AntDesign" color="white" size={9} reverse />
+                </TouchableOpacity> : null}
             </View>
         );
     }

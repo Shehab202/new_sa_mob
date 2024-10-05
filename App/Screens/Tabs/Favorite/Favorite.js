@@ -11,7 +11,7 @@ const Favorite = (props) => {
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
-            <Header titleBig={t('favLong')} noBack />
+            <Header titleBig={t('favLong')} noBack notif />
             <FlatList data={[]} style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }} showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ flexGrow: 1 }}
                 ListEmptyComponent={<Empty text={t('noCarsFound')} subText={t('browseAndChooseCar')} image={Images.emptyFav} />} />

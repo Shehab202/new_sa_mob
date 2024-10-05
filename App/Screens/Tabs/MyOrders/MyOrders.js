@@ -14,7 +14,7 @@ const MyOrders = (props) => {
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
-            <Header titleBig={t('My ordersLong')} noBack navigation={props.navigation} />
+            <Header titleBig={t('My ordersLong')} noBack notif />
             <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "space-between", flexDirection: 'row', paddingHorizontal: scale(20) }}>
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
                     isCurrent ? null : setIsCurrent(true);

@@ -1,4 +1,4 @@
-import { I18nManager } from 'react-native';
+import { I18nManager, Platform } from 'react-native';
 import Snackbar from 'react-native-snackbar';
 import colors from './colors';
 
@@ -26,7 +26,7 @@ export default showMessage = (message, type = 'success') => {
         text: parseMessage(),
         duration: Snackbar.LENGTH_SHORT,
         backgroundColor: type === 'info' ? colors.info : type === 'fail' ? colors.failure : colors.success,
-        fontFamily: 'Poppins-Regular',
+        fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic',
         rtl: I18nManager.isRTL,
         action: {
             text: I18nManager.isRTL ? 'حسناً' : 'Ok',

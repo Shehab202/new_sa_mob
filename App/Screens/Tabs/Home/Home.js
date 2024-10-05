@@ -11,7 +11,7 @@ const Home = (props) => {
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
-            <Header imgBig noBack navigation={props.navigation} fixed />
+            <Header imgBig noBack search fixed notif />
         </View>
     );
 }

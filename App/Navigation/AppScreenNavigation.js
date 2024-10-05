@@ -6,6 +6,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import TabNavigation from './TabNavigation';
 import Terms from '../Screens/Terms/Terms';
 import Settings from '../Screens/Settings/Settings';
+import Login from '../Screens/Login/Login';
+import { ForgetPassword } from '../Screens/ForgetPassword/ForgetPassword';
+import LogoutModal from '../Screens/Tabs/More/LogoutModal';
+import Signup from '../Screens/Signup/Signup';
 
 const Stack = createNativeStackNavigator();
 
@@ -16,6 +20,10 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="TabNavigation" component={TabNavigation} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Terms" component={Terms} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Settings" component={Settings} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Login" component={Login} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="ForgetPassword" component={ForgetPassword} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Signup" component={Signup} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

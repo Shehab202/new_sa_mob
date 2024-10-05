@@ -10,6 +10,10 @@ export default {
         statusBarStyle: 'light',
         statusBarColor: colors.statusBarPrimary
     },
+    modalOptions: {
+        presentation: "transparentModal", 
+        animation: "slide_from_bottom",
+    },
     text: {
         fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6.5 : 7),
         color: colors.textPrimary,

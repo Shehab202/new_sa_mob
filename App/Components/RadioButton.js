@@ -23,7 +23,7 @@ const RadioButton = (props) => {
     return (
         <TouchableOpacity style={[{
             borderRadius: borderRadius || 6, borderWidth: borderWidth || 1.5, borderColor: isActive ? borderColor ? borderColor : colors.buttonPrimary : '#D0D0D0',
-            alignItems: 'center', justifyContent: 'center', width: scaledWidth(_size), height: scaledWidth(_size)
+            alignItems: 'center', justifyContent: 'center', width: scaledWidth(_size), height: scaledWidth(_size), overflow: "hidden",
         }, circle && { width: scaledWidth(_size), height: scaledWidth(_size), borderRadius: scaledWidth(_size) / 2, borderWidth: borderWidth || 1 }, backgroundColor && { backgroundColor: backgroundColor }, style]}
             disabled={disabled} onPress={() => {
                 if (!toggle) {
@@ -33,9 +33,9 @@ const RadioButton = (props) => {
             }}>
             {isActive ? <View style={[{
                 width: scaledWidth(_innerSize), height: scaledWidth(_innerSize), alignSelf: 'center', backgroundColor: innerColor ? innerColor : colors.textTriary,
-                borderRadius: innerBorderRadius || 4, alignItems: 'center', justifyContent: 'center',
+                borderRadius: innerBorderRadius || 4, alignItems: 'center', justifyContent: 'center', overflow: "hidden",
             }, circle && { width: scaledWidth(_innerSize), height: scaledWidth(_innerSize), borderRadius: scaledWidth(_innerSize) / 2 }]}>
-                {check ? <Icon name="check" type="Feather" color="white" size={7} /> : null}
+                {check ? <Icon name="check-bold" type="MaterialCommunityIcons" color="white" size={8} /> : null}
             </View> : null}
         </TouchableOpacity>
     );

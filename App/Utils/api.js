@@ -92,3 +92,101 @@ export const sendMessageApi = async (data) => {
         throw new Error(error);
     }
 }
+
+export const forgetPasswordByPhoneApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/phoneForgetPassword`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const confirmCodeApi = async (data) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT}/phoneConfirmationCode`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const confirmChangeApi = async (data) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT}/phonePasswordChange`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const verifyPhoneApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/verifyPhone`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const confirmPhoneCodeApi = async (data) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT}/confirmPhoneCode`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const verifyPhoneFromProfileApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/verifyPhoneFromProfile`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const loginApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/signin`, data);
+        return response;
+    }
+    catch (error) {
+        throw new Error(error);
+    }
+}
+
+export const loginSocialApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/socialMedia`, data);
+        return response;
+    }
+    catch (error) {
+        throw new Error(error);
+    }
+}

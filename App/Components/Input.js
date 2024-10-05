@@ -27,15 +27,15 @@ const Input = (props) => {
     */
 
     let renderIcon = () => {
-        if (props.keyboardType === 'password') {
-            return (
-                <TouchableOpacity style={{ justifyContent: 'flex-start', alignSelf: 'center', paddingHorizontal: scale(3) }} activeOpacity={1} onPress={() => {
-                    setShowSecure(!showSecure);
-                }}>
-                    <IonIcons name={showSecure ? "eye-off" : "eye"} size={responsiveFontSize(9)} color={colors.textTriary} />
-                </TouchableOpacity>
-            );
-        }
+        // if (props.keyboardType === 'password') {
+        //     return (
+        //         <TouchableOpacity style={{ justifyContent: 'flex-start', alignSelf: 'center', paddingHorizontal: scale(3) }} activeOpacity={1} onPress={() => {
+        //             setShowSecure(!showSecure);
+        //         }}>
+        //             <IonIcons name={showSecure ? "eye-off" : "eye"} size={responsiveFontSize(9)} color={colors.textTriary} />
+        //         </TouchableOpacity>
+        //     );
+        // }
         return (
             <View style={{ justifyContent: 'center', paddingHorizontal: scale(3) }}>
                 {props.icon}
@@ -88,7 +88,7 @@ const Input = (props) => {
                             props.customRef(r);
                         }
                     }}
-                        style={[defaultStyles.input, { textAlign: rtl ? 'right' : 'left', textAlignVertical: 'center' }, props.style, Platform.OS === 'ios' ? { paddingVertical: scale(10) } : {}]} secureTextEntry={showSecure} cursorColor={"white"}
+                        style={[defaultStyles.input, { textAlign: rtl ? 'right' : 'left', textAlignVertical: 'center' }, props.style, Platform.OS === 'ios' ? { paddingVertical: scale(10) } : {}]} secureTextEntry={props.secureTextEntry} cursorColor={"white"}
                         defaultValue={props.defaultValue} placeholder={props.placeholder} editable={!props.NoEdit} placeholderTextColor={defaultStyles.inputPlaceholderColor} keyboardType={props.keyboardType === 'password' || !props.keyboardType ? 'default' : props.keyboardType}
                         onChange={props.onChange} onChangeText={onChangeText} maxLength={props.maxLength} multiline={props.multiline} returnKeyType={props.returnKeyType ? props.returnKeyType : 'done'} />
                     {props.icon || props.keyboardType === 'password' ? renderIcon() : null}

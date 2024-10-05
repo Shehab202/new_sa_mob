@@ -46,7 +46,7 @@ const CodeInput = (props) => {
         let inputs = new Array(props.size || 4).fill({});
         let render = inputs.map((item, index) => {
             return (
-                <TextInput key={`id_${index}`} placeholder="-" placeholderTextColor={defaultStyles.inputPlaceholderColor} cursorColor={colors.textPrimary}
+                <TextInput key={`id_${index}`} placeholder="-" placeholderTextColor={defaultStyles.inputPlaceholderColor} cursorColor={"white"}
                     ref={r => inputRefs.current[index] = r} onChangeText={(text) => handleInput(text, index)}
                     style={[defaultStyles.input, defaultStyles.inputContainer, props.codeStyle, { textAlign: 'center' }]} maxLength={1} keyboardType="number-pad"
                     autoFocus={index === 0}

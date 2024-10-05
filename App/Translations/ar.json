@@ -78,7 +78,7 @@
         "shopping basket": "سلة المشتريات",
         "Notifications": "الإشعارات",
         "Settings": "الاعدادات",
-        "terms and conditions": " الشروط والأحكام",
+        "terms and conditions": "الشروط والأحكام",
         "For complaints": "للشكاوي",
         "sign out": "تسجيل الخروج",
         "sign in": "تسجيل الدخول",
@@ -598,6 +598,23 @@
         "myCurrentOrders": "طلباتي الحالية",
         "myFinishedOrders": "طلباتي المنتهية",
         "allOrders": "جميع الطلبات",
-        "searchWithOrderId": "ابحث برقم الطلب..."
+        "searchWithOrderId": "ابحث برقم الطلب...",
+        "noAccount?": "لا تمتلك حساب؟",
+        "createNewAccount": "قم بإنشاء حساب",
+        "continueAsVisitor": "الاستمرار كزائر في التطبيق",
+        "enterPhoneToGetCode": "قم بإدخال رقم جوالك لاستعادة كلمة المرور",
+        "weSentCodeToPhone": "لقد قمنا بإرسال رمز التأكيد الى رقم جوالك",
+        "resentCode": "إعادة ارسال الرمز",
+        "next": "التالي",
+        "enternewPassword": "قم بإدخال كلمة المرور الجديدة",
+        "enterPhoneToGetActiveCode": "قم بإدخال رقم جوالك لإرسال رمز التفعيل",
+        "send": "إرسال",
+        "weSentActiveCodeToPhone": "لقد قمنا بإرسال رمز التفعيل الى رقم جوالك",
+        "confirm": "تأكيد",
+        "activatePhoneNumber": "تفعيل رقم الجوال",
+        "loginSuccess": "تم تسجيل الدخول بنجاح",
+        "sureLogout": "هل أنت متأكد من تسجيل الخروج من التطبيق",
+        "continueRegsterData": "اكمل بيانات التسجيل",
+        "readTerms": "لقد قرأت وأوافق على "
     }
 }

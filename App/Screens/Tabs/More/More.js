@@ -11,25 +11,28 @@ import OptionRow from './OptionRow';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
-    const { token, version } = useSelector(state => ({
+    const { token, version, user } = useSelector(state => ({
         token: state.auth.token,
         version: state.network.version,
+        user: state.auth.user,
     }))
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
 
-            <Header titleBig={t('moreLong')} noBack navigation={props.navigation} />
+            <Header titleBig={t('moreLong')} noBack notif />
 
             <View style={{ flexDirection: 'row', alignItems: "center", justifyContent: "space-between", paddingHorizontal: scale(20) }}>
                 <Image source={Images.avatar} equalSize={18} resizeMode="contain" />
                 <View style={{ flex: 1, paddingHorizontal: scale(8), justifyContent: 'center' }}>
                     {token ? <View style={{ alignSelf: 'stretch' }}>
-                        <Text bold size={8} color={colors.textSecondary}>{"محمد خالد"}</Text>
-                        <Text size={7} color={"#AFAFAF"} style={{ lineHeight: lineScale(9) }}>{"+966552258876"}</Text>
+                        <Text bold size={8} color={colors.textSecondary}>{user.name}</Text>
+                        <Text size={7} color={"#AFAFAF"} style={{ lineHeight: lineScale(9) }}>{`+${user.countryCode} ${user.phone}`}</Text>
                     </View> : <Button title={t('Login')} radius={20} size={7.5} color="white" backgroundColor={colors.buttonPrimary}
-                        style={{ width: scaledWidth(40), paddingTop: scale(1), paddingBottom: scale(2) }} />}
+                        style={{ width: scaledWidth(40), paddingTop: scale(1), paddingBottom: scale(2) }} onPress={() => {
+                            props.navigation.navigate('Login');
+                        }} />}
                 </View>
                 <View style={{ alignItems: 'center', justifyContent: "space-between", flexDirection: 'row' }}>
                     {token ? <TouchableOpacity activeOpacity={0.8} onPress={() => {
@@ -72,7 +75,7 @@ const More = (props) => {
 
                     {!token ? null : <>
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
-                        <OptionRow image={Images.logout} text={t('sign out')} logout />
+                        <OptionRow image={Images.logout} text={t('sign out')} logout onPress={() => { props.navigation.navigate('LogoutModal') }} />
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     </>}
 
