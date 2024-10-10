@@ -10,6 +10,7 @@ import { scale } from '../../../Utils/responsiveUtils';
 
 const Cart = (props) => {
     const { t, i18n } = useTranslation();
+    const { insideNav } = props.route.params || {};
     const { products } = useSelector(state => ({
         products: state.cart.products,
     }));
@@ -27,12 +28,18 @@ const Cart = (props) => {
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
             <Header title={t('cart')} navigation={props.navigation} overrideBack={() => {
-                props.navigation.dispatch(CommonActions.reset({
-                    index: 0,
-                    routes: [{ name: "AppScreenNavigation" }]
-                    // AppScreenNavigation
-                    // Intro
-                }))
+                // props.navigation.dispatch(CommonActions.reset({
+                //     index: 0,
+                //     routes: [{ name: "AppScreenNavigation" }]
+                //     // AppScreenNavigation
+                //     // Intro
+                // }))
+                if (insideNav) {
+                    props.navigation.pop();
+                }
+                else {
+                    props.navigation.jumpTo('Home');
+                }
             }} />
 
             <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingTop: scale(10) }}>

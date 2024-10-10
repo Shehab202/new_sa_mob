@@ -616,6 +616,18 @@
         "loginSuccess": "Login successfull",
         "sureLogout": "Are you sure you want to logout from the app",
         "continueRegsterData": "Continue account data",
-        "readTerms": "I have read and accepted the "
+        "readTerms": "I have read and accepted the ",
+        "importBenefit": "Advantages of importing a car from outside Saudi Arabia with Syartak",
+        "try10Days": "Try 10 days for free",
+        "renewAndReady": "We renew and prepare it",
+        "try10DaysText": "Try the car for 10 days and if you don't like it, you can return it for any reason and get a refund",
+        "renewAndReadyText": "We provide comprehensive maintenance and preparation of the car in our specialized centers",
+        "carsInShipment": "Cars in shipping and soon in Saudi Arabia",
+        "groupOfCars": "Variety of cars",
+        "person": "Person",
+        "inSeaShipment": "In sea freight now",
+        "inAirShipment": "In air freight now",
+        "inLandShipment": "In land freight now",
+        "inShipment": "In shipping now"
     }
 }

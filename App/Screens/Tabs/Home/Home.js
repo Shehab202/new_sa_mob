@@ -1,17 +1,130 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-import { Header } from '../../../Components';
+import { ImageBackground, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Header, Icon, Image, Text } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
+import Swiper from 'react-native-swiper';
+import { useSelector } from 'react-redux';
+import { API_ENDPOINT } from '../../../configs';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import defaultStyles from '../../../Utils/defaultStyles';
+import Images from '../../../Assets/Images';
+import BenefitsList from './BenefitsList';
+import CarsInShipmentList from './CarsInShipmentList';
+import { getProductsApi } from '../../../Utils/api';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
+    const { sliderData } = useSelector(state => ({
+        sliderData: state.slider.sliderData,
+    }));
+    const [benefits, setBenefits] = useState([
+        { id: 1, text: t('try10Days'), subText: t('try10DaysText'), image: Images.try },
+        { id: 2, text: t('renewAndReady'), subText: t('renewAndReadyText'), image: Images.renew },
+    ]);
+    const [shipmentCars, setShipmentCars] = useState([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        getAllListsData();
+    }, []);
+
+    const getAllListsData = async () => {
+        setLoading(true);
+        const [shipmentCarsRes] = await Promise.all([getProductsApi({ limit: 10 })]);
+        console.log("SHIPMENT:::: ", shipmentCarsRes);
+        if (shipmentCarsRes && shipmentCarsRes.data) {
+            setShipmentCars(shipmentCarsRes.data);
+        }
+        setLoading(false);
+    }
+
+    const renderSwiperData = () => {
+        if (!sliderData || sliderData.length === 0) {
+            return;
+        }
+        let _data = sliderData.map((item, index) => {
+            return (
+                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+                }}>
+                    <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} resizeMode="cover" height={22} style={{ alignSelf: "stretch", borderRadius: 15 }} />
+                </TouchableOpacity>
+            );
+        });
+
+        return (
+            <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', height: scaledHeight(25), paddingHorizontal: scale(20), backgroundColor: colors.statusBarPrimary }}>
+                <Swiper loop={true} autoplay={true} activeDotColor={colors.textSecondary} dotColor={"rgba(46, 124, 190, 0.2)"}
+                    paginationStyle={{ position: 'absolute', bottom: 4 }} scrollEnabled={true}>
+                    {_data}
+                </Swiper>
+            </View>
+        );
+    }
+
+    const renderContactCircleButton = () => {
+        return (
+            <TouchableOpacity activeOpacity={0.8} style={{
+                alignItems: 'center', justifyContent: 'center', position: 'absolute', bottom: scaledHeight(3), zIndex: 501,
+                right: scale(20), backgroundColor: colors.statusBarPrimary, borderWidth: 1, borderColor: "white", ...defaultStyles.circle(13)
+            }}>
+                <Image source={Images.contactGif} equalSize={8} resizeMode="contain" />
+            </TouchableOpacity>
+        );
+    }
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
             <Header imgBig noBack search fixed notif />
+            <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+                {renderSwiperData()}
+
+                <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
+                    <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+
+                        <View style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), marginTop: scale(8) }}>
+                            <ImageBackground source={Images.carsInShow} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
+                                <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
+                                    <Text color="white" size={7} style={{ lineHeight: lineScale(7) }}>{t('CARS_FOR_SALE')}</Text>
+                                </TouchableOpacity>
+                            </ImageBackground>
+                            <View style={{ paddingHorizontal: scale(4) }} />
+                            <ImageBackground source={Images.carsImport} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
+                                <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
+                                    <Text color="white" size={7} style={{ lineHeight: lineScale(7) }}>{t('CARS_FOR_IMPORT')}</Text>
+                                </TouchableOpacity>
+                            </ImageBackground>
+                        </View>
+
+                        <TouchableOpacity activeOpacity={0.8} style={{
+                            alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),
+                            paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
+                            backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
+                        }} onPress={() => {
+
+                        }}>
+                            <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
+                                <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />
+                            </View>
+
+                            <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
+                                <Text size={7} color={"white"}>{t('carSell')}</Text>
+                            </View>
+
+                            {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
+                        </TouchableOpacity>
+
+                        <BenefitsList data={benefits} />
+                        <CarsInShipmentList data={shipmentCars} />
+
+                    </View>
+                </View>
+            </ScrollView>
+            {renderContactCircleButton()}
         </View>
     );
 }

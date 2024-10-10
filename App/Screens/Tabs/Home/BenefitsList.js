@@ -1,0 +1,53 @@
+import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FlatList, ImageBackground, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Header, Icon, Image, Text } from '../../../Components';
+import { TabButton } from '../../../Navigation/TabButton';
+import colors from '../../../Utils/colors';
+import Swiper from 'react-native-swiper';
+import { useSelector } from 'react-redux';
+import { API_ENDPOINT } from '../../../configs';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import defaultStyles from '../../../Utils/defaultStyles';
+import Images from '../../../Assets/Images';
+import { useNavigation } from '@react-navigation/native';
+
+const BenefitsList = (props) => {
+    const navigation = useNavigation();
+    const { t, i18n } = useTranslation();
+    const { data } = props;
+
+    const renderRow = (item) => {
+        return (
+            <View style={{
+                paddingHorizontal: scale(20), alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
+                backgroundColor: "rgba(46, 124, 190, 0.15)", borderRadius: 20, width: scaledWidth(60)
+            }}>
+                <Image source={item.image} equalSize={12} resizeMode="contain" />
+                <Text bold size={7}>{item.text}</Text>
+                <Text style={{ textAlign: 'center', marginTop: scale(6), lineHeight: lineScale(7) }} size={6} color={colors.textFourth}>{item.subText}</Text>
+            </View>
+        );
+    }
+
+    return (
+        <View style={{ alignSelf: 'stretch' }}>
+            <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
+
+            <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", marginHorizontal: scale(20), marginTop: scale(6) }}>
+                <Image source={Images.sparkle} equalSize={6} resizeMode="contain" />
+                <View style={{ flex: 1 }}>
+                    <Text size={7} bold style={{ textAlign: "center" }}>{t('importBenefit')}</Text>
+                </View>
+                <Image source={Images.sparkle} equalSize={6} style={{ transform: [{ scaleX: -1 }] }} resizeMode="contain" />
+            </View>
+            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(8) }}>
+                <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
+                    contentContainerStyle={{ paddingEnd: scale(20) }} renderItem={({ item }) => renderRow(item)}
+                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
+            </View>
+        </View>
+    );
+}
+
+export default BenefitsList;
