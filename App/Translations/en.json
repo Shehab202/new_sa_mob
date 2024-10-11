@@ -628,6 +628,8 @@
         "inSeaShipment": "In sea freight now",
         "inAirShipment": "In air freight now",
         "inLandShipment": "In land freight now",
-        "inShipment": "In shipping now"
+        "inShipment": "In shipping now",
+        "stopTrackingOffer": "Stop follow offers",
+        "benefitsToBuy": "Advantages of buying from Syartak"
     }
 }

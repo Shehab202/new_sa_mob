@@ -6,6 +6,9 @@ import { scale, scaledHeight, scaledWidth } from "../Utils/responsiveUtils";
 const Switch = (props) => {
     const rtl = useSelector(state => state.lang.rtl);
     const anim = useRef(new Animated.Value(parseInt(scale(3))));
+    const { reducedSize } = props;
+    const TRACK_LENGTH = reducedSize ? 10 : 12;
+    const BALL_SIZE = reducedSize ? 4 : 4.5;
 
     useEffect(() => {
         moveCircle(props.active);
@@ -14,7 +17,7 @@ const Switch = (props) => {
     const moveCircle = (active) => {
         if (active) {
             Animated.timing(anim.current, {
-                toValue: parseInt(rtl ? -scaledWidth(12 - 4.5) + scale(3) : scaledWidth(12 - 4.5) - scale(3)),
+                toValue: parseInt(rtl ? -scaledWidth(TRACK_LENGTH - BALL_SIZE) + scale(3) : scaledWidth(TRACK_LENGTH - BALL_SIZE) - scale(3)),
                 duration: 250,
             }).start();
         }
@@ -29,11 +32,11 @@ const Switch = (props) => {
     return (
         <TouchableOpacity activeOpacity={1}
             style={{
-                width: scaledWidth(12), height: scaledWidth(5.5), borderRadius: scaledWidth(5.5) / 2, justifyContent: 'center',
+                width: scaledWidth(TRACK_LENGTH), height: scaledWidth(reducedSize ? 5 : 5.5), borderRadius: scaledWidth(reducedSize ? 5 : 5.5) / 2, justifyContent: 'center',
                 backgroundColor: props.active ? "#2E7CBE" : "rgba(156, 156, 156, 0.27)",
             }} disabled={props.disabled} onPress={() => { props.onPress() }}>
             <Animated.View style={{
-                width: scaledWidth(4.5), height: scaledWidth(4.5), borderRadius: scaledWidth(4.5) / 2,
+                width: scaledWidth(BALL_SIZE), height: scaledWidth(BALL_SIZE), borderRadius: scaledWidth(BALL_SIZE) / 2,
                 backgroundColor: props.active ? "white" : "rgb(156, 156, 156)",
                 transform: [{ translateX: anim.current }]
             }}>

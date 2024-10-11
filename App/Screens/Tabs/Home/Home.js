@@ -13,6 +13,7 @@ import Images from '../../../Assets/Images';
 import BenefitsList from './BenefitsList';
 import CarsInShipmentList from './CarsInShipmentList';
 import { getProductsApi } from '../../../Utils/api';
+import InteriorColorList from './InteriorColorList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -24,6 +25,7 @@ const Home = (props) => {
         { id: 2, text: t('renewAndReady'), subText: t('renewAndReadyText'), image: Images.renew },
     ]);
     const [shipmentCars, setShipmentCars] = useState([]);
+    const [interiorColorCars, setInteriorColorCars] = useState([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -32,10 +34,13 @@ const Home = (props) => {
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [shipmentCarsRes] = await Promise.all([getProductsApi({ limit: 10 })]);
-        console.log("SHIPMENT:::: ", shipmentCarsRes);
+        const [shipmentCarsRes, interiorColorRes] = await Promise.all([getProductsApi({ limit: 10 }), getProductsApi({ hasVariousInteriorColor: true, limit: 10 })]);
+        // console.log("SHIPMENT:::: ", shipmentCarsRes);
         if (shipmentCarsRes && shipmentCarsRes.data) {
             setShipmentCars(shipmentCarsRes.data);
+        }
+        if (interiorColorRes && interiorColorRes.data) {
+            setInteriorColorCars(interiorColorRes.data);
         }
         setLoading(false);
     }
@@ -72,6 +77,33 @@ const Home = (props) => {
             }}>
                 <Image source={Images.contactGif} equalSize={8} resizeMode="contain" />
             </TouchableOpacity>
+        );
+    }
+
+    const renderAdSwiper = () => {
+        if (!sliderData || sliderData.length === 0) {
+            return;
+        }
+        let _data = sliderData.map((item, index) => {
+            return (
+                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+                }}>
+                    <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} resizeMode="cover" height={18} style={{ alignSelf: "stretch", borderRadius: 10, overflow: "hidden" }} />
+                </TouchableOpacity>
+            );
+        });
+
+        return (
+            <View style={{
+                marginHorizontal: scale(20), marginTop: scale(10), backgroundColor: "rgba(46, 124, 190, 0.18)", borderRadius: 20,
+                alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingTop: scale(2)
+            }}>
+                <Text color={colors.textSecondary} bold size={6} style={{ marginBottom: scale(4) }}>{t('benefitsToBuy')}</Text>
+                <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
+                    {_data}
+                </Swiper>
+            </View>
         );
     }
 
@@ -120,7 +152,11 @@ const Home = (props) => {
 
                         <BenefitsList data={benefits} />
                         <CarsInShipmentList data={shipmentCars} />
+                        <InteriorColorList data={interiorColorCars} />
 
+                        <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
+
+                        {renderAdSwiper()}
                     </View>
                 </View>
             </ScrollView>

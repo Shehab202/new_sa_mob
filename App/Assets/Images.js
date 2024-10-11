@@ -57,4 +57,5 @@ export default Images = {
     airShipment: require('./airShipment.png'),
     landShipment: require('./landShipment.png'),
     seaShipment: require('./seaShipment.png'),
+    adImg: require('./adImg.png'),
 };

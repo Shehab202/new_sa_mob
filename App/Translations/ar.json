@@ -538,7 +538,7 @@
         "carDeposit": "مقدم طلب السيارة",
         "remainderValue": "المبلغ المتبقي",
         "phoneRequired": "لاستكمال الطلب عليك توفير رقم جوال",
-        "orderNow": "أطلبها الآن",
+        "orderNow": "اطلبها الآن",
         "phoneNoZero": "كتابة رقم الجوال بدون الصفر",
         "nameValidation": "يشترط على الأقل 3 أحرف",
         "all": "الكل",
@@ -627,6 +627,8 @@
         "inSeaShipment": "في الشحن البحري الآن",
         "inAirShipment": "في الشحن الجوي الآن",
         "inLandShipment": "في الشحن البري الآن",
-        "inShipment": "في الشحن الآن"
+        "inShipment": "في الشحن الآن",
+        "stopTrackingOffer": "ايقاف تتبع العروض",
+        "benefitsToBuy": "مميزات الشراء من سيارتك غير"
     }
 }

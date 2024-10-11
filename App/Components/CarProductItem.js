@@ -20,6 +20,8 @@ import { useSelector } from 'react-redux';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../Utils/responsiveUtils';
 import colors from '../Utils/colors';
 import Images from '../Assets/Images';
+import defaultStyles from '../Utils/defaultStyles';
+import Switch from './Switch';
 
 const CarProductItem = props => {
     const {
@@ -27,6 +29,7 @@ const CarProductItem = props => {
         expand,
         shipment,
         homeItem,
+        subPage,
     } = props;
 
     const navigation = useNavigation();
@@ -51,6 +54,7 @@ const CarProductItem = props => {
     const [modalWarningVisible, setModalWarningVisible] = useState(false);
     const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
     const [loadingSub, setLoadingSub] = useState(false);
+    const [isSubbed, setIsSubbed] = useState(false)
     const [totalPrice, setTotalPrice] = useState(0);
     const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
@@ -95,6 +99,7 @@ const CarProductItem = props => {
     }
 
     useEffect(() => {
+        // console.log("DATA::::: ", data.category);
         let prices = calculatePrice(data, props.company);
         if (prices[0] === 0 && prices[1] === 0) {
             prices[0] = data.price; prices[1] = data.priceAfterOffer;
@@ -245,14 +250,41 @@ const CarProductItem = props => {
         })
     }
 
+    const renderShare = () => {
+        return (
+            <TouchableOpacity activeOpacity={0.8} style={{
+                alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
+                borderColor: "#E4E4E4", ...defaultStyles.circle(7),
+            }}
+                onPress={() => {
+
+                }}>
+                <Icon name="share-outline" type="Ionicons" color="#1A1A1A" size={7} />
+            </TouchableOpacity>
+        );
+    }
+
+    const renderFav = () => {
+        return (
+            <TouchableOpacity activeOpacity={0.8} style={{
+                alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
+                borderColor: "#E4E4E4", ...defaultStyles.circle(7),
+            }} onPress={() => {
+
+            }}>
+                {fav ? <Icon name="heart" type="AntDesign" color={colors.textSecondary} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
+            </TouchableOpacity>
+        );
+    }
+
     const renderVehicleState = () => {
         if (data.status !== 'NEW') {
             return (
                 <View style={{
-                    position: 'absolute', top: scale(10), right: scale(5), alignItems: 'center', justifyContent: 'center',
-                    backgroundColor: "white", borderRadius: 20, paddingHorizontal: scale(10), paddingVertical: scale(4)
+                    position: 'absolute', top: scale(10), right: scale(10), alignItems: 'center', justifyContent: 'center',
+                    backgroundColor: "white", borderRadius: 20, paddingHorizontal: scale(10)
                 }}>
-                    <Text color={colors.highlight} size={6}>{data.status === 'SOLD' ? t('sold') : t('reserved')}</Text>
+                    <Text color={colors.highlight} size={6} style={{ lineHeight: lineScale(8) }}>{data.status === 'SOLD' ? t('sold') : t('reserved')}</Text>
                 </View>
             );
         }
@@ -326,8 +358,53 @@ const CarProductItem = props => {
 
                     {renderShipmentData()}
                 </View>
+
+                <View style={{ alignSelf: 'stretch', justifyContent: "space-between", paddingEnd: scale(2) }}>
+                    {renderFav()}
+                    {renderShare()}
+                </View>
             </View>
         );
+    }
+
+    const renderTrackOffer = () => {
+        return (
+            <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(4), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
+                <Switch disabled={loadingSub} reducedSize onPress={() => {
+                    setIsSubbed(!isSubbed);
+                }} active={isSubbed} />
+                <Text size={6} color={colors.textTriary} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(8) }}>{t('followedOffers')}</Text>
+            </View>
+        );
+    }
+
+    const renderReserveButton = () => {
+        return (
+            <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(14), paddingBottom: scale(2), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
+
+            }}>
+                <Text color="white" size={6} style={{ lineHeight: lineScale(8) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
+                <View style={{ marginHorizontal: scale(2) }} />
+                <Icon name="arrowleft" type="AntDesign" size={7} reverse color="white" />
+            </Button>
+        );
+    }
+
+    const renderAction = () => {
+        if (homeItem) {
+            return;
+        }
+        if (data.status !== 'NEW') {
+            return renderTrackOffer();
+        }
+        if (subPage) {
+            return <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+            }} style={{ borderRadius: 20, paddingHorizontal: scale(4), paddingVertical: scale(2), backgroundColor: "#EDEDED", alignItems: 'center' }}>
+                <Text size={6} color={colors.textSecondary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8) }}>{t('stopTrackingOffer')}</Text>
+            </TouchableOpacity>
+        }
+        return renderReserveButton();
     }
 
     return (
@@ -341,6 +418,11 @@ const CarProductItem = props => {
             <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ flex: 1, height: scaledHeight(18), borderRadius: 10, overflow: 'hidden' }} resizeMode="cover" />
             {renderVehicleState()}
             {renderInfo()}
+            <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
+            <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
+                <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(10) }}>{`${data.priceAfterOffer} ${t('EG')}`}</Text>
+                {renderAction()}
+            </View>
         </TouchableOpacity>
     );
 };
