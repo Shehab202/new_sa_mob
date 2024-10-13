@@ -58,4 +58,9 @@ export default Images = {
     landShipment: require('./landShipment.png'),
     seaShipment: require('./seaShipment.png'),
     adImg: require('./adImg.png'),
+    accessories: require('./accessories.png'),
+    maintenance: require('./maintenance.png'),
+    spareParts: require('./spareParts.png'),
+    carWash: require('./carWash.png'),
+    logoGif: require('./logoGif.gif'),
 };

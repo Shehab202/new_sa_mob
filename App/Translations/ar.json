@@ -517,7 +517,7 @@
         "CARS_FOR_SALE": "سيارات للبيع بمعارضنا بالسعودية",
         "CARS_FOR_IMPORT": "سيارات للإستيراد من خارج السعودية",
         "ACCESSORIES": "الاكسسوارات",
-        "WASH_POLISH_PROTECT": "غسيل - تلميع - حماية",
+        "WASH_POLISH_PROTECT": "غسيل - حماية",
         "SPARE_PARTS": "قطع الغيار",
         "MAINTENANCE": "الصيانة",
         "recieveFromShowRoom": "استلام من المعرض",
@@ -629,6 +629,14 @@
         "inLandShipment": "في الشحن البري الآن",
         "inShipment": "في الشحن الآن",
         "stopTrackingOffer": "ايقاف تتبع العروض",
-        "benefitsToBuy": "مميزات الشراء من سيارتك غير"
+        "benefitsToBuy": "مميزات الشراء من سيارتك غير",
+        "browseBasedOnBrand": "تصفح السيارات حسب الماركة",
+        "extraServices": "خدماتنا الإضافية",
+        "serviceUnavailable": "هذه الخدمة غير متاحة حالياً",
+        "followUsAndWeWillNotify": "تابعنا وسيتم اشعارك فور اتاحتها",
+        "mostViewedCars": "السيارات الأكثر مشاهدة",
+        "admin": "الأدمن",
+        "showOrder": "عرض الطلب",
+        "showCar": "عرض السيارة"
     }
 }

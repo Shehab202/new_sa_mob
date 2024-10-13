@@ -46,7 +46,7 @@ const LogoutModal = (props) => {
                         shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
                         shadowColor: '#000000',
                         shadowRadius: 10,
-                        shadowOffset: { width: 0, height: 4 }, borderWidth: 0,
+                        shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
                     }}>
                         <Button title={t('sign out')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={1}
                             style={{ alignSelf: 'stretch', paddingTop: scale(6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {

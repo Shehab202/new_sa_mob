@@ -203,3 +203,16 @@ export const getProductsApi = async (params) => {
         throw error;
     }
 }
+
+export const getNotifApi = async (page = 1) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/notif`, { page: page });
+        if (response.ok) {
+            return { data: response.data, pageCount: response.data.pageCount };
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}

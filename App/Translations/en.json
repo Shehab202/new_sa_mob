@@ -518,7 +518,7 @@
         "CARS_FOR_SALE": "Cars for sale in our showrooms",
         "CARS_FOR_IMPORT": "Cars for import from outside",
         "ACCESSORIES": "Accessories",
-        "WASH_POLISH_PROTECT": "Wash - polish - protect",
+        "WASH_POLISH_PROTECT": "Wash - protect",
         "SPARE_PARTS": "Spare parts",
         "MAINTENANCE": "Maintenance",
         "recieveFromShowRoom": "Receive from showroom",
@@ -630,6 +630,14 @@
         "inLandShipment": "In land freight now",
         "inShipment": "In shipping now",
         "stopTrackingOffer": "Stop follow offers",
-        "benefitsToBuy": "Advantages of buying from Syartak"
+        "benefitsToBuy": "Advantages of buying from Syartak",
+        "browseBasedOnBrand": "Browse cars by brand",
+        "extraServices": "Our additional services",
+        "serviceUnavailable": "This service is currently unavailable",
+        "followUsAndWeWillNotify": "Follow us and you will be notified as soon as it is available",
+        "mostViewedCars": "Most viewed cars",
+        "admin": "Admin",
+        "showOrder": "Show order",
+        "showCar": "Show car"
     }
 }

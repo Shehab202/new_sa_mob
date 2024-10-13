@@ -66,6 +66,8 @@ export const autoLogin = async () => {
         const user = await AsyncStorage.getItem('User');
         const token = await AsyncStorage.getItem('Token');
         let init = await AsyncStorage.getItem('initialized');
+        // console.log("USER STORAGE:::::: ", JSON.parse(user));
+        // console.log("TOKEN STORAGE:::::: ", JSON.parse(token));
         store.dispatch(initialized(init ? JSON.parse(init) : false));
         const resp = await getCompanyData();
         if (resp.data) {
@@ -78,14 +80,15 @@ export const autoLogin = async () => {
             }
         }
         if (user) {
-            initFirebase(token);
+            initFirebase(JSON.parse(token));
             store.dispatch(setUser({ user: JSON.parse(user), token: JSON.parse(token) }));
             startSocket();
             getCartData();
             try {
-                let userRes = await getUserInfo();
-                store.dispatch(updateUser({ user: userRes.data.data }));
-                AsyncStorage.setItem('User', JSON.stringify(userRes.data.data));
+                // let userRes = await getUserInfo();
+                // console.log("USER RES::::: ", userRes);
+                // store.dispatch(updateUser({ user: userRes.data.data }));
+                // AsyncStorage.setItem('User', JSON.stringify(userRes.data.data));
             }
             catch (error) {
     
@@ -95,7 +98,7 @@ export const autoLogin = async () => {
         return false;
     }
     catch (error) {
-
+        console.log("ERROR::::: ", error)
     }
 };
 
@@ -129,8 +132,8 @@ export const logoutFn = async () => {
 };
 
 const initFirebase = async (token) => {
-    const fcmToken = await messaging().getToken();
     setBearerAuth(token);
+    const fcmToken = await messaging().getToken();
     if (fcmToken) {
         store.dispatch(setFcmToken(fcmToken));
         AsyncStorage.setItem('deviceToken', fcmToken);

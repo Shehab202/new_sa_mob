@@ -94,10 +94,10 @@ const Intro = (props) => {
                 style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: scaledHeight(38), zIndex: -1 }} />
 
             <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: scale(20), paddingBottom: scaledHeight(17) }}>
-                <Button elevation={2} backgroundColor={colors.buttonPrimary} style={{
+                <Button elevation={2} backgroundColor={colors.buttonPrimary} style={[{
                     flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
                     alignSelf: 'stretch', marginHorizontal: scale(5)
-                }} radius={30} color={"white"} size={7.5} onPress={() => {
+                }, Platform.OS === 'ios' ? { paddingTop: scale(5), paddingBottom: scale(5) } : {}]} radius={30} color={"white"} size={7.5} onPress={() => {
                     setInitialized();
                     props.navigation.dispatch(
                         StackActions.replace("AppScreenNavigation")

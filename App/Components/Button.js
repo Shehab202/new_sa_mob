@@ -57,7 +57,7 @@ const Button = (props) => {
             style={[defaultStyles.button, backgroundColor && { backgroundColor: backgroundColor }, radius && { borderRadius: scale(radius) },
                 elevationProps, radiusProps, style]}
             onPress={loading ? undefined : onPress} activeOpacity={0.9}>
-            {loading ? <ActivityIndicator color={defaultStyles.buttonLoading} size={responsiveFontSize(7)} /> :
+            {loading ? <ActivityIndicator color={defaultStyles.buttonLoading} size={responsiveFontSize(7)} style={{ paddingVertical: scale(8) }} /> :
                 <>
                     {title && <Text style={[bold ? defaultStyles.textBold : semiBold ? defaultStyles.textSemiBold : defaultStyles.text, color && { color: color }, size && { fontSize: responsiveFontSize(Platform.OS === 'ios' ? size - 0.5 : size) }]}>{title}</Text>}
                     {children}

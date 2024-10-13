@@ -10,9 +10,10 @@ import { lineScale, scale, scaledHeight, scaledWidth } from "../Utils/responsive
 import Icon from "./Icon";
 
 const Header = (props) => {
-    const { rtl, notifCount } = useSelector(state => ({
+    const { rtl, notifCount, token } = useSelector(state => ({
         rtl: state.lang.rtl,
         notifCount: state.socket.notifCount,
+        token: state.auth.token,
     }));
     const navigation = useNavigation();
     const { titleBig, imgBig, title, noBack, search, notif, fixed } = props;
@@ -41,12 +42,12 @@ const Header = (props) => {
 
     const renderLeft = () => {
         return (
-            <View style={{ alignItems: 'center', flexDirection: 'row-reverse', flex: 0.3 }}>
-                {notif ? <TouchableOpacity activeOpacity={0.8} style={{
+            <View style={{ alignItems: 'center', flexDirection: fixed ? rtl ? 'row-reverse' : 'row' : 'row-reverse', flex: 0.3 }}>
+                {notif && token ? <TouchableOpacity activeOpacity={0.8} style={{
                     alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryOpacity,
                     width: scaledWidth(10), height: scaledWidth(10), borderRadius: scaledWidth(10) / 2,
                 }} onPress={() => {
-
+                    navigation.navigate('Notifications');
                 }}>
                     <Image source={Images.bell} equalSize={5} resizeMode="contain" />
                     {notifCount ? <View style={{
@@ -56,7 +57,7 @@ const Header = (props) => {
                         <Text color="white" size={4.5} bold style={Platform.OS === 'ios' ? { } : { lineHeight: lineScale(6.5) }}>{notifCount > 9 ? `9+` : notifCount}</Text>
                     </View> : null}
                 </TouchableOpacity> : null}
-                {notif && search ? <View style={{ marginHorizontal: scale(4) }} /> : null}
+                {notif && search && token ? <View style={{ marginHorizontal: scale(4) }} /> : null}
                 {search ? <TouchableOpacity activeOpacity={0.8} style={{
                     alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryOpacity,
                     width: scaledWidth(10), height: scaledWidth(10), borderRadius: scaledWidth(10) / 2,

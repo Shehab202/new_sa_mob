@@ -18,6 +18,10 @@ const InteriorColorList = (props) => {
     const { t, i18n } = useTranslation();
     const { data } = props;
 
+    if (!data || data.length === 0) {
+        return;
+    }
+
     return (
         <View style={{ alignSelf: 'stretch' }}>
             <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
@@ -41,7 +45,7 @@ const InteriorColorList = (props) => {
 
             <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(6) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
-                    contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem shipment expand />}
+                    contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem expand showColors />}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
         </View>

@@ -18,6 +18,10 @@ const CarsInShipmentList = (props) => {
     const { t, i18n } = useTranslation();
     const { data } = props;
 
+    if (!data || data.length === 0) {
+        return;
+    }
+
     return (
         <View style={{ alignSelf: 'stretch' }}>
             <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />

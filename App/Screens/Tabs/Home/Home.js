@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, ScrollView, TouchableOpacity, View } from 'react-native';
-import { Header, Icon, Image, Text } from '../../../Components';
+import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Header, Icon, Image, Text, Swiper as CSwiper } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
 import Swiper from 'react-native-swiper';
@@ -14,6 +14,8 @@ import BenefitsList from './BenefitsList';
 import CarsInShipmentList from './CarsInShipmentList';
 import { getProductsApi } from '../../../Utils/api';
 import InteriorColorList from './InteriorColorList';
+import CarBrandList from './CarBrandList';
+import MostViewedList from './MostViewedList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -25,7 +27,14 @@ const Home = (props) => {
         { id: 2, text: t('renewAndReady'), subText: t('renewAndReadyText'), image: Images.renew },
     ]);
     const [shipmentCars, setShipmentCars] = useState([]);
+    const [carBrands, setCarBrands] = useState([
+        { id: 1, image: require('../../../Assets/tmp/Mercedes.png') },
+        { id: 2, image: require('../../../Assets/tmp/Nissan.png') },
+        { id: 3, image: require('../../../Assets/tmp/Jeep.png') },
+        { id: 4, image: require('../../../Assets/tmp/BMW.png') },
+    ])
     const [interiorColorCars, setInteriorColorCars] = useState([]);
+    const [mostViewedCars, setMostViewedCars] = useState([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
@@ -34,13 +43,16 @@ const Home = (props) => {
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [shipmentCarsRes, interiorColorRes] = await Promise.all([getProductsApi({ limit: 10 }), getProductsApi({ hasVariousInteriorColor: true, limit: 10 })]);
-        // console.log("SHIPMENT:::: ", shipmentCarsRes);
+        const [shipmentCarsRes, interiorColorRes, mostViewedRes] = await Promise.all([getProductsApi({ limit: 10 }), getProductsApi({ hasVariousInteriorColor: true, limit: 10 }), getProductsApi({ mostViews: true, limit: 10 })]);
+        console.log("SHIPMENT:::: ");
         if (shipmentCarsRes && shipmentCarsRes.data) {
             setShipmentCars(shipmentCarsRes.data);
         }
         if (interiorColorRes && interiorColorRes.data) {
             setInteriorColorCars(interiorColorRes.data);
+        }
+        if (mostViewedRes && mostViewedRes.data) {
+            setMostViewedCars(mostViewedRes.data);
         }
         setLoading(false);
     }
@@ -49,23 +61,9 @@ const Home = (props) => {
         if (!sliderData || sliderData.length === 0) {
             return;
         }
-        let _data = sliderData.map((item, index) => {
-            return (
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
-                }}>
-                    <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} resizeMode="cover" height={22} style={{ alignSelf: "stretch", borderRadius: 15 }} />
-                </TouchableOpacity>
-            );
-        });
 
         return (
-            <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', height: scaledHeight(25), paddingHorizontal: scale(20), backgroundColor: colors.statusBarPrimary }}>
-                <Swiper loop={true} autoplay={true} activeDotColor={colors.textSecondary} dotColor={"rgba(46, 124, 190, 0.2)"}
-                    paginationStyle={{ position: 'absolute', bottom: 4 }} scrollEnabled={true}>
-                    {_data}
-                </Swiper>
-            </View>
+            <CSwiper data={sliderData} height={22} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} />
         );
     }
 
@@ -86,7 +84,7 @@ const Home = (props) => {
         }
         let _data = sliderData.map((item, index) => {
             return (
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                <TouchableOpacity key={item.id} activeOpacity={0.8} onPress={() => {
 
                 }}>
                     <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} resizeMode="cover" height={18} style={{ alignSelf: "stretch", borderRadius: 10, overflow: "hidden" }} />
@@ -107,12 +105,54 @@ const Home = (props) => {
         );
     }
 
+    const renderExtraServices = () => {
+        return (
+            <View style={{
+                alignSelf: 'stretch', backgroundColor: "#EBEBEB", borderRadius: 20,
+                marginTop: scale(14), paddingHorizontal: scale(20),
+                paddingBottom: scale(10), paddingTop: scale(10)
+            }}>
+                <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{t('extraServices')}</Text>
+                <View style={{ flexDirection: 'row', alignSelf: 'stretch', justifyContent: "space-between", paddingTop: scale(6) }}>
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate('ServiceUnavailableModal');
+                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
+                        <Image source={Images.accessories} equalSize={18} resizeMode="contain" />
+                        <Text size={6}>{t('ACCESSORIES')}</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate('ServiceUnavailableModal');
+                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
+                        <Image source={Images.spareParts} equalSize={18} resizeMode="contain" />
+                        <Text size={6}>{t('SPARE_PARTS')}</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate('ServiceUnavailableModal');
+                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
+                        <Image source={Images.maintenance} equalSize={18} resizeMode="contain" />
+                        <Text size={6}>{t('MAINTENANCE')}</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate('ServiceUnavailableModal');
+                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
+                        <Image source={Images.carWash} equalSize={18} resizeMode="contain" />
+                        <Text size={6}>{t('WASH_POLISH_PROTECT')}</Text>
+                    </TouchableOpacity>
+                </View>
+            </View>
+        );
+    }
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
             <Header imgBig noBack search fixed notif />
-            <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+            <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }} bounces={false}
+                refreshControl={<RefreshControl refreshing={loading} onRefresh={() => getAllListsData()} />}>
                 {renderSwiperData()}
 
                 <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
@@ -121,13 +161,13 @@ const Home = (props) => {
                         <View style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), marginTop: scale(8) }}>
                             <ImageBackground source={Images.carsInShow} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
                                 <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
-                                    <Text color="white" size={7} style={{ lineHeight: lineScale(7) }}>{t('CARS_FOR_SALE')}</Text>
+                                    <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_SALE')}</Text>
                                 </TouchableOpacity>
                             </ImageBackground>
                             <View style={{ paddingHorizontal: scale(4) }} />
                             <ImageBackground source={Images.carsImport} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
                                 <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
-                                    <Text color="white" size={7} style={{ lineHeight: lineScale(7) }}>{t('CARS_FOR_IMPORT')}</Text>
+                                    <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_IMPORT')}</Text>
                                 </TouchableOpacity>
                             </ImageBackground>
                         </View>
@@ -152,11 +192,16 @@ const Home = (props) => {
 
                         <BenefitsList data={benefits} />
                         <CarsInShipmentList data={shipmentCars} />
+                        <CarBrandList data={carBrands} />
                         <InteriorColorList data={interiorColorCars} />
 
                         <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
 
                         {renderAdSwiper()}
+
+                        {renderExtraServices()}
+
+                        <MostViewedList data={mostViewedCars} />
                     </View>
                 </View>
             </ScrollView>

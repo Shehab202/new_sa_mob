@@ -30,6 +30,7 @@ const CarProductItem = props => {
         shipment,
         homeItem,
         subPage,
+        showColors,
     } = props;
 
     const navigation = useNavigation();
@@ -293,21 +294,21 @@ const CarProductItem = props => {
     const renderIncExMessage = () => {
         if (data.includingTaxesAndPlatesExceptInsurance) {
             return (
-                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(6.5) }}>
+                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
                     {t('incTaxAndPlateExInsurance')}
                 </Text>
             );
         }
         if (data.includingTransferAndOwnershipExceptInsurance) {
             return (
-                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(6.5) }}>
+                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
                     {t('incTransferAndOwnerExInsurance')}
                 </Text>
             );
         }
         if (data.includingAndExceptCustomsAndTaxes) {
             return (
-                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(6.5) }}>
+                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
                     {t('incAndExCustomsAndTaxes')}
                 </Text>
             );
@@ -315,7 +316,7 @@ const CarProductItem = props => {
     };
 
     const renderColors = () => {
-        if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2)) {
+        if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2) && showColors) {
             return (
                 <View style={{ marginHorizontal: scale(4), width: scaledWidth(9), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.5) }}>
                     {data.variousInteriorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}` }} /> : null}
@@ -346,13 +347,13 @@ const CarProductItem = props => {
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', paddingTop: scale(6), paddingStart: scale(4) }}>
                 <View style={{ flex: 1, }}>
                     <Text bold size={6.5} style={{ lineHeight: lineScale(7.5) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
-                    <Text size={5.5} color={colors.textTriary} style={{ lineHeight: lineScale(6.5) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
+                    <Text size={5.5} color={colors.textTriary} style={{ lineHeight: lineScale(6.5), paddingTop: scale(2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
 
                     {renderIncExMessage()}
 
                     <View style={{ flexDirection: 'row', paddingTop: scale(2) }}>
                         <Icon name="eye" type="SimpleLineIcons" color="#1A1A1A" size={6} />
-                        <Text color={colors.textTriary} size={5.5} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(6.5) }}>{`${data.numberOfViews} ${t('person')}`}</Text>
+                        <Text color={colors.textTriary} size={5.5} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(Platform.OS === 'ios' ? 5.5 : 6.5) }}>{`${data.numberOfViews} ${t('person')}`}</Text>
                         {renderColors()}
                     </View>
 
@@ -369,7 +370,7 @@ const CarProductItem = props => {
 
     const renderTrackOffer = () => {
         return (
-            <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(4), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
+            <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(2), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
                 <Switch disabled={loadingSub} reducedSize onPress={() => {
                     setIsSubbed(!isSubbed);
                 }} active={isSubbed} />
@@ -413,14 +414,14 @@ const CarProductItem = props => {
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)
-        }, expand ? { width: scaledWidth(62) } : {}]}>
+        }, expand ? { width: scaledWidth(65) } : {}]}>
 
             <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ flex: 1, height: scaledHeight(18), borderRadius: 10, overflow: 'hidden' }} resizeMode="cover" />
             {renderVehicleState()}
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
-                <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(10) }}>{`${data.priceAfterOffer} ${t('EG')}`}</Text>
+                <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(data.priceAfterOffer).toFixed(2)} ${t('EG')}`}</Text>
                 {renderAction()}
             </View>
         </TouchableOpacity>
