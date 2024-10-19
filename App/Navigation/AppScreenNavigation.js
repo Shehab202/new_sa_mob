@@ -12,6 +12,13 @@ import LogoutModal from '../Screens/Tabs/More/LogoutModal';
 import Signup from '../Screens/Signup/Signup';
 import ServiceUnavailableModal from '../Screens/Tabs/Home/ServiceUnavailableModal';
 import Notifications from '../Screens/Notifications/Notifications';
+import OurServices from '../Screens/OurServices/OurServices';
+import FAQ from '../Screens/FAQ/FAQ';
+import Branches from '../Screens/Branches/Branches';
+import ContactUs from '../Screens/ContactUs/ContactUs';
+import TypesModal from '../Screens/ContactUs/TypesModal';
+import LoginModal from '../Screens/Tabs/More/LoginModal';
+import HomeContactModal from '../Screens/ContactUs/HomeContactModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,9 +33,16 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="ForgetPassword" component={ForgetPassword} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Signup" component={Signup} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Notifications" component={Notifications} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="OurServices" component={OurServices} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="FAQ" component={FAQ} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Branches" component={Branches} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="ContactUs" component={ContactUs} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ServiceUnavailableModal" component={ServiceUnavailableModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="TypesModal" component={TypesModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="HomeContactModal" component={HomeContactModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

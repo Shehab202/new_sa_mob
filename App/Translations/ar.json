@@ -46,7 +46,7 @@
         "Subscribe": "إشترك ليصلك احدث العروض والخصومات",
         "emailOrPhone": "ادخل بريدك الإلكترونى أو رقم الهاتف",
         "contactUs": "تواصل معنا",
-        "contactWith": "تواصل معانا من خلال",
+        "contactWith": "تواصل معنا عن طريق",
         "subscribe": "إشتراك",
         "Aliscafi": "الاسكافي",
         "shareApp": "مشاركة التطبيق",
@@ -318,7 +318,7 @@
         "choosePayMethod": "إختر طريقة الدفع",
         "visa": "بطاقة الإئتمان",
         "specialNotes": "ملاحظات خاصة",
-        "writeYourNotes": "اكتب ملاحظاتك هنا",
+        "writeYourNotes": "اكتب ملاحظاتك",
         "reviewCart": "مراجعة سلة المشتريات",
         "confirmPayment": "تأكيد الدفع",
         "deliveryFees": "رسوم التوصيل",
@@ -637,6 +637,15 @@
         "mostViewedCars": "السيارات الأكثر مشاهدة",
         "admin": "الأدمن",
         "showOrder": "عرض الطلب",
-        "showCar": "عرض السيارة"
+        "showCar": "عرض السيارة",
+        "noResultsFound": "لا يوجد نتائج",
+        "companyLocOnGoogleMaps": "موقع الشركة على جوجل مابس",
+        "sendMessage": "إرســل رسالــة",
+        "sendMessageText": "نحن على استعداد لمساعدتك والرد على اسالتك وملاحظاتك",
+        "subject": "الموضوع",
+        "notes": "الملاحظات",
+        "loginMsg": "يجب تسجيل الدخول على التطبيق أولاً",
+        "whats": "واتساب",
+        "call": "اتصال"
     }
 }

@@ -1,0 +1,56 @@
+import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import Images from '../../Assets/Images';
+import { Empty, Header, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
+import { updateUser } from '../../Redux/auth';
+import { setLangStorage } from '../../Redux/lang';
+import { getBranchesApi } from '../../Utils/api';
+import colors from '../../Utils/colors';
+import defaultStyles from '../../Utils/defaultStyles';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+import ShowMessage from '../../Utils/ShowMessage';
+import Row from './Row';
+
+const Branches = (props) => {
+    const { t, i18n } = useTranslation();
+    const { rtl, company } = useSelector((state) => ({
+        rtl: state.lang.rtl,
+        company: state.auth.company,
+    }));
+    const [activeId, setActiveId] = useState();
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        loadData();
+    }, []);
+
+    const loadData = () => {
+        setLoading(true);
+        getBranchesApi({ limit: 100 }).then(res => {
+            setData(res.data);
+            // console.log("RESULT BRANCHES:::: ", res.data);
+            setLoading(false);
+        }).catch(error => {
+            setLoading(false);
+            ShowMessage(t('error'), 'fail');
+        })
+    }
+
+    return (
+        <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
+            <Header title={t('Our branches')} />
+            <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}
+                contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
+                data={data} keyExtractor={(item) => item.id}
+                ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} renderItem={({ item }) => <Row item={item} pressed={(id) => {
+                    setActiveId(id);
+                }} activeId={activeId} />}
+                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
+        </View>
+    );
+}
+
+export default Branches;

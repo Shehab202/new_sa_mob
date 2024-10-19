@@ -13,9 +13,9 @@ const Empty = (props) => {
     const { image, text, subText } = props;
     return (
         <View style={[{ flex: 1, alignItems: "center", justifyContent: 'center' }, props.customStyle]}>
-            <Image equalSize={13} source={image} style={{ alignSelf: 'center', justifyContent: 'center' }} />
+            {image ? <Image equalSize={13} source={image} style={{ alignSelf: 'center', justifyContent: 'center' }} /> : null}
             <Text bold size={7.5} style={{ marginTop: scale(2) }}>{text}</Text>
-            <Text color={colors.textTriary} size={6.5}>{subText}</Text>
+            {subText ? <Text color={colors.textTriary} size={6.5}>{subText}</Text> : null}
         </View>
     )
 }

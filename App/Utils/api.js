@@ -216,3 +216,42 @@ export const getNotifApi = async (page = 1) => {
         throw error;
     }
 }
+
+export const getBranchesApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/branches`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const contactUsApi = async (params) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/contactUs`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const contactUsApiNoToken = async (params) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/contactUs/withoutToken`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}

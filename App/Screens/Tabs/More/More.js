@@ -54,23 +54,23 @@ const More = (props) => {
             <View style={{ flex: 1, marginTop: scale(14), backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, }}>
                 <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}
                     contentContainerStyle={{ paddingTop: scale(3) }}>
-                    <OptionRow image={Images.track} text={t('trackOffers')} />
-                    <OptionRow image={Images.location} text={t('addresses')} />
+                    {token ? <OptionRow image={Images.track} text={t('trackOffers')} /> : null}
+                    {token ? <OptionRow image={Images.location} text={t('addresses')} /> : null}
 
-                    <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
+                    {token ? <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} /> : null}
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('aboutSyartak')}</Text>
 
-                    <OptionRow image={Images.services} text={t('ourService')} big />
-                    <OptionRow image={Images.branches} text={t('Our branches')} />
+                    <OptionRow image={Images.services} text={t('ourService')} big onPress={() => props.navigation.navigate('OurServices')} />
+                    <OptionRow image={Images.branches} text={t('Our branches')} onPress={() => props.navigation.navigate('Branches')} />
                     <OptionRow image={Images.info} text={t('whoAreWe')} small />
 
                     <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('supportAndHelp')}</Text>
 
-                    <OptionRow image={Images.terms} text={t('terms and conditions')} />
-                    <OptionRow image={Images.privacy} text={t('Privacy policy')} />
-                    <OptionRow image={Images.faq} text={t('commonQuestions')} />
-                    <OptionRow image={Images.contact} text={t('contactUs')} />
+                    <OptionRow image={Images.terms} text={t('terms and conditions')} onPress={() => props.navigation.navigate('Terms')} />
+                    <OptionRow image={Images.privacy} text={t('Privacy policy')} onPress={() => props.navigation.navigate('Terms')} />
+                    <OptionRow image={Images.faq} text={t('commonQuestions')} onPress={() => props.navigation.navigate('FAQ')} />
+                    <OptionRow image={Images.contact} text={t('contactUs')} onPress={() => props.navigation.navigate('ContactUs')} />
                     <OptionRow image={Images.share} text={t('shareApp')} share small />
 
                     {!token ? null : <>

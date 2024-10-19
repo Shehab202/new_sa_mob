@@ -271,7 +271,9 @@ const CarProductItem = props => {
                 alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
                 borderColor: "#E4E4E4", ...defaultStyles.circle(7),
             }} onPress={() => {
-
+                if (!token) {
+                    navigation.navigate('LoginModal');
+                }
             }}>
                 {fav ? <Icon name="heart" type="AntDesign" color={colors.textSecondary} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
             </TouchableOpacity>

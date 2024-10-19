@@ -36,7 +36,7 @@ const LogoutModal = (props) => {
                     paddingTop: scale(25)
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
-                        <Image source={Images.logout} equalSize={25} resizeMode="contain" />
+                        <Image source={Images.logoutGif} equalSize={25} resizeMode="contain" />
                         <Text size={8} bold style={{ paddingTop: scale(6) }}>{t('sign out')}</Text>
                         <Text size={7} color="#636270">{t('sureLogout')}</Text>
                     </View>
@@ -48,8 +48,8 @@ const LogoutModal = (props) => {
                         shadowRadius: 10,
                         shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
                     }}>
-                        <Button title={t('sign out')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={1}
-                            style={{ alignSelf: 'stretch', paddingTop: scale(6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
+                        <Button title={t('sign out')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                            style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
                                 logoutFn();
                                 props.navigation.pop();
                             }} />

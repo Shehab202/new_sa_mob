@@ -72,6 +72,8 @@ const Home = (props) => {
             <TouchableOpacity activeOpacity={0.8} style={{
                 alignItems: 'center', justifyContent: 'center', position: 'absolute', bottom: scaledHeight(3), zIndex: 501,
                 right: scale(20), backgroundColor: colors.statusBarPrimary, borderWidth: 1, borderColor: "white", ...defaultStyles.circle(13)
+            }} onPress={() => {
+                props.navigation.navigate('HomeContactModal');
             }}>
                 <Image source={Images.contactGif} equalSize={8} resizeMode="contain" />
             </TouchableOpacity>

@@ -43,6 +43,44 @@ const Login = (props) => {
         password: yup.string().required(`${t('passwordV')} ${t('required1')}`),
     });
 
+    const signIn = async () => {
+        // start a login request
+        try {
+          const appleAuthRequestResponse = await appleAuth.performRequest({
+            requestedOperation: AppleAuthRequestOperation.LOGIN,
+            requestedScopes: [
+              AppleAuthRequestScope.EMAIL,
+              AppleAuthRequestScope.FULL_NAME,
+            ],
+          });
+    
+          let data = {
+            socialId: `ap${appleAuthRequestResponse.user}`,
+            socialMediaType: 'APPLE',
+          };
+          if (appleAuthRequestResponse.email) {
+            data.email = appleAuthRequestResponse.email;
+          }
+          // else {
+          //   data.email = `ap${appleAuthRequestResponse.user}@apple.com`;
+          // }
+          data.name =
+            appleAuthRequestResponse.fullName.givenName +
+            ' ' +
+            appleAuthRequestResponse.fullName.familyName;
+          data.version = version;
+          data.type = Platform.OS;
+          if (appleAuthRequestResponse.identityToken) {
+            setLoadingSocial(true);
+            onSubmitSocialMedia(data);
+          } else {
+            ShowMessage(t('Authentication problem with apple'), 'fail');
+          }
+        } catch (error) {
+          ShowMessage(t('Authentication problem with apple'), 'fail');
+        }
+      };
+
     const submit = (values) => {
         console.log("VALUES:::: ", values);
         let data = { ...values };
@@ -170,20 +208,7 @@ const Login = (props) => {
                 <View style={{ alignSelf: "stretch", marginTop: scale(12), alignItems: 'center', justifyContent: 'center', flexDirection: 'row' }}>
                     {Platform.OS === 'ios' ?
                         <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                            googleLogin(
-                                data => {
-                                    setLoadingSocial(true);
-                                    onSubmitSocialMedia({
-                                        ...data,
-                                        version: version,
-                                        type: Platform.OS
-                                    });
-                                },
-                                error => {
-                                    setLoadingSocial(false);
-                                    ShowMessage(t('error'), 'fail');
-                                },
-                            );
+                            signIn();
                         }} disabled={loadingSocial || loading} style={{ backgroundColor: "white", alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
                             {loadingSocial ? <ActivityIndicator color={"black"} /> : <Image source={Images.apple} equalSize={5} resizeMode="contain" />}
                         </TouchableOpacity> : null}
@@ -192,7 +217,7 @@ const Login = (props) => {
                     }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
                         {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.google} equalSize={6} resizeMode="contain" />}
                     </TouchableOpacity>
-                    <TouchableOpacity  activeOpacity={0.8} onPress={() => {
+                    {/* <TouchableOpacity  activeOpacity={0.8} onPress={() => {
                         facebookLogin(
                             data => {
                                 setLoadingSocial(true);
@@ -209,7 +234,7 @@ const Login = (props) => {
                         );
                     }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
                         {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.facebook} width={7} height={3} resizeMode="contain" />}
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                 </View>
 
                 <Button style={{
