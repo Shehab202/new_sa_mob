@@ -372,21 +372,21 @@ const CarProductItem = props => {
 
     const renderTrackOffer = () => {
         return (
-            <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(2), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
+            <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(6), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
                 <Switch disabled={loadingSub} reducedSize onPress={() => {
                     setIsSubbed(!isSubbed);
                 }} active={isSubbed} />
-                <Text size={6} color={colors.textTriary} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(8) }}>{t('followedOffers')}</Text>
+                <Text size={6.5} color={colors.textTriary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8.5) }}>{t('followedOffers')}</Text>
             </View>
         );
     }
 
     const renderReserveButton = () => {
         return (
-            <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(14), paddingBottom: scale(2), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
+            <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
 
             }}>
-                <Text color="white" size={6} style={{ lineHeight: lineScale(8) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
+                <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
                 <View style={{ marginHorizontal: scale(2) }} />
                 <Icon name="arrowleft" type="AntDesign" size={7} reverse color="white" />
             </Button>

@@ -12,7 +12,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import BenefitsList from './BenefitsList';
 import CarsInShipmentList from './CarsInShipmentList';
-import { getProductsApi } from '../../../Utils/api';
+import { getCarBrandsApi, getProductsApi } from '../../../Utils/api';
 import InteriorColorList from './InteriorColorList';
 import CarBrandList from './CarBrandList';
 import MostViewedList from './MostViewedList';
@@ -27,12 +27,7 @@ const Home = (props) => {
         { id: 2, text: t('renewAndReady'), subText: t('renewAndReadyText'), image: Images.renew },
     ]);
     const [shipmentCars, setShipmentCars] = useState([]);
-    const [carBrands, setCarBrands] = useState([
-        { id: 1, image: require('../../../Assets/tmp/Mercedes.png') },
-        { id: 2, image: require('../../../Assets/tmp/Nissan.png') },
-        { id: 3, image: require('../../../Assets/tmp/Jeep.png') },
-        { id: 4, image: require('../../../Assets/tmp/BMW.png') },
-    ])
+    const [carBrands, setCarBrands] = useState([]);
     const [interiorColorCars, setInteriorColorCars] = useState([]);
     const [mostViewedCars, setMostViewedCars] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -43,7 +38,8 @@ const Home = (props) => {
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [shipmentCarsRes, interiorColorRes, mostViewedRes] = await Promise.all([getProductsApi({ limit: 10 }), getProductsApi({ hasVariousInteriorColor: true, limit: 10 }), getProductsApi({ mostViews: true, limit: 10 })]);
+        const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 10 }), getProductsApi({ hasVariousInteriorColor: true, limit: 10 }),
+        getProductsApi({ mostViews: true, limit: 10 }), getCarBrandsApi({ limit: 10 })]);
         console.log("SHIPMENT:::: ");
         if (shipmentCarsRes && shipmentCarsRes.data) {
             setShipmentCars(shipmentCarsRes.data);
@@ -53,6 +49,10 @@ const Home = (props) => {
         }
         if (mostViewedRes && mostViewedRes.data) {
             setMostViewedCars(mostViewedRes.data);
+        }
+        if (carBrandsRes && carBrandsRes.data) {
+            let _some = carBrandsRes.data.splice(0, 10);
+            setCarBrands([..._some]);
         }
         setLoading(false);
     }
@@ -162,13 +162,13 @@ const Home = (props) => {
 
                         <View style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), marginTop: scale(8) }}>
                             <ImageBackground source={Images.carsInShow} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
-                                <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
+                                <TouchableOpacity activeOpacity={0.8} onPress={() => { props.navigation.navigate('Search', { type: "CARS_FOR_SALE", name: t('CARS_FOR_SALE') }) }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
                                     <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_SALE')}</Text>
                                 </TouchableOpacity>
                             </ImageBackground>
                             <View style={{ paddingHorizontal: scale(4) }} />
                             <ImageBackground source={Images.carsImport} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
-                                <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
+                                <TouchableOpacity activeOpacity={0.8} onPress={() => { props.navigation.navigate('Search', { type: "CARS_FOR_IMPORT", name: t('CARS_FOR_IMPORT') }) }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
                                     <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_IMPORT')}</Text>
                                 </TouchableOpacity>
                             </ImageBackground>

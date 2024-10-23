@@ -20,7 +20,7 @@ const Header = (props) => {
 
     const renderRight = () => {
         return (
-            <View style={{ alignItems: 'center', flexDirection: fixed ? rtl ? 'row' : 'row-reverse' : 'row', flex: imgBig ? 0.5 : 0.3 }}>
+            <View style={{ alignItems: 'center', flexDirection: fixed ? rtl ? 'row' : 'row-reverse' : 'row', flex: imgBig || titleBig ? 0.5 : 0.2 }}>
                 {titleBig ? <Text size={8.5} bold color="white">{titleBig}</Text> : null}
                 {imgBig ? <Image source={Images.logoWithTextImg} width={45} height={7} /> : null}
                 {noBack ? null : <TouchableOpacity activeOpacity={0.8} style={{
@@ -42,7 +42,7 @@ const Header = (props) => {
 
     const renderLeft = () => {
         return (
-            <View style={{ alignItems: 'center', flexDirection: fixed ? rtl ? 'row-reverse' : 'row' : 'row-reverse', flex: 0.3 }}>
+            <View style={{ alignItems: 'center', flexDirection: fixed ? rtl ? 'row-reverse' : 'row' : 'row-reverse', flex: 0.2 }}>
                 {notif && token ? <TouchableOpacity activeOpacity={0.8} style={{
                     alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryOpacity,
                     width: scaledWidth(10), height: scaledWidth(10), borderRadius: scaledWidth(10) / 2,
@@ -62,7 +62,7 @@ const Header = (props) => {
                     alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryOpacity,
                     width: scaledWidth(10), height: scaledWidth(10), borderRadius: scaledWidth(10) / 2,
                 }} onPress={() => {
-
+                    navigation.navigate('Search');
                 }}>
                     <Icon name="search1" type="AntDesign" color="white" size={9} reverse />
                 </TouchableOpacity> : null}
@@ -76,8 +76,8 @@ const Header = (props) => {
             alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: scale(20), ...defaultStyles.iosMargin()
         }}>
             {renderRight()}
-            <View style={{ alignItems: 'center', justifyContent: 'center', flex: 0.4 }}>
-                {title ? <Text size={8} bold color="white">{title}</Text> : null}
+            <View style={{ alignItems: 'center', justifyContent: 'center', flex: 0.6 }}>
+                {title ? <Text size={8} bold color="white" style={{ textAlign: "center" }}>{title}</Text> : null}
             </View>
             {renderLeft()}
         </View>

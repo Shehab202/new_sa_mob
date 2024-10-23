@@ -18,7 +18,7 @@ const Text = (props) => {
     } = props;
     return (
         <NText {...rest} style={[{ ...defaultStyles.text }, 
-            { textAlign: 'left' },
+            { textAlign: 'left' }, !rtl && Platform.OS !== 'ios' ? { paddingTop: scale(3) } : {},
             bold ? { fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Bold' : 'helvetica-neue-w23-for-sky-bd' } : { fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic' },
             color ? { color: color } : null,
             line ? { textDecorationLine: 'underline' } : null,

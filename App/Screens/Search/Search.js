@@ -1,0 +1,150 @@
+import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import Images from '../../Assets/Images';
+import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
+import { updateUser } from '../../Redux/auth';
+import { setLangStorage } from '../../Redux/lang';
+import colors from '../../Utils/colors';
+import defaultStyles from '../../Utils/defaultStyles';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+import { useInfiniteQuery, useQuery } from 'react-query';
+import { getProductsApi } from '../../Utils/api';
+import { parsePagedQueryData } from '../../Utils/HelperFunctions';
+import CarProductItem from '../../Components/CarProductItem';
+import { API_ENDPOINT } from '../../configs';
+
+const Search = (props) => {
+    const { t, i18n } = useTranslation();
+    const { user } = useSelector((state) => ({
+        user: state.auth.user,
+    }))
+    const [text, setText] = useState('');
+    const [page, setPage] = useState(1);
+    const [pageCount, setPageCount] = useState(0);
+    const [arrange, setArrange] = useState({});
+    const { name, type, brandImage } = props.route.params || {};
+
+    useEffect(() => {
+
+    }, []);
+
+    const searchData = useInfiniteQuery(['getProducts', text, arrange],
+        ({ pageParam = 1 }) => getProductsFn(text, arrange, pageParam), {
+        getNextPageParam: (lastPage, allPages) => {
+            return allPages.length + 1 > pageCount ? undefined : allPages.length + 1;
+        }
+    });
+
+    async function getProductsFn(text, arrange, page) {
+        let params = { name: text, page: page };
+        if (user && user.id) {
+            params.userId = user.id;
+        }
+        if (type) {
+            params.type = type;
+        }
+        if (arrange.value) {
+            params[arrange.value] = arrange.sort ? arrange.sort : true;
+        }
+        try {
+            console.log("PARAMS:::: ", params);
+            let response = await getProductsApi(params);
+            console.log("RESPONSE:::: ", response);
+            if (response.data) {
+                setPageCount(response.pageCount);
+                return response.data;
+            }
+            throw response.data;
+        }
+        catch (error) {
+            console.log("ERROR:::: ", error);
+            throw new Error(error);
+        }
+    }
+
+    const renderBrandImage = () => {
+        if (!brandImage) {
+            return;
+        }
+        return (
+            <View style={{
+                alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12), alignSelf: 'center', marginBottom: scale(12),
+                backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(25)
+            }}>
+                <Image source={{ uri: `${API_ENDPOINT}${brandImage}` }} equalSize={11} resizeMode="contain" />
+            </View>
+        );
+    }
+
+    const renderInput = () => {
+        return (
+            <Input name="text" containerStyle={{
+                backgroundColor: "rgba(248, 248, 248, 0.1)", borderWidth: 1, borderColor: "rgba(223, 223, 223, 0.3)",
+                borderRadius: 20, marginHorizontal: scale(20)
+            }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: scale(8) }} startIcon={<Icon name="search" type="Feather" color="white" size={9} />}
+                color="white" cursorColor="white" size={6.5} onChangeText={(text) => {
+                    setText(text);
+                }} placeholder={t('search1')} />
+        );
+    }
+
+    const renderFilters = () => {
+        if (!name) {
+            return;
+        }
+        return (
+            <View style={{
+                alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(10),
+                flexDirection: 'row', alignItems: 'center'
+            }}>
+                <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{
+                    alignSelf: "stretch", flex: 1, flexDirection: 'row', alignItems: 'center',
+                    backgroundColor: "rgba(248, 248, 248, 0.1)", borderColor: "rgba(223, 223, 223, 0.3)", borderRadius: 20,
+                    paddingHorizontal: scale(6), paddingVertical: scale(4), borderWidth: 1
+                }}>
+                    <Image source={Images.filter} equalSize={7} resizeMode="contain" />
+                    <View style={{ flex: 1 }}>
+                        <Text color="white" bold size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(8) }}>{t('advancedSearch')}</Text>
+                    </View>
+                    <Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={7} reverse style={{ paddingStart: scale(8) }} />
+                </TouchableOpacity>
+                <View style={{ marginHorizontal: scale(4) }} />
+                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                    props.navigation.navigate('ArrangeFilterModal', { arrange: arrange, onApply: (type) => setArrange(type) })
+                }} style={{
+                    alignSelf: "stretch", flex: 1, flexDirection: 'row', alignItems: 'center',
+                    backgroundColor: "rgba(248, 248, 248, 0.1)", borderColor: "rgba(223, 223, 223, 0.3)", borderRadius: 20,
+                    paddingHorizontal: scale(6), paddingVertical: scale(4), borderWidth: 1
+                }}>
+                    <Image source={Images.arrange} equalSize={5.5} resizeMode="contain" />
+                    <View style={{ flex: 1 }}>
+                        <Text color="white" bold size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(8) }}>{t('Arrangement')}</Text>
+                    </View>
+                    <Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={7} reverse style={{ paddingStart: scale(8) }} />
+                </TouchableOpacity>
+            </View>
+        );
+    }
+
+    return (
+        <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
+            <Header title={name ? name : ""} />
+            {renderBrandImage()}
+            {renderInput()}
+            {renderFilters()}
+            <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
+                onEndReachedThreshold={0.2} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(14) }}
+                contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), paddingHorizontal: scale(20), ...defaultStyles.iosBottomMargin() }}
+                onEndReached={(d) => searchData.fetchNextPage()} keyboardShouldPersistTaps="handled"
+                ListEmptyComponent={searchData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptySearch} text={t('noSearchFound')} subText={t('pleaseTryAgain')} />}
+                data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} />}
+                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
+                ListFooterComponent={searchData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
+            />
+        </View>
+    );
+}
+
+export default Search;

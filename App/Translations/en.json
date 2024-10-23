@@ -83,7 +83,7 @@
         "Classifications": "Classifications",
         "the shop": "The shop",
         "Advertisement sponsors": "Advertisement sponsors",
-        "recently arrived": "Recently arrived",
+        "recently arrived": "New cars",
         "Best seller": "Best seller",
         "The best deals": "The best deals",
         "Available colors": "Available colors",
@@ -647,6 +647,9 @@
         "notes": "Notes",
         "loginMsg": "You must login to the app first",
         "whats": "WhatsApp",
-        "call": "Call"
+        "call": "Call",
+        "search1": "Search...",
+        "advancedSearch": "Filter",
+        "all1": "All"
     }
 }

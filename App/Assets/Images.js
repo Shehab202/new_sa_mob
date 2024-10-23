@@ -78,4 +78,6 @@ export default Images = {
     loginGif: require('./loginGif.gif'),
     whatsGif: require('./whatsGif.gif'),
     callGif: require('./callGif.gif'),
+    arrange: require('./arrange.png'),
+    filter: require('./filter.png'),
 };

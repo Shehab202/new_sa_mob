@@ -17,15 +17,19 @@ const CarBrandList = (props) => {
     const { t, i18n } = useTranslation();
     const { data } = props;
 
+    if (!data || data.length === 0) {
+        return;
+    }
+
     const renderRow = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                navigation.navigate("Search", { name: item.name, brandImage: item.image });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(28)
             }}>
-                <Image source={item.image} equalSize={11} resizeMode="contain" />
+                <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" />
             </TouchableOpacity>
         );
     }

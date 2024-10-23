@@ -53,6 +53,20 @@ export const reverseGeoCodeLocation = async (location) => {
     }
 }
 
+export const parsePagedQueryData = (pagedData) => {
+    if (pagedData.data) {
+        if (pagedData.data.pages) {
+            let _data = [];
+            pagedData.data.pages.map(page => {
+                _data.push(...page);
+            })
+            return _data;
+        }
+        return [];
+    }
+    return [];
+}
+
 export const calculatePrice = (data, CompanyStaticData) => {
     // console.log('data in price 1', data, CompanyStaticData)
     let totalPrice = data?.price

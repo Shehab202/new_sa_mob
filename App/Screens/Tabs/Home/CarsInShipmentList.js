@@ -33,7 +33,7 @@ const CarsInShipmentList = (props) => {
                 </View>
 
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                    navigation.navigate("Search", { name: t('carsInShipment') });
                 }} style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
                     <View style={{ paddingHorizontal: scale(3) }} />

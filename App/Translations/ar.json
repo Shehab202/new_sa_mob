@@ -66,7 +66,7 @@
         "Classifications": "التصنيفات",
         "the shop": "المتجر",
         "Advertisement sponsors": "إعلان رعاة",
-        "recently arrived": "وصل حديثا",
+        "recently arrived": "السيارات الأحدث",
         "Best seller": "الأكثر مبيعا",
         "The best deals": "أفضل العروض",
         "Available colors": "الألوان المتاحة",
@@ -357,7 +357,7 @@
         "doneCopy": "تم النسخ",
         "From the least price": "من الأقل سعرا",
         "From the highest price": "من الاعلى سعرا",
-        "Arrangement": "الترتيب",
+        "Arrangement": "الترتيب حسب",
         "Minimum purchase": "الحد الأدنى للشراء",
         "Add an order": "أضف صورة الطلب",
         "Gallary": "المعرض",
@@ -646,6 +646,9 @@
         "notes": "الملاحظات",
         "loginMsg": "يجب تسجيل الدخول على التطبيق أولاً",
         "whats": "واتساب",
-        "call": "اتصال"
+        "call": "اتصال",
+        "search1": "ابحث...",
+        "advancedSearch": "بحث متقدم",
+        "all1": "الجميع"
     }
 }
