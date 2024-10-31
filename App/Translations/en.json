@@ -650,6 +650,13 @@
         "call": "Call",
         "search1": "Search...",
         "advancedSearch": "Filter",
-        "all1": "All"
+        "all1": "All",
+        "modelFrom": "Model from",
+        "modelTo": "Model to",
+        "chooseModel": "Choose model",
+        "carStatus": "Car status",
+        "priceFrom": "Price from",
+        "priceTo": "Price to",
+        "choosePrice": "Choose price"
     }
 }

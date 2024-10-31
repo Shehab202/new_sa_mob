@@ -21,6 +21,8 @@ import LoginModal from '../Screens/Tabs/More/LoginModal';
 import HomeContactModal from '../Screens/ContactUs/HomeContactModal';
 import Search from '../Screens/Search/Search';
 import ArrangeFilterModal from '../Screens/Search/ArrangeFilterModal';
+import FilterModal from '../Screens/Search/FilterModal';
+import ListModal from '../Screens/Search/ListModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -47,6 +49,8 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="TypesModal" component={TypesModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="HomeContactModal" component={HomeContactModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ArrangeFilterModal" component={ArrangeFilterModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="FilterModal" component={FilterModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="ListModal" component={ListModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

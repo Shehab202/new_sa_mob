@@ -649,6 +649,13 @@
         "call": "اتصال",
         "search1": "ابحث...",
         "advancedSearch": "بحث متقدم",
-        "all1": "الجميع"
+        "all1": "الجميع",
+        "modelFrom": "الموديل من",
+        "modelTo": "الموديل إلى",
+        "chooseModel": "اختر الموديل",
+        "carStatus": "حالة السيارة",
+        "priceFrom": "السعر من",
+        "priceTo": "السعر إلى",
+        "choosePrice": "اختر المبلغ"
     }
 }

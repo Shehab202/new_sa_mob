@@ -2,6 +2,8 @@
 // export const API_SOKET = '';
 
 export const API_ENDPOINT = 'https://www.yourcar-d.com/Sayartk-Backend';
+// http://apis.195.35.56.151.sslip.io/scalar
+// https://www.yourcar-d.com/Sayartk-Backend
 export const API_SOKET = 'https://www.yourcar-d.com:3000';
 export const DEFAULT_RTL = true;
 

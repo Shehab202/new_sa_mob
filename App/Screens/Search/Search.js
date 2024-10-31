@@ -99,7 +99,9 @@ const Search = (props) => {
                 alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(10),
                 flexDirection: 'row', alignItems: 'center'
             }}>
-                <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{
+                <TouchableOpacity activeOpacity={0.8} onPress={() => { 
+                    props.navigation.navigate('FilterModal', { arrange: arrange, onApply: (type) => setArrange(type) })
+                }} style={{
                     alignSelf: "stretch", flex: 1, flexDirection: 'row', alignItems: 'center',
                     backgroundColor: "rgba(248, 248, 248, 0.1)", borderColor: "rgba(223, 223, 223, 0.3)", borderRadius: 20,
                     paddingHorizontal: scale(6), paddingVertical: scale(4), borderWidth: 1
