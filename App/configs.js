@@ -9,3 +9,4 @@ export const DEFAULT_RTL = true;
 
 export const GOOGLE_PLACES_APIKEY = 'AIzaSyAIPdQDlkHItPSXz1Vy2nyhbKIaV29qroY';
 export const GOOGLE_MAPS_GEOCODING = "https://maps.googleapis.com/maps/api/geocode/json";
+export const APPLINK = "www.yourcar-d.com"

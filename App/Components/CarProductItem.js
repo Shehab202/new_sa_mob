@@ -100,7 +100,7 @@ const CarProductItem = props => {
     }
 
     useEffect(() => {
-        // console.log("DATA::::: ", data.category);
+        // console.log("DATA::::: ", data.id);
         let prices = calculatePrice(data, props.company);
         if (prices[0] === 0 && prices[1] === 0) {
             prices[0] = data.price; prices[1] = data.priceAfterOffer;
@@ -275,7 +275,7 @@ const CarProductItem = props => {
                     navigation.navigate('LoginModal');
                 }
             }}>
-                {fav ? <Icon name="heart" type="AntDesign" color={colors.textSecondary} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
+                {fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
             </TouchableOpacity>
         );
     }
@@ -412,7 +412,7 @@ const CarProductItem = props => {
 
     return (
         <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+            navigation.push("ProductDetails", { id: data.id });
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)

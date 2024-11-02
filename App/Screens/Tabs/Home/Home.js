@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View } from 'react-native';
+import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View, Linking, Alert } from 'react-native';
 import { Header, Icon, Image, Text, Swiper as CSwiper } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
@@ -32,8 +32,19 @@ const Home = (props) => {
     const [mostViewedCars, setMostViewedCars] = useState([]);
     const [loading, setLoading] = useState(false);
 
+    const handleDeepLink = async () => {
+        const link = await Linking.getInitialURL();
+
+        if (link === null) {
+            return;
+        }
+
+        // Alert.alert(link);
+    }
+
     useEffect(() => {
         getAllListsData();
+        handleDeepLink();
     }, []);
 
     const getAllListsData = async () => {

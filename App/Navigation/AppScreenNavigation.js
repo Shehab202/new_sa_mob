@@ -23,6 +23,8 @@ import Search from '../Screens/Search/Search';
 import ArrangeFilterModal from '../Screens/Search/ArrangeFilterModal';
 import FilterModal from '../Screens/Search/FilterModal';
 import ListModal from '../Screens/Search/ListModal';
+import ProductDetails from '../Screens/ProductDetails/ProductDetails';
+import ShipmentModal from '../Screens/ProductDetails/ShipmentModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -42,6 +44,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="Branches" component={Branches} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="ContactUs" component={ContactUs} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Search" component={Search} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="ProductDetails" component={ProductDetails} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
@@ -51,6 +54,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="ArrangeFilterModal" component={ArrangeFilterModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="FilterModal" component={FilterModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ListModal" component={ListModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="ShipmentModal" component={ShipmentModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

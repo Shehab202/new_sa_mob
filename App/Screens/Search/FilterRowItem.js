@@ -18,12 +18,12 @@ const FilterRowItem = (props) => {
 
     return (
         <TouchableOpacity style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center', marginVertical: scale(3) }} activeOpacity={0.8} onPress={() => {
-            setActive(!active);
-            onCheck(checked && (checked.id === data.id) ? null : data);
+            setActive(true);
+            onCheck(checked && (checked.id === data.id) ? data : data);
         }}>
-            <RadioButton active={active} borderRadius={7} borderColor={active ? colors.textSecondary : "black"} size={5.5} innerSize={3.8} innerColor={active ? colors.textSecondary : "white"} onPress={(val) => {
-                setActive(!active);
-                onCheck(checked && (checked.id === data.id) ? null : data);
+            <RadioButton toggle active={active} borderRadius={7} borderColor={active ? colors.textSecondary : "black"} size={5.5} innerSize={3.8} innerColor={active ? colors.textSecondary : "white"} onPress={(val) => {
+                setActive(true);
+                onCheck(checked && (checked.id === data.id) ? data : data);
             }} />
             <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{data.name}</Text>
         </TouchableOpacity>

@@ -1,0 +1,94 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import Images from '../../Assets/Images';
+import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
+import { updateUser } from '../../Redux/auth';
+import { setLangStorage } from '../../Redux/lang';
+import colors from '../../Utils/colors';
+import defaultStyles from '../../Utils/defaultStyles';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+import { API_ENDPOINT, APPLINK } from '../../configs';
+import Clipboard from '@react-native-clipboard/clipboard';
+import ShowMessage from '../../Utils/ShowMessage';
+
+const ShareDetails = (props) => {
+    const { t } = useTranslation();
+    const { user, token, rtl } = useSelector(state => ({
+        user: state.auth.user,
+        token: state.auth.token,
+        rtl: state.lang.rtl,
+    }));
+    const { id, views } = props;
+    const [link, setLink] = useState('');
+    const [fav, setFav] = useState(false);
+
+    const generateLink = () => {
+        let url = `p=${id}${user && user.id ? `&ui=${user.id}` : ""}`;
+        url = encodeURIComponent(url);
+        let _link = `${APPLINK}/share?${url}`;
+        // console.log("LINKKK:::: ", _link);
+        setLink(_link);
+    }
+
+    useEffect(() => {
+        generateLink();
+    }, []);
+
+    return (
+        <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20), paddingTop: scale(12), paddingBottom: scale(8) }}>
+            <View style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center' }}>
+                <View style={{ flex: 1, flexDirection: 'row', alignItems: "center", justifyContent: "space-between" }}>
+                    <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('shareAd')}</Text>
+                    <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(6.5), paddingHorizontal: scale(6) }}>{`${views} ${t('person')}`}</Text>
+                </View>
+                <View style={{ flexDirection: "row", alignItems: "center", }}>
+                    <View style={{ backgroundColor: "#EFEFEF", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
+                        <Icon name="eye" type="SimpleLineIcons" color="#808080" size={9} />
+                    </View>
+                    <View style={{ marginHorizontal: scale(3) }} />
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+                    }} style={{ backgroundColor: "#EFEFEF", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
+                        {fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={9} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={9} />}
+                    </TouchableOpacity>
+                </View>
+            </View>
+
+            <View style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center', marginTop: scale(4) }}>
+                <View style={{ flex: 1, backgroundColor: "#ECECEC", borderRadius: 20 + scale(4), paddingHorizontal: scale(4), paddingVertical: scale(3), flexDirection: 'row', alignItems: 'center' }}>
+                    <View style={{ alignItems: 'center', justifyContent: "center", backgroundColor: "white", ...defaultStyles.circle(10) }}>
+                        <Icon name="link" type="AntDesign" color={colors.textSecondary} size={9} />
+                    </View>
+                    <View style={{ flex: 1, paddingHorizontal: scale(6) }}>
+                        <Text size={6.5} color="#636270" style={{ lineHeight: lineScale(9) }} numberOfLines={1}>{link}</Text>
+                    </View>
+                    <TouchableOpacity style={{ paddingHorizontal: scale(6) }} activeOpacity={0.8} onPress={() => {
+                        Clipboard.setString(link);
+                        ShowMessage(t('doneCopy'), 'info');
+                    }}>
+                        <Icon name="copy-outline" type="Ionicons" color="#808080" size={9} />
+                    </TouchableOpacity>
+                </View>
+                <View style={{ marginHorizontal: scale(6) }} />
+                <View style={{ flexDirection: "row", alignItems: "center", }}>
+                    <TouchableOpacity activeOpacity={0.8} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}
+                        onPress={() => {
+
+                        }}>
+                        <Image source={Images.whatsGreen} equalSize={7} resizeMode="contain" />
+                    </TouchableOpacity>
+                    <View style={{ marginHorizontal: scale(3) }} />
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+
+                    }} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
+                        <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={{ marginLeft: -scale(2) }} />
+                    </TouchableOpacity>
+                </View>
+            </View>
+        </View>
+    );
+}
+
+export default ShareDetails;

@@ -22,8 +22,8 @@
   ],
   "dependencies": {
     "@invertase/react-native-apple-authentication": "^1.0.0",
+    "@react-native-clipboard/clipboard": "^1.14.3",
     "@react-native-community/async-storage": "^1.12.1",
-    "@react-native-community/clipboard": "^1.5.1",
     "@react-native-community/geolocation": "^2.0.2",
     "@react-native-community/google-signin": "^5.0.0",
     "@react-native-community/netinfo": "^6.0.0",

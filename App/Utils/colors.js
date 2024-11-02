@@ -14,7 +14,7 @@ export default {
     inputBorder: '#ECECEC',
 
     buttonPrimary: '#7B9EBC',
-    primaryOpacity: "rgba(243, 243, 243, 0.09)",
+    primaryOpacity: "rgba(243, 243, 243, 0.1)",
     whiteOpacity: "rgba(255,255,255,0.1)",
 
     success: '#6CC165',

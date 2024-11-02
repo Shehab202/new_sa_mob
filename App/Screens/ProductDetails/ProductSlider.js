@@ -1,0 +1,81 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import Images from '../../Assets/Images';
+import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
+import { updateUser } from '../../Redux/auth';
+import { setLangStorage } from '../../Redux/lang';
+import colors from '../../Utils/colors';
+import defaultStyles from '../../Utils/defaultStyles';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+import { API_ENDPOINT } from '../../configs';
+
+const ProductSlider = (props) => {
+    const [current, setCurrent] = useState(props.images[0] ? props.images[0] : "");
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const carouselRef = useRef();
+    const { rtl } = useSelector(state => ({
+        rtl: state.lang.rtl,
+    }));
+
+    const renderImage = (item, index) => {
+        return (
+            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                setCurrent(item);
+                setCurrentIndex(index);
+            }}>
+                <Image source={{ uri: `${API_ENDPOINT}${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" />
+            </TouchableOpacity>
+        );
+    }
+
+    if (props.images.length === 0) {
+        return;
+    }
+
+    return (
+        <View style={{ alignSelf: "stretch", paddingHorizontal: scale(20) }}>
+            <View style={{ alignSelf: "stretch", marginBottom: scale(8) }}>
+                <Image source={{ uri: `${API_ENDPOINT}${current}` }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1 }} height={30} resizeMode="cover" />
+                <View style={{ position: "absolute", bottom: scale(10), right: scale(8), backgroundColor: "rgba(0, 0, 0, 0.3)", borderRadius: 20, paddingHorizontal: scale(14) }}>
+                    <Text color="white" size={6.5} style={{ lineHeight: lineScale(10) }}>{`${currentIndex + 1}/${props.images.length}`}</Text>
+                </View>
+            </View>
+
+            <View style={[{ alignSelf: "stretch" }, props.images.length > 3 ? {} : { alignItems: "center" }]}>
+                <FlatList data={props.images} style={{ }} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />}
+                    renderItem={({ item, index }) => renderImage(item, index)} contentContainerStyle={{ paddingHorizontal: scale(2) }} ref={carouselRef} />
+                {currentIndex === props.images.length - 1 ? null : <TouchableOpacity style={{ position: "absolute", right: scale(6), top: scaledHeight(2), zIndex: 201, backgroundColor: colors.textSecondary, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(7) }}
+                    activeOpacity={0.8} onPress={() => {
+                        carouselRef.current.scrollToIndex({
+                            index: rtl && Platform.OS === "ios" ? props.images.length - 1 - (currentIndex + 1) : currentIndex + 1,
+                            animated: true,
+                            viewOffset: 0,
+                            viewPosition: 0.5
+                        });
+                        setCurrent(props.images[currentIndex + 1]);
+                        setCurrentIndex(currentIndex + 1);
+                    }}>
+                    <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" size={11} reverse />
+                </TouchableOpacity>}
+
+                {currentIndex === 0 ? null : <TouchableOpacity style={{ position: "absolute", left: scale(6), top: scaledHeight(2), zIndex: 201, backgroundColor: colors.textSecondary, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(7) }}
+                    activeOpacity={0.8} onPress={() => {
+                        carouselRef.current.scrollToIndex({
+                            index: rtl && Platform.OS === "ios" ? props.images.length - 1 - (currentIndex - 1) : currentIndex - 1,
+                            animated: true,
+                            viewOffset: 0,
+                            viewPosition: 0.5
+                        });
+                        setCurrent(props.images[currentIndex - 1]);
+                        setCurrentIndex(currentIndex - 1);
+                    }}>
+                    <Icon name="keyboard-arrow-right" type="MaterialIcons" color="white" size={11} reverse />
+                </TouchableOpacity>}
+            </View>
+        </View>
+    );
+}
+
+export default ProductSlider;

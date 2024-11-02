@@ -62,9 +62,11 @@ const FilterModal = (props) => {
     const extColor = useQuery(['getExtColor', extColorText], () => getExtColorFn(extColorText));
     const city = useQuery('getCities', getCitiesFn);
 
+    const headers = { headers: { "Accept-Language":  rtl ? "ar" : "en" } };
+
     async function getBrandFn(brandText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/brand?all=true${brandText ? `&name=${brandText}` : ""}`);
+            let response = await axios.get(`${API_ENDPOINT}/brand?all=true${brandText ? `&name=${brandText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -74,7 +76,7 @@ const FilterModal = (props) => {
 
     async function getCarTypeFn(classId) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/carType?all=true${classId ? `&classId=${classId.id}` : ''}`);
+            let response = await axios.get(`${API_ENDPOINT}/carType?all=true${classId ? `&classId=${classId.id}` : ''}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -84,7 +86,7 @@ const FilterModal = (props) => {
 
     async function getClassFn(brandId, classText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/class?all=true${brandId ? `&brand=${brandId.id}` : ''}${classText ? `&name=${classText}` : ""}`);
+            let response = await axios.get(`${API_ENDPOINT}/class?all=true${brandId ? `&brand=${brandId.id}` : ''}${classText ? `&name=${classText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -94,7 +96,7 @@ const FilterModal = (props) => {
 
     async function getModelFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/model?all=true`);
+            let response = await axios.get(`${API_ENDPOINT}/model?all=true`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -104,7 +106,7 @@ const FilterModal = (props) => {
 
     async function getStrTypeFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/structureType?all=true`);
+            let response = await axios.get(`${API_ENDPOINT}/structureType?all=true`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -114,7 +116,7 @@ const FilterModal = (props) => {
 
     async function getInColorFn(inColorText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/color?type=INTERIOR&all=true${inColorText ? `&name=${inColorText}` : ""}`);
+            let response = await axios.get(`${API_ENDPOINT}/color?type=INTERIOR&all=true${inColorText ? `&name=${inColorText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -124,7 +126,7 @@ const FilterModal = (props) => {
 
     async function getExtColorFn(extColorText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/color?type=EXTERIOR&all=true${extColorText ? `&name=${extColorText}` : ""}`);
+            let response = await axios.get(`${API_ENDPOINT}/color?type=EXTERIOR&all=true${extColorText ? `&name=${extColorText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -134,7 +136,7 @@ const FilterModal = (props) => {
 
     async function getCitiesFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/city?type=CAR&all=true`);
+            let response = await axios.get(`${API_ENDPOINT}/city?type=CAR&all=true`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -150,7 +152,7 @@ const FilterModal = (props) => {
     let renderBrands = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: brandOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: brandOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(1), borderWidth: brandOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -183,6 +185,7 @@ const FilterModal = (props) => {
                     nestedScrollEnabled={true}
                     renderItem={({ item, index }) => (
                         <FilterRowItem data={item} index={index} checked={brandId} onCheck={(val) => {
+                            console.log("VALLL::: ", val);
                             setBrandId(val);
                             setClassId({ id: -1, name: t('all') });
                             if (type === null || type.id === -1) {
@@ -203,7 +206,7 @@ const FilterModal = (props) => {
         }
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: classOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: classOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: classOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -248,7 +251,7 @@ const FilterModal = (props) => {
         }
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: typeOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: typeOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: typeOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -287,7 +290,7 @@ const FilterModal = (props) => {
     let renderModel = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: modelOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: modelOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: modelOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -306,7 +309,7 @@ const FilterModal = (props) => {
                         {modelOpen ? <Icon name="keyboard-arrow-up" type="MaterialIcons" color={"black"} size={12} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={12} />}
                     </View>
                 </TouchableOpacity>
-                {!modelOpen ? null : <View style={{
+                {!modelOpen ? null : model.isFetching ? <View style={{ alignSelf: 'stretch', alignItems: "center", justifyContent: "center", paddingVertical: scale(10) }}><ActivityIndicator color={"black"} /></View> : <View style={{
                     paddingHorizontal: scale(10), paddingTop: scale(8), paddingBottom: scale(10), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1,
                     flexDirection: 'row', alignItems: "center"
                 }}>
@@ -357,7 +360,7 @@ const FilterModal = (props) => {
     let renderStrType = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: strTypeOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: strTypeOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: strTypeOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -396,7 +399,7 @@ const FilterModal = (props) => {
     let renderStatus = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: statusOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: statusOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: statusOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -428,7 +431,7 @@ const FilterModal = (props) => {
     let renderExtColor = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: extColorOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: extColorOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: extColorOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -468,7 +471,7 @@ const FilterModal = (props) => {
     let renderInColor = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: inColorOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: inColorOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: inColorOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -508,7 +511,7 @@ const FilterModal = (props) => {
     let renderCity = () => {
         return (
             <View style={{
-                marginHorizontal: scale(4), backgroundColor: cityOpen ? "#ECECEC" : "white", overflow: "hidden",
+                marginHorizontal: scale(24), backgroundColor: cityOpen ? "#ECECEC" : "white", overflow: "hidden",
                 alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: cityOpen ? 0 : 1, borderColor: "#D4D4D4"
             }}>
                 <TouchableOpacity style={{
@@ -547,7 +550,7 @@ const FilterModal = (props) => {
     let renderRange = () => {
         return (
             <View style={{
-                paddingTop: scale(8), paddingBottom: scale(10),
+                paddingTop: scale(8), paddingBottom: scale(10), marginHorizontal: scale(24),
                 flexDirection: 'row', alignItems: "center"
             }}>
                 <TouchableOpacity style={{
@@ -620,9 +623,9 @@ const FilterModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(4) }}>
                         <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10), paddingBottom: scale(6) }}>{t('advancedSearch')}</Text>
-                        <KeyboardAvoidingView style={{ alignSelf: "stretch" }} behavior="height">
-                            <ScrollView showsVerticalScrollIndicator={false} style={{ alignSelf: "stretch", maxHeight: scaledHeight(75) }}
-                                contentContainerStyle={{ marginHorizontal: scale(20), marginTop: scale(6), paddingBottom: scale(12) }}>
+                        <KeyboardAvoidingView style={{ alignSelf: "stretch" }} behavior={Platform.OS === 'ios' ? "padding" : "height"}>
+                            <ScrollView showsVerticalScrollIndicator={false} style={{ alignSelf: "stretch", maxHeight: Platform.OS === 'ios' ? scaledHeight(65) : scaledHeight(75) }}
+                                contentContainerStyle={{ marginTop: scale(6), paddingBottom: scale(12) }}>
                                 {renderBrands()}
                                 {renderClass()}
                                 {renderType()}
@@ -646,7 +649,7 @@ const FilterModal = (props) => {
                     }}>
                         <Button title={t('Confirm')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
-                                props.route.params.onApply(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, rangeFrom, rangeTo, modelId);
+                                // props.route.params.onApply(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, rangeFrom, rangeTo, modelId);
                                 props.navigation.pop();
                             }} />
                     </View>

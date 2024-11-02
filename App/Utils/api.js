@@ -268,3 +268,16 @@ export const getCarBrandsApi = async (params) => {
         throw error;
     }
 }
+
+export const getProductDetailsApi = async (id, params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/product/${id}`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
