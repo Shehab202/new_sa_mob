@@ -11,7 +11,7 @@ import defaultStyles from "../Utils/defaultStyles";
 
 const Swiper = (props) => {
 
-    const { data, hidePagination } = props;
+    const { data, hidePagination, overrideResizeMode } = props;
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const renderItem = (item, index) => {
@@ -22,7 +22,7 @@ const Swiper = (props) => {
                         uri: typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT}${item.image}`
                             : item.includes('http') ? `${item}` : `${API_ENDPOINT}${item}`
                     }}
-                    height={props.height} style={[props.itemStyle, { flex: 1 }]} resizeMode="cover" />
+                    height={props.height} style={[props.itemStyle, { flex: 1 }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} />
             </TouchableOpacity>
         );
     }

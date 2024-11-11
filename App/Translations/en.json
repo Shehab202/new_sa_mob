@@ -666,6 +666,13 @@
         "specsInfoSend": "To send additional specifications, please contact us on WhatsApp",
         "seatType": "Seat type",
         "supplyPeriodForKSA": "Delivery period to Saudi Arabia",
-        "similarVehicles": "Similar vehicles"
+        "similarVehicles": "Similar vehicles",
+        "chooseBrand": "Choose brand",
+        "chooseClass": "Choose class",
+        "chooseType": "Choose car type",
+        "chooseStrType": "Choose structure type",
+        "chooseState": "Choose status",
+        "chooseExtColor": "Choose external color",
+        "chooseIntColor": "Choose internal color"
     }
 }

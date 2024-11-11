@@ -12,6 +12,7 @@ import { lineScale, scale, scaledHeight } from '../../Utils/responsiveUtils';
 import { useTranslation } from 'react-i18next';
 import defaultStyles from '../../Utils/defaultStyles';
 import FilterRowItem from './FilterRowItem';
+import FilterInput from './FilterInput';
 
 const ListModal = (props) => {
     const { i18n, t } = useTranslation();
@@ -19,8 +20,40 @@ const ListModal = (props) => {
         rtl: state.lang.rtl,
         token: state.auth.token
     }));
-    const { data, title, typeP, showAll, onApply } = props.route.params || {};
+    const { data, title, typeP, showAll, withSearch, onApply } = props.route.params || {};
     const [type, setType] = useState(typeP);
+    const [_data, setData] = useState(data);
+    const [text, setText] = useState();
+
+    const arabicRegex = /^[\u0621-\u064A0-9 ]*$/;
+
+    let filterQuery = (text) => {
+        // console.log("REGEX:::: ", arabicRegex.test(text));
+        setData(data.filter(x => {
+            if (typeof x.name === 'object') {
+                if (arabicRegex.test(x.name.ar) && arabicRegex.test(text)) {
+                    return x.name.ar.includes(text);
+                }
+                if (!arabicRegex.test(text)) {
+                    return ((x.name.en).toLowerCase()).includes(text.toLowerCase());
+                }
+                else {
+                    return false;
+                }
+            }
+            else {
+                if (arabicRegex.test(x.name) && arabicRegex.test(text)) {
+                    return x.name.includes(text);
+                }
+                if (!arabicRegex.test(text)) {
+                    return (x.name.toLowerCase()).includes(text.toLowerCase());
+                }
+                else {
+                    return false;
+                }
+            }
+        }));
+    }
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
@@ -48,6 +81,13 @@ const ListModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(4) }}>
                         <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10) }}>{title}</Text>
+
+                        {withSearch ? <View style={{ alignSelf: 'stretch', marginHorizontal: scale(10) }}>
+                            <FilterInput onChange={(text) => {
+                                setText(text);
+                                filterQuery(text);
+                            }} value={text} />
+                        </View> : null}
                         <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), alignSelf: "stretch" }}
                             contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
                             ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
@@ -59,8 +99,8 @@ const ListModal = (props) => {
                                 <FilterRowItem data={item} index={index} checked={type} onCheck={(val) => {
                                     setType(val);
                                 }} />
-                            )} data={data}
-                            ListEmptyComponent={<View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('ui-error')}</Text></View>} />
+                            )} data={_data}
+                            ListEmptyComponent={<View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('noResultsFound')}</Text></View>} />
                     </View>
 
                     <View style={{

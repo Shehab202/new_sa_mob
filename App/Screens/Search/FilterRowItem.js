@@ -10,6 +10,7 @@ import defaultStyles from '../../Utils/defaultStyles';
 
 const FilterRowItem = (props) => {
     const { data, checked, onCheck } = props;
+    const rtl = useSelector(state => state.lang.rtl);
     const [active, setActive] = useState(!checked ? false : checked.id === data.id);
 
     useEffect(() => {
@@ -25,7 +26,7 @@ const FilterRowItem = (props) => {
                 setActive(true);
                 onCheck(checked && (checked.id === data.id) ? data : data);
             }} />
-            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{data.name}</Text>
+            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{typeof data.name === 'object' ? rtl ? data.name.ar : data.name.en : data.name}</Text>
         </TouchableOpacity>
     );
 }

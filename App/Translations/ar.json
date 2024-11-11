@@ -665,6 +665,13 @@
         "specsInfoSend": "لإرسال المواصفات الإضافية نأمل التواصل على الواتساب",
         "seatType": "نوع المقاعد",
         "supplyPeriodForKSA": "مدة التوريد للسعودية",
-        "similarVehicles": "سيارات مشابهة"
+        "similarVehicles": "سيارات مشابهة",
+        "chooseBrand": "اختر الماركة",
+        "chooseClass": "اختر الفئة",
+        "chooseType": "اختر النوع",
+        "chooseStrType": "اختر نوع الهيكل",
+        "chooseState": "اختر الحالة",
+        "chooseExtColor": "اختر اللون الخارجي",
+        "chooseIntColor": "اختر اللون الداخلي"
     }
 }

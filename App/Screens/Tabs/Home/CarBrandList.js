@@ -45,7 +45,7 @@ const CarBrandList = (props) => {
                 </View>
             </View>
 
-            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(6) }}>
+            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(6), height: scaledHeight(9) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />

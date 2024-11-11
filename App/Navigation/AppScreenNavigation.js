@@ -25,6 +25,7 @@ import FilterModal from '../Screens/Search/FilterModal';
 import ListModal from '../Screens/Search/ListModal';
 import ProductDetails from '../Screens/ProductDetails/ProductDetails';
 import ShipmentModal from '../Screens/ProductDetails/ShipmentModal';
+import VehicleSellRequestModal from '../Screens/Tabs/Home/VehicleSellRequestModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -55,6 +56,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="FilterModal" component={FilterModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ListModal" component={ListModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ShipmentModal" component={ShipmentModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="VehicleSellRequestModal" component={VehicleSellRequestModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

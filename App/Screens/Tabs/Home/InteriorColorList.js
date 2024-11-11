@@ -43,7 +43,7 @@ const InteriorColorList = (props) => {
                 </TouchableOpacity>
             </View>
 
-            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(6) }}>
+            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(6), height: scaledHeight(35) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem expand showColors />}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />

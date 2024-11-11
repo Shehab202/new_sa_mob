@@ -49,8 +49,8 @@ const Home = (props) => {
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 10 }), getProductsApi({ hasVariousInteriorColor: true, limit: 10 }),
-        getProductsApi({ mostViews: true, limit: 10 }), getCarBrandsApi({ limit: 10 })]);
+        const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 7 }), getProductsApi({ hasVariousInteriorColor: true, limit: 7 }),
+        getProductsApi({ mostViews: true, limit: 7 }), getCarBrandsApi({ limit: 7 })]);
         console.log("SHIPMENT:::: ");
         if (shipmentCarsRes && shipmentCarsRes.data) {
             setShipmentCars(shipmentCarsRes.data);
@@ -62,7 +62,7 @@ const Home = (props) => {
             setMostViewedCars(mostViewedRes.data);
         }
         if (carBrandsRes && carBrandsRes.data) {
-            let _some = carBrandsRes.data.splice(0, 10);
+            let _some = carBrandsRes.data.splice(0, 7);
             setCarBrands([..._some]);
         }
         setLoading(false);
@@ -111,9 +111,10 @@ const Home = (props) => {
                 alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingTop: scale(2)
             }}>
                 <Text color={colors.textSecondary} bold size={6} style={{ marginBottom: scale(4) }}>{t('benefitsToBuy')}</Text>
-                <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
+                {/* <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
                     {_data}
-                </Swiper>
+                </Swiper> */}
+                <CSwiper data={sliderData} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} hidePagination overrideResizeMode="stretch" />
             </View>
         );
     }
@@ -190,7 +191,7 @@ const Home = (props) => {
                             paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                             backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
                         }} onPress={() => {
-
+                            props.navigation.navigate('VehicleSellRequestModal');
                         }}>
                             <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
                                 <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />
