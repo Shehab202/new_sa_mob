@@ -673,6 +673,11 @@
         "chooseStrType": "Choose structure type",
         "chooseState": "Choose status",
         "chooseExtColor": "Choose external color",
-        "chooseIntColor": "Choose internal color"
+        "chooseIntColor": "Choose internal color",
+        "writePrice": "Write amount",
+        "requiredAmount": "Required amount",
+        "upperLimit": "maximum amount",
+        "attachPhotos": "Attach photos",
+        "attachPhotosSell": "Sell request attach photos and video"
     }
 }

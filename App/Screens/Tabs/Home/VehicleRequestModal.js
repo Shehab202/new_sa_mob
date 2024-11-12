@@ -1,5 +1,5 @@
 import React, { Component, useEffect, useState } from 'react';
-import { Text, Button, Image, Icon, RadioButton } from '../../../Components';
+import { Text, Button, Image, Icon, RadioButton, Input } from '../../../Components';
 import { connect, useSelector } from 'react-redux';
 import { Platform, View, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback, KeyboardAvoidingView } from 'react-native';
 import { useQuery, useQueryClient } from 'react-query';
@@ -12,14 +12,16 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import FilterRowItem from '../../Search/FilterRowItem';
 import FilterInput from '../../Search/FilterInput';
 import moment from 'moment';
+import Images from '../../../Assets/Images';
 
-const VehicleSellRequestModal = (props) => {
+const VehicleRequestModal = (props) => {
     const { i18n, t } = useTranslation();
     const queryClient = useQueryClient();
     const { rtl, token } = useSelector((state) => ({
         rtl: state.lang.rtl,
         token: state.auth.token
-    }))
+    }));
+    const { requestType } = props.route.params || {};
     const [type, setType] = useState();
     const [classId, setClassId] = useState();
     const [brandId, setBrandId] = useState();
@@ -36,6 +38,8 @@ const VehicleSellRequestModal = (props) => {
     const [statusOpen, setStatusOpen] = useState(false);
     const [inColorOpen, setInColorOpen] = useState(false);
     const [extColorOpen, setExtColorOpen] = useState(false);
+    const [price, setPrice] = useState();
+    const [notes, setNotes] = useState();
 
     const brand = useQuery(['getBrand'], getBrandFn);
     const carType = useQuery(['getType', classId], () => getCarTypeFn(classId));
@@ -395,6 +399,37 @@ const VehicleSellRequestModal = (props) => {
                                     <View style={{ paddingHorizontal: scale(3) }} />
                                     {renderInColor()}
                                 </View>
+
+                                <View style={{
+                                    alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
+                                    backgroundColor: "white", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
+                                    paddingHorizontal: scale(10), marginTop: scale(12), marginHorizontal: scale(20)
+                                }}>
+                                    <View style={{ flex: 1 }}>
+                                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{requestType === 'SELL' ? t('requiredAmount') : t('upperLimit')}</Text>
+                                        <Input name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                            onChangeText={(text) => { setPrice(text) }} placeholder={t('writePrice')} cursorColor="black" style={{ color: "black" }} keyboardType="number-pad" />
+                                    </View>
+                                </View>
+
+                                <View style={{
+                                    alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
+                                    backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(12), marginHorizontal: scale(20), height: scaledHeight(20),
+                                }}>
+                                    <View style={{ flex: 1 }}>
+                                        <Input name="notes" containerStyle={{ alignSelf: 'stretch', marginTop: scale(5) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                            onChangeText={(text) => {
+                                                setNotes(text);
+                                            }} placeholder={t('writeDetailsHere')} multiline cursorColor="black"
+                                            style={{ color: "black", textAlignVertical: "top", height: scaledHeight(10), paddingTop: 0 }} />
+                                    </View>
+                                    <TouchableOpacity style={{ flexDirection: 'row', alignItems: "center", alignSelf: "stretch", justifyContent: "flex-end" }} activeOpacity={0.8} onPress={() => {
+
+                                    }}>
+                                        <Text color={colors.textSecondary} size={6.5} style={{ marginHorizontal: scale(2), lineHeight: lineScale(8.5) }} line>{requestType === 'SELL' ? t('attachPhotosSell') : t('attachPhotos')}</Text>
+                                        <Image source={Images.uploadGif} equalSize={14} />
+                                    </TouchableOpacity>
+                                </View>
                             </ScrollView>
                         </KeyboardAvoidingView>
                     </View>
@@ -418,4 +453,4 @@ const VehicleSellRequestModal = (props) => {
     );
 }
 
-export default VehicleSellRequestModal;
+export default VehicleRequestModal;

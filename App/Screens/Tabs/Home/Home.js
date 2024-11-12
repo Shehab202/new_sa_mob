@@ -191,7 +191,7 @@ const Home = (props) => {
                             paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                             backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
                         }} onPress={() => {
-                            props.navigation.navigate('VehicleSellRequestModal');
+                            props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
                         }}>
                             <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
                                 <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />

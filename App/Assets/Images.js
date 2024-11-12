@@ -102,4 +102,5 @@ export default Images = {
     typeInfo: require('./typeInfo.png'),
     warrantyInfo: require('./warrantyInfo.png'),
     webInfo: require('./webInfo.png'),
+    uploadGif: require('./uploadGif.gif'),
 };

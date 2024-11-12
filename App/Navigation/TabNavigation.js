@@ -47,7 +47,7 @@ const TabNavigation = (props) => {
                 tabBarHideOnKeyboard: true,
             })}
         >
-            <Tab.Screen name="Home" component={Home} options={{ ...defaultStyles.statusBarPrimary, freezeOnBlur: true }} />
+            <Tab.Screen name="Home" component={Home} options={{ ...defaultStyles.statusBarPrimary }} />
             <Tab.Screen name="MyOrders" component={MyOrders} options={defaultStyles.statusBarPrimary} />
             <Tab.Screen name="Cart" component={Cart} options={defaultStyles.statusBarPrimary} />
             <Tab.Screen name="Favorite" component={Favorite} options={defaultStyles.statusBarPrimary} />
