@@ -687,6 +687,9 @@
         "chooseGovernorate": "اختر المحافظة",
         "chooseDistrict": "اختر المنطقة",
         "building": "المبنى",
-        "floor": "الدور"
+        "floor": "الدور",
+        "trackedCars": "السيارات المتبعة",
+        "followOffersRequests": "طلبات تتبع العروض",
+        "trackNewOffers": "تتبع عروض جديدة"
     }
 }

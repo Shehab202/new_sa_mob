@@ -12,16 +12,17 @@ import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 import dynamicLinks from '@react-native-firebase/dynamic-links';
-import { Platform, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Platform, TouchableOpacity, View } from 'react-native';
 import { calculatePrice } from "../Utils/HelperFunctions";
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../Utils/responsiveUtils';
 import colors from '../Utils/colors';
 import Images from '../Assets/Images';
 import defaultStyles from '../Utils/defaultStyles';
 import Switch from './Switch';
+import { deleteSubscriptionApi } from '../Utils/api';
 
 const CarProductItem = props => {
     const {
@@ -35,6 +36,7 @@ const CarProductItem = props => {
 
     const navigation = useNavigation();
     const { t, i18n } = useTranslation();
+    const dispatch = useDispatch();
     const { user, token, rtl, cartPrice, cartProducts, cartCount, company } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
@@ -55,7 +57,7 @@ const CarProductItem = props => {
     const [modalWarningVisible, setModalWarningVisible] = useState(false);
     const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
     const [loadingSub, setLoadingSub] = useState(false);
-    const [isSubbed, setIsSubbed] = useState(false)
+    const [isSubbed, setIsSubbed] = useState(data.subscription)
     const [totalPrice, setTotalPrice] = useState(0);
     const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
@@ -232,23 +234,30 @@ const CarProductItem = props => {
         }
     };
 
-    const cancelSub = () => {
+    const addRemoveSubscription = (subbed) => {
         setLoadingSub(true);
-        axios.delete(`${API_ENDPOINT}/subscription/${props.id}`).then(res => {
-            setLoadingSub(false);
-            refresh(['subList']);
-            showSuccess(t('followOfferCanceled'));
-        }).catch(error => {
-            setLoadingSub(false);
-            if (!error.response) {
-                showError(t('ui-networkConnectionError'));
-                return;
-            } else if (Array.isArray(error.response.data.errors)) {
-                showError(error.response.data.errors[0].msg);
-            } else {
-                showError(error.response.data.errors);
-            }
-        })
+        if (!subbed) {
+            deleteSubscriptionApi(data.id).then(res => {
+                setLoadingSub(false);
+                setIsSubbed(false);
+                dispatch(refresh(['subList']));
+                ShowMessage(t('followOfferCanceled'), 'success');
+            }).catch(error => {
+                setLoadingSub(false);
+                ShowMessage(error, 'fail')
+            });
+        }
+        else {
+            addSubscriptionApi({ product: data.id, user: user.id }).then(res => {
+                setLoadingSub(false);
+                setIsSubbed(true);
+                dispatch(refresh(['subList']));
+                ShowMessage(t('doneSuccess'), 'success');
+            }).catch(error => {
+                setLoadingSub(false);
+                ShowMessage(error, 'fail')
+            });
+        }
     }
 
     const renderShare = () => {
@@ -318,7 +327,7 @@ const CarProductItem = props => {
     };
 
     const renderColors = () => {
-        if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2) && showColors) {
+        if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2) && (showColors || !homeItem)) {
             return (
                 <View style={{ marginHorizontal: scale(4), width: scaledWidth(9), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.5) }}>
                     {data.variousInteriorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}` }} /> : null}
@@ -374,7 +383,7 @@ const CarProductItem = props => {
         return (
             <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(6), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
                 <Switch disabled={loadingSub} reducedSize onPress={() => {
-                    setIsSubbed(!isSubbed);
+                    addRemoveSubscription(!isSubbed);
                 }} active={isSubbed} />
                 <Text size={6.5} color={colors.textTriary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8.5) }}>{t('followedOffers')}</Text>
             </View>
@@ -402,9 +411,9 @@ const CarProductItem = props => {
         }
         if (subPage) {
             return <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
-            }} style={{ borderRadius: 20, paddingHorizontal: scale(4), paddingVertical: scale(2), backgroundColor: "#EDEDED", alignItems: 'center' }}>
-                <Text size={6} color={colors.textSecondary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8) }}>{t('stopTrackingOffer')}</Text>
+                addRemoveSubscription(false);
+            }} disabled={loadingSub} style={{ borderRadius: 20, paddingHorizontal: scale(4), paddingVertical: scale(2), backgroundColor: "#EDEDED", alignItems: 'center' }}>
+                {loadingSub ? <ActivityIndicator color={colors.textSecondary} /> : <Text size={6} color={colors.textSecondary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8) }}>{t('stopTrackingOffer')}</Text>}
             </TouchableOpacity>
         }
         return renderReserveButton();
@@ -412,7 +421,7 @@ const CarProductItem = props => {
 
     return (
         <TouchableOpacity activeOpacity={0.8} onPress={() => {
-            navigation.push("ProductDetails", { id: data.id });
+            navigation.push("ProductDetails", { id: data.id, subPage: subPage });
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)

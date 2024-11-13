@@ -320,3 +320,42 @@ export const getCityListApi = async (params) => {
         throw error;
     }
 }
+
+export const getSubscriptionsApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/subscription`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const deleteSubscriptionApi = async (id) => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT}/subscription/${id}`);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const addSubscriptionApi = async (params) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT}/subscription`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}

@@ -688,6 +688,9 @@
         "chooseGovernorate": "Choose governorate",
         "chooseDistrict": "Choose district",
         "building": "Building",
-        "floor": "Floor"
+        "floor": "Floor",
+        "trackedCars": "Tracked cars",
+        "followOffersRequests": "Track requests",
+        "trackNewOffers": "Track new offers"
     }
 }

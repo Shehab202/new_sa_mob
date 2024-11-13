@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, ActivityIndicator } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -8,18 +8,21 @@ import { updateUser } from '../../Redux/auth';
 import { setLangStorage } from '../../Redux/lang';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
-import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
-import { getProductDetailsApi, getProductsApi } from '../../Utils/api';
+import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+import { addSubscriptionApi, deleteSubscriptionApi, getProductDetailsApi, getProductsApi } from '../../Utils/api';
 import { API_ENDPOINT } from '../../configs';
 import ProductSlider from './ProductSlider';
 import ShareDetails from './ShareDetails';
 import ProductSpecs from './ProductSpecs';
 import SimilarProducts from './SimilarProducts';
 import CarProductItem from '../../Components/CarProductItem';
+import { refresh } from '../../Redux/list';
+import ShowMessage from '../../Utils/ShowMessage';
 
 const ProductDetails = (props) => {
     const { t } = useTranslation();
-    const { id } = props.route.params || {};
+    const dispatch = useDispatch();
+    const { id, subPage } = props.route.params || {};
     const { user, token, rtl } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
@@ -41,6 +44,7 @@ const ProductDetails = (props) => {
         getProductDetailsApi(id, user ? { userId: user.id } : {}).then(res => {
             setData(res);
             getSimilarProducts(res.brand);
+            setIsSubbed(res.subscription);
             setLoading(false);
             console.log("RES:::: ", res);
         }).catch(error => {
@@ -56,6 +60,35 @@ const ProductDetails = (props) => {
         }).catch(error => {
 
         })
+    }
+
+    const addRemoveSubscription = (subbed) => {
+        setLoadingSub(true);
+        if (!subbed) {
+            deleteSubscriptionApi(subPage ? subPage : data.id).then(res => {
+                setLoadingSub(false);
+                setIsSubbed(false);
+                dispatch(refresh(['subList']));
+                ShowMessage(t('followOfferCanceled'), 'success');
+                if (subPage) {
+                    props.navigation.pop();
+                }
+            }).catch(error => {
+                setLoadingSub(false);
+                ShowMessage(error, 'fail')
+            });
+        }
+        else {
+            addSubscriptionApi({ product: data.id, user: user.id }).then(res => {
+                setLoadingSub(false);
+                setIsSubbed(true);
+                dispatch(refresh(['subList']));
+                ShowMessage(t('doneSuccess'), 'success');
+            }).catch(error => {
+                setLoadingSub(false);
+                ShowMessage(error, 'fail')
+            });
+        }
     }
 
     const lang = () => {
@@ -140,15 +173,20 @@ const ProductDetails = (props) => {
     }
 
     const renderAction = () => {
+        if (subPage) {
+            return (
+                <TouchableOpacity disabled={loadingSub} activeOpacity={0.8} style={{
+                    borderRadius: 20, flex: 1, backgroundColor: "#EDEDED",
+                    paddingTop: scale(4), paddingBottom: scale(6), alignItems: 'center', justifyContent: 'center'
+                }} onPress={() => {
+                    addRemoveSubscription(false);
+                }}>
+                    {loadingSub ? <ActivityIndicator color={colors.textSecondary}  size={responsiveFontSize(9)} /> : <Text color={colors.textSecondary} size={7.5}>{t('stopTrackingOffer')}</Text>}
+                </TouchableOpacity>
+            );
+        }
         return (
-            <View style={{
-                alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(), paddingVertical: scale(10),
-                shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
-                shadowColor: '#000000',
-                shadowRadius: 10,
-                shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
-                flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20)
-            }}>
+            <>
                 <Button title={t('orderNow')} size={7.5} color="white" elevation={2} backgroundColor={colors.buttonPrimary} radius={20}
                     style={{ flex: 1, paddingVertical: 0, borderWidth: 0, paddingTop: scale(4), paddingBottom: scale(6) }} onPress={() => {
 
@@ -157,11 +195,11 @@ const ProductDetails = (props) => {
 
                 <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(8), paddingVertical: scale(6), flexDirection: 'row', alignItems: 'center' }}>
                     <Switch disabled={loadingSub} reducedSize onPress={() => {
-                        setIsSubbed(!isSubbed);
+                        addRemoveSubscription(!isSubbed);
                     }} active={isSubbed} />
-                    <Text size={6.5} color={colors.textTriary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8.5) }}>{t('sendOtherOffers')}</Text>
+                    {loadingSub ? <ActivityIndicator color={colors.textSecondary} /> : <Text size={6.5} color={colors.textTriary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8.5) }}>{t('sendOtherOffers')}</Text>}
                 </View>
-            </View>
+            </>
         );
     }
 
@@ -219,7 +257,17 @@ const ProductDetails = (props) => {
                         <SimilarProducts data={similarData} />
                     </View>
                 </ScrollView>
-                {renderAction()}
+
+                <View style={{
+                    alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(), paddingVertical: scale(10),
+                    shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
+                    shadowColor: '#000000',
+                    shadowRadius: 10,
+                    shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
+                    flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20)
+                }}>
+                    {renderAction()}
+                </View>
             </View>
         );
     }
