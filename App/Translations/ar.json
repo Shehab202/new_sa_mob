@@ -220,7 +220,7 @@
         "Paiement when recieving": "الدفع عند الاستلام",
         "Choose your payment method": "إختر طريقة الدفع",
         "Payment method": "طريقة الدفع ",
-        "Add a new address": "أضف عنوان جديد",
+        "Add a new address": "إضافة عنوان جديد",
         "Site": "الموقع",
         "Delivery Address": "عنوان التوصيل",
         "Should enter rating": "يجب إختيار التقييم",
@@ -677,6 +677,16 @@
         "requiredAmount": "المبلغ المطلوب",
         "upperLimit": "الحد الأقصى",
         "attachPhotos": "إرفاق صور",
-        "attachPhotosSell": "طلب البيع إرفاق صور وفيديو"
+        "attachPhotosSell": "طلب البيع إرفاق صور وفيديو",
+        "locationPermissionNotGranted": "خدمة تحديد الموقع غير مسموحة للتطبيق",
+        "add": "إضافة",
+        "governorate": "المحافظة",
+        "district": "المنطقة",
+        "buildingNo": "رقم المبنى",
+        "floorNo": "رقم الدور",
+        "chooseGovernorate": "اختر المحافظة",
+        "chooseDistrict": "اختر المنطقة",
+        "building": "المبنى",
+        "floor": "الدور"
     }
 }

@@ -55,7 +55,7 @@ const More = (props) => {
                 <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}
                     contentContainerStyle={{ paddingTop: scale(3) }}>
                     {token ? <OptionRow image={Images.track} text={t('trackOffers')} /> : null}
-                    {token ? <OptionRow image={Images.location} text={t('addresses')} /> : null}
+                    {token ? <OptionRow image={Images.location} text={t('addresses')} onPress={() => props.navigation.navigate('AddressesList')} /> : null}
 
                     {token ? <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} /> : null}
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('aboutSyartak')}</Text>

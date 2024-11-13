@@ -402,14 +402,11 @@ const VehicleRequestModal = (props) => {
 
                                 <View style={{
                                     alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
-                                    backgroundColor: "white", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
-                                    paddingHorizontal: scale(10), marginTop: scale(12), marginHorizontal: scale(20)
+                                    backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(12), marginHorizontal: scale(20)
                                 }}>
-                                    <View style={{ flex: 1 }}>
-                                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{requestType === 'SELL' ? t('requiredAmount') : t('upperLimit')}</Text>
-                                        <Input name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                            onChangeText={(text) => { setPrice(text) }} placeholder={t('writePrice')} cursorColor="black" style={{ color: "black" }} keyboardType="number-pad" />
-                                    </View>
+                                    <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{requestType === 'SELL' ? t('requiredAmount') : t('upperLimit')}</Text>
+                                    <Input name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                        onChangeText={(text) => { setPrice(text) }} placeholder={t('writePrice')} cursorColor="black" style={{ color: "black" }} keyboardType="number-pad" />
                                 </View>
 
                                 <View style={{

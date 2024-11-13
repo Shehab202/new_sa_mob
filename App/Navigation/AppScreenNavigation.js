@@ -26,6 +26,8 @@ import ListModal from '../Screens/Search/ListModal';
 import ProductDetails from '../Screens/ProductDetails/ProductDetails';
 import ShipmentModal from '../Screens/ProductDetails/ShipmentModal';
 import VehicleRequestModal from '../Screens/Tabs/Home/VehicleRequestModal';
+import AddressesList from '../Screens/AddressesList/AddressesList';
+import AddAddress from '../Screens/AddressesList/AddAddress';
 
 const Stack = createNativeStackNavigator();
 
@@ -46,6 +48,8 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="ContactUs" component={ContactUs} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Search" component={Search} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="ProductDetails" component={ProductDetails} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="AddressesList" component={AddressesList} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="AddAddress" component={AddAddress} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />

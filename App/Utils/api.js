@@ -281,3 +281,42 @@ export const getProductDetailsApi = async (id, params) => {
         throw error;
     }
 }
+
+export const getAddressesListApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/address`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getCountryListApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/country`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getCityListApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT}/city`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}

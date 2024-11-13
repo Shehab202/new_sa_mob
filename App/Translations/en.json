@@ -678,6 +678,16 @@
         "requiredAmount": "Required amount",
         "upperLimit": "maximum amount",
         "attachPhotos": "Attach photos",
-        "attachPhotosSell": "Sell request attach photos and video"
+        "attachPhotosSell": "Sell request attach photos and video",
+        "locationPermissionNotGranted": "Location service is not allowed for the application",
+        "add": "Add",
+        "governorate": "Governorate",
+        "district": "District",
+        "buildingNo": "Building number",
+        "floorNo": "Floor number",
+        "chooseGovernorate": "Choose governorate",
+        "chooseDistrict": "Choose district",
+        "building": "Building",
+        "floor": "Floor"
     }
 }

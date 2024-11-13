@@ -103,4 +103,5 @@ export default Images = {
     warrantyInfo: require('./warrantyInfo.png'),
     webInfo: require('./webInfo.png'),
     uploadGif: require('./uploadGif.gif'),
+    pin: require('./pin.png'),
 };
