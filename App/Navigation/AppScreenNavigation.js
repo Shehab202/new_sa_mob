@@ -31,6 +31,7 @@ import AddAddress from '../Screens/AddressesList/AddAddress';
 import TrackedOffers from '../Screens/TrackedOffers/TrackedOffers';
 import TrackOffersModal from '../Screens/TrackedOffers/TrackOffersModal';
 import TrackOfferSuccessModal from '../Screens/TrackedOffers/TrackOfferSuccessModal';
+import Category from '../Screens/Category/Category';
 
 const Stack = createNativeStackNavigator();
 
@@ -54,6 +55,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="AddressesList" component={AddressesList} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="AddAddress" component={AddAddress} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="TrackedOffers" component={TrackedOffers} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Category" component={Category} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />

@@ -693,6 +693,7 @@
         "trackNewOffers": "تتبع عروض جديدة",
         "chooseCarLocation": "اختر موقع وجود السيارة",
         "requestSentSuccessfully": "تم إرسال طلبك بنجاح",
-        "trackSuccessMsg": "تم تقديم طلب وسيتم اشعارك بالعروض المناسبة لطلبك"
+        "trackSuccessMsg": "تم تقديم طلب وسيتم اشعارك بالعروض المناسبة لطلبك",
+        "notSpecialCategory": "أقسام سيارتك غير المميزة"
     }
 }

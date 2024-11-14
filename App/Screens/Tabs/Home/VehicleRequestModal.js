@@ -128,7 +128,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={brand.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: brand.data, title: t('chooseBrand'), withSearch: true, typeP: brandId, onApply: (type) => {
                             setBrandId(type);
@@ -145,7 +145,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{brandId ? typeof brandId.name === 'object' ? rtl ? brandId.name.ar : brandId.name.en : brandId.name : t('chooseBrand')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {brand.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -161,7 +161,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={carClass.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: carClass.data, title: t('chooseClass'), withSearch: true, typeP: classId, onApply: (type) => {
                             setClassId(type);
@@ -174,7 +174,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{classId ? typeof classId.name === 'object' ? rtl ? classId.name.ar : classId.name.en : classId.name : t('chooseClass')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {carClass.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -190,7 +190,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={carType.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: carType.data, title: t('chooseType'), typeP: type, onApply: (type) => {
                             setType(type);
@@ -202,7 +202,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{type ? typeof type.name === 'object' ? rtl ? type.name.ar : type.name.en : type.name : t('chooseType')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {carType.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -218,7 +218,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={model.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: model.data, title: t('chooseModel'), typeP: modelId, onApply: (type) => {
                             setModelId(type);
@@ -230,7 +230,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{modelId ? typeof modelId.name === 'object' ? rtl ? modelId.name.ar : modelId.name.en : modelId.name : t('chooseModel')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {model.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -246,7 +246,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={strType.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: strType.data, title: t('chooseStrType'), typeP: strTypeId, onApply: (type) => {
                             setStrTypeId(type);
@@ -258,7 +258,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{strTypeId ? typeof strTypeId.name === 'object' ? rtl ? strTypeId.name.ar : strTypeId.name.en : strTypeId.name : t('chooseStrType')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {strType.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -274,7 +274,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={brand.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: [{ id: 'NEW', name: t('new') }, { id: 'USED', name: t('used') }], title: t('chooseState'), typeP: status, onApply: (type) => {
                             setStatus(type);
@@ -286,7 +286,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{status ? typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name : t('chooseState')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {brand.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -302,7 +302,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={extColor.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: extColor.data, title: t('chooseExtColor'), withSearch: true, typeP: extColorId, onApply: (type) => {
                             setExtColorId(type);
@@ -314,7 +314,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{extColorId ? typeof extColorId.name === 'object' ? rtl ? extColorId.name.ar : extColorId.name.en : extColorId.name : t('chooseExtColor')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {extColor.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -330,7 +330,7 @@ const VehicleRequestModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={inColor.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: inColor.data, title: t('chooseIntColor'), withSearch: true, typeP: inColorId, onApply: (type) => {
                             setInColorId(type);
@@ -342,7 +342,7 @@ const VehicleRequestModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{inColorId ? typeof inColorId.name === 'object' ? rtl ? inColorId.name.ar : inColorId.name.en : inColorId.name : t('chooseIntColor')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {inColor.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>

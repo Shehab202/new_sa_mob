@@ -694,6 +694,7 @@
         "trackNewOffers": "Track new offers",
         "chooseCarLocation": "Choose car location",
         "requestSentSuccessfully": "Your request has been sent successfully",
-        "trackSuccessMsg": "A request has been submitted and you will be notified of offers appropriate to your request"
+        "trackSuccessMsg": "A request has been submitted and you will be notified of offers appropriate to your request",
+        "notSpecialCategory": "\"Your car\" non special categories"
     }
 }

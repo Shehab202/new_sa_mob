@@ -16,6 +16,7 @@ import { getCarBrandsApi, getProductsApi } from '../../../Utils/api';
 import InteriorColorList from './InteriorColorList';
 import CarBrandList from './CarBrandList';
 import MostViewedList from './MostViewedList';
+import NonSpecialList from './NonSpecialList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -30,6 +31,7 @@ const Home = (props) => {
     const [carBrands, setCarBrands] = useState([]);
     const [interiorColorCars, setInteriorColorCars] = useState([]);
     const [mostViewedCars, setMostViewedCars] = useState([]);
+    const [nonSpecialList, setNonSpecialList] = useState([]);
     const [loading, setLoading] = useState(false);
 
     const handleDeepLink = async () => {
@@ -65,6 +67,13 @@ const Home = (props) => {
             let _some = carBrandsRes.data.splice(0, 7);
             setCarBrands([..._some]);
         }
+        setNonSpecialList([
+            { id: 1, image: require("../../../Assets/tmp/cat5.png"), name: { ar: "تويوتا مستعملة مضمونة", en: "Guaranteed used Toyota" } },
+            { id: 2, image: require("../../../Assets/tmp/cat8.png"), name: { ar: "أقوى عروض التوفير للسيارات المستعملة", en: "Best saving deals for used cars" } },
+            { id: 3, image: require("../../../Assets/tmp/cat6.png"), name: { ar: "تصفية على السيارات المستعملة", en: "Sale on used cars" } },
+            { id: 4, image: require("../../../Assets/tmp/cat7.png"), name: { ar: "سيارات بضمان أقل سعر", en: "Cars with lowest price guarantee" } },
+            { id: 5, image: require("../../../Assets/tmp/cat4.png"), name: { ar: "عرض على سيارات جيلي الجديدة", en: "Offer on new Geely cars" } },
+        ])
         setLoading(false);
     }
 
@@ -216,6 +225,8 @@ const Home = (props) => {
                         {renderExtraServices()}
 
                         <MostViewedList data={mostViewedCars} />
+
+                        <NonSpecialList data={nonSpecialList} />
                     </View>
                 </View>
             </ScrollView>

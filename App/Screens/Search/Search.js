@@ -24,7 +24,7 @@ const Search = (props) => {
     const [page, setPage] = useState(1);
     const [pageCount, setPageCount] = useState(0);
     const [arrange, setArrange] = useState({});
-    const { name, type, brandImage } = props.route.params || {};
+    const { name, type, brandImage, bannerImage } = props.route.params || {};
 
     useEffect(() => {
 
@@ -99,7 +99,7 @@ const Search = (props) => {
                 alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(10),
                 flexDirection: 'row', alignItems: 'center'
             }}>
-                <TouchableOpacity activeOpacity={0.8} onPress={() => { 
+                <TouchableOpacity activeOpacity={0.8} onPress={() => {
                     props.navigation.navigate('FilterModal', { arrange: arrange, onApply: (type) => setArrange(type) })
                 }} style={{
                     alignSelf: "stretch", flex: 1, flexDirection: 'row', alignItems: 'center',
@@ -130,12 +130,26 @@ const Search = (props) => {
         );
     }
 
+    const renderBanner = () => {
+        if (bannerImage) {
+            return (
+                <View style={{
+                    alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(12), borderColor: "#393939",
+                    borderWidth: 1, borderRadius: 10, overflow: "hidden", height: scaledHeight(10)
+                }}>
+                    <Image source={bannerImage} style={{ flex: 1 }} resizeMode="cover" />
+                </View>
+            );
+        }
+    }
+
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
             <Header title={name ? name : ""} />
             {renderBrandImage()}
             {renderInput()}
             {renderFilters()}
+            {renderBanner()}
             <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
                 onEndReachedThreshold={0.2} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(14) }}
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), paddingHorizontal: scale(20), ...defaultStyles.iosBottomMargin() }}
