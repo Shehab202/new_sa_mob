@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
 import { API_ENDPOINT } from '../../../configs';
 import colors from '../../../Utils/colors';
-import { lineScale, scale, scaledHeight } from '../../../Utils/responsiveUtils';
+import { lineScale, responsiveFontSize, scale, scaledHeight } from '../../../Utils/responsiveUtils';
 import { useTranslation } from 'react-i18next';
 import defaultStyles from '../../../Utils/defaultStyles';
 import FilterRowItem from '../../Search/FilterRowItem';
@@ -21,7 +21,7 @@ const VehicleRequestModal = (props) => {
         rtl: state.lang.rtl,
         token: state.auth.token
     }));
-    const { requestType } = props.route.params || {};
+    const { requestType, title } = props.route.params || {};
     const [type, setType] = useState();
     const [classId, setClassId] = useState();
     const [brandId, setBrandId] = useState();
@@ -376,7 +376,7 @@ const VehicleRequestModal = (props) => {
                         paddingTop: scale(25)
                     }}>
                         <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(4) }}>
-                            <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10), paddingBottom: scale(6) }}>{t('carSell')}</Text>
+                            <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10), paddingBottom: scale(6) }}>{title ? title : t('carSell')}</Text>
 
                             <ScrollView showsVerticalScrollIndicator={false} style={{ alignSelf: "stretch", maxHeight: Platform.OS === 'ios' ? scaledHeight(65) : scaledHeight(75) }}
                                 contentContainerStyle={{ marginTop: scale(6), paddingBottom: scale(12) }}>
@@ -405,7 +405,7 @@ const VehicleRequestModal = (props) => {
                                     alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
                                     backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(12), marginHorizontal: scale(20)
                                 }}>
-                                    <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{requestType === 'SELL' ? t('requiredAmount') : t('upperLimit')}</Text>
+                                    <Text color="#141513" size={7} style={{ lineHeight: lineScale(8.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{requestType === 'SELL' ? t('requiredAmount') : t('upperLimit')}</Text>
                                     <Input name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={(text) => { setPrice(text) }} placeholder={t('writePrice')} cursorColor="black" style={{ color: "black" }} keyboardType="number-pad" />
                                 </View>

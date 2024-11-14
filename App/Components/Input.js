@@ -88,7 +88,7 @@ const Input = (props) => {
                             props.customRef(r);
                         }
                     }}
-                        style={[defaultStyles.input, { textAlign: rtl ? 'right' : 'left', textAlignVertical: 'center' }, props.style, Platform.OS === 'ios' ? { paddingVertical: scale(10) } : {}]} secureTextEntry={props.secureTextEntry} cursorColor={props.cursorColor ? props.cursorColor : "white"}
+                        style={[defaultStyles.input, { fontSize: responsiveFontSize(6.5), textAlign: rtl ? 'right' : 'left', textAlignVertical: 'center' }, props.style, Platform.OS === 'ios' ? { paddingVertical: scale(10) } : {}]} secureTextEntry={props.secureTextEntry} cursorColor={props.cursorColor ? props.cursorColor : "white"}
                         defaultValue={props.defaultValue} placeholder={props.placeholder} editable={!props.NoEdit} placeholderTextColor={defaultStyles.inputPlaceholderColor} keyboardType={props.keyboardType === 'password' || !props.keyboardType ? 'default' : props.keyboardType}
                         onChange={props.onChange} onChangeText={onChangeText} maxLength={props.maxLength} multiline={props.multiline} returnKeyType={props.returnKeyType ? props.returnKeyType : 'done'} />
                     {props.icon || props.keyboardType === 'password' ? renderIcon() : null}

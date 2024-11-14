@@ -694,6 +694,8 @@
         "chooseCarLocation": "اختر موقع وجود السيارة",
         "requestSentSuccessfully": "تم إرسال طلبك بنجاح",
         "trackSuccessMsg": "تم تقديم طلب وسيتم اشعارك بالعروض المناسبة لطلبك",
-        "notSpecialCategory": "أقسام سيارتك غير المميزة"
+        "notSpecialCategory": "أقسام سيارتك غير المميزة",
+        "buyRequest": "طلب شراء خاص",
+        "importRequest": "طلب استيراد خاص"
     }
 }

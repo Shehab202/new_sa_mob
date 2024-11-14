@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
-import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
+import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
 import { updateUser } from '../../Redux/auth';
 import { setLangStorage } from '../../Redux/lang';
 import colors from '../../Utils/colors';
@@ -143,6 +143,31 @@ const Search = (props) => {
         }
     }
 
+    const renderRequestButton = () => {
+        if (type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT') {
+            return (
+                <View style={{
+                    alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
+                    shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
+                    shadowColor: '#000000',
+                    shadowRadius: 10,
+                    shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
+                }}>
+                    <Button radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                        style={{
+                            alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0,
+                            marginHorizontal: scale(20), marginVertical: scale(12), flexDirection: 'row', alignItems: "center"
+                        }} onPress={() => {
+                            props.navigation.navigate('VehicleRequestModal', { requestType: "REQUEST", title: type === 'CARS_FOR_SALE' ? t('buyRequest') : t('importRequest') });
+                        }}>
+                        <Icon name="plus" type="Entypo" color="white" size={11} style={{ marginTop: scale(4) }} />
+                        <Text size={8} color="white" style={{ marginHorizontal: scale(2) }}>{type === 'CARS_FOR_SALE' ? t('buyRequest') : t('importRequest')}</Text>
+                    </Button>
+                </View>
+            );
+        }
+    }
+
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
             <Header title={name ? name : ""} />
@@ -152,13 +177,14 @@ const Search = (props) => {
             {renderBanner()}
             <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
                 onEndReachedThreshold={0.2} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(14) }}
-                contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), paddingHorizontal: scale(20), ...defaultStyles.iosBottomMargin() }}
+                contentContainerStyle={[{ flexGrow: 1, paddingTop: scale(14), paddingHorizontal: scale(20) }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? { } : { ...defaultStyles.iosBottomMargin() }]}
                 onEndReached={(d) => searchData.fetchNextPage()} keyboardShouldPersistTaps="handled"
                 ListEmptyComponent={searchData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptySearch} text={t('noSearchFound')} subText={t('pleaseTryAgain')} />}
                 data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
                 ListFooterComponent={searchData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
             />
+            {renderRequestButton()}
         </View>
     );
 }

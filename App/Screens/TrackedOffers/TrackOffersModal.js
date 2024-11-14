@@ -400,8 +400,8 @@ const TrackOffersModal = (props) => {
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
-                        <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('priceFrom')}</Text>
-                        <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeFrom ? rangeFrom.name : t('choosePrice')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('priceFrom')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeFrom ? rangeFrom.name : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
                 </TouchableOpacity>
@@ -417,8 +417,8 @@ const TrackOffersModal = (props) => {
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
-                        <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('priceTo')}</Text>
-                        <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeTo ? rangeTo.name : t('choosePrice')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('priceTo')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeTo ? rangeTo.name : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
                 </TouchableOpacity>

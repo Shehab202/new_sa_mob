@@ -15,17 +15,20 @@ import { useNavigation } from '@react-navigation/native';
 const BenefitsList = (props) => {
     const navigation = useNavigation();
     const { t, i18n } = useTranslation();
+    const { rtl } = useSelector(state => ({
+        rtl: state.lang.rtl,
+    }))
     const { data } = props;
 
     const renderRow = (item) => {
         return (
             <View style={{
                 paddingHorizontal: scale(20), alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
-                backgroundColor: "rgba(46, 124, 190, 0.15)", borderRadius: 20, width: scaledWidth(60)
+                backgroundColor: "rgba(46, 124, 190, 0.15)", borderRadius: 20, width: scaledWidth(60), paddingTop: scale(16)
             }}>
                 <Image source={item.image} equalSize={12} resizeMode="contain" />
-                <Text bold size={7}>{item.text}</Text>
-                <Text style={{ textAlign: 'center', marginTop: scale(6), lineHeight: lineScale(7) }} size={6} color={colors.textFourth}>{item.subText}</Text>
+                <Text bold size={7} style={{ lineHeight: lineScale(9), marginTop: scale(4) }}>{item.text}</Text>
+                <Text style={{ textAlign: 'center', marginTop: scale(4), lineHeight: lineScale(7) }} size={6} color={colors.textFourth}>{item.subText}</Text>
             </View>
         );
     }
@@ -45,7 +48,7 @@ const BenefitsList = (props) => {
                 </View>
                 <Image source={Images.sparkle} equalSize={6} style={{ transform: [{ scaleX: -1 }] }} resizeMode="contain" />
             </View>
-            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(8), height: scaledHeight(18) }}>
+            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(8), height: scaledHeight(19) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20) }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />

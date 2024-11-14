@@ -56,7 +56,7 @@ const ListModal = (props) => {
     }
 
     return (
-        <KeyboardAvoidingView style={{ flex: 1, alignSelf: "stretch" }} enabled={true} behavior="padding">
+        <KeyboardAvoidingView style={{ flex: 1, alignSelf: "stretch" }} enabled={Platform.OS === 'ios'} behavior="padding">
             <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
                 <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
                     props.navigation.pop();
