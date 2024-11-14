@@ -63,6 +63,10 @@ const ProductDetails = (props) => {
     }
 
     const addRemoveSubscription = (subbed) => {
+        if (!user.id) {
+            props.navigation.navigate('LoginModal');
+            return;
+        }
         setLoadingSub(true);
         if (!subbed) {
             deleteSubscriptionApi(subPage ? subPage : data.id).then(res => {

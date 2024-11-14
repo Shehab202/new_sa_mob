@@ -10,12 +10,13 @@ import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import ShowMessage from '../../Utils/ShowMessage';
+import RequestRow from './RequestRow';
 
 const TrackedRequestsList = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
     const [loading, setLoading] = useState(false);
-    const [data, setData] = useState([]);
+    const [data, setData] = useState([{ id: 1 }]);
 
     useEffect(() => {
 
@@ -30,7 +31,7 @@ const TrackedRequestsList = (props) => {
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14) }}
                 data={data} keyExtractor={(item) => item.id}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noOffersFound')} subText={t('browseCarToAddOffers')} image={Images.emptyOffers} />}
-                renderItem={({ item }) => <Row item={item} />}
+                renderItem={({ item }) => <RequestRow item={item} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
             <View style={{
                 alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
@@ -44,7 +45,7 @@ const TrackedRequestsList = (props) => {
                         alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0,
                         marginHorizontal: scale(20), marginVertical: scale(12), flexDirection: 'row', alignItems: "center"
                     }} onPress={() => {
-                        // navigation.navigate('AddAddress');
+                        navigation.navigate('TrackOffersModal');
                     }}>
                     <Icon name="plus" type="Entypo" color="white" size={11} style={{ marginTop: scale(4) }} />
                     <Text size={8} color="white" style={{ marginHorizontal: scale(2) }}>{t('trackNewOffers')}</Text>

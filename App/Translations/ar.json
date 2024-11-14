@@ -690,6 +690,9 @@
         "floor": "الدور",
         "trackedCars": "السيارات المتبعة",
         "followOffersRequests": "طلبات تتبع العروض",
-        "trackNewOffers": "تتبع عروض جديدة"
+        "trackNewOffers": "تتبع عروض جديدة",
+        "chooseCarLocation": "اختر موقع وجود السيارة",
+        "requestSentSuccessfully": "تم إرسال طلبك بنجاح",
+        "trackSuccessMsg": "تم تقديم طلب وسيتم اشعارك بالعروض المناسبة لطلبك"
     }
 }

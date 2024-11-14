@@ -29,6 +29,8 @@ import VehicleRequestModal from '../Screens/Tabs/Home/VehicleRequestModal';
 import AddressesList from '../Screens/AddressesList/AddressesList';
 import AddAddress from '../Screens/AddressesList/AddAddress';
 import TrackedOffers from '../Screens/TrackedOffers/TrackedOffers';
+import TrackOffersModal from '../Screens/TrackedOffers/TrackOffersModal';
+import TrackOfferSuccessModal from '../Screens/TrackedOffers/TrackOfferSuccessModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -63,6 +65,8 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="ListModal" component={ListModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ShipmentModal" component={ShipmentModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="VehicleRequestModal" component={VehicleRequestModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="TrackOffersModal" component={TrackOffersModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="TrackOfferSuccessModal" component={TrackOfferSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

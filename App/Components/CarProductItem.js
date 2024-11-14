@@ -235,6 +235,10 @@ const CarProductItem = props => {
     };
 
     const addRemoveSubscription = (subbed) => {
+        if (!user.id) {
+            navigation.navigate('LoginModal');
+            return;
+        }
         setLoadingSub(true);
         if (!subbed) {
             deleteSubscriptionApi(data.id).then(res => {

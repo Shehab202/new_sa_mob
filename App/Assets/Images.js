@@ -104,4 +104,5 @@ export default Images = {
     webInfo: require('./webInfo.png'),
     uploadGif: require('./uploadGif.gif'),
     pin: require('./pin.png'),
+    trackSuccessGif: require('./trackSuccess.gif'),
 };

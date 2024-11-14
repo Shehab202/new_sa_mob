@@ -282,7 +282,7 @@ const VehicleRequestModal = (props) => {
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('carStatus')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('status')}</Text>
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{status ? typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name : t('chooseState')}</Text>
                     </View>
                     <View>
@@ -350,33 +350,34 @@ const VehicleRequestModal = (props) => {
     }
 
     return (
-        <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
-            <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
-                props.navigation.pop();
-            }}>
-                <View style={{ flex: 1 }} />
-            </TouchableWithoutFeedback>
-
-            <View style={{ justifyContent: "flex-end" }}>
-
-                <View style={{ alignSelf: 'stretch', alignItems: "center", paddingVertical: scale(8) }} />
-
-                <TouchableOpacity style={{
-                    alignSelf: 'center', alignItems: 'center', justifyContent: 'center', position: 'absolute',
-                    top: 0, backgroundColor: "#EDEDED", elevation: 2, zIndex: 401, ...defaultStyles.circle(9),
-                }} activeOpacity={0.8} onPress={() => {
+        <KeyboardAvoidingView style={{ flex: 1, alignSelf: "stretch" }} behavior={Platform.OS === 'ios' ? "padding" : "height"}>
+            <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
+                <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
                     props.navigation.pop();
                 }}>
-                    <Icon name="close" type="Ionicons" color={"#919BA9"} size={11} />
-                </TouchableOpacity>
+                    <View style={{ flex: 1 }} />
+                </TouchableWithoutFeedback>
 
-                <View style={{
-                    backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20,
-                    paddingTop: scale(25)
-                }}>
-                    <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(4) }}>
-                        <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10), paddingBottom: scale(6) }}>{t('carSell')}</Text>
-                        <KeyboardAvoidingView style={{ alignSelf: "stretch" }} behavior={Platform.OS === 'ios' ? "padding" : "height"}>
+                <View style={{ justifyContent: "flex-end" }}>
+
+                    <View style={{ alignSelf: 'stretch', alignItems: "center", paddingVertical: scale(8) }} />
+
+                    <TouchableOpacity style={{
+                        alignSelf: 'center', alignItems: 'center', justifyContent: 'center', position: 'absolute',
+                        top: 0, backgroundColor: "#EDEDED", elevation: 2, zIndex: 401, ...defaultStyles.circle(9),
+                    }} activeOpacity={0.8} onPress={() => {
+                        props.navigation.pop();
+                    }}>
+                        <Icon name="close" type="Ionicons" color={"#919BA9"} size={11} />
+                    </TouchableOpacity>
+
+                    <View style={{
+                        backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20,
+                        paddingTop: scale(25)
+                    }}>
+                        <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(4) }}>
+                            <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10), paddingBottom: scale(6) }}>{t('carSell')}</Text>
+
                             <ScrollView showsVerticalScrollIndicator={false} style={{ alignSelf: "stretch", maxHeight: Platform.OS === 'ios' ? scaledHeight(65) : scaledHeight(75) }}
                                 contentContainerStyle={{ marginTop: scale(6), paddingBottom: scale(12) }}>
                                 <View style={{ flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20) }}>
@@ -428,25 +429,25 @@ const VehicleRequestModal = (props) => {
                                     </TouchableOpacity>
                                 </View>
                             </ScrollView>
-                        </KeyboardAvoidingView>
-                    </View>
+                        </View>
 
-                    <View style={{
-                        alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
-                        shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
-                        shadowColor: '#000000',
-                        shadowRadius: 10,
-                        shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
-                    }}>
-                        <Button title={t('send')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
-                            style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
-                                // props.route.params.onApply(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, rangeFrom, rangeTo, modelId);
-                                props.navigation.pop();
-                            }} />
+                        <View style={{
+                            alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
+                            shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
+                            shadowColor: '#000000',
+                            shadowRadius: 10,
+                            shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
+                        }}>
+                            <Button title={t('send')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                                style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
+                                    // props.route.params.onApply(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, rangeFrom, rangeTo, modelId);
+                                    props.navigation.pop();
+                                }} />
+                        </View>
                     </View>
                 </View>
             </View>
-        </View>
+        </KeyboardAvoidingView>
     );
 }
 
