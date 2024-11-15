@@ -16,7 +16,7 @@ import CarProductItem from '../../../Components/CarProductItem';
 const CarsInShipmentList = (props) => {
     const navigation = useNavigation();
     const { t, i18n } = useTranslation();
-    const { data } = props;
+    const { data, fromSearch } = props;
 
     if (!data || data.length === 0) {
         return;
@@ -24,7 +24,7 @@ const CarsInShipmentList = (props) => {
 
     return (
         <View style={{ alignSelf: 'stretch' }}>
-            <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
+            {fromSearch ? null : <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />}
 
             <View style={{ alignSelf: 'stretch', alignItems: 'center', marginHorizontal: scale(20), marginTop: scale(4), flexDirection: 'row' }}>
                 <View style={{ flex: 1 }}>
@@ -33,7 +33,12 @@ const CarsInShipmentList = (props) => {
                 </View>
 
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                    navigation.navigate("Search", { name: t('carsInShipment') });
+                    if (fromSearch) {
+                        navigation.push("Search", { name: t('carsInShipment') });
+                    }
+                    else {
+                        navigation.navigate("Search", { name: t('carsInShipment') });
+                    }
                 }} style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
                     <View style={{ paddingHorizontal: scale(3) }} />
@@ -48,6 +53,8 @@ const CarsInShipmentList = (props) => {
                     contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem shipment expand />}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
+
+            {fromSearch ? <View style={{ alignSelf: 'stretch', marginTop: scale(12), marginBottom: scale(8), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} /> : null}
         </View>
     );
 }

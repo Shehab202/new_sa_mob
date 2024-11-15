@@ -32,6 +32,7 @@ const CarProductItem = props => {
         homeItem,
         subPage,
         showColors,
+        padding
     } = props;
 
     const navigation = useNavigation();
@@ -429,7 +430,7 @@ const CarProductItem = props => {
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)
-        }, expand ? { width: scaledWidth(65) } : {}]}>
+        }, expand ? { width: scaledWidth(65) } : {}, padding ? { marginHorizontal: scale(20) } : {}]}>
 
             <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ flex: 1, height: scaledHeight(18), borderRadius: 10, overflow: 'hidden' }} resizeMode="cover" />
             {renderVehicleState()}

@@ -14,6 +14,7 @@ import { getProductsApi } from '../../Utils/api';
 import { parsePagedQueryData } from '../../Utils/HelperFunctions';
 import CarProductItem from '../../Components/CarProductItem';
 import { API_ENDPOINT } from '../../configs';
+import CarsInShipmentList from '../Tabs/Home/CarsInShipmentList';
 
 const Search = (props) => {
     const { t, i18n } = useTranslation();
@@ -24,11 +25,20 @@ const Search = (props) => {
     const [page, setPage] = useState(1);
     const [pageCount, setPageCount] = useState(0);
     const [arrange, setArrange] = useState({});
+    const [shipmentList, setShipmentList] = useState([]);
     const { name, type, brandImage, bannerImage } = props.route.params || {};
 
     useEffect(() => {
-
+        if (type && type === 'CARS_FOR_IMPORT') {
+            loadData();
+        }
     }, []);
+
+    const loadData = () => {
+        getProductsApi({ limit: 7 }).then(res => {
+            setShipmentList(res.data);
+        });
+    }
 
     const searchData = useInfiniteQuery(['getProducts', text, arrange],
         ({ pageParam = 1 }) => getProductsFn(text, arrange, pageParam), {
@@ -143,6 +153,20 @@ const Search = (props) => {
         }
     }
 
+    const renderShipmentList = () => {
+        if (type && type === 'CARS_FOR_IMPORT' && shipmentList.length > 0) {
+            return (
+                <View style={{ alignSelf: 'stretch', marginBottom: scale(8) }}>
+                    <CarsInShipmentList data={shipmentList} fromSearch />
+                    <Text bold size={7} style={{ marginHorizontal: scale(20), lineHeight: lineScale(9) }}>{name}</Text>
+                </View>
+            );
+        }
+        return (
+            <View style={{ paddingTop: scale(10) }} />
+        );
+    }
+
     const renderRequestButton = () => {
         if (type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT') {
             return (
@@ -175,16 +199,19 @@ const Search = (props) => {
             {renderInput()}
             {renderFilters()}
             {renderBanner()}
-            <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
-                onEndReachedThreshold={0.2} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(14) }}
-                contentContainerStyle={[{ flexGrow: 1, paddingTop: scale(14), paddingHorizontal: scale(20) }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? { } : { ...defaultStyles.iosBottomMargin() }]}
-                onEndReached={(d) => searchData.fetchNextPage()} keyboardShouldPersistTaps="handled"
-                ListEmptyComponent={searchData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptySearch} text={t('noSearchFound')} subText={t('pleaseTryAgain')} />}
-                data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} />}
-                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
-                ListFooterComponent={searchData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
-            />
-            {renderRequestButton()}
+            <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(14) }}>
+                <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
+                    onEndReachedThreshold={0.2} style={{ flex: 1 }}
+                    ListHeaderComponent={renderShipmentList()}
+                    contentContainerStyle={[{ flexGrow: 1 }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? {} : { ...defaultStyles.iosBottomMargin() }]}
+                    onEndReached={(d) => searchData.fetchNextPage()} keyboardShouldPersistTaps="handled"
+                    ListEmptyComponent={searchData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptySearch} text={t('noSearchFound')} subText={t('pleaseTryAgain')} />}
+                    data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} padding />}
+                    ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
+                    ListFooterComponent={searchData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
+                />
+                {renderRequestButton()}
+            </View>
         </View>
     );
 }
