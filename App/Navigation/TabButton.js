@@ -6,10 +6,15 @@ import { scale, scaledWidth } from '../Utils/responsiveUtils';
 import colors from '../Utils/colors';
 import { Icon } from '../Components/Icon';
 import Images from '../Assets/Images';
+import { useSelector } from 'react-redux';
+import defaultStyles from '../Utils/defaultStyles';
 
 
 export const TabButton = (props) => {
-    const { route, focused, imgActive, imgInactive, text } = props;
+    const { route, focused, imgActive, imgInactive, text, showBadge } = props;
+    const { products } = useSelector(state => ({
+        products: state.cart.products,
+    }))
 
     return (
         <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
@@ -19,7 +24,7 @@ export const TabButton = (props) => {
             }}>
                 <Image source={focused ? imgActive : imgInactive} style={{ width: scaledWidth(6), height: scaledWidth(6) }} />
             </View>
-
+            {products.length > 0 && showBadge ? <View style={{ position: "absolute", right: scaledWidth(4), top: scaledWidth(1), backgroundColor: colors.highlight, ...defaultStyles.circle(2.5) }} /> : null}
             <Text color={focused ? colors.textSecondary : "#222224"} size={6}>{text}</Text>
         </View>
     );

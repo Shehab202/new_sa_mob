@@ -4,6 +4,7 @@ import Images from "../Assets/Images";
 import colors from "../Utils/colors";
 import defaultStyles from "../Utils/defaultStyles";
 import { scaledHeight, scaledWidth } from "../Utils/responsiveUtils";
+import FastImage from 'react-native-fast-image'
 
 
 const Image = (props) => {
@@ -18,6 +19,16 @@ const Image = (props) => {
         width,
         height,
     } = props;
+
+    const isSourceStatic = () => {
+        if (typeof source === 'object') {
+            return false;
+        }
+        return true;
+    }
+
+    const [noLoad, setNoLoad] = useState(props.noLoad ? props.noLoad : isSourceStatic());
+    const RImage = isSourceStatic() ? NImage : FastImage;
 
     const renderLoading = () => {
         return (
@@ -38,7 +49,8 @@ const Image = (props) => {
     return (
         <View style={[width && { width: scaledWidth(width) }, height && { height: scaledHeight(height) },
         equalSize && { width: scaledWidth(equalSize), height: scaledWidth(equalSize) }, { overflow: 'hidden' }, style]}>
-            <NImage style={{ width: '100%', height: '100%' }} resizeMode={resizeMode ? resizeMode : 'contain'} source={source}
+            <RImage style={{ width: '100%', height: '100%' }} resizeMode={resizeMode ? FastImage.resizeMode[resizeMode] : FastImage.resizeMode.contain}
+                source={source} fallback={true}
                 onLoadStart={() => {
                     setLoading(true);
                     setLoadError(false);
@@ -48,8 +60,8 @@ const Image = (props) => {
                 }} onError={() => {
                     setLoadError(true);
                 }} />
-            {loading && !props.noLoad && renderLoading()}
-            {(loading || loadError) && !props.noLoad && renderDefault()}
+            {loading && !noLoad && renderLoading()}
+            {(loading || loadError) && !noLoad && renderDefault()}
         </View>
     );
 }

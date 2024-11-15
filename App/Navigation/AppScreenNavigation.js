@@ -32,6 +32,9 @@ import TrackedOffers from '../Screens/TrackedOffers/TrackedOffers';
 import TrackOffersModal from '../Screens/TrackedOffers/TrackOffersModal';
 import TrackOfferSuccessModal from '../Screens/TrackedOffers/TrackOfferSuccessModal';
 import Category from '../Screens/Category/Category';
+import RequestSuccessModal from '../Screens/Tabs/Home/RequestSuccessModal';
+import AddToCartSuccessModal from '../Screens/Tabs/Cart/AddToCartSuccessModal';
+import Cart from '../Screens/Tabs/Cart/Cart';
 
 const Stack = createNativeStackNavigator();
 
@@ -40,6 +43,7 @@ const AppScreenNavigation = (props) => {
     return (
         <Stack.Navigator initialRouteName='TabNavigation'>
             <Stack.Screen name="TabNavigation" component={TabNavigation} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Cart" component={Cart} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Terms" component={Terms} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Settings" component={Settings} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Login" component={Login} options={defaultStyles.statusBarPrimary} />
@@ -69,6 +73,8 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="VehicleRequestModal" component={VehicleRequestModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="TrackOffersModal" component={TrackOffersModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="TrackOfferSuccessModal" component={TrackOfferSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="RequestSuccessModal" component={RequestSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="AddToCartSuccessModal" component={AddToCartSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

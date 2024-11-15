@@ -398,7 +398,7 @@ const CarProductItem = props => {
     const renderReserveButton = () => {
         return (
             <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
-
+                modifyCart([data], data.priceAfterOffer);
             }}>
                 <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
                 <View style={{ marginHorizontal: scale(2) }} />

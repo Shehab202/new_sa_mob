@@ -30,7 +30,7 @@ const TabNavigation = (props) => {
                         return <TabButton text={t('My orders')} focused={focused} imgActive={Images.myOrdersActiveImg} imgInactive={Images.myOrdersInactiveImg} />
                     }
                     else if (route.name === 'Cart') {
-                        return <TabButton text={t('cart')} focused={focused} imgActive={Images.cartInactiveImg} imgInactive={Images.cartInactiveImg} />
+                        return <TabButton text={t('cart')} showBadge focused={focused} imgActive={Images.cartInactiveImg} imgInactive={Images.cartInactiveImg} />
                     }
                     else if (route.name === 'Favorite') {
                         return <TabButton text={t('Favorite')} focused={focused} imgActive={Images.favoriteActiveImg} imgInactive={Images.favoriteInactiveImg} />

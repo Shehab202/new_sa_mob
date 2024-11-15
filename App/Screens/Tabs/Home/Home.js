@@ -95,7 +95,7 @@ const Home = (props) => {
             }} onPress={() => {
                 props.navigation.navigate('HomeContactModal');
             }}>
-                <Image source={Images.contactGif} equalSize={8} resizeMode="contain" />
+                <Image source={Images.contactFloat} equalSize={8} resizeMode="contain" />
             </TouchableOpacity>
         );
     }

@@ -105,4 +105,5 @@ export default Images = {
     uploadGif: require('./uploadGif.gif'),
     pin: require('./pin.png'),
     trackSuccessGif: require('./trackSuccess.gif'),
+    contactFloat: require('./contactFloat.png'),
 };

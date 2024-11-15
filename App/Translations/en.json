@@ -697,6 +697,8 @@
         "trackSuccessMsg": "A request has been submitted and you will be notified of offers appropriate to your request",
         "notSpecialCategory": "\"Your car\" non special categories",
         "buyRequest": "Special purchase order",
-        "importRequest": "Special import request"
+        "importRequest": "Special import request",
+        "addedToCart": "The vehicle has been added to the cart",
+        "addedToCartMsg": "Please go to the cart to confirm the order and pay the deposit"
     }
 }

@@ -18,6 +18,7 @@ import SimilarProducts from './SimilarProducts';
 import CarProductItem from '../../Components/CarProductItem';
 import { refresh } from '../../Redux/list';
 import ShowMessage from '../../Utils/ShowMessage';
+import { modifyCart } from '../../Redux/cart';
 
 const ProductDetails = (props) => {
     const { t } = useTranslation();
@@ -92,6 +93,13 @@ const ProductDetails = (props) => {
                 setLoadingSub(false);
                 ShowMessage(error, 'fail')
             });
+        }
+    }
+
+    const addToCart = async () => {
+        let response = await modifyCart([data], data.priceAfterOffer);
+        if (response) {
+            props.navigation.navigate('AddToCartSuccessModal');
         }
     }
 
@@ -193,7 +201,7 @@ const ProductDetails = (props) => {
             <>
                 <Button title={t('orderNow')} size={7.5} color="white" elevation={2} backgroundColor={colors.buttonPrimary} radius={20}
                     style={{ flex: 1, paddingVertical: 0, borderWidth: 0, paddingTop: scale(4), paddingBottom: scale(6) }} onPress={() => {
-
+                        addToCart();
                     }} />
                 <View style={{ marginHorizontal: scale(4) }} />
 
