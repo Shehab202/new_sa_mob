@@ -106,4 +106,10 @@ export default Images = {
     pin: require('./pin.png'),
     trackSuccessGif: require('./trackSuccess.gif'),
     contactFloat: require('./contactFloat.png'),
+    applePay1: require('./applePay1.png'),
+    bankTransfer: require('./bankTransfer.png'),
+    discountGif: require('./discountGif.gif'),
+    pinBorder: require('./pinBorder.png'),
+    shipmentTruck: require('./shipmentTruck.png'),
+    stcPay: require('./stcPay.png'),
 };
