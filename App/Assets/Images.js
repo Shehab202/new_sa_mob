@@ -112,4 +112,5 @@ export default Images = {
     pinBorder: require('./pinBorder.png'),
     shipmentTruck: require('./shipmentTruck.png'),
     stcPay: require('./stcPay.png'),
+    bullsEyeGif: require('./bullsEyeGif.gif'),
 };

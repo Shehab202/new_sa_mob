@@ -7,6 +7,7 @@ import socketReducer from './socket';
 import listReducer from './list';
 import sliderReducer from './slider';
 import networkReducer from './network';
+import addressReducer from './address';
 
 export const store = configureStore({
     reducer: {
@@ -18,5 +19,6 @@ export const store = configureStore({
         list: listReducer,
         slider: sliderReducer,
         network: networkReducer,
+        address: addressReducer,
     }
 });

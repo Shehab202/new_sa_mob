@@ -1,5 +1,5 @@
 import { create } from 'apisauce';
-import { API_ENDPOINT } from '../configs';
+import { API_ENDPOINT, API_ENDPOINT1 } from '../configs';
 import { Platform } from 'react-native';
 
 
@@ -350,6 +350,19 @@ export const deleteSubscriptionApi = async (id) => {
 export const addSubscriptionApi = async (params) => {
     try {
         let response = await Api.post(`${API_ENDPOINT}/subscription`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getPaymentMethodsApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/payment-methods`, params);
         if (response.ok) {
             return response.data;
         }

@@ -35,6 +35,8 @@ import Category from '../Screens/Category/Category';
 import RequestSuccessModal from '../Screens/Tabs/Home/RequestSuccessModal';
 import AddToCartSuccessModal from '../Screens/Tabs/Cart/AddToCartSuccessModal';
 import Cart from '../Screens/Tabs/Cart/Cart';
+import ChooseAddressModal from '../Screens/Tabs/Cart/ChooseAddressModal';
+import OrderConfirmedModal from '../Screens/Tabs/Cart/OrderConfirmedModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -75,6 +77,8 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="TrackOfferSuccessModal" component={TrackOfferSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="RequestSuccessModal" component={RequestSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="AddToCartSuccessModal" component={AddToCartSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="ChooseAddressModal" component={ChooseAddressModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="OrderConfirmedModal" component={OrderConfirmedModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

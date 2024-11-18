@@ -1,11 +1,12 @@
 import AsyncStorage from "@react-native-community/async-storage";
 import { createSlice } from "@reduxjs/toolkit";
-import { getCompanyData, getUserInfo, logoutApi, setBearerAuth, setNotifToken } from "../Utils/api";
+import { getCompanyData, getPaymentMethodsApi, getUserInfo, logoutApi, setBearerAuth, setNotifToken } from "../Utils/api";
 import { store } from "./store";
 import messaging from '@react-native-firebase/messaging';
 import { clearCart, getCartData } from "./cart";
 import { closeSocket, startSocket } from "../Utils/socket";
 import { clearSocketState } from "./socket";
+import { clearAddressesData, getAddressesData } from "./address";
 
 const authReducer = createSlice({
     name: 'auth',
@@ -19,6 +20,7 @@ const authReducer = createSlice({
         city: {},
         region: {},
         company: {},
+        paymentMethods: [],
     },
     reducers: {
         setLoginSocial: (state, action) => {
@@ -53,6 +55,9 @@ const authReducer = createSlice({
         setRegion: (state, action) => {
             state.region = action.payload;
         },
+        setPaymentMethods: (state, action) => {
+            state.paymentMethods = action.payload;
+        },
         logout: state => {
             state.user = {};
             state.token = null;
@@ -62,6 +67,7 @@ const authReducer = createSlice({
 
 export const autoLogin = async () => {
     GetCountry();
+    getPaymentMethods();
     try {
         const user = await AsyncStorage.getItem('User');
         const token = await AsyncStorage.getItem('Token');
@@ -84,6 +90,7 @@ export const autoLogin = async () => {
             store.dispatch(setUser({ user: JSON.parse(user), token: JSON.parse(token) }));
             startSocket();
             getCartData();
+            getAddressesData();
             try {
                 // let userRes = await getUserInfo();
                 // console.log("USER RES::::: ", userRes);
@@ -115,6 +122,7 @@ export const UserData = async (data, remeber, update) => {
         await AsyncStorage.setItem('Token', JSON.stringify(data.token));
     }
     initFirebase(data.token);
+    getAddressesData();
 };
 
 export const logoutFn = async () => {
@@ -125,6 +133,7 @@ export const logoutFn = async () => {
         await AsyncStorage.removeItem('Token');
         closeSocket();
         clearCart();
+        clearAddressesData();
         store.dispatch(clearSocketState());
         logoutApi();
     } catch (error) { }
@@ -183,7 +192,20 @@ export const setInitialized = async () => {
     }
 }
 
+export const getPaymentMethods = async () => {
+    try {
+        let response = await getPaymentMethodsApi({ active: true });
+        if (response) {
+            console.log("PAYMENT METHODS:::: ", response.data);
+            store.dispatch(setPaymentMethods(response.data));
+        }
+    }
+    catch (error) {
+
+    }
+}
+
 
 export const { setLoginSocial, initialized, setUser, updateUser, setFcmToken,
-    setCompany, setCountry, setCity, setRegion, logout } = authReducer.actions;
+    setCompany, setCountry, setCity, setRegion, setPaymentMethods, logout } = authReducer.actions;
 export default authReducer.reducer;

@@ -723,6 +723,9 @@
         "transfererData": "Transferer data",
         "transfererName": "Transferer name",
         "The amount": "Amount",
-        "transferDate": "Transfer date"
+        "transferDate": "Transfer date",
+        "chooseAddress1": "Choose address",
+        "orderConfirmed": "Your order has been successfully confirmed",
+        "orderConfirmedMsg": "You can track the status of your order from My Orders page"
     }
 }

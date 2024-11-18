@@ -14,14 +14,17 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/respons
 const Row = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
+    const { item, fromModal } = props;
     const { rtl } = useSelector(state => ({
         rtl: state.lang.rtl,
     }));
 
     return (
-        <View style={{
+        <TouchableOpacity activeOpacity={0.8} disabled={!fromModal} style={{
             marginHorizontal: scale(20), borderWidth: 1, borderColor: "#ECECEC", flexDirection: 'row',
             paddingHorizontal: scale(10), paddingTop: scale(8), paddingBottom: scale(10), borderRadius: 10
+        }} onPress={() => {
+            
         }}>
             <Image source={Images.pin} equalSize={6} resizeMode="contain" />
             <View style={{ flex: 1, paddingHorizontal: scale(10) }}>
@@ -29,7 +32,7 @@ const Row = (props) => {
                 <Text size={6.5} color={colors.textFourth} style={{ lineHeight: lineScale(8.5) }}>{"طريق الملك فهد، العليا، الرياض، السعودية"}</Text>
                 <Text size={6.5} color={colors.textFourth} style={{ lineHeight: lineScale(8.5) }}>{`${t('building')}: ${9} - ${t('floor')}: 4`}</Text>
             </View>
-            <View style={{ position: 'absolute', bottom: scale(4), right: scale(8), flexDirection: 'row', alignItems: 'center' }}>
+            {fromModal ? null : <View style={{ position: 'absolute', bottom: scale(4), right: scale(8), flexDirection: 'row', alignItems: 'center' }}>
                 <TouchableOpacity style={{
                     backgroundColor: "#F3F3F3", borderWidth: 1, borderColor: "#DBDBDB", alignItems: 'center',
                     justifyContent: "center", ...defaultStyles.circle(7)
@@ -64,8 +67,8 @@ const Row = (props) => {
                 }}>
                     <Icon name="edit-3" type="Feather" color="#141513" size={7} />
                 </TouchableOpacity>
-            </View>
-        </View>
+            </View>}
+        </TouchableOpacity>
     );
 }
 

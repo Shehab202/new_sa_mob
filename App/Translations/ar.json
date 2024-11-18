@@ -722,6 +722,9 @@
         "transfererData": "بيانات المحول",
         "transfererName": "اسم المحول",
         "The amount": "المبلغ",
-        "transferDate": "تاريخ التحويل"
+        "transferDate": "تاريخ التحويل",
+        "chooseAddress1": "اختر العنوان",
+        "orderConfirmed": "تم تأكيد طلبك بنجاح",
+        "orderConfirmedMsg": "يمكنك تتبع حالة طلبك من صفحة طلباتي"
     }
 }
