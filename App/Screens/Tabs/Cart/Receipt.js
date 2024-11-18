@@ -102,10 +102,12 @@ const Receipt = (props) => {
                     <Text bold size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>{t('carAdvancePayment')}</Text>
                     <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}>{`${1500.00} ${t('EG')}`}</Text>
                 </View>
-                <Button title={t('confirmPay')} radius={25} size={7.5} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
-                    style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, paddingHorizontal: scale(25) }} onPress={() => {
-                        navigation.navigate('OrderConfirmedModal');
-                    }} />
+                <View style={{ alignSelf: 'stretch', justifyContent: "center" }}>
+                    <Button title={t('confirmPay')} radius={25} size={7.5} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                        style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, paddingHorizontal: scale(25) }} onPress={() => {
+                            navigation.navigate('OrderConfirmedModal');
+                        }} />
+                </View>
             </View>
         </View>
     );

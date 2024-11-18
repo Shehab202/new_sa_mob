@@ -97,6 +97,10 @@ const ProductDetails = (props) => {
     }
 
     const addToCart = async () => {
+        if (!user.id) {
+            props.navigation.navigate('LoginModal');
+            return;
+        }
         let response = await modifyCart([data], data.priceAfterOffer);
         if (response) {
             props.navigation.navigate('AddToCartSuccessModal');

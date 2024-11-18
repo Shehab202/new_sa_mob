@@ -54,7 +54,10 @@ const PaymentMethods = (props) => {
                 setChosenMethod(item);
             }}>
                 <Image source={{ uri: `${item.image}` }} width={16} height={5} resizeMode="contain" />
-                {item.name.includes('pple') || item.name.includes('ابل') || item.name.includes('أبل') ? null : <Text color={"#636270"} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(4) }}>{item.name}</Text>}
+                <View style={{ alignSelf: 'stretch', alignItems: 'center' }}>
+                    {item.name.includes('pple') || item.name.includes('ابل') || item.name.includes('أبل') ? null :
+                        <Text color={"#636270"} numberOfLines={1} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(4) }}>{item.name}</Text>}
+                </View>
             </TouchableOpacity>
         );
     }

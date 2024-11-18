@@ -14,7 +14,7 @@ const OrderConfirmedModal = (props) => {
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
             <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
-                props.navigation.pop(2);
+                props.navigation.pop();
             }}>
                 <View style={{ flex: 1 }} />
             </TouchableWithoutFeedback>
@@ -37,7 +37,7 @@ const OrderConfirmedModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
                         <Image source={Images.trackSuccessGif} equalSize={27} resizeMode="contain" />
-                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10) }}>{t('orderConfirmed')}</Text>
+                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10), textAlign: "center", paddingHorizontal: scale(10) }}>{t('orderConfirmed')}</Text>
                         <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(50) }}>{t('orderConfirmedMsg')}</Text>
                     </View>
 
