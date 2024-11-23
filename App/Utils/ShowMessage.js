@@ -15,7 +15,7 @@ export default showMessage = (message, type = 'success') => {
             return message;
         }
         else if (typeof message === 'object') {
-            return message.errors || message.error || (I18nManager.isRTL ? 'خطأ في الاتصال' : 'Connection error');
+            return message.errors || message.message || message.error || (I18nManager.isRTL ? 'خطأ في الاتصال' : 'Connection error');
         }
         else {
             return I18nManager.isRTL ? 'خطأ في الاتصال' : 'Connection error';

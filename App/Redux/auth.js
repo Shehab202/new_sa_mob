@@ -21,6 +21,7 @@ const authReducer = createSlice({
         region: {},
         company: {},
         paymentMethods: [],
+        tmpVerify: {},
     },
     reducers: {
         setLoginSocial: (state, action) => {
@@ -58,9 +59,13 @@ const authReducer = createSlice({
         setPaymentMethods: (state, action) => {
             state.paymentMethods = action.payload;
         },
+        setTmpVerify: (state, action) => {
+            state.tmpVerify = action.payload;
+        },
         logout: state => {
             state.user = {};
             state.token = null;
+            state.tmpVerify = {};
         }
     }
 });
@@ -69,11 +74,16 @@ export const autoLogin = async () => {
     GetCountry();
     getPaymentMethods();
     try {
+        const tmpVerify = await AsyncStorage.getItem('TmpVerify');
         const user = await AsyncStorage.getItem('User');
         const token = await AsyncStorage.getItem('Token');
         let init = await AsyncStorage.getItem('initialized');
         // console.log("USER STORAGE:::::: ", JSON.parse(user));
         // console.log("TOKEN STORAGE:::::: ", JSON.parse(token));
+        if (tmpVerify) {
+            console.log("TMP VERIFY:::: ", JSON.parse(tmpVerify));
+            store.dispatch(setTmpVerify(JSON.parse(tmpVerify)));
+        }
         store.dispatch(initialized(init ? JSON.parse(init) : false));
         const resp = await getCompanyData();
         if (resp.data) {
@@ -115,11 +125,11 @@ export const UserData = async (data, remeber, update) => {
         await AsyncStorage.setItem('User', JSON.stringify(data));
         return;
     }
-    store.dispatch(setUser({ user: data.user, token: data.token }))
+    store.dispatch(setUser({ user: data.user, token: data.session.id }))
     startSocket();
     if (remeber) {
         await AsyncStorage.setItem('User', JSON.stringify(data.user));
-        await AsyncStorage.setItem('Token', JSON.stringify(data.token));
+        await AsyncStorage.setItem('Token', JSON.stringify(data.session.id));
     }
     initFirebase(data.token);
     getAddressesData();
@@ -131,6 +141,7 @@ export const logoutFn = async () => {
         await AsyncStorage.removeItem('deviceToken');
         await AsyncStorage.removeItem('User');
         await AsyncStorage.removeItem('Token');
+        await AsyncStorage.removeItem('TmpVerify');
         closeSocket();
         clearCart();
         clearAddressesData();
@@ -205,7 +216,21 @@ export const getPaymentMethods = async () => {
     }
 }
 
+export const setTmpVerifyStorage = async (tmpVerify, remove = false) => {
+    try {
+        store.dispatch(setTmpVerify(tmpVerify));
+        if (remove) {
+            await AsyncStorage.removeItem('TmpVerify');
+            return;
+        }
+        await AsyncStorage.setItem('TmpVerify', JSON.stringify(tmpVerify));
+    }
+    catch (error) {
+
+    }
+}
+
 
 export const { setLoginSocial, initialized, setUser, updateUser, setFcmToken,
-    setCompany, setCountry, setCity, setRegion, setPaymentMethods, logout } = authReducer.actions;
+    setCompany, setCountry, setCity, setRegion, setPaymentMethods, setTmpVerify, logout } = authReducer.actions;
 export default authReducer.reducer;

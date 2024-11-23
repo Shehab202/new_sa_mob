@@ -15,7 +15,12 @@ const More = (props) => {
         token: state.auth.token,
         version: state.network.version,
         user: state.auth.user,
-    }))
+    }));
+
+    useEffect(() => {
+        console.log("USER:::: ", user);
+    }, []);
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
@@ -28,15 +33,15 @@ const More = (props) => {
                 <View style={{ flex: 1, paddingHorizontal: scale(8), justifyContent: 'center' }}>
                     {token ? <View style={{ alignSelf: 'stretch' }}>
                         <Text bold size={8} color={colors.textSecondary}>{user.name}</Text>
-                        <Text size={7} color={"#AFAFAF"} style={{ lineHeight: lineScale(9) }}>{`+${user.countryCode} ${user.phone}`}</Text>
+                        {user.countryCode && user.phone ? <Text size={7} color={"#AFAFAF"} style={{ lineHeight: lineScale(9) }}>{`+${user.countryCode} ${user.phone}`}</Text> : null}
                     </View> : <Button title={t('Login')} radius={20} size={7.5} color="white" backgroundColor={colors.buttonPrimary}
                         style={{ width: scaledWidth(40), paddingTop: scale(1), paddingBottom: scale(2) }} onPress={() => {
                             props.navigation.navigate('Login');
                         }} />}
                 </View>
                 <View style={{ alignItems: 'center', justifyContent: "space-between", flexDirection: 'row' }}>
-                    {token ? <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                    {token && !(user.provider && (user.provider.id === 'google' || user.provider.id === 'apple')) ? <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate("Profile");
                     }}
                         style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
                         <Icon name="edit-3" type="Feather" color="white" size={8} />
@@ -76,6 +81,7 @@ const More = (props) => {
                     {!token ? null : <>
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                         <OptionRow image={Images.logout} text={t('sign out')} logout onPress={() => { props.navigation.navigate('LogoutModal') }} />
+                        {user.provider && (user.provider.id === 'google' || user.provider.id === 'apple') ? <OptionRow image={Images.deleteIcon} text={t('deleteAccount')} logout onPress={() => { props.navigation.navigate('DeleteAccountModal') }} /> : null}
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     </>}
 

@@ -16,7 +16,10 @@ import {
 } from 'react-native-confirmation-code-field';
 import defaultStyles from "../../Utils/defaultStyles";
 import CountryPicker, { Flag } from 'react-native-country-picker-modal';
-import { useNavigation } from "@react-navigation/native";
+import { StackActions, useNavigation } from "@react-navigation/native";
+import ShowMessage from "../../Utils/ShowMessage";
+import { setTmpVerifyStorage } from "../../Redux/auth";
+import { PHONE_REG_EXP } from "../../configs";
 
 export const ForgetPassword = (props) => {
     const { t, i18n } = useTranslation();
@@ -39,7 +42,6 @@ export const ForgetPassword = (props) => {
     });
 
     let timer = null;
-    const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
 
     useEffect(() => {
         if (activation) {
@@ -53,7 +55,7 @@ export const ForgetPassword = (props) => {
     }, []);
 
     let validationSchema = yup.object({
-        phone: yup.string().matches(phoneRegExp, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
+        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
     let validationSchemaPassword = yup.object({
@@ -86,9 +88,10 @@ export const ForgetPassword = (props) => {
 
     let submitFirstStep = (values) => {
         setLoading(true);
-        if (activation && !props.fromProfile) {
-            verifyPhoneApi({ phone: values.phone, type: 'CLIENT', countryCode: country.cca2 }).then(res => {
+        if ((activation || register) && !props.fromProfile) {
+            verifyPhoneApi({ phone: `+${country.cca2}${values.phone}` }).then(res => {
                 setLoading(false);
+                console.log("RESONSE VERIFY:::: ", res);
                 setPhone(values.phone);
                 setTime(120);
                 setTimeout(() => {
@@ -97,10 +100,10 @@ export const ForgetPassword = (props) => {
             }).catch(error => {
                 console.log("ERRRO:::: ", error);
                 setLoading(false);
-                Navigation.showOverlay(error, 'fail');
+                ShowMessage(error, 'fail');
             })
         }
-        else if (activation && props.fromProfile) {
+        else if ((activation || register) && props.fromProfile) {
             verifyPhoneFromProfileApi({ phone: values.phone, type: 'CLIENT', countryCode: country.cca2 }).then(res => {
                 // console.log("RES verifyPhoneFromProfileApi::::: ", res);
                 setLoading(false);
@@ -134,7 +137,7 @@ export const ForgetPassword = (props) => {
     let submitCode = (code) => {
         console.log("CODE:::: ", code);
         if (code.length < 4) {
-            Navigation.showOverlay(t('codeNeeded'), 'fail');
+            ShowMessage(t('codeNeeded'), 'fail');
             return;
         }
         setLoading(true);
@@ -153,15 +156,18 @@ export const ForgetPassword = (props) => {
             })
         }
         else {
-            confirmCodeApi({ phone: phone, type: 'CLIENT', code: code, countryCode: country.cca2 }).then(res => {
+            confirmCodeApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
                 setLoading(false);
-                setCodeConfirmed(true);
+                // setCodeConfirmed(true);
+                setTmpVerifyStorage({ phone: `+${country.cca2}${phone}`, code: res.code });
                 if (timer) {
                     clearInterval(timer);
                 }
+                // props.navigation.navigate('Signup');
+                props.navigation.dispatch(StackActions.replace('Signup'));
             }).catch(error => {
                 setLoading(false);
-                Navigation.showOverlay(error, 'fail');
+                ShowMessage(error, 'fail');
             })
         }
     }
@@ -228,13 +234,7 @@ export const ForgetPassword = (props) => {
                     // console.log("VAL LENGTH:::: ", val);
                     if (val.length === 4) {
                         setValue(val);
-                        // submitCode(val);
-                        if (register) {
-                            navigation.navigate('Signup', { phone: phone });
-                        }
-                        else {
-                            setCodeConfirmed(true);
-                        }
+                        submitCode(val);
                     }
                     else {
                         setValue(val);
@@ -267,12 +267,7 @@ export const ForgetPassword = (props) => {
                         setValue(code);
                     }} onDone={(code) => {
                         setValue(code);
-                        if (register) {
-                            navigation.navigate('Signup', { phone: phone });
-                        }
-                        else {
-                            setCodeConfirmed(true);
-                        }
+                        submitCode(code);
                     }} />}
 
             <Text color={"white"} style={{ marginTop: scale(15) }} size={8}>{renderTimer()}</Text>
@@ -285,6 +280,10 @@ export const ForgetPassword = (props) => {
             <Button title={register || activation ? t('confirm') : t('next')} radius={22} elevation={0} style={[{ alignSelf: 'stretch', borderWidth: 2, borderColor: "white", marginTop: scale(12), paddingBottom: scale(8) }, Platform.OS === 'ios' ? { paddingTop: scale(4) } : {}]} backgroundColor={colors.buttonPrimary}
                 size={8} color="white" loading={loading} onPress={() => {
                     submitCode(value);
+                    if (timer) {
+                        clearInterval(timer);
+                        setTimer();
+                    }
                 }} />
         </View>
     );

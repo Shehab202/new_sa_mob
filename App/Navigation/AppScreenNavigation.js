@@ -37,6 +37,8 @@ import AddToCartSuccessModal from '../Screens/Tabs/Cart/AddToCartSuccessModal';
 import Cart from '../Screens/Tabs/Cart/Cart';
 import ChooseAddressModal from '../Screens/Tabs/Cart/ChooseAddressModal';
 import OrderConfirmedModal from '../Screens/Tabs/Cart/OrderConfirmedModal';
+import Profile from '../Screens/Profile/Profile';
+import DeleteAccountModal from '../Screens/Profile/DeleteAccountModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -62,6 +64,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="AddAddress" component={AddAddress} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="TrackedOffers" component={TrackedOffers} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Category" component={Category} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Profile" component={Profile} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
@@ -79,6 +82,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="AddToCartSuccessModal" component={AddToCartSuccessModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ChooseAddressModal" component={ChooseAddressModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="OrderConfirmedModal" component={OrderConfirmedModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="DeleteAccountModal" component={DeleteAccountModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

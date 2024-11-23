@@ -60,8 +60,10 @@ const Row = (props) => {
                                 id: 1,
                                 name: "العليا"
                             },
-                            buildingNo: 2,
-                            floorNo: 5
+                            country: {
+                                id: 1,
+                                name: "السعودية"
+                            },
                         }
                     })
                 }}>

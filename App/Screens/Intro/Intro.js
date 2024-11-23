@@ -11,7 +11,7 @@ import colors from '../../Utils/colors';
 import { scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import RNRestart from 'react-native-restart';
 import { setInitialized, updateUser } from '../../Redux/auth';
-import { changeProfileInfoApi } from '../../Utils/api';
+import { updateProfileApi } from '../../Utils/api';
 import defaultStyles from '../../Utils/defaultStyles';
 
 const Intro = (props) => {
@@ -23,7 +23,7 @@ const Intro = (props) => {
     const changeLang = (lang) => {
         if (i18n.language === 'en' && lang === "ar") {
             setLoadingLang(true);
-            changeProfileInfoApi({ language: "ar" }).then(res => {
+            updateProfileApi({ language: "ar" }).then(res => {
                 setLoadingLang(false);
                 setLangStorage(true);
                 dispatch(updateUser({ user: res }));
@@ -44,7 +44,7 @@ const Intro = (props) => {
         }
         else if (i18n.language === 'ar' && lang === 'en') {
             setLoadingLang(true);
-            changeProfileInfoApi({ language: "en" }).then(res => {
+            updateProfileApi({ language: "en" }).then(res => {
                 setLoadingLang(false);
                 setLangStorage(false);
                 dispatch(updateUser({ user: res }));

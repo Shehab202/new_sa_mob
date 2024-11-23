@@ -5,7 +5,7 @@ import { FlatList, Platform, ScrollView, TouchableOpacity, View } from 'react-na
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Icon, Image, RadioButton, Text, Input, LottieLoading, Empty } from '../../../Components';
-import { API_ENDPOINT, API_ENDPOINT1 } from '../../../configs';
+import { API_ENDPOINT, API_ENDPOINT1, PHONE_REG_EXP } from '../../../configs';
 import { clearCart } from '../../../Redux/cart';
 import { getPaymentMethodsApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
@@ -22,14 +22,12 @@ const TransferForm = (props) => {
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [dateModalVisible, setDateModalVisible] = useState(false);
 
-    const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
-
     let validationSchema = yup.object({
         transfererName: yup.string().required(`${t('transfererName')} ${t('required')}`),
         price: yup.string().required(`${t('The amount')} ${t('required')}`),
         bankName: yup.string().required(`${t('bankName')} ${t('required')}`),
         date: yup.string().required(`${t('transferDate')} ${t('required')}`),
-        phone: yup.string().matches(phoneRegExp, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
+        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
     const formik = useFormik({

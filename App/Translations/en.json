@@ -126,7 +126,7 @@
         "required1": "required",
         "not_valid": "not valid",
         "password_length": "length must be greater than",
-        "chars_and_numbers": "characters and numbers",
+        "chars_and_numbers": "The password must contain at least one uppercase letter, one lowercase letter, one symbol, and one number, and must not be less than 8 characters in number",
         "You must agree to the privacy policy": "You must agree to the privacy policy",
         "Add your auction": "Add your auction",
         "Minimum bid value": "Minimum bid value",
@@ -222,7 +222,7 @@
         "Reviews": "Reviews",
         "Your Name": "Your Name",
         "Write your opinion here": "Write your opinion here",
-        "Choose your country": "Choose your country",
+        "Choose your country": "Choose country",
         "Choose the region": "Choose the area",
         "piece number": "piece number",
         "Street number": "Street number",
@@ -726,6 +726,16 @@
         "transferDate": "Transfer date",
         "chooseAddress1": "Choose address",
         "orderConfirmed": "Your order has been successfully confirmed",
-        "orderConfirmedMsg": "You can track the status of your order from My Orders page"
+        "orderConfirmedMsg": "You can track the status of your order from My Orders page",
+        "continueRegistration": "Resume sign up",
+        "registrationSuccess": "Sign up successfull",
+        "personalProfile": "Personal profile",
+        "personalData": "Personal data",
+        "changePassword": "Change password",
+        "deleteAccountMsg": "Please note that when you delete your account, all your account data will be permanently deleted",
+        "deleteReason": "Delete reason",
+        "chooseReason": "Choose reason",
+        "confirmDeleteAccount": "Confirm delete account",
+        "detailedAddress": "Detailed address"
     }
 }

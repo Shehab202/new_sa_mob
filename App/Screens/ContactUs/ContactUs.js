@@ -15,6 +15,7 @@ import { Formik } from 'formik';
 import * as yup from 'yup';
 import CountryPicker, { Flag } from 'react-native-country-picker-modal';
 import { useNavigation } from '@react-navigation/native';
+import { PHONE_REG_EXP } from '../../configs';
 
 const ContactUs = props => {
     const { t, i18n } = useTranslation();
@@ -30,11 +31,9 @@ const ContactUs = props => {
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [type, setType] = useState();
 
-    const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
-
     let validationSchema = yup.object({
         name: yup.string().required(`${t('name')} ${t('required')}`),
-        phone: yup.string().matches(phoneRegExp, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
+        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
         email: yup.string().required(`${t('E-mail')} ${t('required')}`).email(`${t('E-mail')} ${t('not_valid')}`),
         type: yup.string().required(`${t('subject')} ${t('required')}`),
         notes: yup.string().required(`${t('notes')} ${t('required1')}`)

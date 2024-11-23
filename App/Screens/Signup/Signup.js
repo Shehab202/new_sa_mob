@@ -11,12 +11,17 @@ import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from 
 import { useSelector } from "react-redux";
 import { useNavigation } from "@react-navigation/native";
 import ShowMessage from "../../Utils/ShowMessage";
-import { loginApi, loginSocialApi } from "../../Utils/api";
-import { setUser, UserData } from "../../Redux/auth";
+import { loginApi, loginSocialApi, signupApi } from "../../Utils/api";
+import { setTmpVerifyStorage, setUser, UserData } from "../../Redux/auth";
+import { PASSWORD_REG_EXP } from "../../configs";
 
 const Signup = (props) => {
     const { t, i18n } = useTranslation();
     const navigation = useNavigation();
+    const { tmpVerify } = useSelector(state => ({
+        tmpVerify: state.auth.tmpVerify,
+    }));
+    const { resume } = props.route.params || {};
     const [loading, setLoading] = useState(false);
     const [showSecure, setShowSecure] = useState(true);
     const [showSecureNew, setShowSecureNew] = useState(true);
@@ -26,12 +31,23 @@ const Signup = (props) => {
     let validationSchema = yup.object({
         name: yup.string().required(`${t('name')} ${t('required')}`).min(3, `${t('nameValidation')}`),
         password: yup.string()
-            .required(`${t('passwordV')} ${t('required1')}`).min(6, `${t('passwordV')} ${t('password_length')} 6 ${t('chars_and_numbers')}`),
+            .matches(PASSWORD_REG_EXP, `${t('chars_and_numbers')}`).required(`${t('passwordV')} ${t('required1')}`),
         r_password: yup.string().oneOf([password], t('must_match')).required(`${t('confirm password')} ${t('required1')}`),
     });
 
     const submit = (values) => {
-
+        setLoading(true);
+        let _values = { ...values, phone: tmpVerify.phone, code: tmpVerify.code };
+        signupApi(_values).then(res => {
+            UserData(res, true);
+            setLoading(false);
+            ShowMessage(t('registrationSuccess'), 'success');
+            setTmpVerifyStorage({}, true);
+            props.navigation.pop(resume ? 2 : 2);
+        }).catch(error => {
+            setLoading(false);
+            ShowMessage(error, 'fail');
+        })
     }
 
     return (
@@ -39,7 +55,7 @@ const Signup = (props) => {
             <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
                 <Header title={t('new registration')} />
                 <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled"
-                    contentContainerStyle={{ paddingHorizontal: scale(20) }}>
+                    contentContainerStyle={{ paddingHorizontal: scale(20), ...defaultStyles.iosBottomMargin() }}>
                     <View style={{ alignItems: 'center', justifyContent: "center" }}>
                         <Image source={Images.logoBorder} equalSize={30} />
                         <Text color="white" size={8} style={{ paddingTop: scale(4) }}>{t('continueRegsterData')}</Text>

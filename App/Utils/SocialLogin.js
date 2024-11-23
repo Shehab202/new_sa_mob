@@ -90,10 +90,11 @@ export const googleLogin = async (onSuccess, onError) => {
     userInfo = await GoogleSignin.signIn().catch();
     // this.props.onData(userInfo.user);
     let newData = {
-      socialId: userInfo.user.id,
+      idToken: userInfo.idToken,
+      provider_id: userInfo.user.id,
       name: userInfo.user.name,
       image: userInfo.user.photo,
-      socialMediaType: 'GOOGLE',
+      provider: 'google',
     };
     if (userInfo.user.email) {
       newData.email = userInfo.user.email;

@@ -108,7 +108,7 @@ export const forgetPasswordByPhoneApi = async (data) => {
 
 export const confirmCodeApi = async (data) => {
     try {
-        let response = await Api.put(`${API_ENDPOINT}/phoneConfirmationCode`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/verify-signup`, data);
         if (response.ok) {
             return response.data;
         }
@@ -134,7 +134,20 @@ export const confirmChangeApi = async (data) => {
 
 export const verifyPhoneApi = async (data) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/verifyPhone`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/signup-otp`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const signupApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/auth/signup`, data);
         if (response.ok) {
             return response.data;
         }
@@ -173,7 +186,7 @@ export const verifyPhoneFromProfileApi = async (data) => {
 
 export const loginApi = async (data) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/signin`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/signin`, data);
         return response;
     }
     catch (error) {
@@ -183,7 +196,7 @@ export const loginApi = async (data) => {
 
 export const loginSocialApi = async (data) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/socialMedia`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/social-auth`, data);
         return response;
     }
     catch (error) {
@@ -193,7 +206,7 @@ export const loginSocialApi = async (data) => {
 
 export const getProductsApi = async (params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/product`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/cars`, params);
         if (response.ok) {
             return response.data;
         }
@@ -363,6 +376,32 @@ export const addSubscriptionApi = async (params) => {
 export const getPaymentMethodsApi = async (params) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/payment-methods`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const changePasswordApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/auth/update-password`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const updateProfileApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/auth/update-profile`, data);
         if (response.ok) {
             return response.data;
         }

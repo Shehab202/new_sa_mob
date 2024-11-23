@@ -109,7 +109,7 @@
         "required1": "مطلوبه",
         "not_valid": "غير صحيح",
         "password_length": "يجب أن تكون أكبر من",
-        "chars_and_numbers": "ارقام وحروف ورموز",
+        "chars_and_numbers": "يجب على كلمة المرور أن تتضمن حرف كبير وحرف صغير ورمز ورقم على الأقل وأن لا تكون أقل من ٨ في العدد",
         "You must agree to the privacy policy": "يجب الموافقة على سياسة الخصوصية",
         "Add your auction": "أضف مزادك",
         "Minimum bid value": "الحد الادنى لقيمة المزايدة",
@@ -207,7 +207,7 @@
         "Reviews": "المراجعات",
         "Your Name": "إسمك",
         "Write your opinion here": "أكتب رأيك هنا",
-        "Choose your country": "إختر الدولة",
+        "Choose your country": "اختر الدولة",
         "Choose the region": "إختر المنطقة",
         "piece number": "رقم القطعة",
         "Street number": "رقم الشارع ",
@@ -725,6 +725,16 @@
         "transferDate": "تاريخ التحويل",
         "chooseAddress1": "اختر العنوان",
         "orderConfirmed": "تم تأكيد طلبك بنجاح",
-        "orderConfirmedMsg": "يمكنك تتبع حالة طلبك من صفحة طلباتي"
+        "orderConfirmedMsg": "يمكنك تتبع حالة طلبك من صفحة طلباتي",
+        "continueRegistration": "استكمال التسجيل",
+        "registrationSuccess": "تم التسجيل بنجاح",
+        "personalProfile": "الصفحة الشخصية",
+        "personalData": "البيانات الشخصية",
+        "changePassword": "تغيير كلمة المرور",
+        "deleteAccountMsg": "يرجى العلم عند حذف حسابك سيتم حذف جميع بيانات حسابك نهائياً",
+        "deleteReason": "سبب الحذف",
+        "chooseReason": "اختر السبب",
+        "confirmDeleteAccount": "تأكيد حذف الحساب",
+        "detailedAddress": "العنوان التفصيلي"
     }
 }

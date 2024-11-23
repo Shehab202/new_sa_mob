@@ -113,4 +113,6 @@ export default Images = {
     shipmentTruck: require('./shipmentTruck.png'),
     stcPay: require('./stcPay.png'),
     bullsEyeGif: require('./bullsEyeGif.gif'),
+    deleteIcon: require('./deleteIcon.png'),
+    deleteGif: require('./deleteGif.gif'),
 };

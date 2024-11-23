@@ -6,7 +6,7 @@ import Images from '../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
-import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import ShowMessage from '../../Utils/ShowMessage';
 import AddressMap from './AddressMap';
 import { Formik, useFormik } from 'formik';
@@ -14,7 +14,8 @@ import * as yup from 'yup';
 import { getCityListApi, getCountryListApi } from '../../Utils/api';
 import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
-import { API_ENDPOINT } from '../../configs';
+import { API_ENDPOINT, PHONE_REG_EXP } from '../../configs';
+import CountryPicker, { Flag } from 'react-native-country-picker-modal';
 
 const AddAddress = (props) => {
     const { t } = useTranslation();
@@ -27,13 +28,27 @@ const AddAddress = (props) => {
     const { edit, data } = props.route.params ?? {};
     const [loading, setLoading] = useState(false);
     const [loaction, setLocation] = useState({ latitude: data ? data.latitude : 24.7280, longitude: data ? data.longitude : 46.7230 });
+    const [countryId, setCountryId] = useState(data ? data.country : null);
     const [cityId, setCityId] = useState(data ? data.city : null);
     const [districtId, setDistrictId] = useState(data ? data.district : null);
+    const [countryModal, setCountryModal] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
+    const [countryModalVisible, setCountryModalVisible] = useState(false);
 
-    const city = useQuery(['getCity'], getCityFn);
+    const country = useQuery(['getCountry'], getCountryFn);
+    const city = useQuery(['getCity', countryId], () => getCityFn(countryId));
     const district = useQuery(['getDistrict', cityId], () => getDistrictFn(cityId));
 
-    async function getCityFn() {
+    async function getCountryFn() {
+        try {
+            let response = await axios.get(`${API_ENDPOINT}/country?all=true&type=ADDRESS`);
+            return response.data.data;
+        }
+        catch (error) {
+            throw new Error(error);
+        }
+    }
+
+    async function getCityFn(countryId) {
         try {
             let response = await axios.get(`${API_ENDPOINT}/country?all=true&type=ADDRESS`);
             return response.data.data;
@@ -55,11 +70,11 @@ const AddAddress = (props) => {
 
     let validationSchema = yup.object({
         address: yup.string().required(`${t('addressName')} ${t('required')}`),
+        country: yup.string().required(`${t('country')} ${t('required1')}`),
         city: yup.string().required(`${t('governorate')} ${t('required1')}`),
         district: yup.string().required(`${t('district')} ${t('required1')}`),
         street: yup.string().required(`${t('street')} ${t('required')}`),
-        buildingNo: yup.string().required(`${t('buildingNo')} ${t('required')}`),
-        floorNo: yup.string().required(`${t('floorNo')} ${t('required')}`),
+        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
     let submit = (values) => {
@@ -72,8 +87,8 @@ const AddAddress = (props) => {
             <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
 
                 <Formik initialValues={{
-                    address: data ? data.address : '', city: data ? data.city.id : '',
-                    district: data ? data.district.id : '', street: data ? data.street : '', buildingNo: data ? data.buildingNo : '', floorNo: data ? data.floorNo : ''
+                    address: data ? data.address : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
+                    district: data ? data.district.id : '', street: data ? data.street : '', phone: data ? data.phone : '',
                 }} validationSchema={validationSchema} onSubmit={(values) => {
                     submit(values);
                 }}>
@@ -95,10 +110,40 @@ const AddAddress = (props) => {
                                         </View>
                                         {form.touched.address && form.errors.address ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.address && form.errors.address}</Text> : null}
 
+                                        <View style={{
+                                            backgroundColor: "white", overflow: "hidden",
+                                            alignSelf: 'stretch', borderRadius: 15, marginTop: scale(10), borderWidth: 1, borderColor: "#E2E2E2"
+                                        }}>
+                                            <TouchableOpacity style={{
+                                                alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
+                                                justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
+                                            }} activeOpacity={0.8} onPress={() => {
+                                                props.navigation.navigate("ListModal", {
+                                                    data: country.data, title: t('Choose your country'), typeP: countryId, onApply: (type) => {
+                                                        setCountryId(type)
+                                                        setCityId();
+                                                        setDistrictId();
+                                                        form.setFieldValue('country', type.id);
+                                                        queryClient.invalidateQueries('getCity');
+                                                        queryClient.invalidateQueries('getDistrict');
+                                                    }
+                                                });
+                                            }}>
+                                                <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
+                                                    <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('country')}</Text>
+                                                    <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{countryId ? typeof countryId.name === 'object' ? rtl ? countryId.name.ar : countryId.name.en : countryId.name : t('Choose your country')}</Text>
+                                                </View>
+                                                <View>
+                                                    <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                                                </View>
+                                            </TouchableOpacity>
+                                        </View>
+                                        {form.touched.country && form.errors.country ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.country && form.errors.country}</Text> : null}
+
                                         <View style={{ flexDirection: 'row', alignItems: "center", marginTop: scale(10) }}>
                                             <View style={{
                                                 backgroundColor: "white", overflow: "hidden", flex: 1,
-                                                alignSelf: 'stretch', borderRadius: 15, marginTop: scale(1), borderWidth: 1, borderColor: "#D4D4D4"
+                                                alignSelf: 'stretch', borderRadius: 15, marginTop: scale(1), borderWidth: 1, borderColor: "#E2E2E2"
                                             }}>
                                                 <TouchableOpacity style={{
                                                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
@@ -125,7 +170,7 @@ const AddAddress = (props) => {
                                             <View style={{ paddingHorizontal: scale(3) }} />
                                             <View style={{
                                                 backgroundColor: "white", overflow: "hidden", flex: 1,
-                                                alignSelf: 'stretch', borderRadius: 15, marginTop: scale(1), borderWidth: 1, borderColor: "#D4D4D4"
+                                                alignSelf: 'stretch', borderRadius: 15, marginTop: scale(1), borderWidth: 1, borderColor: "#E2E2E2"
                                             }}>
                                                 <TouchableOpacity style={{
                                                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
@@ -162,37 +207,31 @@ const AddAddress = (props) => {
                                             alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
                                             backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
                                         }}>
-                                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('street')}</Text>
+                                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('detailedAddress')}</Text>
                                             <Input {...form} name="street" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                                onChangeText={form.handleChange('street')} onBlur={form.handleBlur('street')} placeholder={t('street')} cursorColor="black" style={{ color: "black" }} value={form.values.street} />
+                                                onChangeText={form.handleChange('street')} onBlur={form.handleBlur('street')} placeholder={t('detailedAddress')} cursorColor="black" style={{ color: "black" }} value={form.values.street} />
                                         </View>
                                         {form.touched.street && form.errors.street ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.street && form.errors.street}</Text> : null}
 
-                                        <View style={{ flexDirection: 'row', alignItems: "center", marginTop: scale(2) }}>
-                                            <View style={{ alignSelf: "stretch", flex: 1 }}>
-                                                <View style={{
-                                                    alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
-                                                    backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
-                                                }}>
-                                                    <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('buildingNo')}</Text>
-                                                    <Input {...form} name="buildingNo" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                                        onChangeText={form.handleChange('buildingNo')} onBlur={form.handleBlur('buildingNo')} placeholder={t('buildingNo')} cursorColor="black" style={{ color: "black" }} value={`${form.values.buildingNo}`} />
-                                                </View>
-                                                {form.touched.buildingNo && form.errors.buildingNo ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.buildingNo && form.errors.buildingNo}</Text> : null}
+                                        <View style={{
+                                            alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
+                                            backgroundColor: "white", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
+                                            paddingHorizontal: scale(10), marginTop: scale(10),
+                                        }}>
+                                            <View style={{ flex: 1 }}>
+                                                <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
+                                                <Input {...form} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                                    onChangeText={form.handleChange('phone')} keyboardType="number-pad" onBlur={form.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={form.values.phone} />
                                             </View>
-                                            <View style={{ paddingHorizontal: scale(3) }} />
-                                            <View style={{ alignSelf: "stretch", flex: 1 }}>
-                                                <View style={{
-                                                    alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
-                                                    backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
-                                                }}>
-                                                    <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('floorNo')}</Text>
-                                                    <Input {...form} name="floorNo" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                                        onChangeText={form.handleChange('floorNo')} onBlur={form.handleBlur('floorNo')} placeholder={t('floorNo')} cursorColor="black" style={{ color: "black" }} value={`${form.values.floorNo}`} />
-                                                </View>
-                                                {form.touched.floorNo && form.errors.floorNo ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.floorNo && form.errors.floorNo}</Text> : null}
-                                            </View>
+                                            <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} disabled={true} onPress={() => setCountryModalVisible(true)}>
+                                                <Flag countryCode={(countryModal.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
+                                                <Text color={colors.textSecondary} size={6.5}>{`+`}</Text>
+                                                <Text color={colors.textSecondary} size={6.5}>{`${countryModal.cca2}`}</Text>
+                                                <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
+                                            </TouchableOpacity>
                                         </View>
+                                        {form.touched.phone && form.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.phone && form.errors.phone}</Text> : null}
+
                                     </View>
                                 </ScrollView>
                                 <View style={{
@@ -210,6 +249,10 @@ const AddAddress = (props) => {
                         </KeyboardAvoidingView>
                     )}
                 </Formik>
+                {countryModalVisible && <CountryPicker visible={countryModalVisible} withFilter={true} countryCode={countryModal.countryCode} onClose={() => { setCountryModalVisible(false) }}
+                    onSelect={(data) => {
+                        setCountryModal({ countryCode: data.cca2, cca2: data.callingCode[0], flag: data.flag });
+                    }} excludeCountries={['AQ', 'IL']} />}
             </View>
         </View>
     );

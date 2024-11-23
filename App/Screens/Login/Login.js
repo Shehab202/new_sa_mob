@@ -20,13 +20,15 @@ import { useNavigation } from "@react-navigation/native";
 import ShowMessage from "../../Utils/ShowMessage";
 import { loginApi, loginSocialApi } from "../../Utils/api";
 import { setUser, UserData } from "../../Redux/auth";
+import { PHONE_REG_EXP } from "../../configs";
 
 const Login = (props) => {
     const { t, i18n } = useTranslation();
     const navigation = useNavigation();
-    const { rtl, version } = useSelector(state => ({
+    const { rtl, version, tmpVerify } = useSelector(state => ({
         rtl: state.lang.rtl,
         version: state.network.version,
+        tmpVerify: state.auth.tmpVerify,
     }));
     const [country, setCountry] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
@@ -36,68 +38,62 @@ const Login = (props) => {
     const [showSecure, setShowSecure] = useState(true);
     const [remember, setRemember] = useState(true);
 
-    const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
-
     let validationSchema = yup.object({
-        phone: yup.string().matches(phoneRegExp, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
+        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
         password: yup.string().required(`${t('passwordV')} ${t('required1')}`),
     });
 
     const signIn = async () => {
         // start a login request
         try {
-          const appleAuthRequestResponse = await appleAuth.performRequest({
-            requestedOperation: AppleAuthRequestOperation.LOGIN,
-            requestedScopes: [
-              AppleAuthRequestScope.EMAIL,
-              AppleAuthRequestScope.FULL_NAME,
-            ],
-          });
-    
-          let data = {
-            socialId: `ap${appleAuthRequestResponse.user}`,
-            socialMediaType: 'APPLE',
-          };
-          if (appleAuthRequestResponse.email) {
-            data.email = appleAuthRequestResponse.email;
-          }
-          // else {
-          //   data.email = `ap${appleAuthRequestResponse.user}@apple.com`;
-          // }
-          data.name =
-            appleAuthRequestResponse.fullName.givenName +
-            ' ' +
-            appleAuthRequestResponse.fullName.familyName;
-          data.version = version;
-          data.type = Platform.OS;
-          if (appleAuthRequestResponse.identityToken) {
-            setLoadingSocial(true);
-            onSubmitSocialMedia(data);
-          } else {
-            ShowMessage(t('Authentication problem with apple'), 'fail');
-          }
+            const appleAuthRequestResponse = await appleAuth.performRequest({
+                requestedOperation: AppleAuthRequestOperation.LOGIN,
+                requestedScopes: [
+                    AppleAuthRequestScope.EMAIL,
+                    AppleAuthRequestScope.FULL_NAME,
+                ],
+            });
+
+            let data = {
+                socialId: `ap${appleAuthRequestResponse.user}`,
+                socialMediaType: 'APPLE',
+            };
+            if (appleAuthRequestResponse.email) {
+                data.email = appleAuthRequestResponse.email;
+            }
+            // else {
+            //   data.email = `ap${appleAuthRequestResponse.user}@apple.com`;
+            // }
+            data.name =
+                appleAuthRequestResponse.fullName.givenName +
+                ' ' +
+                appleAuthRequestResponse.fullName.familyName;
+            data.version = version;
+            data.type = Platform.OS;
+            if (appleAuthRequestResponse.identityToken) {
+                setLoadingSocial(true);
+                onSubmitSocialMedia(data);
+            } else {
+                ShowMessage(t('Authentication problem with apple'), 'fail');
+            }
         } catch (error) {
-          ShowMessage(t('Authentication problem with apple'), 'fail');
+            ShowMessage(t('Authentication problem with apple'), 'fail');
         }
-      };
+    };
 
     const submit = (values) => {
-        console.log("VALUES:::: ", values);
-        let data = { ...values };
-        data.countryCode = country.countryCode;
-        data.countryKey = country.cca2;
-        data.version = version;
-        data.type = Platform.OS;
+        let data = { ...values, phone: `+${country.cca2}${values.phone}` };
+        console.log("VALUES:::: ", data);
         setLoading(true);
         loginApi(data).then(res => {
             console.log("RESPONSE::: ", res);
             if (res && res.ok) {
                 UserData(res.data, remember);
-                ShowMessage(t('loginSuccess'));
+                ShowMessage(t('loginSuccess'), 'success');
                 props.navigation.pop();
             }
             else {
-                ShowMessage(res.data.errors, 'fail');
+                ShowMessage(res.data.message, 'fail');
             }
             setLoading(false);
         }).catch(error => {
@@ -108,6 +104,7 @@ const Login = (props) => {
     }
 
     const onSubmitSocialMedia = (data) => {
+        console.log("DATA:::: ", data);
         loginSocialApi(data).then(res => {
             console.log("RESPONSE::: ", res);
             if (res && res.ok) {
@@ -116,7 +113,7 @@ const Login = (props) => {
                 props.navigation.pop();
             }
             else {
-                ShowMessage(res.data.errors, 'fail');
+                ShowMessage(res.data.message, 'fail');
             }
             setLoadingSocial(false);
         }).catch(error => {
@@ -213,7 +210,13 @@ const Login = (props) => {
                             {loadingSocial ? <ActivityIndicator color={"black"} /> : <Image source={Images.apple} equalSize={5} resizeMode="contain" />}
                         </TouchableOpacity> : null}
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                        googleLogin((data) => {
+                            setLoadingSocial(true);
+                            onSubmitSocialMedia(data);
+                        }, error => {
+                            setLoadingSocial(false);
+                            ShowMessage(t('error'), 'fail');
+                        })
                     }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
                         {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.google} equalSize={6} resizeMode="contain" />}
                     </TouchableOpacity>
@@ -241,12 +244,26 @@ const Login = (props) => {
                     marginTop: scale(16), borderWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.24)", paddingBottom: scale(8),
                     paddingTop: scale(8), flexDirection: 'row', marginHorizontal: scale(20)
                 }} disabled={loadingSocial || loading} radius={22} onPress={() => {
-                    navigation.navigate('ForgetPassword', { register: true });
+                    // console.log("TMP VERIFY::: ", tmpVerify);
+                    if (tmpVerify.code) {
+                        navigation.navigate('Signup', { resume: true });
+                        ShowMessage(t('continueRegistration'), 'info');
+                    }
+                    else {
+                        navigation.navigate('ForgetPassword', { register: true });
+                    }
                 }}>
                     <Text size={8} color="white">{t('noAccount?')}</Text>
                     <View style={{ marginHorizontal: scale(3) }} />
                     <Text size={8} color={colors.textSecondary} onPress={() => {
-                        navigation.navigate('ForgetPassword', { register: true });
+                        // console.log("TMP VERIFY::: ", tmpVerify);
+                        if (tmpVerify.code) {
+                            navigation.navigate('Signup', { resume: true });
+                            ShowMessage(t('continueRegistration'), 'info');
+                        }
+                        else {
+                            navigation.navigate('ForgetPassword', { register: true });
+                        }
                     }}>{t('createNewAccount')}</Text>
                 </Button>
 
