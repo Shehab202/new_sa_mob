@@ -54,9 +54,11 @@ const Login = (props) => {
                 ],
             });
 
+            // console.log("APPLE DATA::: ", appleAuthRequestResponse);
+
             let data = {
-                socialId: `ap${appleAuthRequestResponse.user}`,
-                socialMediaType: 'APPLE',
+                provider_id: `ap${appleAuthRequestResponse.user}`,
+                provider: 'apple',
             };
             if (appleAuthRequestResponse.email) {
                 data.email = appleAuthRequestResponse.email;
@@ -68,9 +70,10 @@ const Login = (props) => {
                 appleAuthRequestResponse.fullName.givenName +
                 ' ' +
                 appleAuthRequestResponse.fullName.familyName;
-            data.version = version;
-            data.type = Platform.OS;
+            // data.version = version;
+            // data.type = Platform.OS;
             if (appleAuthRequestResponse.identityToken) {
+                data.idToken = appleAuthRequestResponse.identityToken;
                 setLoadingSocial(true);
                 onSubmitSocialMedia(data);
             } else {

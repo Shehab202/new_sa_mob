@@ -131,7 +131,7 @@ export const UserData = async (data, remeber, update) => {
         await AsyncStorage.setItem('User', JSON.stringify(data.user));
         await AsyncStorage.setItem('Token', JSON.stringify(data.session.id));
     }
-    initFirebase(data.token);
+    initFirebase(data.session.id);
     getAddressesData();
 };
 

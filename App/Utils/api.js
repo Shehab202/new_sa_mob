@@ -95,7 +95,7 @@ export const sendMessageApi = async (data) => {
 
 export const forgetPasswordByPhoneApi = async (data) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/phoneForgetPassword`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/forgot-password`, data);
         if (response.ok) {
             return response.data;
         }
@@ -119,9 +119,22 @@ export const confirmCodeApi = async (data) => {
     }
 }
 
+export const verifyPhonePasswordApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/auth/verify-password`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
 export const confirmChangeApi = async (data) => {
     try {
-        let response = await Api.put(`${API_ENDPOINT}/phonePasswordChange`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/reset-password`, data);
         if (response.ok) {
             return response.data;
         }

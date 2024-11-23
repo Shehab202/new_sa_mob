@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { View, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import * as yup from 'yup';
 import Images from "../../Assets/Images";
-import { confirmChangeApi, confirmCodeApi, confirmPhoneCodeApi, forgetPasswordByPhoneApi, verifyPhoneApi, verifyPhoneFromProfileApi } from "../../Utils/api";
+import { confirmChangeApi, confirmCodeApi, confirmPhoneCodeApi, forgetPasswordByPhoneApi, verifyPhoneApi, verifyPhoneFromProfileApi, verifyPhonePasswordApi } from "../../Utils/api";
 import colors from "../../Utils/colors";
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from "../../Utils/responsiveUtils";
 import { Icon, Text, Input, CodeInput, Image, Header, Button } from "../../Components";
@@ -24,12 +24,14 @@ import { PHONE_REG_EXP } from "../../configs";
 export const ForgetPassword = (props) => {
     const { t, i18n } = useTranslation();
     const navigation = useNavigation();
-    const { register, activation } = props.route.params || {};
-    const [phone, setPhone] = useState(props.verifyPhone ? props.verifyPhone : '');
-    const [country, setCountry] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
+    const { register, activation, onDone } = props.route.params || {};
+    const [phone, setPhone] = useState(props.route.params && props.route.params.phone ? props.route.params.phone : '');
+    const [country, setCountry] = useState(props.route.params && props.route.params.country ?
+        { countryCode: props.route.params.country.countryCode, cca2: props.route.params.country.cca2, flag: props.route.params.country.flag } : { countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [value, setValue] = useState('');
     const [codeConfirmed, setCodeConfirmed] = useState(false);
+    const [verificationCode, setVerificationCode] = useState();
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [time, setTime] = useState(120);
@@ -88,7 +90,7 @@ export const ForgetPassword = (props) => {
 
     let submitFirstStep = (values) => {
         setLoading(true);
-        if ((activation || register) && !props.fromProfile) {
+        if (activation || register) {
             verifyPhoneApi({ phone: `+${country.cca2}${values.phone}` }).then(res => {
                 setLoading(false);
                 console.log("RESONSE VERIFY:::: ", res);
@@ -103,23 +105,8 @@ export const ForgetPassword = (props) => {
                 ShowMessage(error, 'fail');
             })
         }
-        else if ((activation || register) && props.fromProfile) {
-            verifyPhoneFromProfileApi({ phone: values.phone, type: 'CLIENT', countryCode: country.cca2 }).then(res => {
-                // console.log("RES verifyPhoneFromProfileApi::::: ", res);
-                setLoading(false);
-                setPhone(values.phone);
-                setTime(120);
-                setTimeout(() => {
-                    setTimer();
-                }, 150);
-            }).catch(error => {
-                console.log("ERRRO:::: ", error);
-                setLoading(false);
-                Navigation.showOverlay(error, 'fail');
-            })
-        }
         else {
-            forgetPasswordByPhoneApi({ phone: values.phone, type: 'CLIENT', countryCode: country.cca2 }).then(res => {
+            forgetPasswordByPhoneApi({ phone: `+${country.cca2}${values.phone}` }).then(res => {
                 setLoading(false);
                 setPhone(values.phone);
                 setTime(120);
@@ -129,7 +116,7 @@ export const ForgetPassword = (props) => {
             }).catch(error => {
                 console.log("ERRRO:::: ", error);
                 setLoading(false);
-                Navigation.showOverlay(error, 'fail');
+                ShowMessage(error, 'fail');
             })
         }
     }
@@ -141,30 +128,34 @@ export const ForgetPassword = (props) => {
             return;
         }
         setLoading(true);
-        if (activation) {
-            confirmPhoneCodeApi({ phone: phone, type: 'CLIENT', code: code, countryCode: country.cca2 }).then(res => {
-                // console.log("RES CODE::::: ", res);
-                setLoading(false);
-                props.onDone(props.verifyPhone);
-                if (timer) {
-                    clearInterval(timer);
-                }
-                Navigation.pop();
-            }).catch(error => {
-                setLoading(false);
-                Navigation.showOverlay(error, 'fail');
-            })
-        }
-        else {
+        console.log("SUBMIT CODE:::: ", { phone: `+${country.cca2}${phone}`, code: code });
+        if (register || activation) {
             confirmCodeApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
                 setLoading(false);
                 // setCodeConfirmed(true);
-                setTmpVerifyStorage({ phone: `+${country.cca2}${phone}`, code: res.code });
                 if (timer) {
                     clearInterval(timer);
                 }
-                // props.navigation.navigate('Signup');
+                if (activation) {
+                    onDone(res.code);
+                    return;
+                }
+                setTmpVerifyStorage({ phone: `+${country.cca2}${phone}`, code: res.code });
                 props.navigation.dispatch(StackActions.replace('Signup'));
+            }).catch(error => {
+                setLoading(false);
+                ShowMessage(error, 'fail');
+            })
+        }
+        else {
+            verifyPhonePasswordApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
+                // console.log("RES CODE::::: ", res);
+                setLoading(false);
+                setCodeConfirmed(true);
+                setVerificationCode(res.code);
+                if (timer) {
+                    clearInterval(timer);
+                }
             }).catch(error => {
                 setLoading(false);
                 ShowMessage(error, 'fail');
@@ -174,13 +165,14 @@ export const ForgetPassword = (props) => {
 
     let submitThirdStep = (values) => {
         setLoading(true);
-        confirmChangeApi({ phone: phone, type: 'CLIENT', password: values.password, countryCode: country.cca2 }).then(res => {
+        // console.log("VERIFY CODE:::: ", verificationCode);
+        confirmChangeApi({ phone: `+${country.cca2}${phone}`, password: values.password, code: verificationCode }).then(res => {
             setLoading(false);
-            Navigation.pop();
-            Navigation.showOverlay(t('passwordChanged'));
+            navigation.pop();
+            ShowMessage(t('passwordChanged'), 'success');
         }).catch(error => {
             setLoading(false);
-            Navigation.showOverlay(error, 'fail');
+            ShowMessage(error, 'fail');
         })
     }
 

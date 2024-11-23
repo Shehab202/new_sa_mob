@@ -51,7 +51,7 @@ const Home = (props) => {
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 7 }), getProductsApi({ hasVariousInteriorColor: true, limit: 7 }),
+        const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 7 }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
         getProductsApi({ mostViews: true, limit: 7 }), getCarBrandsApi({ limit: 7 })]);
         console.log("SHIPMENT:::: ");
         if (shipmentCarsRes && shipmentCarsRes.data) {
