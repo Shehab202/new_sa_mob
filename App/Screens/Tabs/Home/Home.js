@@ -20,8 +20,12 @@ import NonSpecialList from './NonSpecialList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
-    const { sliderData } = useSelector(state => ({
+    const { sliderData, shipmentList, colorList, viewsList, brandList } = useSelector(state => ({
         sliderData: state.slider.sliderData,
+        shipmentList: state.list.shipmentList,
+        colorList: state.list.colorList,
+        viewsList: state.list.viewsList,
+        brandList: state.list.brandList,
     }));
     const [benefits, setBenefits] = useState([
         { id: 1, text: t('try10Days'), subText: t('try10DaysText'), image: Images.try },
@@ -45,14 +49,17 @@ const Home = (props) => {
     }
 
     useEffect(() => {
-        getAllListsData();
         handleDeepLink();
     }, []);
+
+    useEffect(() => {
+        getAllListsData();
+    }, [shipmentList, colorList, viewsList, brandList]);
 
     const getAllListsData = async () => {
         setLoading(true);
         const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 7 }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-        getProductsApi({ mostViews: true, limit: 7 }), getCarBrandsApi({ limit: 7 })]);
+        getProductsApi({ mostViews: true, limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true })]);
         console.log("SHIPMENT:::: ");
         if (shipmentCarsRes && shipmentCarsRes.data) {
             setShipmentCars(shipmentCarsRes.data);
@@ -64,8 +71,8 @@ const Home = (props) => {
             setMostViewedCars(mostViewedRes.data);
         }
         if (carBrandsRes && carBrandsRes.data) {
-            let _some = carBrandsRes.data.splice(0, 7);
-            setCarBrands([..._some]);
+            console.log("BRANDS:::: ", carBrandsRes)
+            setCarBrands(carBrandsRes.data);
         }
         setNonSpecialList([
             { id: 1, image: require("../../../Assets/tmp/cat5.png"), name: { ar: "تويوتا مستعملة مضمونة", en: "Guaranteed used Toyota" } },

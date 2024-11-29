@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, ActivityIndicator } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -12,17 +12,23 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/respons
 import { API_ENDPOINT, APPLINK } from '../../configs';
 import Clipboard from '@react-native-clipboard/clipboard';
 import ShowMessage from '../../Utils/ShowMessage';
+import { addFavoriteApi, removeFavoriteApi } from '../../Utils/api';
+import { refresh } from '../../Redux/list';
+import { useNavigation } from '@react-navigation/native';
 
 const ShareDetails = (props) => {
     const { t } = useTranslation();
+    const navigation = useNavigation();
     const { user, token, rtl } = useSelector(state => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
     }));
-    const { id, views } = props;
+    const dispatch = useDispatch();
+    const { id, views, isFav } = props;
     const [link, setLink] = useState('');
-    const [fav, setFav] = useState(false);
+    const [fav, setFav] = useState(isFav);
+    const [loadingFav, setLoadingFav] = useState(false);
 
     const generateLink = () => {
         let url = `p=${id}${user && user.id ? `&ui=${user.id}` : ""}`;
@@ -36,6 +42,31 @@ const ShareDetails = (props) => {
         generateLink();
     }, []);
 
+    let addRemoveFav = (isFav = false) => {
+        setLoadingFav(true);
+        if (fav) {
+            removeFavoriteApi(id).then(res => {
+                setLoadingFav(false);
+                setFav(false);
+                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                ShowMessage(t('Done remove to favorite successfully'), 'success');
+            }).catch(error => {
+                ShowMessage(error, 'fail');
+                setLoadingFav(false);
+            });
+        } else {
+            addFavoriteApi(id).then(res => {
+                setLoadingFav(false);
+                setFav(true);
+                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                ShowMessage(t('Done add to favorite successfully'), 'success');
+            }).catch(error => {
+                ShowMessage(error, 'fail');
+                setLoadingFav(false);
+            });
+        }
+    };
+
     return (
         <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20), paddingTop: scale(12), paddingBottom: scale(8) }}>
             <View style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center' }}>
@@ -48,10 +79,14 @@ const ShareDetails = (props) => {
                         <Icon name="eye" type="SimpleLineIcons" color="#808080" size={9} />
                     </View>
                     <View style={{ marginHorizontal: scale(3) }} />
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                    <TouchableOpacity disabled={loadingFav} activeOpacity={0.8} onPress={() => {
+                        if (!token) {
+                            navigation.navigate('LoginModal');
+                            return;
+                        }
+                        addRemoveFav(fav);
                     }} style={{ backgroundColor: "#EFEFEF", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
-                        {fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={9} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={9} />}
+                        {loadingFav ? <ActivityIndicator color={"black"} /> : fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={9} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={9} />}
                     </TouchableOpacity>
                 </View>
             </View>

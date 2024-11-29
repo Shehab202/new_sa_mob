@@ -1,20 +1,55 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
+import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
-import { Empty, Header } from '../../../Components';
+import { Empty, Header, LottieLoading } from '../../../Components';
+import CarProductItem from '../../../Components/CarProductItem';
+import { getFavoriteApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
+import defaultStyles from '../../../Utils/defaultStyles';
+import { scale } from '../../../Utils/responsiveUtils';
+import ShowMessage from '../../../Utils/ShowMessage';
 
 const Favorite = (props) => {
     const { t, i18n } = useTranslation();
+    const { user, rtl, favList } = useSelector((state) => ({
+        user: state.auth.user,
+        rtl: state.lang.rtl,
+        favList: state.list.favList,
+    }));
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(false);
+
+    const getFavList = () => {
+        if (!user) {
+            setData([]);
+            return;
+        }
+        setLoading(true);
+        getFavoriteApi({ limit: 50 }).then(res => {
+            setData(res.data);
+            setLoading(false);
+        }).catch(error => {
+            ShowMessage(error, 'fail');
+            setLoading(false);
+        })
+    }
+    
+    useEffect(() => {
+        getFavList();
+    }, [user, favList]);
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
             <Header titleBig={t('favLong')} noBack notif />
-            <FlatList data={[]} style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }} showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ flexGrow: 1 }}
-                ListEmptyComponent={<Empty text={t('noCarsFound')} subText={t('browseAndChooseCar')} image={Images.emptyFav} />} />
+            <FlatList data={data} style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }} showsVerticalScrollIndicator={false}
+                contentContainerStyle={{ flexGrow: 1, marginTop: scale(10), ...defaultStyles.iosBottomMargin() }} keyExtractor={(item) => item.id}
+                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
+                renderItem={({ item }) => <CarProductItem data={item} padding fromFavPage />}
+                ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noCarsFound')} subText={t('browseAndChooseCar')} image={Images.emptyFav} />} />
         </View>
     );
 }

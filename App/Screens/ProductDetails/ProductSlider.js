@@ -25,7 +25,7 @@ const ProductSlider = (props) => {
                 setCurrent(item);
                 setCurrentIndex(index);
             }}>
-                <Image source={{ uri: `${API_ENDPOINT}${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" />
+                <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" />
             </TouchableOpacity>
         );
     }
@@ -37,7 +37,7 @@ const ProductSlider = (props) => {
     return (
         <View style={{ alignSelf: "stretch", paddingHorizontal: scale(20) }}>
             <View style={{ alignSelf: "stretch", marginBottom: scale(8) }}>
-                <Image source={{ uri: `${API_ENDPOINT}${current}` }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1 }} height={30} resizeMode="cover" />
+                <Image source={{ uri: `${current}` }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1 }} height={30} resizeMode="cover" />
                 <View style={{ position: "absolute", bottom: scale(10), right: scale(8), backgroundColor: "rgba(0, 0, 0, 0.3)", borderRadius: 20, paddingHorizontal: scale(14) }}>
                     <Text color="white" size={6.5} style={{ lineHeight: lineScale(10) }}>{`${currentIndex + 1}/${props.images.length}`}</Text>
                 </View>

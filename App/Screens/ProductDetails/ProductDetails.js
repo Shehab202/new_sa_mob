@@ -9,7 +9,7 @@ import { setLangStorage } from '../../Redux/lang';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
-import { addSubscriptionApi, deleteSubscriptionApi, getProductDetailsApi, getProductsApi } from '../../Utils/api';
+import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, getProductDetailsApi, getProductsApi } from '../../Utils/api';
 import { API_ENDPOINT } from '../../configs';
 import ProductSlider from './ProductSlider';
 import ShareDetails from './ShareDetails';
@@ -43,11 +43,11 @@ const ProductDetails = (props) => {
     const getProductDetails = () => {
         setLoading(true);
         getProductDetailsApi(id, user ? { userId: user.id } : {}).then(res => {
-            setData(res);
-            getSimilarProducts(res.brand);
-            setIsSubbed(res.subscription);
+            setData(res.data);
+            getSimilarProducts(res.data.brand);
+            setIsSubbed(res.data.subscription);
             setLoading(false);
-            console.log("RES:::: ", res);
+            console.log("RES:::: ", res.data);
         }).catch(error => {
             console.log("ERROR::: ", error);
             setError("error");
@@ -56,7 +56,7 @@ const ProductDetails = (props) => {
     }
 
     const getSimilarProducts = (brand) => {
-        getProductsApi({ brand: brand.id, limit: 10 }).then(res => {
+        getProductsApi({ brand: [brand.id], limit: 10 }).then(res => {
             setSimilarData(res.data);
         }).catch(error => {
 
@@ -112,24 +112,10 @@ const ProductDetails = (props) => {
     }
 
     const renderIncExMessage = () => {
-        if (data.includingTaxesAndPlatesExceptInsurance) {
+        if (data.include) {
             return (
                 <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
-                    {t('incTaxAndPlateExInsurance')}
-                </Text>
-            );
-        }
-        if (data.includingTransferAndOwnershipExceptInsurance) {
-            return (
-                <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
-                    {t('incTransferAndOwnerExInsurance')}
-                </Text>
-            );
-        }
-        if (data.includingAndExceptCustomsAndTaxes) {
-            return (
-                <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
-                    {t('incAndExCustomsAndTaxes')}
+                    {typeof data.include.name === 'object' ? rtl ? data.include.name.ar : data.include.name.en : data.include.name}
                 </Text>
             );
         }
@@ -168,20 +154,19 @@ const ProductDetails = (props) => {
                 borderTopWidth: 1, borderBottomWidth: 1, borderColor: "#E9E9E9", paddingTop: scale(8), paddingBottom: scale(10),
                 flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20)
             }}>
-                <View style={{ alignSelf: 'stretch' }}>
+                {data.exteriorColor && data.exteriorColor.code ? <View style={{ alignSelf: 'stretch' }}>
                     <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('extColor')}</Text>
-                    {/* <View style={{ marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", height: scaledHeight(3.5), backgroundColor: `${data.exteriorColor.code.includes('#') ? '' : '#'}${data.exteriorColor.code}` }} /> */}
-                    <View style={{ marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", height: scaledHeight(3.5), backgroundColor: `black` }} />
-                </View>
+                    <View style={{ marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", height: scaledHeight(3.5), backgroundColor: `${data.exteriorColor.code.includes('#') ? '' : '#'}${data.exteriorColor.code}` }} />
+                </View> : null}
 
-                {data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2) ? <View style={{ alignSelf: "stretch", borderRightWidth: 1, borderColor: "#E9E9E9", marginHorizontal: scale(16), marginVertical: scale(2) }} /> : null}
+                {data.interiorColor && (data.interiorColor.code || data.interiorColor.code2) ? <View style={{ alignSelf: "stretch", borderRightWidth: 1, borderColor: "#E9E9E9", marginHorizontal: scale(16), marginVertical: scale(2) }} /> : null}
 
-                {data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2) ? <View style={{ alignSelf: 'stretch' }}>
+                {data.interiorColor && (data.interiorColor.code || data.interiorColor.code2) ? <View style={{ alignSelf: 'stretch' }}>
                     <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('inColor')}</Text>
                     <View style={{ marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", flexDirection: "row", height: scaledHeight(3.5) }}>
-                        {data.variousInteriorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}` }} /> : null}
+                        {data.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code.includes('#') ? '' : '#'}${data.interiorColor.code}` }} /> : null}
                         <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
-                        {data.variousInteriorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}` }} /> : null}
+                        {data.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code2.includes('#') ? '' : '#'}${data.interiorColor.code2}` }} /> : null}
                     </View>
                 </View> : null}
             </View>
@@ -197,7 +182,7 @@ const ProductDetails = (props) => {
                 }} onPress={() => {
                     addRemoveSubscription(false);
                 }}>
-                    {loadingSub ? <ActivityIndicator color={colors.textSecondary}  size={responsiveFontSize(9)} /> : <Text color={colors.textSecondary} size={7.5}>{t('stopTrackingOffer')}</Text>}
+                    {loadingSub ? <ActivityIndicator color={colors.textSecondary} size={responsiveFontSize(9)} /> : <Text color={colors.textSecondary} size={7.5}>{t('stopTrackingOffer')}</Text>}
                 </TouchableOpacity>
             );
         }
@@ -268,7 +253,7 @@ const ProductDetails = (props) => {
 
                         {renderShipmentInfo()}
                         {renderColors()}
-                        <ShareDetails id={data.id} views={data.numberOfViews} />
+                        <ShareDetails id={data.id} views={data.numberOfViews} isFav={data.favorite} />
                         <ProductSpecs data={data} />
                         <SimilarProducts data={similarData} />
                     </View>

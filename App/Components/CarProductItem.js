@@ -22,7 +22,7 @@ import colors from '../Utils/colors';
 import Images from '../Assets/Images';
 import defaultStyles from '../Utils/defaultStyles';
 import Switch from './Switch';
-import { deleteSubscriptionApi } from '../Utils/api';
+import { addFavoriteApi, deleteSubscriptionApi, removeFavoriteApi } from '../Utils/api';
 
 const CarProductItem = props => {
     const {
@@ -32,7 +32,8 @@ const CarProductItem = props => {
         homeItem,
         subPage,
         showColors,
-        padding
+        padding,
+        fromFavPage,
     } = props;
 
     const navigation = useNavigation();
@@ -48,7 +49,7 @@ const CarProductItem = props => {
         company: state.auth.company,
     }));
 
-    const [fav, setFav] = useState(props.fav ? props.fav : data.favorite);
+    const [fav, setFav] = useState(fromFavPage ? true : data.favorite);
     const [loadingFav, setLoadingFav] = useState(false);
     const [modalLoginVisible, setModalLoginVisible] = useState(false);
     const [loadingShare, setLoadingShare] = useState(false);
@@ -179,59 +180,25 @@ const CarProductItem = props => {
     let addRemoveFav = (isFav = false) => {
         setLoadingFav(true);
         if (fav) {
-            axios
-                .delete(`${API_ENDPOINT}/favorites`, { data: { product: data.id ? data.id : data._id } })
-                .then(res => {
-                    setLoadingFav(false);
-                    setFav(false);
-                    refresh([
-                        'favList',
-                        'second',
-                        'first',
-                        'serList',
-                        'catList',
-                    ]);
-                    showSuccess(I18n.t('Done remove to favorite successfully'));
-                })
-                .catch(error => {
-                    console.log('ERROR::: ', error);
-                    setLoadingFav(false);
-                    if (!error.response) {
-                        showError(I18n.t('ui-networkConnectionError'));
-                        return;
-                    } else if (Array.isArray(error.response.data.errors)) {
-                        showError(error.response.data.errors[0].msg);
-                    } else {
-                        showError(error.response.data.errors);
-                    }
-                });
+            removeFavoriteApi(data.id).then(res => {
+                setLoadingFav(false);
+                setFav(false);
+                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                ShowMessage(t('Done remove to favorite successfully'), 'success');
+            }).catch(error => {
+                ShowMessage(error, 'fail');
+                setLoadingFav(false);
+            });
         } else {
-            axios
-                .post(`${API_ENDPOINT}/favorites`, { product: data.id ? data.id : data._id })
-                .then(res => {
-                    setLoadingFav(false);
-                    setFav(res.data.favorite);
-                    refresh([
-                        'favList',
-                        'second',
-                        'first',
-                        'serList',
-                        'catList',
-                    ]);
-                    showSuccess(I18n.t('Done add to favorite successfully'));
-                })
-                .catch(error => {
-                    console.log('ERROR::: ', error);
-                    setLoadingFav(false);
-                    if (!error.response) {
-                        showError(I18n.t('ui-networkConnectionError'));
-                        return;
-                    } else if (Array.isArray(error.response.data.errors)) {
-                        showError(error.response.data.errors[0].msg);
-                    } else {
-                        showError(error.response.data.errors);
-                    }
-                });
+            addFavoriteApi(data.id).then(res => {
+                setLoadingFav(false);
+                setFav(true);
+                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                ShowMessage(t('Done add to favorite successfully'), 'success');
+            }).catch(error => {
+                ShowMessage(error, 'fail');
+                setLoadingFav(false);
+            })
         }
     };
 
@@ -281,63 +248,51 @@ const CarProductItem = props => {
 
     const renderFav = () => {
         return (
-            <TouchableOpacity activeOpacity={0.8} style={{
+            <TouchableOpacity disabled={loadingFav} activeOpacity={0.8} style={{
                 alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
                 borderColor: "#E4E4E4", ...defaultStyles.circle(7),
             }} onPress={() => {
                 if (!token) {
                     navigation.navigate('LoginModal');
+                    return;
                 }
+                addRemoveFav(fav);
             }}>
-                {fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
+                {loadingFav ? <ActivityIndicator color={"black"} /> : fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
             </TouchableOpacity>
         );
     }
 
     const renderVehicleState = () => {
-        if (data.status !== 'NEW') {
+        if (data.status && data.status.id !== 'AVAILABLE') {
             return (
                 <View style={{
                     position: 'absolute', top: scale(10), right: scale(10), alignItems: 'center', justifyContent: 'center',
                     backgroundColor: "white", borderRadius: 20, paddingHorizontal: scale(10)
                 }}>
-                    <Text color={colors.highlight} size={6} style={{ lineHeight: lineScale(8) }}>{data.status === 'SOLD' ? t('sold') : t('reserved')}</Text>
+                    <Text color={colors.highlight} size={6} style={{ lineHeight: lineScale(8) }}>{typeof data.status.name === 'object' ? rtl ? data.status.name.ar : data.status.name.en : data.status.name}</Text>
                 </View>
             );
         }
     }
 
     const renderIncExMessage = () => {
-        if (data.includingTaxesAndPlatesExceptInsurance) {
+        if (data.include) {
             return (
                 <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
-                    {t('incTaxAndPlateExInsurance')}
-                </Text>
-            );
-        }
-        if (data.includingTransferAndOwnershipExceptInsurance) {
-            return (
-                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
-                    {t('incTransferAndOwnerExInsurance')}
-                </Text>
-            );
-        }
-        if (data.includingAndExceptCustomsAndTaxes) {
-            return (
-                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
-                    {t('incAndExCustomsAndTaxes')}
+                    {typeof data.include.name === 'object' ? rtl ? data.include.name.ar : data.include.name.en : data.include.name}
                 </Text>
             );
         }
     };
 
     const renderColors = () => {
-        if (data.variousInteriorColor && (data.variousInteriorColor.code || data.variousInteriorColor.code2) && (showColors || !homeItem)) {
+        if (data.interiorColor && (data.interiorColor.code || data.interiorColor.code2) && (showColors || !homeItem)) {
             return (
                 <View style={{ marginHorizontal: scale(4), width: scaledWidth(9), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.5) }}>
-                    {data.variousInteriorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.variousInteriorColor.code.includes('#') ? '' : '#'}${data.variousInteriorColor.code}` }} /> : null}
+                    {data.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code.includes('#') ? '' : '#'}${data.interiorColor.code}` }} /> : null}
                     <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
-                    {data.variousInteriorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.variousInteriorColor.code2.includes('#') ? '' : '#'}${data.variousInteriorColor.code2}` }} /> : null}
+                    {data.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code2.includes('#') ? '' : '#'}${data.interiorColor.code2}` }} /> : null}
                 </View>
             );
         }
@@ -411,7 +366,7 @@ const CarProductItem = props => {
         if (homeItem) {
             return;
         }
-        if (data.status !== 'NEW') {
+        if (data.status.id !== 'AVAILABLE') {
             return renderTrackOffer();
         }
         if (subPage) {
@@ -432,7 +387,7 @@ const CarProductItem = props => {
             paddingHorizontal: scale(5), paddingVertical: scale(4)
         }, expand ? { width: scaledWidth(65) } : {}, padding ? { marginHorizontal: scale(20) } : {}]}>
 
-            <Image source={{ uri: `${API_ENDPOINT}${data.image}` }} style={{ flex: 1, height: scaledHeight(18), borderRadius: 10, overflow: 'hidden' }} resizeMode="cover" />
+            <Image source={{ uri: `${data.image}` }} style={{ flex: 1, height: scaledHeight(18), borderRadius: 10, overflow: 'hidden' }} resizeMode="cover" />
             {renderVehicleState()}
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />

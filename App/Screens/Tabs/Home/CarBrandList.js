@@ -29,7 +29,7 @@ const CarBrandList = (props) => {
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(28)
             }}>
-                <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" />
+                <Image source={{ uri: `${item.image}` }} equalSize={11} resizeMode="contain" />
             </TouchableOpacity>
         );
     }

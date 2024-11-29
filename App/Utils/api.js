@@ -284,7 +284,7 @@ export const contactUsApiNoToken = async (params) => {
 
 export const getCarBrandsApi = async (params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/brand`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/brands`, params);
         if (response.ok) {
             return response.data;
         }
@@ -297,7 +297,7 @@ export const getCarBrandsApi = async (params) => {
 
 export const getProductDetailsApi = async (id, params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/product/${id}`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/cars/${id}`, params);
         if (response.ok) {
             return response.data;
         }
@@ -415,6 +415,45 @@ export const changePasswordApi = async (data) => {
 export const updateProfileApi = async (data) => {
     try {
         let response = await Api.post(`${API_ENDPOINT1}/auth/update-profile`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getFavoriteApi = async (id, data) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/cars/favorites`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const addFavoriteApi = async (id, data) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT1}/cars/${id}/add-favorite`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const removeFavoriteApi = async (id, data) => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT1}/cars/${id}/remove-favorite`, data);
         if (response.ok) {
             return response.data;
         }
