@@ -6,6 +6,7 @@ import Images from '../../Assets/Images';
 import { Empty, Header, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
 import { updateUser } from '../../Redux/auth';
 import { setLangStorage } from '../../Redux/lang';
+import { getAppFAQApi } from '../../Utils/api';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
@@ -18,9 +19,22 @@ const FAQ = (props) => {
         company: state.auth.company,
     }));
     const [activeId, setActiveId] = useState();
+    const [loading, setLoading] = useState(false);
+    const [data, setData] = useState([]);
+
+    const loadData = () => {
+        setLoading(true);
+        getAppFAQApi().then(res => {
+            setData(res.data);
+            setLoading(false);
+        }).catch(error => {
+            setLoading(false);
+        });
+    }
 
     useEffect(() => {
         // console.log("COMPANY:::::: ", company);
+        loadData();
     }, []);
 
     return (
@@ -28,8 +42,8 @@ const FAQ = (props) => {
             <Header title={t('commonQuestions')} />
             <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
-                data={company.commonQuestions && Array.isArray(company.commonQuestions) ? company.commonQuestions : []} keyExtractor={(item) => item._id}
-                ListEmptyComponent={<Empty text={t('noResultsFound')} />} renderItem={({ item }) => <Row item={item} activeId={activeId} pressed={(id) => setActiveId(id)} />}
+                data={data} keyExtractor={(item) => item.id}
+                ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} renderItem={({ item }) => <Row item={item} activeId={activeId} pressed={(id) => setActiveId(id)} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
         </View>
     );

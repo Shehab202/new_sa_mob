@@ -59,7 +59,7 @@ const CarProductItem = props => {
     const [modalWarningVisible, setModalWarningVisible] = useState(false);
     const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
     const [loadingSub, setLoadingSub] = useState(false);
-    const [isSubbed, setIsSubbed] = useState(data.subscription)
+    const [isSubbed, setIsSubbed] = useState(data.followOffers)
     const [totalPrice, setTotalPrice] = useState(0);
     const [priceAfterOffer, setPriceAfterOffer] = useState(0);
 
@@ -183,7 +183,7 @@ const CarProductItem = props => {
             removeFavoriteApi(data.id).then(res => {
                 setLoadingFav(false);
                 setFav(false);
-                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
                 ShowMessage(t('Done remove to favorite successfully'), 'success');
             }).catch(error => {
                 ShowMessage(error, 'fail');
@@ -193,7 +193,7 @@ const CarProductItem = props => {
             addFavoriteApi(data.id).then(res => {
                 setLoadingFav(false);
                 setFav(true);
-                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
                 ShowMessage(t('Done add to favorite successfully'), 'success');
             }).catch(error => {
                 ShowMessage(error, 'fail');
@@ -212,7 +212,7 @@ const CarProductItem = props => {
             deleteSubscriptionApi(data.id).then(res => {
                 setLoadingSub(false);
                 setIsSubbed(false);
-                dispatch(refresh(['subList']));
+                dispatch(refresh(['subList', 'homeList', 'searchList', 'subList']));
                 ShowMessage(t('followOfferCanceled'), 'success');
             }).catch(error => {
                 setLoadingSub(false);
@@ -220,11 +220,11 @@ const CarProductItem = props => {
             });
         }
         else {
-            addSubscriptionApi({ product: data.id, user: user.id }).then(res => {
+            addSubscriptionApi(data.id).then(res => {
                 setLoadingSub(false);
                 setIsSubbed(true);
-                dispatch(refresh(['subList']));
-                ShowMessage(t('doneSuccess'), 'success');
+                dispatch(refresh(['subList', 'homeList', 'searchList', 'subList']));
+                ShowMessage(t('followSuccess'), 'success');
             }).catch(error => {
                 setLoadingSub(false);
                 ShowMessage(error, 'fail')

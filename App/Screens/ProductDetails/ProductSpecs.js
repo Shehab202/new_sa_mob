@@ -40,7 +40,7 @@ const ProductSpecs = (props) => {
                     <View style={{ flexDirection: 'row' }}>
                         <View style={{ flex: 1 }}>
                             {renderInfoRow(Images.brandInfo, t('class'), typeof data.class.name === 'object' ? rtl ? data.class.name.ar : data.class.name.en : data.class.name)}
-                            {renderInfoRow(Images.typeInfo, t('carType'), typeof data.carType.name === 'object' ? rtl ? data.carType.name.ar : data.carType.name.en : data.carType.name)}
+                            {data.carType ? renderInfoRow(Images.typeInfo, t('carType'), typeof data.carType.name === 'object' ? rtl ? data.carType.name.ar : data.carType.name.en : data.carType.name) : null}
                             {renderInfoRow(Images.modelInfo, t('model'), data.model)}
                             {renderInfoRow(Images.structureInfo, t('structureType'), typeof data.structureType.name === 'object' ? rtl ? data.structureType.name.ar : data.structureType.name.en : data.structureType.name, true)}
                             {renderInfoRow(Images.statusInfo, t('status'), typeof data.carStatus.name === 'object' ? rtl ? data.carStatus.name.ar : data.carStatus.name.en : data.carStatus.name, true)}
@@ -61,7 +61,7 @@ const ProductSpecs = (props) => {
 
                     <View style={{ alignSelf: 'stretch' }}>
                         {renderInfoRow(Images.carLocInfo, t('carLocation'), typeof data.location.name === 'object' ? rtl ? data.location.name.ar : data.location.name.en : data.location.name)}
-                        {data.supplyPeriod ? renderInfoRow(Images.importTimeInfo, t('supplyPeriodForKSA'), data.supplyPeriod) : null}
+                        {data.supplyPeriod ? renderInfoRow(Images.importTimeInfo, t('supplyPeriodForKSA'), `${data.supplyPeriod} ${t('day')}`) : null}
                     </View>
                 </View>
             );

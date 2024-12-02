@@ -21,14 +21,19 @@ const BenefitsList = (props) => {
     const { data } = props;
 
     const renderRow = (item) => {
+        // return (
+        //     <View style={{
+        //         paddingHorizontal: scale(20), alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
+        //         backgroundColor: "rgba(46, 124, 190, 0.15)", borderRadius: 20, width: scaledWidth(60), paddingTop: scale(16)
+        //     }}>
+        //         <Image source={item.image} equalSize={12} resizeMode="contain" />
+        //         <Text bold size={7} style={{ lineHeight: lineScale(9), marginTop: scale(4) }}>{item.text}</Text>
+        //         <Text style={{ textAlign: 'center', marginTop: scale(4), lineHeight: lineScale(7) }} size={6} color={colors.textFourth}>{item.subText}</Text>
+        //     </View>
+        // );
         return (
-            <View style={{
-                paddingHorizontal: scale(20), alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
-                backgroundColor: "rgba(46, 124, 190, 0.15)", borderRadius: 20, width: scaledWidth(60), paddingTop: scale(16)
-            }}>
-                <Image source={item.image} equalSize={12} resizeMode="contain" />
-                <Text bold size={7} style={{ lineHeight: lineScale(9), marginTop: scale(4) }}>{item.text}</Text>
-                <Text style={{ textAlign: 'center', marginTop: scale(4), lineHeight: lineScale(7) }} size={6} color={colors.textFourth}>{item.subText}</Text>
+            <View style={{ width: scaledWidth(60), height: scaledHeight(18), borderRadius: 20, overflow: "hidden" }}>
+                <Image source={{ uri: `${item.image}` }} resizeMode="cover" style={{ flex: 1, height: scaledHeight(18) }} />
             </View>
         );
     }

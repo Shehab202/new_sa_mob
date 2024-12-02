@@ -34,10 +34,10 @@ const CarsInShipmentList = (props) => {
 
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
                     if (fromSearch) {
-                        navigation.push("Search", { name: t('carsInShipment') });
+                        navigation.push("Search", { name: t('carsInShipment'), filterByFlag: "inShipping" });
                     }
                     else {
-                        navigation.navigate("Search", { name: t('carsInShipment') });
+                        navigation.navigate("Search", { name: t('carsInShipment'), filterByFlag: "inShipping" });
                     }
                 }} style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>

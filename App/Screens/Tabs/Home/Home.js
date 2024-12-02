@@ -12,25 +12,21 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import BenefitsList from './BenefitsList';
 import CarsInShipmentList from './CarsInShipmentList';
-import { getCarBrandsApi, getProductsApi } from '../../../Utils/api';
+import { getAppFeaturesApi, getCarBrandsApi, getCategoriesApi, getProductsApi } from '../../../Utils/api';
 import InteriorColorList from './InteriorColorList';
 import CarBrandList from './CarBrandList';
 import MostViewedList from './MostViewedList';
 import NonSpecialList from './NonSpecialList';
+import CategoryList from './CategoryList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
-    const { sliderData, shipmentList, colorList, viewsList, brandList } = useSelector(state => ({
+    const { sliderData, homeList } = useSelector(state => ({
         sliderData: state.slider.sliderData,
-        shipmentList: state.list.shipmentList,
-        colorList: state.list.colorList,
-        viewsList: state.list.viewsList,
-        brandList: state.list.brandList,
+        homeList: state.list.homeList,
     }));
-    const [benefits, setBenefits] = useState([
-        { id: 1, text: t('try10Days'), subText: t('try10DaysText'), image: Images.try },
-        { id: 2, text: t('renewAndReady'), subText: t('renewAndReadyText'), image: Images.renew },
-    ]);
+    const [categoriesList, setCategoriesList] = useState([]);
+    const [benefits, setBenefits] = useState([]);
     const [shipmentCars, setShipmentCars] = useState([]);
     const [carBrands, setCarBrands] = useState([]);
     const [interiorColorCars, setInteriorColorCars] = useState([]);
@@ -54,13 +50,20 @@ const Home = (props) => {
 
     useEffect(() => {
         getAllListsData();
-    }, [shipmentList, colorList, viewsList, brandList]);
+    }, [homeList]);
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([getProductsApi({ limit: 7 }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-        getProductsApi({ mostViews: true, limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true })]);
+        const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([
+            getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({}), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
+        getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true })]);
         console.log("SHIPMENT:::: ");
+        if (categoriesRes && categoriesRes.data) {
+            setCategoriesList(categoriesRes.data);
+        }
+        if (appFeaturesRes && appFeaturesRes.data) {
+            setBenefits(appFeaturesRes.data);
+        }
         if (shipmentCarsRes && shipmentCarsRes.data) {
             setShipmentCars(shipmentCarsRes.data);
         }
@@ -116,7 +119,7 @@ const Home = (props) => {
                 <TouchableOpacity key={item.id} activeOpacity={0.8} onPress={() => {
 
                 }}>
-                    <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} resizeMode="cover" height={18} style={{ alignSelf: "stretch", borderRadius: 10, overflow: "hidden" }} />
+                    <Image source={{ uri: `${item.image}` }} resizeMode="cover" height={18} style={{ alignSelf: "stretch", borderRadius: 10, overflow: "hidden" }} />
                 </TouchableOpacity>
             );
         });
@@ -188,7 +191,7 @@ const Home = (props) => {
                 <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
                     <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
 
-                        <View style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), marginTop: scale(8) }}>
+                        {/* <View style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), marginTop: scale(8) }}>
                             <ImageBackground source={Images.carsInShow} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
                                 <TouchableOpacity activeOpacity={0.8} onPress={() => { props.navigation.navigate('Search', { type: "CARS_FOR_SALE", name: t('CARS_FOR_SALE') }) }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
                                     <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_SALE')}</Text>
@@ -200,7 +203,9 @@ const Home = (props) => {
                                     <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_IMPORT')}</Text>
                                 </TouchableOpacity>
                             </ImageBackground>
-                        </View>
+                        </View> */}
+
+                        <CategoryList data={categoriesList} />
 
                         <TouchableOpacity activeOpacity={0.8} style={{
                             alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),

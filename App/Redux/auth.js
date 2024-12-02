@@ -1,12 +1,13 @@
 import AsyncStorage from "@react-native-community/async-storage";
 import { createSlice } from "@reduxjs/toolkit";
-import { getCompanyData, getPaymentMethodsApi, getUserInfo, logoutApi, setBearerAuth, setNotifToken } from "../Utils/api";
+import { getCompanyData, getPaymentMethodsApi, getUserInfo, logoutApi, removeBearerAuth, setBearerAuth, setNotifToken } from "../Utils/api";
 import { store } from "./store";
 import messaging from '@react-native-firebase/messaging';
 import { clearCart, getCartData } from "./cart";
 import { closeSocket, startSocket } from "../Utils/socket";
 import { clearSocketState } from "./socket";
 import { clearAddressesData, getAddressesData } from "./address";
+import { refresh } from "./list";
 
 const authReducer = createSlice({
     name: 'auth',
@@ -125,7 +126,7 @@ export const UserData = async (data, remeber, update) => {
         await AsyncStorage.setItem('User', JSON.stringify(data));
         return;
     }
-    store.dispatch(setUser({ user: data.user, token: data.session.id }))
+    store.dispatch(setUser({ user: data.user, token: data.session.id }));
     startSocket();
     if (remeber) {
         await AsyncStorage.setItem('User', JSON.stringify(data.user));
@@ -149,10 +150,13 @@ export const logoutFn = async () => {
         logoutApi();
     } catch (error) { }
     store.dispatch(logout());
+    removeBearerAuth();
+    store.dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
 };
 
 const initFirebase = async (token) => {
     setBearerAuth(token);
+    store.dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
     const fcmToken = await messaging().getToken();
     if (fcmToken) {
         store.dispatch(setFcmToken(fcmToken));

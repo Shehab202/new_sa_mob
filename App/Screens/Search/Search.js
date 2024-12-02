@@ -9,7 +9,7 @@ import { setLangStorage } from '../../Redux/lang';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
-import { useInfiniteQuery, useQuery } from 'react-query';
+import { useInfiniteQuery, useQuery, useQueryClient } from 'react-query';
 import { getProductsApi } from '../../Utils/api';
 import { parsePagedQueryData } from '../../Utils/HelperFunctions';
 import CarProductItem from '../../Components/CarProductItem';
@@ -18,29 +18,35 @@ import CarsInShipmentList from '../Tabs/Home/CarsInShipmentList';
 
 const Search = (props) => {
     const { t, i18n } = useTranslation();
-    const { user } = useSelector((state) => ({
+    const { user, searchList } = useSelector((state) => ({
         user: state.auth.user,
-    }))
+        searchList: state.list.searchList,
+    }));
+    const queryClient = useQueryClient();
+    const { name, type, brandImage, bannerImage, filterByFlag, category, sortProp } = props.route.params || {};
     const [text, setText] = useState('');
     const [page, setPage] = useState(1);
     const [pageCount, setPageCount] = useState(0);
-    const [arrange, setArrange] = useState({});
+    const [arrange, setArrange] = useState(sortProp ?? { name: t('all1'), id: 1, value: "" });
     const [shipmentList, setShipmentList] = useState([]);
-    const { name, type, brandImage, bannerImage } = props.route.params || {};
+
+    useEffect(() => {
+        queryClient.invalidateQueries('getProducts');
+    }, []);
 
     useEffect(() => {
         if (type && type === 'CARS_FOR_IMPORT') {
             loadData();
         }
-    }, []);
+    }, [searchList]);
 
     const loadData = () => {
-        getProductsApi({ limit: 7 }).then(res => {
+        getProductsApi({ limit: 7, inShipping: true }).then(res => {
             setShipmentList(res.data);
         });
     }
 
-    const searchData = useInfiniteQuery(['getProducts', text, arrange],
+    const searchData = useInfiniteQuery(['getProducts', text, arrange, searchList],
         ({ pageParam = 1 }) => getProductsFn(text, arrange, pageParam), {
         getNextPageParam: (lastPage, allPages) => {
             return allPages.length + 1 > pageCount ? undefined : allPages.length + 1;
@@ -48,15 +54,18 @@ const Search = (props) => {
     });
 
     async function getProductsFn(text, arrange, page) {
-        let params = { name: text, page: page };
-        if (user && user.id) {
-            params.userId = user.id;
+        let params = { search: text, page: page };
+        // if (user && user.id) {
+        //     params.userId = user.id;
+        // }
+        if (category) {
+            params.category = category;
         }
-        if (type) {
-            params.type = type;
+        if (filterByFlag) {
+            params[filterByFlag] = true;
         }
         if (arrange.value) {
-            params[arrange.value] = arrange.sort ? arrange.sort : true;
+            params.sort = arrange.value;
         }
         try {
             console.log("PARAMS:::: ", params);
@@ -203,7 +212,7 @@ const Search = (props) => {
                 <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
                     onEndReachedThreshold={0.2} style={{ flex: 1 }}
                     ListHeaderComponent={renderShipmentList()}
-                    contentContainerStyle={[{ flexGrow: 1 }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? {} : { ...defaultStyles.iosBottomMargin() }]}
+                    contentContainerStyle={[{ flexGrow: 1 }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? {} : { paddingBottom: scale(6), ...defaultStyles.iosBottomMargin() }]}
                     onEndReached={(d) => searchData.fetchNextPage()} keyboardShouldPersistTaps="handled"
                     ListEmptyComponent={searchData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptySearch} text={t('noSearchFound')} subText={t('pleaseTryAgain')} />}
                     data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} padding />}

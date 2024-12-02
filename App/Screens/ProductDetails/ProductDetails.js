@@ -45,7 +45,7 @@ const ProductDetails = (props) => {
         getProductDetailsApi(id, user ? { userId: user.id } : {}).then(res => {
             setData(res.data);
             getSimilarProducts(res.data.brand);
-            setIsSubbed(res.data.subscription);
+            setIsSubbed(res.data.followOffers);
             setLoading(false);
             console.log("RES:::: ", res.data);
         }).catch(error => {
@@ -70,10 +70,10 @@ const ProductDetails = (props) => {
         }
         setLoadingSub(true);
         if (!subbed) {
-            deleteSubscriptionApi(subPage ? subPage : data.id).then(res => {
+            deleteSubscriptionApi(data.id).then(res => {
                 setLoadingSub(false);
                 setIsSubbed(false);
-                dispatch(refresh(['subList']));
+                dispatch(refresh(['subList', 'favList', 'homeList', 'searchList']));
                 ShowMessage(t('followOfferCanceled'), 'success');
                 if (subPage) {
                     props.navigation.pop();
@@ -84,11 +84,11 @@ const ProductDetails = (props) => {
             });
         }
         else {
-            addSubscriptionApi({ product: data.id, user: user.id }).then(res => {
+            addSubscriptionApi(data.id).then(res => {
                 setLoadingSub(false);
                 setIsSubbed(true);
-                dispatch(refresh(['subList']));
-                ShowMessage(t('doneSuccess'), 'success');
+                dispatch(refresh(['subList', 'favList', 'homeList', 'searchList']));
+                ShowMessage(t('followSuccess'), 'success');
             }).catch(error => {
                 setLoadingSub(false);
                 ShowMessage(error, 'fail')

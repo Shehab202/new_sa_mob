@@ -29,6 +29,7 @@ const TrackedCarsList = (props) => {
     const loadData = () => {
         setLoading(true);
         getSubscriptionsApi({ limit: 100, user: user.id }).then(res => {
+            console.log("RES OFFERS::: ", res.data);
             setData(res.data);
             setLoading(false);
         }).catch(error => {
@@ -46,7 +47,7 @@ const TrackedCarsList = (props) => {
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14) }}
                 data={data} keyExtractor={(item) => item.id}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noOffersFound')} subText={t('browseCarToAddOffers')} image={Images.emptyOffers} />}
-                renderItem={({ item }) => <CarProductItem data={item.product} subPage={item.id} />}
+                renderItem={({ item }) => <CarProductItem data={item.car} subPage={item.id} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
         </View>
     );

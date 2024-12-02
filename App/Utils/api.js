@@ -15,6 +15,10 @@ export const setBearerAuth = (token) => {
     Api.setHeader('Authorization', `Bearer ${token}`);
 }
 
+export const removeBearerAuth = () => {
+    Api.deleteHeader('Authorization');
+}
+
 export const getCompanyData = async () => {
     try {
         let response = await Api.get(`${API_ENDPOINT}/companies?removeLanguage=true`);
@@ -27,7 +31,7 @@ export const getCompanyData = async () => {
 
 export const getHomeSliderApi = async () => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/images?type=HOME_IMAGES`);
+        let response = await Api.get(`${API_ENDPOINT1}/slider?type=MOBILE`);
         return response;
     }
     catch (error) {
@@ -258,7 +262,7 @@ export const getBranchesApi = async (params) => {
 
 export const contactUsApi = async (params) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/contactUs`, params);
+        let response = await Api.post(`${API_ENDPOINT1}/contacts`, params);
         if (response.ok) {
             return response.data;
         }
@@ -349,7 +353,7 @@ export const getCityListApi = async (params) => {
 
 export const getSubscriptionsApi = async (params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/subscription`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/cars/follow-offers`, params);
         if (response.ok) {
             return response.data;
         }
@@ -362,7 +366,7 @@ export const getSubscriptionsApi = async (params) => {
 
 export const deleteSubscriptionApi = async (id) => {
     try {
-        let response = await Api.delete(`${API_ENDPOINT}/subscription/${id}`);
+        let response = await Api.delete(`${API_ENDPOINT1}/cars/${id}/unfollow-offers`);
         if (response.ok) {
             return response.data;
         }
@@ -373,9 +377,9 @@ export const deleteSubscriptionApi = async (id) => {
     }
 }
 
-export const addSubscriptionApi = async (params) => {
+export const addSubscriptionApi = async (id, params) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/subscription`, params);
+        let response = await Api.put(`${API_ENDPOINT1}/cars/${id}/follow-offers`, params);
         if (response.ok) {
             return response.data;
         }
@@ -454,6 +458,58 @@ export const addFavoriteApi = async (id, data) => {
 export const removeFavoriteApi = async (id, data) => {
     try {
         let response = await Api.delete(`${API_ENDPOINT1}/cars/${id}/remove-favorite`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getCategoriesApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/categories`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getAppFeaturesApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/features`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getAppServicesApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/app-services`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getAppFAQApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/faq`, params);
         if (response.ok) {
             return response.data;
         }

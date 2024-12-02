@@ -48,7 +48,7 @@ const ShareDetails = (props) => {
             removeFavoriteApi(id).then(res => {
                 setLoadingFav(false);
                 setFav(false);
-                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
                 ShowMessage(t('Done remove to favorite successfully'), 'success');
             }).catch(error => {
                 ShowMessage(error, 'fail');
@@ -58,7 +58,7 @@ const ShareDetails = (props) => {
             addFavoriteApi(id).then(res => {
                 setLoadingFav(false);
                 setFav(true);
-                dispatch(refresh(['favList', 'shipmentList', 'colorList', 'viewsList', 'brandList']));
+                dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
                 ShowMessage(t('Done add to favorite successfully'), 'success');
             }).catch(error => {
                 ShowMessage(error, 'fail');

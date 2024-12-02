@@ -27,7 +27,7 @@ const ContactUs = props => {
         token: state.auth.token,
     }));
     const [loading, setLoading] = useState(false);
-    const [country, setCountry] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
+    const [country, setCountry] = useState(user && user.countryKey ? { countryCode: user.countryKey, cca2: user.countryCode, flag: `flag-${(user.countryKey).toLowerCase()}` } : { countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [type, setType] = useState();
 
@@ -80,26 +80,15 @@ const ContactUs = props => {
 
     const submit = (values) => {
         setLoading(true);
-        if (token) {
-            contactUsApi(values).then(res => {
-                setLoading(false);
-                ShowMessage(t('Sent successfully'));
-                navigation.pop();
-            }).catch(error => {
-                setLoading(false);
-                ShowMessage(error, 'fail');
-            })
-        }
-        else {
-            contactUsApiNoToken(values).then(res => {
-                setLoading(false);
-                ShowMessage(t('Sent successfully'));
-                navigation.pop();
-            }).catch(error => {
-                setLoading(false);
-                ShowMessage(error, 'fail');
-            })
-        }
+
+        contactUsApi({ ...values, phone: `+${country.cca2}${values.phone}` }).then(res => {
+            setLoading(false);
+            ShowMessage(t('Sent successfully'));
+            navigation.pop();
+        }).catch(error => {
+            setLoading(false);
+            ShowMessage(error, 'fail');
+        })
     }
 
     return (
@@ -116,7 +105,7 @@ const ContactUs = props => {
                         <Text color="#666666" size={7} style={{ lineHeight: lineScale(9), marginTop: scale(4), textAlign: "center" }}>{`${t('sendMessageText')}`}</Text>
                     </View>
 
-                    <Formik initialValues={{ name: '', phone: '', email: '', type: '', notes: '' }} validationSchema={validationSchema} onSubmit={(values) => {
+                    <Formik initialValues={{ name: user ? user.name : '', phone: user && user.phone ? user.phone : '', email: user ? user.email : '', type: '', notes: '' }} validationSchema={validationSchema} onSubmit={(values) => {
                         submit(values);
                     }}>
                         {props => (
@@ -129,7 +118,7 @@ const ContactUs = props => {
                                     <View style={{ flex: 1 }}>
                                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('name')}</Text>
                                         <Input {...props} name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                            onChangeText={props.handleChange('name')} onBlur={props.handleBlur('name')} placeholder={t('name')} cursorColor="black" style={{ color: "black" }} />
+                                            onChangeText={props.handleChange('name')} onBlur={props.handleBlur('name')} placeholder={t('name')} cursorColor="black" style={{ color: "black" }} value={props.values.name} />
                                     </View>
                                 </View>
                                 {props.touched.name && props.errors.name ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4), marginHorizontal: scale(20) }}>{props.touched.name && props.errors.name}</Text> : null}
@@ -142,7 +131,7 @@ const ContactUs = props => {
                                     <View style={{ flex: 1 }}>
                                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
                                         <Input {...props} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                            onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} />
+                                            onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={props.values.phone} />
                                     </View>
                                     <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} onPress={() => setCountryModalVisible(true)}>
                                         <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
@@ -161,7 +150,7 @@ const ContactUs = props => {
                                     <View style={{ flex: 1 }}>
                                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('email')}</Text>
                                         <Input {...props} name="email" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                            onChangeText={props.handleChange('email')} keyboardType="email-address" onBlur={props.handleBlur('email')} placeholder={"username@mail.com"} cursorColor="black" style={{ color: "black" }} />
+                                            onChangeText={props.handleChange('email')} keyboardType="email-address" onBlur={props.handleBlur('email')} placeholder={"username@mail.com"} cursorColor="black" style={{ color: "black" }} value={props.values.email} />
                                     </View>
                                 </View>
                                 {props.touched.email && props.errors.email ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4), marginHorizontal: scale(20) }}>{props.touched.email && props.errors.email}</Text> : null}

@@ -556,6 +556,7 @@
         "terms and conditions1": "Terms and conditions and privacy policy",
         "totalResults": "Total results",
         "followedOffers": "Followed offers",
+        "followSuccess": "Followed offers successfully",
         "followOfferCanceled": "Follow canceled successfully",
         "follow": "Follow",
         "followDataNeeded": "Car details required",
@@ -736,6 +737,8 @@
         "deleteReason": "Delete reason",
         "chooseReason": "Choose reason",
         "confirmDeleteAccount": "Confirm delete account",
-        "detailedAddress": "Detailed address"
+        "detailedAddress": "Detailed address",
+        "lowCounter": "Least mileage",
+        "highCounter": "Highest mileage"
     }
 }

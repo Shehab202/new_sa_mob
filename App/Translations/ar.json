@@ -555,6 +555,7 @@
         "terms and conditions1": "الشروط والأحكام وسياسة الخصوصية",
         "totalResults": "إجمالي النتائج",
         "followedOffers": "تتبع العروض",
+        "followSuccess": "تم تتبع العروض بنجاح",
         "followOfferCanceled": "تم إلغاء التتبع بنجاح",
         "follow": "تتبع",
         "followDataNeeded": "تفاصيل السيارة مطلوبة",
@@ -735,6 +736,8 @@
         "deleteReason": "سبب الحذف",
         "chooseReason": "اختر السبب",
         "confirmDeleteAccount": "تأكيد حذف الحساب",
-        "detailedAddress": "العنوان التفصيلي"
+        "detailedAddress": "العنوان التفصيلي",
+        "lowCounter": "الأقل ممشى",
+        "highCounter": "الأعلى ممشى"
     }
 }

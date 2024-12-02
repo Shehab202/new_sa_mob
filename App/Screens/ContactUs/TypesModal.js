@@ -11,10 +11,10 @@ const TypesModal = (props) => {
     const { t, i18n } = useTranslation();
 
     const [types, setTypes] = useState([
-        { name: t('ENQUIRY'), id: 'ENQUIRY' },
-        { name: t('COMPLAINT'), id: 'COMPLAINT' },
-        { name: t('SUGGESTION'), id: 'SUGGESTION' },
-        { name: t('OTHER'), id: 'OTHER' },
+        { name: t('ENQUIRY'), id: 'INQUIRY' },
+        { name: t('COMPLAINT'), id: 'COMPLAIN' },
+        { name: t('SUGGESTION'), id: 'SUGGEST' },
+        // { name: t('OTHER'), id: 'OTHER' },
     ]);
     const [type, setType] = useState({});
 
@@ -89,7 +89,7 @@ const TypesModal = (props) => {
                             </View>
                         </TouchableOpacity>
 
-                        <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        {/* <TouchableOpacity activeOpacity={0.8} onPress={() => {
                             setType(types[3]);
                         }} style={{
                             alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', borderWidth: 1, borderColor: "#E6E9EA", borderRadius: 10,
@@ -102,7 +102,7 @@ const TypesModal = (props) => {
                             }}>
                                 {type.id === types[3].id ? <View style={{ backgroundColor: colors.textSecondary, ...defaultStyles.circle(3.2) }} /> : null}
                             </View>
-                        </TouchableOpacity>
+                        </TouchableOpacity> */}
                     </View>
 
                     <View style={{
