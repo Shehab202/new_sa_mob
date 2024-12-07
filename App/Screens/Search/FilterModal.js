@@ -4,7 +4,7 @@ import { connect, useSelector } from 'react-redux';
 import { Platform, View, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback, KeyboardAvoidingView } from 'react-native';
 import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
-import { API_ENDPOINT } from '../../configs';
+import { API_ENDPOINT, API_ENDPOINT1 } from '../../configs';
 import RangeSlider from 'rn-range-slider';
 import DatePicker from 'react-native-date-picker';
 import colors from '../../Utils/colors';
@@ -21,22 +21,23 @@ const FilterModal = (props) => {
     const { rtl, token } = useSelector((state) => ({
         rtl: state.lang.rtl,
         token: state.auth.token
-    }))
-    const [type, setType] = useState({ id: -1, name: t('all') });
-    const [classId, setClassId] = useState({ id: -1, name: t('all') });
+    }));
+    const { filterParams, onApply } = props.route.params ?? {};
+    const [type, setType] = useState(filterParams?.type ?? { id: -1, name: t('all') });
+    const [classId, setClassId] = useState(filterParams?.classId ?? { id: -1, name: t('all') });
     const [classText, setClassText] = useState('');
-    const [brandId, setBrandId] = useState({ id: -1, name: t('all') });
+    const [brandId, setBrandId] = useState(filterParams?.brandId ?? { id: -1, name: t('all') });
     const [brandText, setBrandText] = useState('');
     const [modelId, setModelId] = useState(null);
-    const [modelFrom, setModelFrom] = useState();
-    const [modelTo, setModelTo] = useState();
-    const [strTypeId, setStrTypeId] = useState({ id: -1, name: t('all') });
-    const [status, setStatus] = useState({ id: -1, name: t('all') });
-    const [inColorId, setInColorId] = useState({ id: -1, name: t('all') });
+    const [modelFrom, setModelFrom] = useState(filterParams?.modelFrom ?? null);
+    const [modelTo, setModelTo] = useState(filterParams?.modelTo ?? null);
+    const [strTypeId, setStrTypeId] = useState(filterParams?.strTypeId ?? { id: -1, name: t('all') });
+    const [status, setStatus] = useState(filterParams?.status ?? { id: -1, name: t('all') });
+    const [inColorId, setInColorId] = useState(filterParams?.inColorId ?? { id: -1, name: t('all') });
     const [inColorText, setInColorText] = useState('');
-    const [extColorId, setExtColorId] = useState({ id: -1, name: t('all') });
+    const [extColorId, setExtColorId] = useState(filterParams?.extColorId ?? { id: -1, name: t('all') });
     const [extColorText, setExtColorText] = useState('');
-    const [cityId, setCityId] = useState({ id: -1, name: t('all') });
+    const [cityId, setCityId] = useState(filterParams?.cityId ?? { id: -1, name: t('all') });
     const [range, setRange] = useState({ from: 70000, to: 700000, edited: false });
     const [rangeFromData, setRangeFromData] = useState([]);
     const [rangeToData, setRangeToData] = useState([]);
@@ -66,7 +67,7 @@ const FilterModal = (props) => {
 
     async function getBrandFn(brandText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/brand?all=true${brandText ? `&name=${brandText}` : ""}`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/brands?limit=1000${brandText ? `&search=${brandText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -76,7 +77,7 @@ const FilterModal = (props) => {
 
     async function getCarTypeFn(classId) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/carType?all=true${classId ? `&classId=${classId.id}` : ''}`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/car-types?limit=1000${classId ? `&class=${classId.id}` : ''}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -86,7 +87,7 @@ const FilterModal = (props) => {
 
     async function getClassFn(brandId, classText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/class?all=true${brandId ? `&brand=${brandId.id}` : ''}${classText ? `&name=${classText}` : ""}`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/classes?limit=1000${brandId ? `&brand=${brandId.id}` : ''}${classText ? `&search=${classText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -96,7 +97,7 @@ const FilterModal = (props) => {
 
     async function getModelFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/model?all=true`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/models?limit=1000`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -106,7 +107,7 @@ const FilterModal = (props) => {
 
     async function getStrTypeFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/structureType?all=true`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/structure-types?limit=1000`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -116,7 +117,7 @@ const FilterModal = (props) => {
 
     async function getInColorFn(inColorText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/color?type=INTERIOR&all=true${inColorText ? `&name=${inColorText}` : ""}`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/colors?type=INTERIOR&limit=1000${inColorText ? `&search=${inColorText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -126,7 +127,7 @@ const FilterModal = (props) => {
 
     async function getExtColorFn(extColorText) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/color?type=EXTERIOR&all=true${extColorText ? `&name=${extColorText}` : ""}`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/colors?type=EXTERIOR&limit=1000${extColorText ? `&search=${extColorText}` : ""}`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -136,7 +137,7 @@ const FilterModal = (props) => {
 
     async function getCitiesFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/city?type=CAR&all=true`, headers);
+            let response = await axios.get(`${API_ENDPOINT1}/car-locations?type=COUNTRY&limit=1000`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -146,7 +147,7 @@ const FilterModal = (props) => {
 
     const getDataBounds = () => {
         let _data = [...model.data];
-        return _data.filter((x) => { return parseInt(x.name) >= parseInt(modelFrom?.name || 0) && parseInt(x.name) <= parseInt(modelTo?.name || 3000) });
+        return _data.filter((x) => { return parseInt(x.year) >= parseInt(modelFrom?.year || 0) && parseInt(x.year) <= parseInt(modelTo?.year || 3000) });
     }
 
     let renderBrands = () => {
@@ -302,7 +303,7 @@ const FilterModal = (props) => {
                     <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
                         <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{t('model')}</Text>
                         {(modelFrom || modelTo) && !modelOpen ? <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>
-                            {modelFrom && modelTo ? `${modelFrom.name} - ${modelTo.name}` : modelFrom ? `${modelFrom.name}` : `${modelTo.name}`}
+                            {modelFrom && modelTo ? `${modelFrom.year} - ${modelTo.year}` : modelFrom ? `${modelFrom.year}` : `${modelTo.year}`}
                         </Text> : null}
                     </View>
                     <View>
@@ -318,14 +319,14 @@ const FilterModal = (props) => {
                         paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                     }} activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate("ListModal", {
-                            data: getDataBounds(), title: t('chooseModel'), typeP: modelFrom, onApply: (type) => {
+                            data: getDataBounds(), title: t('chooseModel'), changeProp: true, typeP: modelFrom, onApply: (type) => {
                                 setModelFrom(type);
                             }
                         });
                     }}>
                         <View style={{ flex: 1, justifyContent: "center" }}>
                             <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('modelFrom')}</Text>
-                            <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{modelFrom ? modelFrom.name : t('chooseModel')}</Text>
+                            <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{modelFrom ? modelFrom.year : t('chooseModel')}</Text>
                         </View>
                         <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
                         {modelFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setModelFrom() }}>
@@ -338,14 +339,14 @@ const FilterModal = (props) => {
                         paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                     }} activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate("ListModal", {
-                            data: getDataBounds(), title: t('chooseModel'), typeP: modelTo, onApply: (type) => {
+                            data: getDataBounds(), title: t('chooseModel'), changeProp: true, typeP: modelTo, onApply: (type) => {
                                 setModelTo(type);
                             }
                         });
                     }}>
                         <View style={{ flex: 1, justifyContent: "center" }}>
                             <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('modelTo')}</Text>
-                            <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{modelTo ? modelTo.name : t('chooseModel')}</Text>
+                            <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{modelTo ? modelTo.year : t('chooseModel')}</Text>
                         </View>
                         <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
                         {modelTo ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setModelTo() }}>
@@ -596,6 +597,56 @@ const FilterModal = (props) => {
         );
     }
 
+    const buildFilterParams = () => {
+        let _filter = {};
+        let _filterData = {};
+        if (brandId && brandId.id !== -1) {
+            _filter.brands = [brandId.id];
+        }
+        if (classId && classId.id !== -1) {
+            _filter.classes = [classId.id];
+        }
+        if (type && type.id !== -1) {
+            _filter.carTypes = [type.id];
+        }
+        if (modelFrom) {
+            _filter.modelFrom = modelFrom.year;
+        }
+        if (modelTo) {
+            _filter.modelTo = modelTo.year;
+        }
+        if (strTypeId && strTypeId.id !== -1) {
+            _filter.structureTypes = [strTypeId.id];
+        }
+        if (cityId && cityId.id !== -1) {
+            _filter.locations = [cityId.id];
+        }
+        if (inColorId && inColorId.id !== -1) {
+            _filter.interiorColors = [inColorId.id];
+        }
+        if (extColorId && extColorId.id !== -1) {
+            _filter.exteriorColors = [extColorId.id];
+        }
+        if (status && status.id !== -1) {
+            _filter.carStatus = status.id;
+        }
+        _filterData.brandId = brandId;
+        _filterData.classId = classId;
+        _filterData.type = type;
+        _filterData.modelFrom = modelFrom;
+        _filterData.modelTo = modelTo;
+        _filterData.strTypeId = strTypeId;
+        _filterData.cityId = cityId;
+        _filterData.inColorId = inColorId;
+        _filterData.extColorId = extColorId;
+        _filterData.status = status;
+        console.log("FILTER PARAMS::::: ", _filter);
+        if (onApply) {
+            onApply(_filter, _filterData);
+        }
+        props.navigation.pop();
+    }
+
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
             <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
@@ -649,8 +700,7 @@ const FilterModal = (props) => {
                     }}>
                         <Button title={t('Confirm')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
-                                // props.route.params.onApply(type, brandId, classId, strTypeId, status, extColorId, inColorId, cityId && cityId.id === -1 ? null : cityId, rangeFrom, rangeTo, modelId);
-                                props.navigation.pop();
+                                buildFilterParams();
                             }} />
                     </View>
                 </View>

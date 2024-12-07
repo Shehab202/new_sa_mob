@@ -39,7 +39,7 @@ const Cart = (props) => {
                 marginHorizontal: scale(20), borderWidth: 1, borderRadius: 20, borderColor: "#ECECEC",
                 paddingHorizontal: scale(5), paddingVertical: scale(5), flexDirection: 'row', alignItems: "center"
             }}>
-                <Image source={{ uri: `${API_ENDPOINT}${product.image}` }} resizeMode="cover"
+                <Image source={{ uri: `${product.image}` }} resizeMode="cover"
                     style={{ borderRadius: 15, overflow: "hidden", width: scaledWidth(38), height: scaledWidth(30) }} />
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof product.name === 'object' ? product.name[lang()] : product.name}</Text>

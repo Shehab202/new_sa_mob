@@ -19,6 +19,7 @@ const More = (props) => {
 
     useEffect(() => {
         console.log("USER:::: ", user);
+        console.log("TOKEN::: ", token);
     }, []);
 
     return (

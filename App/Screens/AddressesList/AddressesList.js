@@ -13,29 +13,14 @@ import Row from './Row';
 
 const AddressesList = (props) => {
     const { t, i18n } = useTranslation();
-    const { rtl, user, addressList } = useSelector((state) => ({
+    const { rtl, user, addressList, addresses } = useSelector((state) => ({
         rtl: state.lang.rtl,
         user: state.auth.user,
         addressList: state.list.addressList,
+        addresses: state.address.addresses,
     }));
-    const [data, setData] = useState([{ id: 1 }, { id: 2 }, { id: 3 }]);
     const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
-        // loadData();
-    }, [addressList]);
-
-    const loadData = () => {
-        setLoading(true);
-        getAddressesListApi({ user: user.id }).then(res => {
-            setData(res.data);
-            // console.log("RESULT ADDRESSES:::: ", res.data);
-            setLoading(false);
-        }).catch(error => {
-            setLoading(false);
-            ShowMessage(t('error'), 'fail');
-        })
-    }
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
@@ -43,7 +28,7 @@ const AddressesList = (props) => {
             <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
                 <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1 }}
                     contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14) }}
-                    data={data} keyExtractor={(item) => item.id}
+                    data={addresses ? addresses : []} keyExtractor={(item) => item.id}
                     ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noAddressesFound')} subText={t('addAddressesToView')} image={Images.emptyAddresses} />}
                     renderItem={({ item }) => <Row item={item} />}
                     ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />

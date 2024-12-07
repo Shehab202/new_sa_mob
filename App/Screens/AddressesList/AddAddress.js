@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, KeyboardAvoidingView } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, KeyboardAvoidingView, ActivityIndicator } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -11,11 +11,12 @@ import ShowMessage from '../../Utils/ShowMessage';
 import AddressMap from './AddressMap';
 import { Formik, useFormik } from 'formik';
 import * as yup from 'yup';
-import { getCityListApi, getCountryListApi } from '../../Utils/api';
+import { createAddressApi, getCityListApi, getCountryListApi, updateAddressApi } from '../../Utils/api';
 import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
-import { API_ENDPOINT, PHONE_REG_EXP } from '../../configs';
+import { API_ENDPOINT, API_ENDPOINT1, PHONE_REG_EXP } from '../../configs';
 import CountryPicker, { Flag } from 'react-native-country-picker-modal';
+import { appendAddress, updateAddressStorage } from '../../Redux/address';
 
 const AddAddress = (props) => {
     const { t } = useTranslation();
@@ -27,58 +28,90 @@ const AddAddress = (props) => {
     }));
     const { edit, data } = props.route.params ?? {};
     const [loading, setLoading] = useState(false);
-    const [loaction, setLocation] = useState({ latitude: data ? data.latitude : 24.7280, longitude: data ? data.longitude : 46.7230 });
+    const [location, setLocation] = useState({ lat: data ? data.lat : 24.7280, long: data ? data.long : 46.7230 });
     const [countryId, setCountryId] = useState(data ? data.country : null);
     const [cityId, setCityId] = useState(data ? data.city : null);
-    const [districtId, setDistrictId] = useState(data ? data.district : null);
+    const [regionId, setRegionId] = useState(data ? data.region : null);
     const [countryModal, setCountryModal] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
 
     const country = useQuery(['getCountry'], getCountryFn);
     const city = useQuery(['getCity', countryId], () => getCityFn(countryId));
-    const district = useQuery(['getDistrict', cityId], () => getDistrictFn(cityId));
+    const region = useQuery(['getRegion', cityId], () => getRegionFn(cityId));
 
     async function getCountryFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/country?all=true&type=ADDRESS`);
+            let response = await axios.get(`${API_ENDPOINT1}/countries?limit=100`);
             return response.data.data;
         }
         catch (error) {
+            // console.log("ERROR COUNTRY::: ", error);
             throw new Error(error);
         }
     }
 
     async function getCityFn(countryId) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/country?all=true&type=ADDRESS`);
+            let response = await axios.get(`${API_ENDPOINT1}/cities?limit=100${countryId ? `&country=${countryId.id}` : ''}`);
+            // console.log("RESPONSE CITY::: ", response);
             return response.data.data;
         }
         catch (error) {
+            // console.log("ERROR CITY::: ", error);
             throw new Error(error);
         }
     }
 
-    async function getDistrictFn(cityId) {
+    async function getRegionFn(cityId) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/city?all=true${cityId ? `&country=${cityId.id}` : ''}`);
+            let response = await axios.get(`${API_ENDPOINT1}/regions?limit=100${cityId ? `&city=${cityId.id}` : ''}`);
             return response.data.data;
         }
         catch (error) {
+            // console.log("ERROR REGION::: ", error);
             throw new Error(error);
         }
     }
 
     let validationSchema = yup.object({
-        address: yup.string().required(`${t('addressName')} ${t('required')}`),
+        name: yup.string().required(`${t('addressName')} ${t('required')}`),
         country: yup.string().required(`${t('country')} ${t('required1')}`),
-        city: yup.string().required(`${t('governorate')} ${t('required1')}`),
-        district: yup.string().required(`${t('district')} ${t('required1')}`),
+        city: yup.string().required(`${t('city')} ${t('required1')}`),
+        region: yup.string().required(`${t('district')} ${t('required1')}`),
         street: yup.string().required(`${t('street')} ${t('required')}`),
-        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
+        // phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
     let submit = (values) => {
-
+        // console.log("VALUES:::: ", values);
+        let _values = { ...values };
+        _values.lat = location.lat;
+        _values.long = location.long;
+        setLoading(true);
+        if (edit) {
+            // console.log("ID::: ", data.id);
+            updateAddressApi(data.id, _values).then(res => {
+                updateAddressStorage(data.id, res.data);
+                setLoading(false);
+                ShowMessage(t('Done edit address successfully'), 'success');
+            }).catch(error => {
+                console.log("ERROR::: ", error);
+                ShowMessage(error, 'fail');
+                setLoading(false);
+            });
+        }
+        else {
+            createAddressApi(_values).then(res => {
+                dispatch(appendAddress(res.data));
+                setLoading(false);
+                ShowMessage(t('Done add address successfully'), 'success');
+                props.navigation.pop();
+            }).catch(error => {
+                console.log("ERROR::: ", error);
+                ShowMessage(error, 'fail');
+                setLoading(false);
+            });
+        }
     }
 
     return (
@@ -87,8 +120,9 @@ const AddAddress = (props) => {
             <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
 
                 <Formik initialValues={{
-                    address: data ? data.address : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
-                    district: data ? data.district.id : '', street: data ? data.street : '', phone: data ? data.phone : '',
+                    name: data ? data.name : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
+                    region: data ? data.region.id : '', street: data ? data.street : '',
+                    // phone: data ? data.phone : '',
                 }} validationSchema={validationSchema} onSubmit={(values) => {
                     submit(values);
                 }}>
@@ -96,8 +130,8 @@ const AddAddress = (props) => {
                         <KeyboardAvoidingView style={{ flex: 1 }} enabled={Platform.OS === 'ios'} behavior="padding">
                             <>
                                 <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-                                    <AddressMap edit={true} location={loaction} onLocationChange={(location) => {
-                                        setLoading(location);
+                                    <AddressMap edit={true} location={location} onLocationChange={(location) => {
+                                        setLocation(location);
                                     }} />
                                     <View style={{ flex: 1, alignSelf: "stretch", marginHorizontal: scale(20), paddingBottom: scale(6) }}>
                                         <View style={{
@@ -105,10 +139,10 @@ const AddAddress = (props) => {
                                             backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
                                         }}>
                                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('addressName')}</Text>
-                                            <Input {...form} name="address" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                                onChangeText={form.handleChange('address')} onBlur={form.handleBlur('address')} placeholder={t('addressName')} cursorColor="black" style={{ color: "black" }} value={form.values.address} />
+                                            <Input {...form} name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                                onChangeText={form.handleChange('name')} onBlur={form.handleBlur('name')} placeholder={t('addressName')} cursorColor="black" style={{ color: "black" }} value={form.values.name} />
                                         </View>
-                                        {form.touched.address && form.errors.address ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.address && form.errors.address}</Text> : null}
+                                        {form.touched.name && form.errors.name ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.name && form.errors.name}</Text> : null}
 
                                         <View style={{
                                             backgroundColor: "white", overflow: "hidden",
@@ -117,15 +151,15 @@ const AddAddress = (props) => {
                                             <TouchableOpacity style={{
                                                 alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                                                 justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                                            }} activeOpacity={0.8} onPress={() => {
+                                            }} disabled={country.isFetching} activeOpacity={0.8} onPress={() => {
                                                 props.navigation.navigate("ListModal", {
                                                     data: country.data, title: t('Choose your country'), typeP: countryId, onApply: (type) => {
                                                         setCountryId(type)
                                                         setCityId();
-                                                        setDistrictId();
+                                                        setRegionId();
                                                         form.setFieldValue('country', type.id);
                                                         queryClient.invalidateQueries('getCity');
-                                                        queryClient.invalidateQueries('getDistrict');
+                                                        queryClient.invalidateQueries('getRegion');
                                                     }
                                                 });
                                             }}>
@@ -134,7 +168,7 @@ const AddAddress = (props) => {
                                                     <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{countryId ? typeof countryId.name === 'object' ? rtl ? countryId.name.ar : countryId.name.en : countryId.name : t('Choose your country')}</Text>
                                                 </View>
                                                 <View>
-                                                    <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                                                    {country.isFetching ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                                                 </View>
                                             </TouchableOpacity>
                                         </View>
@@ -148,22 +182,22 @@ const AddAddress = (props) => {
                                                 <TouchableOpacity style={{
                                                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                                                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                                                }} activeOpacity={0.8} onPress={() => {
+                                                }} disabled={city.isFetching} activeOpacity={0.8} onPress={() => {
                                                     props.navigation.navigate("ListModal", {
                                                         data: city.data, title: t('chooseGovernorate'), typeP: cityId, onApply: (type) => {
                                                             setCityId(type);
-                                                            setDistrictId();
+                                                            setRegionId();
                                                             form.setFieldValue('city', type.id);
-                                                            queryClient.invalidateQueries('getDistrict');
+                                                            queryClient.invalidateQueries('getRegion');
                                                         }
                                                     });
                                                 }}>
                                                     <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
-                                                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('governorate')}</Text>
-                                                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{cityId ? typeof cityId.name === 'object' ? rtl ? cityId.name.ar : cityId.name.en : cityId.name : t('chooseGovernorate')}</Text>
+                                                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('city')}</Text>
+                                                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{cityId ? typeof cityId.name === 'object' ? rtl ? cityId.name.ar : cityId.name.en : cityId.name : t('Choose a city')}</Text>
                                                     </View>
                                                     <View>
-                                                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                                                        {city.isFetching ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                                                     </View>
                                                 </TouchableOpacity>
                                             </View>
@@ -175,20 +209,20 @@ const AddAddress = (props) => {
                                                 <TouchableOpacity style={{
                                                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                                                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                                                }} activeOpacity={0.8} onPress={() => {
+                                                }} disabled={region.isFetching} activeOpacity={0.8} onPress={() => {
                                                     props.navigation.navigate("ListModal", {
-                                                        data: district.data, title: t('chooseDistrict'), typeP: districtId, onApply: (type) => {
-                                                            setDistrictId(type);
-                                                            form.setFieldValue('district', type.id);
+                                                        data: region.data, title: t('chooseDistrict'), typeP: regionId, onApply: (type) => {
+                                                            setRegionId(type);
+                                                            form.setFieldValue('region', type.id);
                                                         }
                                                     });
                                                 }}>
                                                     <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
                                                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('district')}</Text>
-                                                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{districtId ? typeof districtId.name === 'object' ? rtl ? districtId.name.ar : districtId.name.en : districtId.name : t('chooseDistrict')}</Text>
+                                                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{regionId ? typeof regionId.name === 'object' ? rtl ? regionId.name.ar : regionId.name.en : regionId.name : t('chooseDistrict')}</Text>
                                                     </View>
                                                     <View>
-                                                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                                                        {region.isFetching ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                                                     </View>
                                                 </TouchableOpacity>
                                             </View>
@@ -199,7 +233,7 @@ const AddAddress = (props) => {
                                                 {form.touched.city && form.errors.city ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.city && form.errors.city}</Text> : null}
                                             </View>
                                             <View style={{ flex: 0.5 }}>
-                                                {form.touched.district && form.errors.district ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.district && form.errors.district}</Text> : null}
+                                                {form.touched.region && form.errors.region ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.region && form.errors.region}</Text> : null}
                                             </View>
                                         </View>
 
@@ -213,7 +247,7 @@ const AddAddress = (props) => {
                                         </View>
                                         {form.touched.street && form.errors.street ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.street && form.errors.street}</Text> : null}
 
-                                        <View style={{
+                                        {/* <View style={{
                                             alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
                                             backgroundColor: "white", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
                                             paddingHorizontal: scale(10), marginTop: scale(10),
@@ -230,7 +264,7 @@ const AddAddress = (props) => {
                                                 <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
                                             </TouchableOpacity>
                                         </View>
-                                        {form.touched.phone && form.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.phone && form.errors.phone}</Text> : null}
+                                        {form.touched.phone && form.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.phone && form.errors.phone}</Text> : null} */}
 
                                     </View>
                                 </ScrollView>
@@ -241,7 +275,7 @@ const AddAddress = (props) => {
                                     shadowRadius: 10,
                                     shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
                                 }}>
-                                    <Button title={edit ? t('save') : t('add')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                                    <Button title={edit ? t('save') : t('add')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}
                                         style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }}
                                         onPress={form.handleSubmit} />
                                 </View>

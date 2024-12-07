@@ -45,7 +45,7 @@ const Row = props => {
                         <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: "black", ...defaultStyles.circle(8) }}>
                             <Icon name="phone-android" type="MaterialIcons" color="white" size={8} />
                         </View>
-                        <Text size={7} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 10 : 11), paddingHorizontal: scale(6) }}>{item.phone1}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 10 : 11), paddingHorizontal: scale(6) }}>{item.phone}</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', marginTop: scale(8) }}>
@@ -103,7 +103,7 @@ const Row = props => {
             }}>
                 <View style={{ flex: 1, alignItems: 'center', flexDirection: 'row' }}>
                     <Image source={Images.mapPin} equalSize={7} resizeMode="contain" />
-                    <Text bold size={7} style={{ lineHeight: lineScale(9), paddingHorizontal: scale(8) }}>{item.name}</Text>
+                    <Text bold size={7} style={{ lineHeight: lineScale(9), paddingHorizontal: scale(8) }}>{item.title}</Text>
                 </View>
                 <Icon name={active ? "keyboard-arrow-up" : "keyboard-arrow-down"} type="MaterialIcons" color={colors.textSecondary} size={11} />
             </TouchableOpacity>

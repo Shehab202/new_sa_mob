@@ -739,6 +739,7 @@
         "confirmDeleteAccount": "Confirm delete account",
         "detailedAddress": "Detailed address",
         "lowCounter": "Least mileage",
-        "highCounter": "Highest mileage"
+        "highCounter": "Highest mileage",
+        "comma": ","
     }
 }

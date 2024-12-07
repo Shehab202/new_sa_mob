@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -24,15 +24,18 @@ const Search = (props) => {
     }));
     const queryClient = useQueryClient();
     const { name, type, brandImage, bannerImage, filterByFlag, category, sortProp } = props.route.params || {};
+    const [fetching, setFetching] = useState(false);
     const [text, setText] = useState('');
     const [page, setPage] = useState(1);
     const [pageCount, setPageCount] = useState(0);
     const [arrange, setArrange] = useState(sortProp ?? { name: t('all1'), id: 1, value: "" });
+    const [filterParams, setFilterParams] = useState({});
     const [shipmentList, setShipmentList] = useState([]);
+    const filterData = useRef();
 
-    useEffect(() => {
-        queryClient.invalidateQueries('getProducts');
-    }, []);
+    // useEffect(() => {
+    //     queryClient.invalidateQueries('getProducts');
+    // }, []);
 
     useEffect(() => {
         if (type && type === 'CARS_FOR_IMPORT') {
@@ -46,14 +49,14 @@ const Search = (props) => {
         });
     }
 
-    const searchData = useInfiniteQuery(['getProducts', text, arrange, searchList],
-        ({ pageParam = 1 }) => getProductsFn(text, arrange, pageParam), {
+    const searchData = useInfiniteQuery(['getProducts', text, arrange, filterParams, searchList],
+        ({ pageParam = 1 }) => getProductsFn(text, arrange, filterParams, pageParam), {
         getNextPageParam: (lastPage, allPages) => {
             return allPages.length + 1 > pageCount ? undefined : allPages.length + 1;
         }
     });
 
-    async function getProductsFn(text, arrange, page) {
+    async function getProductsFn(text, arrange, filterParams, page) {
         let params = { search: text, page: page };
         // if (user && user.id) {
         //     params.userId = user.id;
@@ -68,9 +71,11 @@ const Search = (props) => {
             params.sort = arrange.value;
         }
         try {
-            console.log("PARAMS:::: ", params);
-            let response = await getProductsApi(params);
+            setFetching(!fetching);
+            console.log("PARAMS:::: ", { ...params, ...filterParams });
+            let response = await getProductsApi({ ...params, ...filterParams });
             console.log("RESPONSE:::: ", response);
+            setFetching(!fetching);
             if (response.data) {
                 setPageCount(response.pageCount);
                 return response.data;
@@ -78,6 +83,7 @@ const Search = (props) => {
             throw response.data;
         }
         catch (error) {
+            setFetching(!fetching);
             console.log("ERROR:::: ", error);
             throw new Error(error);
         }
@@ -119,7 +125,12 @@ const Search = (props) => {
                 flexDirection: 'row', alignItems: 'center'
             }}>
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                    props.navigation.navigate('FilterModal', { arrange: arrange, onApply: (type) => setArrange(type) })
+                    props.navigation.navigate('FilterModal', {
+                        filterParams: filterData.current, onApply: (filter, _filterData) => {
+                            setFilterParams(filter);
+                            filterData.current = _filterData;
+                        }
+                    })
                 }} style={{
                     alignSelf: "stretch", flex: 1, flexDirection: 'row', alignItems: 'center',
                     backgroundColor: "rgba(248, 248, 248, 0.1)", borderColor: "rgba(223, 223, 223, 0.3)", borderRadius: 20,

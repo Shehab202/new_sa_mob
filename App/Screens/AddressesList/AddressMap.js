@@ -18,6 +18,7 @@ const AddressMap = (props) => {
     const navigation = useNavigation();
     const { edit } = props;
     const [location, setLocation] = useState(props.location);
+    const [mapReady, setMapReady] = useState(false);
     const mapRef = useRef();
 
     useEffect(() => {
@@ -49,8 +50,8 @@ const AddressMap = (props) => {
     const getLocation = () => {
         Geolocation.getCurrentPosition(position => {
             const { latitude, longitude } = position.coords;
-            setLocation(position.coords);
-            props.onLocationChange(position.coords);
+            setLocation({ lat: position.coords.latitude, longitude: position.coords.longitude });
+            props.onLocationChange({ lat: position.coords.latitude, longitude: position.coords.longitude });
             if (mapRef.current) {
                 mapRef.current.animateToRegion({
                     latitude: latitude,
@@ -70,18 +71,23 @@ const AddressMap = (props) => {
         <View style={{ height: scaledHeight(30), borderRadius: 15, borderWidth: 1, borderColor: "#E8E8E8", marginHorizontal: scale(20), marginTop: scale(10), overflow: "hidden" }}>
             <MapView style={{ ...StyleSheet.absoluteFillObject }} provider="google" ref={mapRef}
                 initialRegion={{
-                    latitude: location.latitude, longitude: location.longitude, latitudeDelta: 0.005, longitudeDelta: 0.0004,
+                    latitude: location.lat, longitude: location.long, latitudeDelta: 0.005, longitudeDelta: 0.0004,
                 }} onLongPress={(e) => {
-                    setLocation(e.nativeEvent.coordinate);
-                    props.onLocationChange(e.nativeEvent.coordinate);
+                    // console.log("LONG PRESSED:::: ", e.nativeEvent.coordinate);
+                    setLocation({ lat: e.nativeEvent.coordinate.latitude, long: e.nativeEvent.coordinate.longitude });
+                    props.onLocationChange({ lat: e.nativeEvent.coordinate.latitude, long: e.nativeEvent.coordinate.longitude });
+                }} onMapReady={() => {
+                    setTimeout(() => {
+                        setMapReady(true);
+                    }, 400);
                 }}>
-                <Marker coordinate={{ latitude: location.latitude, longitude: location.longitude }}>
+                <MapView.Marker tracksViewChanges={mapReady ? false : true} key={1} coordinate={{ latitude: location.lat, longitude: location.long }}>
                     <Image source={Images.mapPinRed} equalSize={7} resizeMode="contain" />
-                </Marker>
+                </MapView.Marker>
             </MapView>
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
                 if (mapRef.current) {
-                    mapRef.current.animateToRegion({ latitude: location.latitude, longitude: location.longitude, latitudeDelta: 0.005, longitudeDelta: 0.0004 });
+                    mapRef.current.animateToRegion({ latitude: location.lat, longitude: location.long, latitudeDelta: 0.005, longitudeDelta: 0.0004 });
                 }
             }} style={{
                 position: "absolute", bottom: 10, right: 10, backgroundColor: "white", zIndex: 101,

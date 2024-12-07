@@ -249,7 +249,7 @@ export const getNotifApi = async (page = 1) => {
 
 export const getBranchesApi = async (params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/branches`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/branches`, params);
         if (response.ok) {
             return response.data;
         }
@@ -314,7 +314,46 @@ export const getProductDetailsApi = async (id, params) => {
 
 export const getAddressesListApi = async (params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/address`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/addresses`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const createAddressApi = async (params) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/addresses`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const updateAddressApi = async (id, params) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT1}/addresses/${id}`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const deleteAddressApi = async (id) => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT1}/addresses/${id}`);
         if (response.ok) {
             return response.data;
         }

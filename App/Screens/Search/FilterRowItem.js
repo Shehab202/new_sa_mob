@@ -9,13 +9,20 @@ import { useTranslation } from 'react-i18next';
 import defaultStyles from '../../Utils/defaultStyles';
 
 const FilterRowItem = (props) => {
-    const { data, checked, onCheck } = props;
+    const { data, checked, onCheck, changeProp } = props;
     const rtl = useSelector(state => state.lang.rtl);
     const [active, setActive] = useState(!checked ? false : checked.id === data.id);
 
     useEffect(() => {
         setActive(!checked ? false : checked.id === data.id);
     }, [checked, data]);
+
+    let getPropName = () => {
+        if (changeProp) {
+            return "year";
+        }
+        return "name";
+    }
 
     return (
         <TouchableOpacity style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center', marginVertical: scale(3) }} activeOpacity={0.8} onPress={() => {
@@ -26,7 +33,7 @@ const FilterRowItem = (props) => {
                 setActive(true);
                 onCheck(checked && (checked.id === data.id) ? data : data);
             }} />
-            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{typeof data.name === 'object' ? rtl ? data.name.ar : data.name.en : data.name}</Text>
+            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{typeof data[getPropName()] === 'object' ? rtl ? data[getPropName()].ar : data[getPropName()].en : data[getPropName()]}</Text>
         </TouchableOpacity>
     );
 }

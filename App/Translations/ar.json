@@ -243,7 +243,7 @@
         "state": "دولة",
         "Choose the province": "إختر المحافظة",
         "Choose the branch": "إختر الفرع",
-        "Choose a city": "إختر المدينة",
+        "Choose a city": "اختر المدينة",
         "Choose neighborhood": "إختر الحي",
         "Confirm": "تأكيد",
         "Wholesale exchange": "بورصة الجملة",
@@ -738,6 +738,7 @@
         "confirmDeleteAccount": "تأكيد حذف الحساب",
         "detailedAddress": "العنوان التفصيلي",
         "lowCounter": "الأقل ممشى",
-        "highCounter": "الأعلى ممشى"
+        "highCounter": "الأعلى ممشى",
+        "comma": "،"
     }
 }

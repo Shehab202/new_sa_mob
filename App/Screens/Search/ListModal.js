@@ -20,7 +20,7 @@ const ListModal = (props) => {
         rtl: state.lang.rtl,
         token: state.auth.token
     }));
-    const { data, title, typeP, showAll, withSearch, onApply } = props.route.params || {};
+    const { data, title, typeP, showAll, withSearch, changeProp, onApply } = props.route.params || {};
     const [type, setType] = useState(typeP);
     const [_data, setData] = useState(data);
     const [text, setText] = useState();
@@ -98,7 +98,7 @@ const ListModal = (props) => {
                                     }} /> : null}
                                 </View>}
                                 renderItem={({ item, index }) => (
-                                    <FilterRowItem data={item} index={index} checked={type} onCheck={(val) => {
+                                    <FilterRowItem data={item} index={index} checked={type} changeProp={changeProp} onCheck={(val) => {
                                         setType(val);
                                     }} />
                                 )} data={_data}
@@ -114,7 +114,9 @@ const ListModal = (props) => {
                         }}>
                             <Button title={t('Confirm')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
                                 style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
-                                    props.route.params.onApply(type);
+                                    if (type) {
+                                        props.route.params.onApply(type);
+                                    }
                                     props.navigation.pop();
                                 }} />
                         </View>
