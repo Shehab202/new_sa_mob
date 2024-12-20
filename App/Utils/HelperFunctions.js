@@ -67,31 +67,31 @@ export const parsePagedQueryData = (pagedData) => {
     return [];
 }
 
-export const calculatePrice = (data, CompanyStaticData) => {
+export const calculatePrice = (price, currency) => {
     // console.log('data in price 1', data, CompanyStaticData)
-    let totalPrice = data?.price
-    if (data.currency) {
-        let totalPriceExchange = data?.price * data?.currency?.exchangePrice
-        let totalPriceExchange_1 = data?.currency?.shippingValueOutsideSaudi * data?.currency?.exchangePrice
+    let totalPrice = price
+    if (currency) {
+        let totalPriceExchange = price * currency?.exchangePrice
+        let totalPriceExchange_1 = currency?.shippingValueOutsideSaudi * currency?.exchangePrice
 
         let totalPrice_1 = totalPriceExchange + totalPriceExchange_1;
         // console.log('c_1',totalPrice_1)
-        let totalPrice_2 = totalPrice_1 + (totalPrice_1 * (Number(CompanyStaticData?.customsFees) / 100));
+        let totalPrice_2 = totalPrice_1 + (totalPrice_1 * (Number(currency?.customsFees) / 100));
         // console.log('c_2',totalPrice)
-        let totalPrice_3 = totalPrice_2 + (totalPrice_2 * (Number(CompanyStaticData?.valueAddedTax) / 100));
+        let totalPrice_3 = totalPrice_2 + (totalPrice_2 * (Number(currency?.valueAddedTax) / 100));
         // console.log('c_3',totalPrice)
-        let customsFeesAtPortInSaudi = Number(totalPrice_3) + (Number(data?.currency?.customsFeesAtPortInSaudi))
-        let carWarrantyFees = Number(customsFeesAtPortInSaudi) + (Number(data?.currency?.carWarrantyFees))
-        let shippingValueToCompany = Number(carWarrantyFees) + (Number(data?.currency?.shippingValueToCompany))
-        let feesForPlates = Number(shippingValueToCompany) + (Number(data?.currency?.feesForPlates))
-        let additionalCosts = Number(feesForPlates) + (Number(data?.currency?.additionalCosts))
-        let anotherFees = Number(additionalCosts) + (Number(data?.currency?.anotherFees))
+        let customsFeesAtPortInSaudi = Number(totalPrice_3) + (Number(currency?.customsFeesAtPortInSaudi))
+        let carWarrantyFees = Number(customsFeesAtPortInSaudi) + (Number(currency?.carWarrantyFees))
+        let shippingValueToCompany = Number(carWarrantyFees) + (Number(currency?.shippingValueToCompany))
+        let feesForPlates = Number(shippingValueToCompany) + (Number(currency?.feesForPlates))
+        let additionalCosts = Number(feesForPlates) + (Number(currency?.additionalCosts))
+        let anotherFees = Number(additionalCosts) + (Number(currency?.anotherFees))
         totalPrice = Math.ceil(anotherFees / 1000) * 1000;
         // console.log('data in price 2', totalPrice)
 
-        return [parseInt(totalPrice), parseInt(totalPrice - (totalPrice * (data?.offer / 100)))];
+        return parseInt(totalPrice);
     }
-    return [parseInt(data?.price), parseInt(data?.priceAfterOffer)];
+    return parseInt(price);
 }
 
 export const calculatePriceOrder = (prod) => {

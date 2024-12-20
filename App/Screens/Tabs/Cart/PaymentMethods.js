@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Icon, Image, RadioButton, Text, Input, LottieLoading, Empty } from '../../../Components';
 import { API_ENDPOINT, API_ENDPOINT1 } from '../../../configs';
-import { clearCart } from '../../../Redux/cart';
+import { clearCart, setPaymentMethod } from '../../../Redux/cart';
 import { getPaymentMethodsApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
@@ -14,15 +14,18 @@ import TransferForm from './TransferForm';
 
 const PaymentMethods = (props) => {
     const { t } = useTranslation();
-    const { paymentMethodsStore, company, rtl } = useSelector((state) => ({
+    const { paymentMethodsStore, paymentMethod, company, rtl } = useSelector((state) => ({
         paymentMethodsStore: state.auth.paymentMethods,
+        paymentMethod: state.cart.paymentMethod,
         company: state.auth.company,
         rtl: state.lang.rtl,
     }));
-    const [chosenMethod, setChosenMethod] = useState({});
+    const [chosenMethod, setChosenMethod] = useState(paymentMethod ?? {});
     const [loading, setLoading] = useState(false);
     const [paymentMethods, setPaymentMethods] = useState(paymentMethodsStore ? paymentMethodsStore : []);
     const [error, setError] = useState(false);
+
+    const dispatch = useDispatch();
 
     const getPaymentMethodsIfError = () => {
         if (paymentMethodsStore.length > 0) {
@@ -52,6 +55,7 @@ const PaymentMethods = (props) => {
                 marginHorizontal: scale(4), alignSelf: "stretch", paddingBottom: scale(4), paddingTop: scale(4), minWidth: scaledWidth(28)
             }} activeOpacity={0.8} onPress={() => {
                 setChosenMethod(item);
+                dispatch(setPaymentMethod(item));
             }}>
                 <Image source={{ uri: `${item.image}` }} width={16} height={5} resizeMode="contain" />
                 <View style={{ alignSelf: 'stretch', alignItems: 'center' }}>

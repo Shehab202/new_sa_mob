@@ -105,14 +105,14 @@ const CarProductItem = props => {
 
     useEffect(() => {
         // console.log("DATA::::: ", data.id);
-        let prices = calculatePrice(data, props.company);
-        if (prices[0] === 0 && prices[1] === 0) {
-            prices[0] = data.price; prices[1] = data.priceAfterOffer;
-        }
-        setTotalPrice(prices[0]);
-        setPriceAfterOffer(prices[1]);
+        // let prices = calculatePrice(data, props.company);
+        // if (prices[0] === 0 && prices[1] === 0) {
+        //     prices[0] = data.price; prices[1] = data.priceAfterOffer;
+        // }
+        // setTotalPrice(prices[0]);
+        // setPriceAfterOffer(prices[1]);
         setFav(props.fav ? props.fav : data.favorite);
-        shareSetup(prices[1]);
+        // shareSetup(prices[1]);
     }, [data]);
 
     useEffect(() => {
@@ -353,6 +353,10 @@ const CarProductItem = props => {
     const renderReserveButton = () => {
         return (
             <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
+                if (!token) {
+                    navigation.navigate('LoginModal');
+                    return;
+                }
                 modifyCart([data], data.priceAfterOffer);
             }}>
                 <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
@@ -392,7 +396,10 @@ const CarProductItem = props => {
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
-                <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(data.priceAfterOffer).toFixed(2)} ${t('EG')}`}</Text>
+                <View style={{}}>
+                    <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(data.hasOffer ? data.priceAfterOffer : data.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
+                    {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}>{`${parseFloat(data.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                </View>
                 {renderAction()}
             </View>
         </TouchableOpacity>

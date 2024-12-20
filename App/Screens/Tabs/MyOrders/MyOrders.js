@@ -6,6 +6,8 @@ import { Empty, Header, Icon, Input, Text } from '../../../Components';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { scale } from '../../../Utils/responsiveUtils';
+import CurrentOrders from './CurrentOrders';
+import FinishedOrders from './FinishedOrders';
 
 const MyOrders = (props) => {
     const { t, i18n } = useTranslation();
@@ -54,10 +56,11 @@ const MyOrders = (props) => {
                 </TouchableOpacity>
             </View>
 
-            <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(12), paddingHorizontal: scale(20) }}>
-                <Text bold size={7} style={{ marginTop: scale(2) }}>{t('allOrders')}</Text>
-                <FlatList data={[]} style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-                    ListEmptyComponent={<Empty image={Images.emptyOrders} text={t('noOrdersFound')} subText={t('browseCarToAddOrders')} />} />
+            <View style={{ flex: 1, display: isCurrent ? "flex" : "none" }}>
+                <CurrentOrders />
+            </View>
+            <View style={{ flex: 1, display: !isCurrent ? "flex" : "none" }}>
+                <FinishedOrders />
             </View>
         </View>
     );

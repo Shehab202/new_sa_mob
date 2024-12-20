@@ -558,3 +558,42 @@ export const getAppFAQApi = async (params) => {
         throw error;
     }
 }
+
+export const getCarForCartApi = async (id) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/cars/${id}/cart`);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const createCarOrderApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/car-orders`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getCarOrdersApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/car-orders`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}

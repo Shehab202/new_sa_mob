@@ -127,7 +127,10 @@ const ProductDetails = (props) => {
                 <View style={{ flex: 1, }}>
                     <Text bold size={8} style={{ lineHeight: lineScale(10) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
                     <Text size={6} color={colors.textTriary} style={{ lineHeight: lineScale(8), paddingTop: scale(2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
-                    <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}>{`${parseFloat(data.priceAfterOffer).toFixed(2)} ${t('EG')}`}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: "center" }}>
+                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}>{`${parseFloat(data.hasOffer ? data.priceAfterOffer : data.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
+                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}>{`${parseFloat(data.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                    </View>
                     {renderIncExMessage()}
                 </View>
             </View>

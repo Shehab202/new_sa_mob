@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
-import { Empty, Header, Icon, Image, RadioButton, Text } from '../../../Components';
+import { Button, Empty, Header, Icon, Image, LottieLoading, RadioButton, Text } from '../../../Components';
 import { API_ENDPOINT } from '../../../configs';
-import { clearCart } from '../../../Redux/cart';
+import { clearCart, setPaymentMethod } from '../../../Redux/cart';
+import { refresh } from '../../../Redux/list';
+import { createCarOrderApi, getCarForCartApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import ShowMessage from '../../../Utils/ShowMessage';
 import DiscountInput from './DiscountInput';
 import PaymentMethods from './PaymentMethods';
 import Receipt from './Receipt';
@@ -17,17 +20,66 @@ import TransferForm from './TransferForm';
 const Cart = (props) => {
     const { t, i18n } = useTranslation();
     const { insideNav } = props.route.params || {};
-    const { products, rtl } = useSelector(state => ({
+    const { products, rtl, paymentMethod } = useSelector(state => ({
         products: state.cart.products,
         rtl: state.lang.rtl,
+        paymentMethod: state.cart.paymentMethod,
     }));
     const [product, setProduct] = useState(products.length > 0 ? products[0] : null);
     const [expressActivated, setExpressActivated] = useState(false);
-    const [deliveryType, setDeliveryType] = useState('DELIVERY');
+    const [deliveryType, setDeliveryType] = useState('HOME');
+    const [address, setAddress] = useState();
+    const [cartData, setCartData] = useState();
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(false);
+    const [loadingOrder, setLoadingOrder] = useState(false);
+
+    const dispatch = useDispatch();
 
     useEffect(() => {
         setProduct(products.length > 0 ? products[0] : null);
+        if (products.length > 0) {
+            getCarForCart();
+        }
     }, [products]);
+
+    const getCarForCart = () => {
+        setLoading(true);
+        getCarForCartApi(products[0].id).then(res => {
+            setCartData(res.data);
+            console.log("CAR CART::::: ", res.data);
+            setLoading(false);
+            setError(false);
+        }).catch(error => {
+            setError(true);
+            setLoading(false);
+        });
+    }
+
+    const confirmOrder = () => {
+        if (deliveryType === 'HOME' && !address) {
+            ShowMessage(t('plsChooseAddress'), 'info');
+            return;
+        }
+        if (!paymentMethod) {
+            ShowMessage(t('plsChoosePaymentMethod'), 'info');
+            return;
+        }
+        let _data = { car: cartData.car.id };
+        _data.payment = { method: paymentMethod.id };
+        _data.shipment = { deliveryMethod: deliveryType };
+        console.log("DATA ORDER CREATE:::: ", _data);
+        setLoadingOrder(true);
+        createCarOrderApi(_data).then(res => {
+            props.navigation.navigate('OrderConfirmedModal');
+            clearCart();
+            dispatch(refresh(['orderList']));
+            setLoadingOrder(false);
+        }).catch(error => {
+            ShowMessage(error, 'fail');
+            setLoadingOrder(false);
+        });
+    }
 
     const lang = () => {
         return rtl ? "ar" : "en";
@@ -39,17 +91,20 @@ const Cart = (props) => {
                 marginHorizontal: scale(20), borderWidth: 1, borderRadius: 20, borderColor: "#ECECEC",
                 paddingHorizontal: scale(5), paddingVertical: scale(5), flexDirection: 'row', alignItems: "center"
             }}>
-                <Image source={{ uri: `${product.image}` }} resizeMode="cover"
+                <Image source={{ uri: `${cartData.car.image}` }} resizeMode="cover"
                     style={{ borderRadius: 15, overflow: "hidden", width: scaledWidth(38), height: scaledWidth(30) }} />
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
-                    <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof product.name === 'object' ? product.name[lang()] : product.name}</Text>
-                    <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10), marginVertical: scale(4) }}>{`${parseFloat(product.priceAfterOffer).toFixed(2)} ${t('EG')}`}</Text>
-                    {product.variousInteriorColor && (product.variousInteriorColor.code || product.variousInteriorColor.code2) ? <View style={{ flexDirection: 'row' }}>
+                    <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof cartData.car.name === 'object' ? cartData.car.name[lang()] : cartData.car.name}</Text>
+                    <View style={{ marginVertical: scale(4) }}>
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
+                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}>{`${parseFloat(cartData.car.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                    </View>
+                    {cartData.car.interiorColor && (cartData.car.interiorColor.code || cartData.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
                         <View style={{ marginHorizontal: scale(2), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(2) }}>
-                            {product.variousInteriorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${product.variousInteriorColor.code.includes('#') ? '' : '#'}${product.variousInteriorColor.code}` }} /> : null}
+                            {cartData.car.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code.includes('#') ? '' : '#'}${cartData.car.interiorColor.code}` }} /> : null}
                             <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
-                            {product.variousInteriorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${product.variousInteriorColor.code2.includes('#') ? '' : '#'}${product.variousInteriorColor.code2}` }} /> : null}
+                            {cartData.car.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code2.includes('#') ? '' : '#'}${cartData.car.interiorColor.code2}` }} /> : null}
                         </View>
                     </View> : null}
                 </View>
@@ -66,7 +121,7 @@ const Cart = (props) => {
     }
 
     const renderExpressShipment = () => {
-        if (product.category.type === 'CARS_FOR_IMPORT') {
+        if (cartData.car.category.type === 'CARS_FOR_IMPORT') {
             return (
                 <View style={{
                     marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
@@ -111,12 +166,12 @@ const Cart = (props) => {
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale(8) }}>
                     <TouchableOpacity activeOpacity={0.8} style={{
-                        flex: 1, backgroundColor: deliveryType === 'DELIVERY' ? colors.buttonPrimary : "#ECECEC",
+                        flex: 1, backgroundColor: deliveryType === 'HOME' ? colors.buttonPrimary : "#ECECEC",
                         alignItems: 'center', justifyContent: "center", borderRadius: 20, paddingTop: scale(8), paddingBottom: scale(6)
                     }} onPress={() => {
-                        setDeliveryType("DELIVERY");
+                        setDeliveryType("HOME");
                     }}>
-                        <Text color={deliveryType === 'DELIVERY' ? "white" : "#636270"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('deliverToHome')}</Text>
+                        <Text color={deliveryType === 'HOME' ? "white" : "#636270"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('deliverToHome')}</Text>
                     </TouchableOpacity>
                     <View style={{ marginHorizontal: scale(2) }} />
                     <TouchableOpacity activeOpacity={0.8} style={{
@@ -129,7 +184,7 @@ const Cart = (props) => {
                     </TouchableOpacity>
                 </View>
 
-                {deliveryType === 'DELIVERY' ? <TouchableOpacity activeOpacity={0.8} style={{
+                {deliveryType === 'HOME' ? <TouchableOpacity activeOpacity={0.8} style={{
                     alignSelf: "stretch", borderRadius: 20 + scale(6), paddingHorizontal: scale(3), marginTop: scale(12),
                     paddingVertical: scale(2), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                     backgroundColor: "#ECECEC",
@@ -151,18 +206,39 @@ const Cart = (props) => {
         );
     }
 
-    if (products.length === 0 || !product) {
+    if (loading || error) {
         return (
             <View style={{
                 flex: 1, backgroundColor: colors.statusBarPrimary
             }}>
                 <Header title={t('cart')} navigation={props.navigation} overrideBack={() => {
-                    // props.navigation.dispatch(CommonActions.reset({
-                    //     index: 0,
-                    //     routes: [{ name: "AppScreenNavigation" }]
-                    //     // AppScreenNavigation
-                    //     // Intro
-                    // }))
+                    if (insideNav) {
+                        props.navigation.pop();
+                    }
+                    else {
+                        props.navigation.jumpTo('Home');
+                    }
+                }} />
+
+                <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingTop: scale(10), alignItems: "center", justifyContent: "center" }}>
+                    {loading ? <LottieLoading loading={true} /> : <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('ui-error-happened')}</Text>
+                        <Button title={t('ui-retry')} style={{ alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(2), paddingTop: scale(2) }} radius={20}
+                            backgroundColor={colors.buttonPrimary} color="white" onPress={() => {
+                                getCarForCart();
+                            }} />
+                    </View>}
+                </View>
+            </View>
+        );
+    }
+
+    if ((products.length === 0 || !product) || !cartData) {
+        return (
+            <View style={{
+                flex: 1, backgroundColor: colors.statusBarPrimary
+            }}>
+                <Header title={t('cart')} navigation={props.navigation} overrideBack={() => {
                     if (insideNav) {
                         props.navigation.pop();
                     }
@@ -199,7 +275,9 @@ const Cart = (props) => {
                     <DiscountInput />
                     <PaymentMethods />
                 </ScrollView>
-                <Receipt product={product} />
+                <Receipt product={cartData.car} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {
+                    confirmOrder();
+                }} />
             </View>
         </View>
     );

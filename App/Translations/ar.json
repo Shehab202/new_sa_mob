@@ -739,6 +739,10 @@
         "detailedAddress": "العنوان التفصيلي",
         "lowCounter": "الأقل ممشى",
         "highCounter": "الأعلى ممشى",
-        "comma": "،"
+        "comma": "،",
+        "km": "كم",
+        "activate": "تفعيل",
+        "plsChooseAddress": "يجب اختيار العنوان",
+        "plsChoosePaymentMethod": "يجب اختيار طريقة الدفع"
     }
 }

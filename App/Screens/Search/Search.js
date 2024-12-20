@@ -202,6 +202,10 @@ const Search = (props) => {
                             alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0,
                             marginHorizontal: scale(20), marginVertical: scale(12), flexDirection: 'row', alignItems: "center"
                         }} onPress={() => {
+                            if (!user.id) {
+                                props.navigation.navigate('LoginModal');
+                                return;
+                            }
                             props.navigation.navigate('VehicleRequestModal', { requestType: "REQUEST", title: type === 'CARS_FOR_SALE' ? t('buyRequest') : t('importRequest') });
                         }}>
                         <Icon name="plus" type="Entypo" color="white" size={11} style={{ marginTop: scale(4) }} />

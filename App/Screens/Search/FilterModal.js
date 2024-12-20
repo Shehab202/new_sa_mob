@@ -601,13 +601,13 @@ const FilterModal = (props) => {
         let _filter = {};
         let _filterData = {};
         if (brandId && brandId.id !== -1) {
-            _filter.brands = [brandId.id];
+            _filter.brands = brandId.id;
         }
         if (classId && classId.id !== -1) {
-            _filter.classes = [classId.id];
+            _filter.classes = classId.id;
         }
         if (type && type.id !== -1) {
-            _filter.carTypes = [type.id];
+            _filter.carTypes = type.id;
         }
         if (modelFrom) {
             _filter.modelFrom = modelFrom.year;
@@ -616,16 +616,16 @@ const FilterModal = (props) => {
             _filter.modelTo = modelTo.year;
         }
         if (strTypeId && strTypeId.id !== -1) {
-            _filter.structureTypes = [strTypeId.id];
+            _filter.structureTypes = strTypeId.id;
         }
         if (cityId && cityId.id !== -1) {
-            _filter.locations = [cityId.id];
+            _filter.locations = cityId.id;
         }
         if (inColorId && inColorId.id !== -1) {
-            _filter.interiorColors = [inColorId.id];
+            _filter.interiorColors = inColorId.id;
         }
         if (extColorId && extColorId.id !== -1) {
-            _filter.exteriorColors = [extColorId.id];
+            _filter.exteriorColors = extColorId.id;
         }
         if (status && status.id !== -1) {
             _filter.carStatus = status.id;

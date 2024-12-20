@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
-import { Icon, Image, RadioButton, Text, Input } from '../../../Components';
+import { Icon, Image, RadioButton, Text, Input, Button } from '../../../Components';
 import { API_ENDPOINT } from '../../../configs';
 import { clearCart } from '../../../Redux/cart';
 import colors from '../../../Utils/colors';
@@ -16,6 +16,7 @@ const DiscountInput = (props) => {
         discountCode: state.cart.discountCode,
     }))
     const [code, setCode] = useState();
+    const [loading, setLoading] = useState(false);
 
     return (
         <View style={{
@@ -33,17 +34,20 @@ const DiscountInput = (props) => {
                         onChangeText={(text) => { setCode(text) }} placeholder={t('discountCode')} cursorColor="black" style={{ color: "black" }} />
                 </View>
 
-                <TouchableOpacity activeOpacity={0.8} style={{
+                {discountCode ? <TouchableOpacity activeOpacity={0.8} style={{
                     backgroundColor: "#7EA91A", alignItems: "center", justifyContent: "center",
                     ...defaultStyles.circle(7)
                 }} onPress={() => {
 
                 }}>
                     <Icon name="check" type="FontAwesome" color="white" size={8} />
-                </TouchableOpacity>
+                </TouchableOpacity> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary} 
+                style={{ paddingHorizontal: scale(20) }} loading={loading} onPress={() => {
+
+                }} />}
             </View>
 
-            <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')} ${20.0} ${t('EG')} ${t('discountCodeMsg2')}`}</Text>
+            {discountCode ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')} ${20.0} ${t('EG')} ${t('discountCodeMsg2')}`}</Text> : null}
         </View>
     );
 }

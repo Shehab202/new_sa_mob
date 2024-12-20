@@ -21,9 +21,10 @@ import CategoryList from './CategoryList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
-    const { sliderData, homeList } = useSelector(state => ({
+    const { sliderData, homeList, token } = useSelector(state => ({
         sliderData: state.slider.sliderData,
         homeList: state.list.homeList,
+        token: state.auth.token,
     }));
     const [categoriesList, setCategoriesList] = useState([]);
     const [benefits, setBenefits] = useState([]);
@@ -212,6 +213,10 @@ const Home = (props) => {
                             paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                             backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
                         }} onPress={() => {
+                            if (!token) {
+                                props.navigation.navigate('LoginModal');
+                                return;
+                            }
                             props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
                         }}>
                             <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>

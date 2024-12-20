@@ -15,28 +15,17 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 const Receipt = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
-    const { product } = props;
+    const { product, payment, loading, confirmOrder } = props;
+    const { rtl } = useSelector((state) => ({
+        rtl: state.lang.rtl,
+    }));
     const [showDetails, setShowDetails] = useState(false);
 
     const renderIncExMessage = () => {
-        if (product.includingTaxesAndPlatesExceptInsurance) {
+        if (product.include) {
             return (
                 <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
-                    {t('incTaxAndPlateExInsurance')}
-                </Text>
-            );
-        }
-        if (product.includingTransferAndOwnershipExceptInsurance) {
-            return (
-                <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
-                    {t('incTransferAndOwnerExInsurance')}
-                </Text>
-            );
-        }
-        if (product.includingAndExceptCustomsAndTaxes) {
-            return (
-                <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
-                    {t('incAndExCustomsAndTaxes')}
+                    {typeof product.include.name === 'object' ? rtl ? product.include.name.ar : product.include.name.en : product.include.name}
                 </Text>
             );
         }
@@ -53,24 +42,24 @@ const Receipt = (props) => {
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Total Price')}</Text>
                         {renderIncExMessage()}
                     </View>
-                    <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${1500} ${t('EG')}`}</Text>
+                    <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(payment.finalPrice).toFixed(2)} ${t('EG')}`}</Text>
                 </View>
 
                 <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${1500} ${t('EG')}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(payment.carOrderAdvance).toFixed(2)} ${t('EG')}`}</Text>
                     </View>
 
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${25000} ${t('EG')}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(payment.remainder).toFixed(2)} ${t('EG')}`}</Text>
                     </View>
 
-                    <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                    {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${-200} ${t('EG')}`}</Text>
-                    </View>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${-parseFloat(payment.promocodeValue).toFixed(2)} ${t('EG')}`}</Text>
+                    </View> : null}
                 </View>
             </View>
         );
@@ -100,12 +89,12 @@ const Receipt = (props) => {
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale(10), marginBottom: scale(10) }}>
                 <View style={{ flex: 1, }}>
                     <Text bold size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>{t('carAdvancePayment')}</Text>
-                    <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}>{`${1500.00} ${t('EG')}`}</Text>
+                    <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}>{`${parseFloat(payment.carOrderAdvance).toFixed(2)} ${t('EG')}`}</Text>
                 </View>
                 <View style={{ alignSelf: 'stretch', justifyContent: "center" }}>
-                    <Button title={t('confirmPay')} radius={25} size={7.5} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                    <Button title={t('confirmPay')} radius={25} size={7.5} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}
                         style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, paddingHorizontal: scale(25) }} onPress={() => {
-                            navigation.navigate('OrderConfirmedModal');
+                            confirmOrder();
                         }} />
                 </View>
             </View>

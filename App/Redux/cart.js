@@ -9,6 +9,7 @@ const cartReducer = createSlice({
     price: 0,
     productsCount: 0,
     discountCode: '',
+    paymentMethod: null,
   },
   reducers: {
     setProducts: (state, action) => {
@@ -28,12 +29,16 @@ const cartReducer = createSlice({
     setDiscountCode: (state, action) => {
       state.discountCode = action.payload;
     },
+    setPaymentMethod: (state, action) => {
+      state.paymentMethod = action.payload;
+    },
     setClearCart: (state, action) => {
       state.products = [];
       state.price = 0;
       state.productsCount = 0;
       state.inCart = false;
       state.discountCode = '';
+      state.paymentMethod = null;
     }
   }
 });
@@ -81,7 +86,8 @@ export const setDiscountCodeStorage = async (code) => {
 export const clearCart = async () => {
   store.dispatch(setClearCart());
   await AsyncStorage.removeItem('cartData');
+  await AsyncStorage.removeItem('DiscountCode');
 }
 
-export const { setProducts, setPrice, setProductsCount, setModifyCart, setDiscountCode, setClearCart } = cartReducer.actions;
+export const { setProducts, setPrice, setProductsCount, setModifyCart, setPaymentMethod, setDiscountCode, setClearCart } = cartReducer.actions;
 export default cartReducer.reducer;

@@ -13,8 +13,8 @@ import ShowMessage from '../../../Utils/ShowMessage';
 
 const Favorite = (props) => {
     const { t, i18n } = useTranslation();
-    const { user, rtl, favList } = useSelector((state) => ({
-        user: state.auth.user,
+    const { token, rtl, favList } = useSelector((state) => ({
+        token: state.auth.token,
         rtl: state.lang.rtl,
         favList: state.list.favList,
     }));
@@ -22,7 +22,7 @@ const Favorite = (props) => {
     const [loading, setLoading] = useState(false);
 
     const getFavList = () => {
-        if (!user) {
+        if (!token) {
             setData([]);
             return;
         }
@@ -38,7 +38,7 @@ const Favorite = (props) => {
     
     useEffect(() => {
         getFavList();
-    }, [user, favList]);
+    }, [token, favList]);
 
     return (
         <View style={{

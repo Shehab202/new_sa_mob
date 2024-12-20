@@ -740,6 +740,10 @@
         "detailedAddress": "Detailed address",
         "lowCounter": "Least mileage",
         "highCounter": "Highest mileage",
-        "comma": ","
+        "comma": ",",
+        "km": "km",
+        "activate": "Activate",
+        "plsChooseAddress": "Please choose the address",
+        "plsChoosePaymentMethod": "Please choose payment method"
     }
 }
