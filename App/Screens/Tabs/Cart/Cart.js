@@ -68,12 +68,13 @@ const Cart = (props) => {
         let _data = { car: cartData.car.id };
         _data.payment = { method: paymentMethod.id };
         _data.shipment = { deliveryMethod: deliveryType };
+        if (deliveryType === 'HOME') {
+            _data.shipment = { ..._data.shipment, address: address.id };
+        }
         console.log("DATA ORDER CREATE:::: ", _data);
         setLoadingOrder(true);
         createCarOrderApi(_data).then(res => {
             props.navigation.navigate('OrderConfirmedModal');
-            clearCart();
-            dispatch(refresh(['orderList']));
             setLoadingOrder(false);
         }).catch(error => {
             ShowMessage(error, 'fail');
@@ -189,7 +190,11 @@ const Cart = (props) => {
                     paddingVertical: scale(2), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                     backgroundColor: "#ECECEC",
                 }} onPress={() => {
-                    props.navigation.navigate('ChooseAddressModal');
+                    props.navigation.navigate('ChooseAddressModal', {
+                        chosenAddress: (address) => {
+                            setAddress(address);
+                        }
+                    });
                 }}>
                     <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(12) }}>
                         <Image source={Images.pinBorder} equalSize={10} resizeMode="contain" />
@@ -197,7 +202,7 @@ const Cart = (props) => {
 
                     <View style={{ flex: 1, paddingHorizontal: scale(8), justifyContent: "center", marginVertical: scale(4) }}>
                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('address')}</Text>
-                        <Text size={7} color={colors.textSecondary} style={{ lineHeight: lineScale(9) }}>{t('chooseAddress1')}</Text>
+                        <Text size={7} color={colors.textSecondary} style={{ lineHeight: lineScale(9) }}>{address ? `${address.street} ${typeof address.region.name === 'object' ? rtl ? address.region.name.ar : address.region.name.en : address.region.name}${t('comma')} ${typeof address.city.name === 'object' ? rtl ? address.city.name.ar : address.city.name.en : address.city.name}${t('comma')} ${typeof address.country.name === 'object' ? rtl ? address.country.name.ar : address.country.name.en : address.country.name}` : t('chooseAddress1')}</Text>
                     </View>
 
                     <Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />

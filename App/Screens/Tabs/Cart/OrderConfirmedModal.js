@@ -7,9 +7,14 @@ import colors from "../../../Utils/colors";
 import defaultStyles from "../../../Utils/defaultStyles";
 import { lineScale, scale } from "../../../Utils/responsiveUtils";
 import { StackActions } from '@react-navigation/native';
+import { useDispatch } from "react-redux";
+import { refresh } from "../../../Redux/list";
+import { clearCart } from "../../../Redux/cart";
 
 const OrderConfirmedModal = (props) => {
     const { t, i18n } = useTranslation();
+
+    const dispatch = useDispatch();
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
@@ -27,6 +32,8 @@ const OrderConfirmedModal = (props) => {
                     alignSelf: 'center', alignItems: 'center', justifyContent: 'center', position: 'absolute',
                     top: 0, backgroundColor: "#EDEDED", elevation: 2, zIndex: 401, ...defaultStyles.circle(9),
                 }} activeOpacity={0.8} onPress={() => {
+                    dispatch(refresh(['orderList']));
+                    clearCart();
                     props.navigation.pop();
                 }}>
                     <Icon name="close" type="Ionicons" color={"#919BA9"} size={11} />
@@ -50,6 +57,8 @@ const OrderConfirmedModal = (props) => {
                     }}>
                         <Button title={t('My orders')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
+                                dispatch(refresh(['orderList']));
+                                clearCart();
                                 // props.navigation.dispatch(
                                 //     StackActions.replace('Cart', { insideNav: true })
                                 // );

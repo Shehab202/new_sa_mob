@@ -115,4 +115,7 @@ export default Images = {
     bullsEyeGif: require('./bullsEyeGif.gif'),
     deleteIcon: require('./deleteIcon.png'),
     deleteGif: require('./deleteGif.gif'),
+    locGif: require('./locGif.gif'),
+    buildingGif: require('./buildingGif.gif'),
+    card: require('./card.png'),
 };

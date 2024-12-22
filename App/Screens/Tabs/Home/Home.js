@@ -46,6 +46,7 @@ const Home = (props) => {
     }
 
     useEffect(() => {
+        console.log("TOKEN::: ", token);
         handleDeepLink();
     }, []);
 

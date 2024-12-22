@@ -17,7 +17,7 @@ import ShowMessage from '../../Utils/ShowMessage';
 const Row = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
-    const { item, fromModal } = props;
+    const { item, fromModal, chosenAddress } = props;
     const { rtl } = useSelector(state => ({
         rtl: state.lang.rtl,
     }));
@@ -40,7 +40,9 @@ const Row = (props) => {
             marginHorizontal: scale(20), borderWidth: 1, borderColor: "#ECECEC", flexDirection: 'row',
             paddingHorizontal: scale(10), paddingTop: scale(8), paddingBottom: scale(10), borderRadius: 10
         }} onPress={() => {
-
+            if (fromModal) {
+                chosenAddress(item);
+            }
         }}>
             <Image source={Images.pin} equalSize={6} resizeMode="contain" />
             <View style={{ flex: 1, paddingHorizontal: scale(10) }}>

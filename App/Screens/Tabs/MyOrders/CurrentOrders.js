@@ -10,6 +10,7 @@ import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { parsePagedQueryData } from '../../../Utils/HelperFunctions';
 import { scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import OrderRow from './OrderRow';
 
 const CurrentOrders = (props) => {
     const { t, i18n } = useTranslation();
@@ -48,11 +49,11 @@ const CurrentOrders = (props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(12), paddingHorizontal: scale(20) }}>
-            <Text bold size={7} style={{ marginTop: scale(2) }}>{t('allOrders')}</Text>
-            <FlatList style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+            <Text bold size={7.5} style={{ marginTop: scale(2) }}>{t('allOrders')}</Text>
+            <FlatList style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingTop: scale(6), paddingBottom: scale(14) }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
                 ListEmptyComponent={ordersData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptyOrders} text={t('noOrdersFound')} subText={t('browseCarToAddOrders')} />}
                 onEndReachedThreshold={0.2} ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
-                data={parsePagedQueryData(ordersData)}
+                data={parsePagedQueryData(ordersData)} renderItem={({ item }) => <OrderRow data={item} />}
                 ListFooterComponent={ordersData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null} />
         </View>
     );

@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 
 const ChooseAddressModal = (props) => {
     const { t, i18n } = useTranslation();
+    const { chosenAddress } = props.route.params ?? {}; 
     const { addresses, rtl } = useSelector(state => ({
         addresses: state.address.addresses,
         rtl: state.lang.rtl,
@@ -48,7 +49,10 @@ const ChooseAddressModal = (props) => {
                         <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(40), alignSelf: "stretch" }}
                             contentContainerStyle={{ paddingTop: scale(10), paddingBottom: scale(10) }} keyExtractor={item => item.id}
                             renderItem={({ item, index }) => (
-                                <Row item={item} fromModal />
+                                <Row item={item} fromModal chosenAddress={(address) => {
+                                    chosenAddress(address);
+                                    props.navigation.pop();
+                                }} />
                             )} data={data}
                             ListEmptyComponent={<View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('noResultsFound')}</Text></View>}
                             ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}

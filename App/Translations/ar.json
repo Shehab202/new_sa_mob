@@ -743,6 +743,8 @@
         "km": "كم",
         "activate": "تفعيل",
         "plsChooseAddress": "يجب اختيار العنوان",
-        "plsChoosePaymentMethod": "يجب اختيار طريقة الدفع"
+        "plsChoosePaymentMethod": "يجب اختيار طريقة الدفع",
+        "orderDetails": "تفاصيل الطلب",
+        "deliveryMethod": "طريقة الاستلام"
     }
 }

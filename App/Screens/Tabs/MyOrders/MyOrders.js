@@ -12,6 +12,7 @@ import FinishedOrders from './FinishedOrders';
 const MyOrders = (props) => {
     const { t, i18n } = useTranslation();
     const [isCurrent, setIsCurrent] = useState(true);
+    const [searchText, setSearchText] = useState('');
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
@@ -43,7 +44,7 @@ const MyOrders = (props) => {
                     paddingHorizontal: scale(8)
                 }} startIcon={<Icon name="search" type="Feather" color="white" size={10} />}
                     onChangeText={(text) => {
-                        // setSearchText(text);
+                        setSearchText(text);
                     }} />
                 <View style={{ marginHorizontal: scale(3) }} />
                 <TouchableOpacity style={{
@@ -57,10 +58,10 @@ const MyOrders = (props) => {
             </View>
 
             <View style={{ flex: 1, display: isCurrent ? "flex" : "none" }}>
-                <CurrentOrders />
+                <CurrentOrders text={searchText} />
             </View>
             <View style={{ flex: 1, display: !isCurrent ? "flex" : "none" }}>
-                <FinishedOrders />
+                <FinishedOrders text={searchText} />
             </View>
         </View>
     );
