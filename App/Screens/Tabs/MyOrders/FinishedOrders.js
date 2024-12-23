@@ -28,7 +28,7 @@ const FinishedOrders = (props) => {
     });
 
     async function getCartOrdersFn(text, category, page) {
-        let params = { search: text, page: page };
+        let params = { search: text, page: page, finished: true };
         if (category) {
             params.category = category;
         }

@@ -24,7 +24,7 @@ const OrderRow = (props) => {
             borderWidth: 1, borderColor: "#ECECEC", alignSelf: 'stretch',
             borderRadius: 15, paddingHorizontal: scale(8), paddingVertical: scale(6)
         }} onPress={() => {
-            // navigation.navigate('OrderDetails', { id: data.id });
+            navigation.navigate('OrderDetails', { id: data.id });
         }}>
             <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), }}>{moment(data.createdAt).format("DD/MM/YYYY - hh:mm A")}</Text>
             <Text bold size={7} style={{ lineHeight: lineScale(9), marginBottom: scale(2) }}>{`${t('orderNum')}: ${data.orderNumber}`}</Text>

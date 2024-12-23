@@ -18,11 +18,31 @@ import moment from 'moment';
 const FilterModal = (props) => {
     const { i18n, t } = useTranslation();
     const queryClient = useQueryClient();
-    const { rtl, token } = useSelector((state) => ({
+    const { rtl, token, company } = useSelector((state) => ({
         rtl: state.lang.rtl,
-        token: state.auth.token
+        token: state.auth.token,
+        company: state.auth.company,
     }));
     const { filterParams, onApply } = props.route.params ?? {};
+
+    const [rangeFrom, setRangeFrom] = useState(filterParams?.rangeFrom ?? null);
+    const [rangeTo, setRangeTo] = useState(filterParams?.rangeTo ?? null);
+
+    const getPriceFromArray = (rangeTo) => {
+        let from = [];
+        from = !rangeTo ? [...company.priceFilters] : company.priceFilters.filter(x =>  rangeTo && rangeTo > x);
+        return from;
+    }
+
+    const getPriceToArray = (rangeFrom) => {
+        let to = [];
+        to = company.priceFilters.filter(x => rangeFrom && rangeFrom < x);
+        if (rangeFrom) {
+            to.push(999999999);
+        }
+        return to;
+    }
+
     const [type, setType] = useState(filterParams?.type ?? { id: -1, name: t('all') });
     const [classId, setClassId] = useState(filterParams?.classId ?? { id: -1, name: t('all') });
     const [classText, setClassText] = useState('');
@@ -38,11 +58,8 @@ const FilterModal = (props) => {
     const [extColorId, setExtColorId] = useState(filterParams?.extColorId ?? { id: -1, name: t('all') });
     const [extColorText, setExtColorText] = useState('');
     const [cityId, setCityId] = useState(filterParams?.cityId ?? { id: -1, name: t('all') });
-    const [range, setRange] = useState({ from: 70000, to: 700000, edited: false });
-    const [rangeFromData, setRangeFromData] = useState([]);
-    const [rangeToData, setRangeToData] = useState([]);
-    const [rangeFrom, setRangeFrom] = useState();
-    const [rangeTo, setRangeTo] = useState();
+    const [rangeFromData, setRangeFromData] = useState(getPriceFromArray(rangeTo));
+    const [rangeToData, setRangeToData] = useState(getPriceToArray(rangeFrom));
     const [brandOpen, setBrandOpen] = useState(false);
     const [classOpen, setClassOpen] = useState(false);
     const [typeOpen, setTypeOpen] = useState(false);
@@ -559,40 +576,42 @@ const FilterModal = (props) => {
                     paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                 }} activeOpacity={0.8} onPress={() => {
                     props.navigation.navigate("ListModal", {
-                        data: rangeFromData, title: t('choosePrice'), typeP: rangeFrom, onApply: (type) => {
+                        data: rangeFromData, title: t('choosePrice'), typeP: rangeFrom, isPrice: true, onApply: (type) => {
                             setRangeFrom(type);
+                            setRangeToData(getPriceToArray(type));
                         }
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('priceFrom')}</Text>
-                        <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeFrom ? rangeFrom.name : t('choosePrice')}</Text>
+                        <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeFrom ? rangeFrom : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
-                    {rangeFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeFrom() }}>
+                    {rangeFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeFrom(); setRangeTo(); setRangeToData(getPriceToArray()); }}>
                         <Icon name="closecircleo" type="AntDesign" color="black" size={9} />
                     </TouchableOpacity> : null}
                 </TouchableOpacity>
-                <View style={{ marginHorizontal: scale(3) }} />
-                <TouchableOpacity style={{
+                {rangeFrom ? <View style={{ marginHorizontal: scale(3) }} /> : null}
+                {rangeFrom ? <TouchableOpacity style={{
                     flex: 1, backgroundColor: "white", borderWidth: 1, borderColor: "#E6E9EA", borderRadius: 15, flexDirection: 'row',
                     paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                 }} activeOpacity={0.8} onPress={() => {
                     props.navigation.navigate("ListModal", {
-                        data: rangeToData, title: t('choosePrice'), typeP: rangeTo, onApply: (type) => {
+                        data: rangeToData, title: t('choosePrice'), typeP: rangeTo, isPrice: true, onApply: (type) => {
                             setRangeTo(type);
+                            setRangeFromData(getPriceFromArray(type));
                         }
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('priceTo')}</Text>
-                        <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeTo ? rangeTo.name : t('choosePrice')}</Text>
+                        <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeTo ? rangeTo === 999999999 ? `${t('moreThan')} ${company.priceFilters[company.priceFilters.length - 1]}` : rangeTo : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
-                    {rangeTo ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeTo() }}>
+                    {rangeTo ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeTo(); setRangeFromData(getPriceFromArray()); }}>
                         <Icon name="closecircleo" type="AntDesign" color="black" size={9} />
                     </TouchableOpacity> : null}
-                </TouchableOpacity>
+                </TouchableOpacity> : null}
             </View>
         );
     }
@@ -630,6 +649,12 @@ const FilterModal = (props) => {
         if (status && status.id !== -1) {
             _filter.carStatus = status.id;
         }
+        if (rangeFrom) {
+            _filter.priceFrom = rangeFrom;
+        }
+        if (rangeTo) {
+            _filter.priceTo = rangeTo;
+        }
         _filterData.brandId = brandId;
         _filterData.classId = classId;
         _filterData.type = type;
@@ -640,6 +665,8 @@ const FilterModal = (props) => {
         _filterData.inColorId = inColorId;
         _filterData.extColorId = extColorId;
         _filterData.status = status;
+        _filterData.rangeFrom = rangeFrom;
+        _filterData.rangeTo = rangeTo;
         console.log("FILTER PARAMS::::: ", _filter);
         if (onApply) {
             onApply(_filter, _filterData);

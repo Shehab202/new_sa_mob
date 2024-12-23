@@ -21,7 +21,7 @@ export const removeBearerAuth = () => {
 
 export const getCompanyData = async () => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/companies?removeLanguage=true`);
+        let response = await Api.get(`${API_ENDPOINT1}/company`);
         return response;
     }
     catch (error) {

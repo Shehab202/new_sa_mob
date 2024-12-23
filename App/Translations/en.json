@@ -746,6 +746,7 @@
         "plsChooseAddress": "Please choose the address",
         "plsChoosePaymentMethod": "Please choose payment method",
         "orderDetails": "Order details",
-        "deliveryMethod": "Delivery method"
+        "deliveryMethod": "Delivery method",
+        "moreThan": "More than"
     }
 }

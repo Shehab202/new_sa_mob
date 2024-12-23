@@ -14,23 +14,26 @@ import OrderRow from './OrderRow';
 
 const CurrentOrders = (props) => {
     const { t, i18n } = useTranslation();
-    const { text, category } = props;
+    const { text, category, type } = props;
     const { orderList } = useSelector((state) => ({
         orderList: state.list.orderList,
     }));
     const [pageCount, setPageCount] = useState(0);
 
-    const ordersData = useInfiniteQuery(['getCarOrders', text, category, orderList],
-        ({ pageParam = 1 }) => getCartOrdersFn(text, category, pageParam), {
+    const ordersData = useInfiniteQuery(['getCarOrdersFinished', text, category, type, orderList],
+        ({ pageParam = 1 }) => getCartOrdersFn(text, category, type, pageParam), {
         getNextPageParam: (lastPage, allPages) => {
             return allPages.length + 1 > pageCount ? undefined : allPages.length + 1;
         }
     });
 
-    async function getCartOrdersFn(text, category, page) {
-        let params = { search: text, page: page };
+    async function getCartOrdersFn(text, category, type, page) {
+        let params = { search: text, page: page, finished: false };
         if (category) {
             params.category = category;
+        }
+        if (type && type.value) {
+            params.type = type.value;
         }
         try {
             let response = await getCarOrdersApi(params);
@@ -49,7 +52,7 @@ const CurrentOrders = (props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(12), paddingHorizontal: scale(20) }}>
-            <Text bold size={7.5} style={{ marginTop: scale(2) }}>{t('allOrders')}</Text>
+            <Text bold size={7.5} style={{ marginTop: scale(2) }}>{type && type.name ? type.name : t('allOrders')}</Text>
             <FlatList style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingTop: scale(6), paddingBottom: scale(14) }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
                 ListEmptyComponent={ordersData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptyOrders} text={t('noOrdersFound')} subText={t('browseCarToAddOrders')} />}
                 onEndReachedThreshold={0.2} ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}

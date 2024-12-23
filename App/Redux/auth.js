@@ -17,9 +17,6 @@ const authReducer = createSlice({
         token: '',
         facebook: false,
         gmail: false,
-        country: {},
-        city: {},
-        region: {},
         company: {},
         paymentMethods: [],
         tmpVerify: {},
@@ -48,15 +45,6 @@ const authReducer = createSlice({
         setNotifCount: (state, action) => {
             state.notifCount = action.payload;
         },
-        setCountry: (state, action) => {
-            state.country = action.payload;
-        },
-        setCity: (state, action) => {
-            state.city = action.payload;
-        },
-        setRegion: (state, action) => {
-            state.region = action.payload;
-        },
         setPaymentMethods: (state, action) => {
             state.paymentMethods = action.payload;
         },
@@ -72,7 +60,6 @@ const authReducer = createSlice({
 });
 
 export const autoLogin = async () => {
-    GetCountry();
     getPaymentMethods();
     try {
         const tmpVerify = await AsyncStorage.getItem('TmpVerify');
@@ -88,8 +75,8 @@ export const autoLogin = async () => {
         store.dispatch(initialized(init ? JSON.parse(init) : false));
         const resp = await getCompanyData();
         if (resp.data) {
-            store.dispatch(setCompany(resp.data.data[0]));
-            await AsyncStorage.setItem('company', JSON.stringify(resp.data.data[0]));
+            store.dispatch(setCompany(resp.data.data));
+            await AsyncStorage.setItem('company', JSON.stringify(resp.data.data));
         } else {
             var company = await AsyncStorage.getItem('company');
             if (company) {
@@ -165,38 +152,6 @@ const initFirebase = async (token) => {
     }
 };
 
-export const SetCountry = async (country, city, region) => {
-    store.dispatch(setCountry(country));
-    store.dispatch(setCity(city));
-    store.dispatch(setRegion(region));
-    await AsyncStorage.setItem('Country', JSON.stringify(country));
-    await AsyncStorage.setItem('City', JSON.stringify(city));
-    await AsyncStorage.setItem('Region', JSON.stringify(region));
-    return;
-};
-
-export const GetCountry = async () => {
-    const Country = await AsyncStorage.getItem('Country');
-    let country = {};
-    if (Country) {
-        country = JSON.parse(Country);
-    }
-    const City = await AsyncStorage.getItem('City');
-    let city = {};
-    if (City) {
-        city = JSON.parse(City);
-    }
-    const Region = await AsyncStorage.getItem('Region');
-    let region = {};
-    if (Region) {
-        region = JSON.parse(Region);
-    }
-    store.dispatch(setCountry(country));
-    store.dispatch(setCity(city));
-    store.dispatch(setRegion(region));
-    return;
-};
-
 export const setInitialized = async () => {
     try {
         await AsyncStorage.setItem('initialized', JSON.stringify(true));
@@ -236,5 +191,5 @@ export const setTmpVerifyStorage = async (tmpVerify, remove = false) => {
 
 
 export const { setLoginSocial, initialized, setUser, updateUser, setFcmToken,
-    setCompany, setCountry, setCity, setRegion, setPaymentMethods, setTmpVerify, logout } = authReducer.actions;
+    setCompany, setPaymentMethods, setTmpVerify, logout } = authReducer.actions;
 export default authReducer.reducer;

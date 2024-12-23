@@ -20,7 +20,7 @@ const ListModal = (props) => {
         rtl: state.lang.rtl,
         token: state.auth.token
     }));
-    const { data, title, typeP, showAll, withSearch, changeProp, onApply } = props.route.params || {};
+    const { data, title, typeP, showAll, withSearch, changeProp, isPrice, onApply } = props.route.params || {};
     const [type, setType] = useState(typeP);
     const [_data, setData] = useState(data);
     const [text, setText] = useState();
@@ -98,7 +98,7 @@ const ListModal = (props) => {
                                     }} /> : null}
                                 </View>}
                                 renderItem={({ item, index }) => (
-                                    <FilterRowItem data={item} index={index} checked={type} changeProp={changeProp} onCheck={(val) => {
+                                    <FilterRowItem data={item} index={index} checked={type} isPrice={isPrice} changeProp={changeProp} onCheck={(val) => {
                                         setType(val);
                                     }} />
                                 )} data={_data}

@@ -74,7 +74,7 @@ const More = (props) => {
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('supportAndHelp')}</Text>
 
                     <OptionRow image={Images.terms} text={t('terms and conditions')} onPress={() => props.navigation.navigate('Terms')} />
-                    <OptionRow image={Images.privacy} text={t('Privacy policy')} onPress={() => props.navigation.navigate('Terms')} />
+                    <OptionRow image={Images.privacy} text={t('Privacy policy')} onPress={() => props.navigation.navigate('Privacy')} />
                     <OptionRow image={Images.faq} text={t('commonQuestions')} onPress={() => props.navigation.navigate('FAQ')} />
                     <OptionRow image={Images.contact} text={t('contactUs')} onPress={() => props.navigation.navigate('ContactUs')} />
                     <OptionRow image={Images.share} text={t('shareApp')} share small />

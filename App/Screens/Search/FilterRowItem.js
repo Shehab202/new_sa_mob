@@ -9,12 +9,16 @@ import { useTranslation } from 'react-i18next';
 import defaultStyles from '../../Utils/defaultStyles';
 
 const FilterRowItem = (props) => {
-    const { data, checked, onCheck, changeProp } = props;
+    const { t } = useTranslation();
+    const { company } = useSelector((state) => ({
+        company: state.auth.company,
+    }));
+    const { data, checked, onCheck, changeProp, isPrice } = props;
     const rtl = useSelector(state => state.lang.rtl);
-    const [active, setActive] = useState(!checked ? false : checked.id === data.id);
+    const [active, setActive] = useState(!checked ? false : isPrice ? checked === data : checked.id === data.id);
 
     useEffect(() => {
-        setActive(!checked ? false : checked.id === data.id);
+        setActive(!checked ? false : isPrice ? checked === data : checked.id === data.id);
     }, [checked, data]);
 
     let getPropName = () => {
@@ -27,13 +31,13 @@ const FilterRowItem = (props) => {
     return (
         <TouchableOpacity style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center', marginVertical: scale(3) }} activeOpacity={0.8} onPress={() => {
             setActive(true);
-            onCheck(checked && (checked.id === data.id) ? data : data);
+            onCheck(checked && (isPrice ? checked === data : checked.id === data.id) ? data : data);
         }}>
             <RadioButton toggle active={active} borderRadius={7} borderColor={active ? colors.textSecondary : "black"} size={5.5} innerSize={3.8} innerColor={active ? colors.textSecondary : "white"} onPress={(val) => {
                 setActive(true);
-                onCheck(checked && (checked.id === data.id) ? data : data);
+                onCheck(checked && (isPrice ? checked === data : checked.id === data.id) ? data : data);
             }} />
-            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{typeof data[getPropName()] === 'object' ? rtl ? data[getPropName()].ar : data[getPropName()].en : data[getPropName()]}</Text>
+            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{isPrice ? data === 999999999 ? `${t('moreThan')} ${company.priceFilters[company.priceFilters.length - 1]}` : data : typeof data[getPropName()] === 'object' ? rtl ? data[getPropName()].ar : data[getPropName()].en : data[getPropName()]}</Text>
         </TouchableOpacity>
     );
 }

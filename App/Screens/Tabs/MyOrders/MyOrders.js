@@ -13,6 +13,7 @@ const MyOrders = (props) => {
     const { t, i18n } = useTranslation();
     const [isCurrent, setIsCurrent] = useState(true);
     const [searchText, setSearchText] = useState('');
+    const [type, setType] = useState({ name: t('allOrders'), id: 1, value: "" });
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
@@ -46,19 +47,23 @@ const MyOrders = (props) => {
                     onChangeText={(text) => {
                         setSearchText(text);
                     }} />
-                <View style={{ marginHorizontal: scale(3) }} />
-                <TouchableOpacity style={{
+                {isCurrent ? <View style={{ marginHorizontal: scale(3) }} /> : null}
+                {isCurrent ? <TouchableOpacity style={{
                     alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary,
                     ...defaultStyles.circle(10)
                 }} activeOpacity={0.8} onPress={() => {
-
+                    props.navigation.navigate('FilterOrderModal', {
+                        arrange: type, onApply: (type) => {
+                            setType(type);
+                        }
+                    })
                 }}>
                     <Icon name="filter" type="FontAwesome" color="white" size={10} />
-                </TouchableOpacity>
+                </TouchableOpacity> : null}
             </View>
 
             <View style={{ flex: 1, display: isCurrent ? "flex" : "none" }}>
-                <CurrentOrders text={searchText} />
+                <CurrentOrders text={searchText} type={type} />
             </View>
             <View style={{ flex: 1, display: !isCurrent ? "flex" : "none" }}>
                 <FinishedOrders text={searchText} />
