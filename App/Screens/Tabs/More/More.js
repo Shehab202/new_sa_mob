@@ -30,7 +30,11 @@ const More = (props) => {
             <Header titleBig={t('moreLong')} noBack notif />
 
             <View style={{ flexDirection: 'row', alignItems: "center", justifyContent: "space-between", paddingHorizontal: scale(20) }}>
-                <Image source={Images.avatar} equalSize={18} resizeMode="contain" />
+                <View style={{ borderWidth: 3, borderColor: colors.buttonPrimary, alignItems: 'center', backgroundColor: "black", justifyContent: 'center', overflow: 'hidden', ...defaultStyles.circle(16) }}>
+                    <View style={{ backgroundColor: "white", alignItems: 'center', justifyContent: 'center', ...defaultStyles.circle(13) }}>
+                    <Image source={Images.profileGif} style={{ ...defaultStyles.circle(10) }} resizeMode="contain" />
+                    </View>
+                </View>
                 <View style={{ flex: 1, paddingHorizontal: scale(8), justifyContent: 'center' }}>
                     {token ? <View style={{ alignSelf: 'stretch' }}>
                         <Text bold size={8} color={colors.textSecondary}>{user.name}</Text>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, TouchableOpacity, View } from 'react-native';
-import { useInfiniteQuery } from 'react-query';
+import { FlatList, Platform, RefreshControl, TouchableOpacity, View } from 'react-native';
+import { useInfiniteQuery, useQueryClient } from 'react-query';
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Empty, Header, Icon, Input, LottieLoading, Text } from '../../../Components';
@@ -14,13 +14,14 @@ import OrderRow from './OrderRow';
 
 const FinishedOrders = (props) => {
     const { t, i18n } = useTranslation();
+    const queryClient = useQueryClient();
     const { text, category } = props;
     const { orderList } = useSelector((state) => ({
         orderList: state.list.orderList,
     }));
     const [pageCount, setPageCount] = useState(0);
 
-    const ordersData = useInfiniteQuery(['getCarOrders', text, category, orderList],
+    const ordersData = useInfiniteQuery(['getCarOrdersFinished', text, category, orderList],
         ({ pageParam = 1 }) => getCartOrdersFn(text, category, pageParam), {
         getNextPageParam: (lastPage, allPages) => {
             return allPages.length + 1 > pageCount ? undefined : allPages.length + 1;
@@ -51,6 +52,9 @@ const FinishedOrders = (props) => {
         <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(12), paddingHorizontal: scale(20) }}>
             <Text bold size={7.5} style={{ marginTop: scale(2) }}>{t('allOrders')}</Text>
             <FlatList style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, paddingTop: scale(6), paddingBottom: scale(14) }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+                refreshControl={<RefreshControl refreshing={ordersData.isFetching && parsePagedQueryData(ordersData).length > 0} onRefresh={() => {
+                    queryClient.invalidateQueries('getCarOrdersFinished');
+                }} />}
                 ListEmptyComponent={ordersData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptyOrders} text={t('noOrdersFound')} subText={t('browseCarToAddOrders')} />}
                 onEndReachedThreshold={0.2} ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
                 data={parsePagedQueryData(ordersData)} renderItem={({ item }) => <OrderRow data={item} />}

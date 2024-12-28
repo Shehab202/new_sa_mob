@@ -4,6 +4,7 @@ import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Linking, Pla
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, Text } from '../../Components';
+import { getSpecialListApi } from '../../Utils/api';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
@@ -15,47 +16,36 @@ const Category = (props) => {
         rtl: state.lang.rtl,
     }))
 
-    const [data, setData] = useState(
-        [
-            { id: 1, image: require("../../Assets/tmp/cat5.png"), name: { ar: "تويوتا مستعملة مضمونة", en: "Guaranteed used Toyota" } },
-            { id: 2, image: require("../../Assets/tmp/cat8.png"), name: { ar: "أقوى عروض التوفير للسيارات المستعملة", en: "Best saving deals for used cars" } },
-            { id: 3, image: require("../../Assets/tmp/cat6.png"), name: { ar: "تصفية على السيارات المستعملة", en: "Sale on used cars" } },
-            { id: 4, image: require("../../Assets/tmp/cat7.png"), name: { ar: "سيارات بضمان أقل سعر", en: "Cars with lowest price guarantee" } },
-            { id: 5, image: require("../../Assets/tmp/cat4.png"), name: { ar: "عرض على سيارات جيلي الجديدة", en: "Offer on new Geely cars" } },
-            { id: 6, image: require("../../Assets/tmp/cat1.png"), name: { ar: "سيارات مستعملة بأفضل سعر", en: "Used cars with best price" } },
-            { id: 7, image: require("../../Assets/tmp/cat2.png"), name: { ar: "سيارات مستعملة - ممشى قليل", en: "Used cars - low mileage" } },
-            { id: 8, image: require("../../Assets/tmp/cat3.png"), name: { ar: "سيارات فورد F150", en: "Ford F150 cars" } },
-        ]
-    );
+    const [data, setData] = useState([]);
     const [loading, setLoading] = useState(false);
 
     useEffect(() => {
-        // loadData();
+        loadData();
     }, []);
 
     const loadData = () => {
-        // setLoading(true);
-        // getBranchesApi({ limit: 100 }).then(res => {
-        //     setData(res.data);
-        //     // console.log("RESULT BRANCHES:::: ", res.data);
-        //     setLoading(false);
-        // }).catch(error => {
-        //     setLoading(false);
-        //     ShowMessage(t('error'), 'fail');
-        // })
+        setLoading(true);
+        getSpecialListApi({ limit: 100 }).then(res => {
+            setData(res.data);
+            // console.log("RESULT BRANCHES:::: ", res.data);
+            setLoading(false);
+        }).catch(error => {
+            setLoading(false);
+            ShowMessage(t('error'), 'fail');
+        })
     }
 
     const Row = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                props.navigation.navigate("Search", { name: name, bannerImage: require('../../Assets/tmp/banner.png') });
+                props.navigation.navigate("Search", { name: name, bannerImage: item.cover });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', alignSelf: "stretch", flex: 1, marginBottom: scale(14), 
                 marginHorizontal: scale(5),
             }}>
                 {/* <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" /> */}
                 <View style={{ borderRadius: 20, overflow: "hidden" }}>
-                    <Image source={item.image} style={{ width: scaledWidth(50) - scale(25), height: scaledWidth(50) - scale(25) }} resizeMode="cover" />
+                    <Image source={{ uri: item.image }} style={{ width: scaledWidth(50) - scale(25), height: scaledWidth(50) - scale(25) }} resizeMode="cover" />
                 </View>
                 <View style={{
                     marginTop: scale(4), alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(46, 124, 190, 0.1)",

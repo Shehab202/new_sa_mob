@@ -12,6 +12,7 @@ import defaultStyles from '../Utils/defaultStyles';
 import { TabButton } from './TabButton';
 import { scale, scaledHeight } from '../Utils/responsiveUtils';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { store } from '../Redux/store';
 
 const Tab = createBottomTabNavigator();
 
@@ -48,9 +49,30 @@ const TabNavigation = (props) => {
             })}
         >
             <Tab.Screen name="Home" component={Home} options={{ ...defaultStyles.statusBarPrimary }} />
-            <Tab.Screen name="MyOrders" component={MyOrders} options={defaultStyles.statusBarPrimary} />
-            <Tab.Screen name="Cart" component={Cart} options={defaultStyles.statusBarPrimary} />
-            <Tab.Screen name="Favorite" component={Favorite} options={defaultStyles.statusBarPrimary} />
+            <Tab.Screen name="MyOrders" component={MyOrders} listeners={({ navigation }) => ({
+                tabPress: (e) => {
+                    if (!store.getState().auth.token) {
+                        e.preventDefault();
+                        navigation.navigate('LoginModal');
+                    }
+                }
+            })} options={defaultStyles.statusBarPrimary} />
+            <Tab.Screen name="Cart" component={Cart} listeners={({ navigation }) => ({
+                tabPress: (e) => {
+                    if (!store.getState().auth.token) {
+                        e.preventDefault();
+                        navigation.navigate('LoginModal');
+                    }
+                }
+            })} options={defaultStyles.statusBarPrimary} />
+            <Tab.Screen name="Favorite" component={Favorite} listeners={({ navigation }) => ({
+                tabPress: (e) => {
+                    if (!store.getState().auth.token) {
+                        e.preventDefault();
+                        navigation.navigate('LoginModal');
+                    }
+                }
+            })} options={defaultStyles.statusBarPrimary} />
             <Tab.Screen name="More" component={More} options={defaultStyles.statusBarPrimary} />
         </Tab.Navigator>
     );

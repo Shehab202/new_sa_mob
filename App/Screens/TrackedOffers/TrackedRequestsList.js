@@ -5,7 +5,7 @@ import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } f
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
-import { getAddressesListApi } from '../../Utils/api';
+import { getAddressesListApi, getCarOffersApi } from '../../Utils/api';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
@@ -15,12 +15,28 @@ import RequestRow from './RequestRow';
 const TrackedRequestsList = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
+    const { user, subList } = useSelector(state => ({
+        user: state.auth.user,
+        subList: state.list.subList
+    }))
     const [loading, setLoading] = useState(false);
-    const [data, setData] = useState([{ id: 1 }]);
+    const [data, setData] = useState([]);
 
     useEffect(() => {
+        loadData();
+    }, [subList]);
 
-    }, []);
+    const loadData = () => {
+        setLoading(true);
+        getCarOffersApi({ limit: 100, user: user.id }).then(res => {
+            console.log("RES OFFERS::: ", res.data);
+            setData(res.data);
+            setLoading(false);
+        }).catch(error => {
+            setLoading(false);
+            console.log("ERROR:::: ", error);
+        })
+    }
 
     return (
         <View style={{

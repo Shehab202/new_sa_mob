@@ -67,6 +67,30 @@ const OrderDetails = (props) => {
         );
     }
 
+    const renderManualPaymentInfo = () => {
+        if (data.payment.manualPaymentInfo) {
+            return (
+                <View style={{ alignSelf: "stretch", marginTop: scale(8) }}>
+                    <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                        {`${t('transfererName')} : ${data.payment.manualPaymentInfo.name}`}
+                    </Text>
+                    <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                        {`${t('The amount')} : ${data.payment.manualPaymentInfo.price} ${t('EG')}`}
+                    </Text>
+                    <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                        {`${t('bankName')} : ${data.payment.manualPaymentInfo.bankName}`}
+                    </Text>
+                    <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                        {`${t('transferDate')} : ${moment(data.payment.manualPaymentInfo.transferDate).format('DD/MM/YYYY')}`}
+                    </Text>
+                    <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                        {`${t('Telephone number')} : ${data.payment.manualPaymentInfo.phone}`}
+                    </Text>
+                </View>
+            );
+        }
+    }
+
     if (loading || error) {
         return (
             <View style={{
@@ -139,6 +163,8 @@ const OrderDetails = (props) => {
                         </View>
                     </View>
 
+                    {renderManualPaymentInfo()}
+
                     {renderVehicle()}
                 </View>
                 <View style={{
@@ -159,9 +185,14 @@ const OrderDetails = (props) => {
                             <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(data.payment.remainder).toFixed(2)} ${t('EG')}`}</Text>
                         </View>
 
+                        {data.payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(data.payment.fastShipment).toFixed(2)} ${t('EG')}`}</Text>
+                        </View> : null}
+
                         {data.payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${-parseFloat(data.payment.promocodeValue).toFixed(2)} ${t('EG')}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`-${parseFloat(data.payment.promocodeValue).toFixed(2)} ${t('EG')}`}</Text>
                         </View> : null}
 
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>

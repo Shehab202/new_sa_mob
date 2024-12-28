@@ -1,29 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
-import { Button, Empty, Header, Icon, Image, LottieLoading, RadioButton, Text } from '../../../Components';
-import { API_ENDPOINT } from '../../../configs';
+import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Text } from '../../../Components';
+import { API_ENDPOINT, PHONE_REG_EXP } from '../../../configs';
 import { clearCart, setPaymentMethod } from '../../../Redux/cart';
 import { refresh } from '../../../Redux/list';
 import { createCarOrderApi, getCarForCartApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
-import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 import ShowMessage from '../../../Utils/ShowMessage';
 import DiscountInput from './DiscountInput';
 import PaymentMethods from './PaymentMethods';
 import Receipt from './Receipt';
-import TransferForm from './TransferForm';
 
 const Cart = (props) => {
     const { t, i18n } = useTranslation();
     const { insideNav } = props.route.params || {};
-    const { products, rtl, paymentMethod } = useSelector(state => ({
+    const { products, rtl, paymentMethod, company } = useSelector(state => ({
         products: state.cart.products,
         rtl: state.lang.rtl,
         paymentMethod: state.cart.paymentMethod,
+        company: state.auth.company
     }));
     const [product, setProduct] = useState(products.length > 0 ? products[0] : null);
     const [expressActivated, setExpressActivated] = useState(false);
@@ -33,6 +33,7 @@ const Cart = (props) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
     const [loadingOrder, setLoadingOrder] = useState(false);
+    const [manualPaymentInfo, setManualPaymentInfo] = useState();
 
     const dispatch = useDispatch();
 
@@ -41,16 +42,22 @@ const Cart = (props) => {
         if (products.length > 0) {
             getCarForCart();
         }
-    }, [products]);
+    }, [products, expressActivated]);
 
     const getCarForCart = () => {
-        setLoading(true);
-        getCarForCartApi(products[0].id).then(res => {
+        if (!cartData)
+            setLoading(true);
+        let params = {};
+        if (expressActivated) {
+            params.fastShipment = true;
+        }
+        getCarForCartApi(products[0].id, params).then(res => {
             setCartData(res.data);
             console.log("CAR CART::::: ", res.data);
             setLoading(false);
             setError(false);
         }).catch(error => {
+            console.log("ERROR CART::: ", error);
             setError(true);
             setLoading(false);
         });
@@ -65,13 +72,21 @@ const Cart = (props) => {
             ShowMessage(t('plsChoosePaymentMethod'), 'info');
             return;
         }
+        if (paymentMethod.type === 'MANUAL' && !manualPaymentInfo) {
+            dispatch(refresh(['formList']));
+            return;
+        }
         let _data = { car: cartData.car.id };
         _data.payment = { method: paymentMethod.id };
-        _data.shipment = { deliveryMethod: deliveryType };
+        _data.shipment = { deliveryMethod: deliveryType, fastShipment: expressActivated };
         if (deliveryType === 'HOME') {
             _data.shipment = { ..._data.shipment, address: address.id };
         }
+        if (paymentMethod.type === 'MANUAL') {
+            _data.payment.manualPaymentInfo = manualPaymentInfo;
+        }
         console.log("DATA ORDER CREATE:::: ", _data);
+        setManualPaymentInfo();
         setLoadingOrder(true);
         createCarOrderApi(_data).then(res => {
             props.navigation.navigate('OrderConfirmedModal');
@@ -122,7 +137,7 @@ const Cart = (props) => {
     }
 
     const renderExpressShipment = () => {
-        if (cartData.car.category.type === 'CARS_FOR_IMPORT') {
+        if (cartData.car.category.type.id === 'CARS_FOR_IMPORT') {
             return (
                 <View style={{
                     marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
@@ -135,17 +150,17 @@ const Cart = (props) => {
                         alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', marginTop: scale(4),
                         borderWidth: 1, borderColor: "#E6E9EA", borderRadius: 15, paddingHorizontal: scale(8), paddingVertical: scale(6),
                     }} onPress={() => {
-                        setExpressActivated(!expressActivated)
+                        setExpressActivated(!expressActivated);
                     }}>
                         <Image source={Images.airShipment} equalSize={6.5} resizeMode="contain" />
                         <View style={{ flex: 1, paddingHorizontal: scale(10) }}>
                             <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{t('fastShipmentAir')}</Text>
-                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentMsg')}</Text>
+                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('fastShipmentMsg')} ${company?.airShipment.fromPeriod} ${t('to')} ${company?.airShipment.toPeriod} ${t('days')}`}</Text>
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{`+ ${150} ${t('EG')}`}</Text>
+                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{`+ ${company?.airShipment.additionalCosts} ${t('EG')}`}</Text>
                             <RadioButton circle toggle active={expressActivated} borderColor={colors.textSecondary} size={5} innerSize={3.5} innerColor={expressActivated ? colors.textSecondary : "white"} onPress={(val) => {
-
+                                setExpressActivated(!expressActivated);
                             }} style={{ marginHorizontal: scale(6) }} />
                         </View>
                     </TouchableOpacity>
@@ -278,7 +293,12 @@ const Cart = (props) => {
                     {renderExpressShipment()}
                     {renderShipmentMethod()}
                     <DiscountInput />
-                    <PaymentMethods />
+                    <PaymentMethods submitTransferFrom={(values) => {
+                        setManualPaymentInfo(values);
+                        setTimeout(() => {
+                            confirmOrder();
+                        }, 150);
+                    }} />
                 </ScrollView>
                 <Receipt product={cartData.car} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {
                     confirmOrder();

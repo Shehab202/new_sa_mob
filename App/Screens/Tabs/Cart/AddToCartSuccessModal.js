@@ -10,11 +10,12 @@ import { StackActions } from '@react-navigation/native';
 
 const AddToCartSuccessModal = (props) => {
     const { t, i18n } = useTranslation();
+    const { replace, addOnConfirm } = props.route.params ?? {}
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
             <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
-                props.navigation.pop(2);
+                props.navigation.pop();
             }}>
                 <View style={{ flex: 1 }} />
             </TouchableWithoutFeedback>
@@ -36,9 +37,9 @@ const AddToCartSuccessModal = (props) => {
                     paddingTop: scale(25)
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
-                        <Image source={Images.trackSuccessGif} equalSize={27} resizeMode="contain" />
-                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10) }}>{t('addedToCart')}</Text>
-                        <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(50) }}>{t('addedToCartMsg')}</Text>
+                        {replace ? null : <Image source={Images.trackSuccessGif} equalSize={27} resizeMode="contain" />}
+                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10) }}>{replace ? t('addedToCart1') : t('addedToCart')}</Text>
+                        <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(50) }}>{replace ? t('addedToCartMsg1') : t('addedToCartMsg')}</Text>
                     </View>
 
                     <View style={{
@@ -48,8 +49,13 @@ const AddToCartSuccessModal = (props) => {
                         shadowRadius: 10,
                         shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
                     }}>
-                        <Button title={t('cart')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                        <Button title={replace ? t('confirm') : t('cart')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
+                                if (replace) {
+                                    addOnConfirm();
+                                    props.navigation.pop();
+                                    return;
+                                }
                                 props.navigation.dispatch(
                                     StackActions.replace('Cart', { insideNav: true })
                                 );

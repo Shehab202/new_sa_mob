@@ -14,6 +14,7 @@ import TransferForm from './TransferForm';
 
 const PaymentMethods = (props) => {
     const { t } = useTranslation();
+    const { submitTransferFrom } = props;
     const { paymentMethodsStore, paymentMethod, company, rtl } = useSelector((state) => ({
         paymentMethodsStore: state.auth.paymentMethods,
         paymentMethod: state.cart.paymentMethod,
@@ -102,22 +103,23 @@ const PaymentMethods = (props) => {
                 renderItem={({ item }) => Row(item)} showsVerticalScrollIndicator={false}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} />
 
-            {chosenMethod.id && (chosenMethod.name.includes('تحويل') || chosenMethod.name.includes('ransfer')) ? <View style={{ alignSelf: "stretch" }}>
-                <Text size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>
-                    {`${t('bankName')} : ${typeof company.bankTransferName === 'object' ? rtl ? company.bankTransferName.ar : company.bankTransferName.ar : company.bankTransferName}`}
-                </Text>
-                <Text size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>
-                    {`${t('accountNo')} : ${company.bankTransferAccountNumber}`}
-                </Text>
-                <Text size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>
-                    {`${t('iban')} : ${company.bankTransferIBAN}`}
-                </Text>
-                <Text size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>
-                    {`${t('receiverName')} : ${typeof company.bankTransferBeneficiaryName === 'object' ? rtl ? company.bankTransferBeneficiaryName.ar : company.bankTransferBeneficiaryName.ar : company.bankTransferBeneficiaryName}`}
-                </Text>
+            {chosenMethod.id && chosenMethod.type === 'MANUAL' && chosenMethod.props.length > 0 ? <View style={{ alignSelf: "stretch" }}>
+                {chosenMethod.props[0] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                    {`${chosenMethod.props[0].label} : ${chosenMethod.props[0].value}`}
+                </Text> : null}
+                {chosenMethod.props[1] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                    {`${chosenMethod.props[1].label} : ${chosenMethod.props[1].value}`}
+                </Text> : null}
+                {chosenMethod.props[2] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                    {`${chosenMethod.props[2].label} : ${chosenMethod.props[2].value}`}
+                </Text> : null}
+                {chosenMethod.props[3] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                    {`${chosenMethod.props[3].label} : ${chosenMethod.props[3].value}`}
+                </Text> : null}
             </View> : null}
-
-            {chosenMethod.id && (chosenMethod.name.includes('تحويل') || chosenMethod.name.includes('ransfer')) ? <TransferForm /> : null}
+            {chosenMethod.id && chosenMethod.type === 'MANUAL' ? <TransferForm submitTransferFrom={(values) => {
+                submitTransferFrom(values);
+            }} /> : null}
         </View>
     );
 }

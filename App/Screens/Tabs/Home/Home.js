@@ -12,7 +12,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import BenefitsList from './BenefitsList';
 import CarsInShipmentList from './CarsInShipmentList';
-import { getAppFeaturesApi, getCarBrandsApi, getCategoriesApi, getProductsApi } from '../../../Utils/api';
+import { getAppFeaturesApi, getCarBrandsApi, getCategoriesApi, getProductsApi, getSpecialListApi } from '../../../Utils/api';
 import InteriorColorList from './InteriorColorList';
 import CarBrandList from './CarBrandList';
 import MostViewedList from './MostViewedList';
@@ -56,9 +56,9 @@ const Home = (props) => {
 
     const getAllListsData = async () => {
         setLoading(true);
-        const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes] = await Promise.all([
+        const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes] = await Promise.all([
             getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({}), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-        getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true })]);
+            getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true }), getSpecialListApi({ limit: 7 })]);
         console.log("SHIPMENT:::: ");
         if (categoriesRes && categoriesRes.data) {
             setCategoriesList(categoriesRes.data);
@@ -79,13 +79,9 @@ const Home = (props) => {
             console.log("BRANDS:::: ", carBrandsRes)
             setCarBrands(carBrandsRes.data);
         }
-        setNonSpecialList([
-            { id: 1, image: require("../../../Assets/tmp/cat5.png"), name: { ar: "تويوتا مستعملة مضمونة", en: "Guaranteed used Toyota" } },
-            { id: 2, image: require("../../../Assets/tmp/cat8.png"), name: { ar: "أقوى عروض التوفير للسيارات المستعملة", en: "Best saving deals for used cars" } },
-            { id: 3, image: require("../../../Assets/tmp/cat6.png"), name: { ar: "تصفية على السيارات المستعملة", en: "Sale on used cars" } },
-            { id: 4, image: require("../../../Assets/tmp/cat7.png"), name: { ar: "سيارات بضمان أقل سعر", en: "Cars with lowest price guarantee" } },
-            { id: 5, image: require("../../../Assets/tmp/cat4.png"), name: { ar: "عرض على سيارات جيلي الجديدة", en: "Offer on new Geely cars" } },
-        ])
+        if (specialListRes && specialListRes.data) {
+            setNonSpecialList(specialListRes.data);
+        }
         setLoading(false);
     }
 

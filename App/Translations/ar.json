@@ -26,6 +26,7 @@
         "noConversations": "لا يوجد دردشه",
         "search": "بحث",
         "doneSuccess": "تم بنجاح",
+        "chooseImageFrom": "اختر الصورة من",
 
         "/////////////////////////////////////////////////": "////////////////////////////////////",
 
@@ -106,7 +107,7 @@
         "save": "حفظ",
         "Cancel": "إلغاء",
         "required": "مطلوب",
-        "required1": "مطلوبه",
+        "required1": "مطلوبة",
         "not_valid": "غير صحيح",
         "password_length": "يجب أن تكون أكبر من",
         "chars_and_numbers": "يجب على كلمة المرور أن تتضمن حرف كبير وحرف صغير ورمز ورقم على الأقل وأن لا تكون أقل من ٨ في العدد",
@@ -678,7 +679,7 @@
         "chooseCarLocation": "اختر موقع وجود السيارة",
         "requestSentSuccessfully": "تم إرسال طلبك بنجاح",
         "trackSuccessMsg": "تم تقديم طلب وسيتم اشعارك بالعروض المناسبة لطلبك",
-        "notSpecialCategory": "أقسام سيارتك غير المميزة",
+        "notSpecialCategory": "أقسام سيارتك المميزة",
         "buyRequest": "طلب شراء خاص",
         "importRequest": "طلب استيراد خاص",
         "addedToCart": "تم إضافة السيارة الى عربة التسوق",
@@ -714,8 +715,8 @@
         "shipmentMethod": "طريقة الشحن",
         "shipmentMsg": "إجمالي قيمة السيارة يشمل الشحن البحري وفي حالة الرغبة بالشحن السريع يمكنك اختيار الشحن الجوي مع وجود تكلفة إضافية",
         "fastShipmentAir": "الشحن السريع عبر الجو",
-        "fastShipmentMsg": "خلال من 2 إلى 5 أيام",
-        "fastShipmentCost": "تكلفة الشحن السريع",
+        "fastShipmentMsg": "خلال من",
+        "fastShipmentCost": "قيمة الشحن السريع",
         "bankName": "اسم البنك",
         "accountNo": "رقم الحساب",
         "iban": "ايبان",
@@ -746,6 +747,11 @@
         "plsChoosePaymentMethod": "يجب اختيار طريقة الدفع",
         "orderDetails": "تفاصيل الطلب",
         "deliveryMethod": "طريقة الاستلام",
-        "moreThan": "أكثر من"
+        "moreThan": "أكثر من",
+        "CANCEL": "الغاء",
+        "productExists": "السيارة مضافة مسبقاً في السلة",
+        "addedToCart1": "هل أنت متأكد من إضافة السيارة إلى السلة ؟",
+        "addedToCartMsg1": "سوف يتم استبدال السيارة الحالية بالسلة",
+        "days": "أيام"
     }
 }

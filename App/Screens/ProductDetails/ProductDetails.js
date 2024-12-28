@@ -24,10 +24,11 @@ const ProductDetails = (props) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();
     const { id, subPage } = props.route.params || {};
-    const { user, token, rtl } = useSelector((state) => ({
+    const { user, token, rtl, products } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
+        products: state.cart.products,
     }));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState();
@@ -99,6 +100,21 @@ const ProductDetails = (props) => {
     const addToCart = async () => {
         if (!user.id) {
             props.navigation.navigate('LoginModal');
+            return;
+        }
+        if (products.length > 0 && products[0].id === data.id) {
+            ShowMessage(t('productExists'), 'info');
+            return;
+        }
+        if (products.length > 0 && products[0].id !== data.id) {
+            props.navigation.navigate('AddToCartSuccessModal', {
+                replace: true, addOnConfirm: async () => {
+                    let response = await modifyCart([data], data.priceAfterOffer);
+                    if (response) {
+                        props.navigation.navigate('AddToCartSuccessModal');
+                    }
+                }
+            });
             return;
         }
         let response = await modifyCart([data], data.priceAfterOffer);

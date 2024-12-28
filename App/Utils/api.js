@@ -429,6 +429,45 @@ export const addSubscriptionApi = async (id, params) => {
     }
 }
 
+export const getCarOffersApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/car-offers`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const deleteCarOffersApi = async (id) => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT1}/car-offers/${id}`);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const addCarOffersApi = async (params) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/car-offers`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
 export const getPaymentMethodsApi = async (params) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/payment-methods`, params);
@@ -520,6 +559,19 @@ export const getCategoriesApi = async (params) => {
     }
 }
 
+export const getSpecialListApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/car-tags`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
 export const getAppFeaturesApi = async (params) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/features`, params);
@@ -559,9 +611,9 @@ export const getAppFAQApi = async (params) => {
     }
 }
 
-export const getCarForCartApi = async (id) => {
+export const getCarForCartApi = async (id, params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT1}/cars/${id}/cart`);
+        let response = await Api.post(`${API_ENDPOINT1}/car-orders/${id}/cart`, params);
         if (response.ok) {
             return response.data;
         }
@@ -601,6 +653,19 @@ export const getCarOrdersApi = async (params) => {
 export const getCarOrderDetailApi = async (id) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/car-orders/${id}`);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const createCarRequestApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/car-requests`, data, { headers: { 'Content-Type': 'multipart/form-data' }});
         if (response.ok) {
             return response.data;
         }

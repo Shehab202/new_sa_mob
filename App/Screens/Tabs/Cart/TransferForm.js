@@ -18,31 +18,40 @@ import moment from 'moment';
 
 const TransferForm = (props) => {
     const { t } = useTranslation();
+    const { submitTransferFrom } = props;
+    const { formList } = useSelector((state) => ({
+        formList: state.list.formList,
+    }))
     const [country, setCountry] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [dateModalVisible, setDateModalVisible] = useState(false);
 
     let validationSchema = yup.object({
-        transfererName: yup.string().required(`${t('transfererName')} ${t('required')}`),
+        name: yup.string().required(`${t('transfererName')} ${t('required')}`),
         price: yup.string().required(`${t('The amount')} ${t('required')}`),
         bankName: yup.string().required(`${t('bankName')} ${t('required')}`),
-        date: yup.string().required(`${t('transferDate')} ${t('required')}`),
+        transferDate: yup.string().required(`${t('transferDate')} ${t('required')}`),
         phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
     const formik = useFormik({
         initialValues: {
-            transfererName: '',
+            name: '',
             price: '',
             bankName: '',
-            date: '',
+            transferDate: '',
             phone: '',
         },
         validationSchema: validationSchema,
         onSubmit: (values) => {
-
+            let data = { ...values, phone: `+${country.cca2}${values.phone}`, price: parseFloat(values.price) };
+            submitTransferFrom(data);
         }
     });
+
+    useEffect(() => {
+        formik.handleSubmit();
+    }, [formList]);
 
     return (
         <View style={{
@@ -56,10 +65,10 @@ const TransferForm = (props) => {
                 backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
             }}>
                 <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('transfererName')}</Text>
-                <Input {...formik} name="transfererName" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                    onChangeText={formik.handleChange('transfererName')} onBlur={formik.handleBlur('transfererName')} placeholder={t('transfererName')} cursorColor="black" style={{ color: "black" }} value={formik.values.transfererName} />
+                <Input {...formik} name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                    onChangeText={formik.handleChange('name')} onBlur={formik.handleBlur('name')} placeholder={t('transfererName')} cursorColor="black" style={{ color: "black" }} value={formik.values.name} />
             </View>
-            {formik.touched.transfererName && formik.errors.transfererName ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.transfererName && formik.errors.transfererName}</Text> : null}
+            {formik.touched.name && formik.errors.name ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.name && formik.errors.name}</Text> : null}
 
             <View style={{
                 alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
@@ -91,10 +100,17 @@ const TransferForm = (props) => {
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('transferDate')}</Text>
-                        {formik.values.date ? <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{formik.values.date}</Text> : null}
+                        {formik.values.transferDate ? <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{moment(formik.values.transferDate).format('DD/MM/YYYY')}</Text> : null}
                     </View>
                     <Icon name="calendar" type="AntDesign" color={colors.textSecondary} size={9} />
                 </TouchableOpacity>
+            </View>
+
+            <View style={{ flexDirection: 'row' }}>
+                <View style={{ width: scaledWidth(48) }}>
+                    {formik.touched.bankName && formik.errors.bankName ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.bankName && formik.errors.bankName}</Text> : null}
+                </View>
+                {formik.touched.transferDate && formik.errors.transferDate ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.transferDate && formik.errors.transferDate}</Text> : null}
             </View>
 
             <View style={{
@@ -128,7 +144,7 @@ const TransferForm = (props) => {
                 onConfirm={(date) => {
                     setDateModalVisible(false);
                     console.log("DATE:::: ", date);
-                    formik.setFieldValue('date', moment(date).format('DD/MM/YYYY'))
+                    formik.setFieldValue('transferDate', date)
                     // setDate(date)
                 }}
                 onCancel={() => {

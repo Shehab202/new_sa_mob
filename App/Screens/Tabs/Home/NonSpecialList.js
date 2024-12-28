@@ -27,13 +27,13 @@ const NonSpecialList = (props) => {
     const renderRow = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                navigation.navigate("Search", { name: t('notSpecialCategory'), bannerImage: require('../../../Assets/tmp/banner.png') });
+                navigation.navigate("Search", { name: t('notSpecialCategory'), bannerImage: item.cover });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', width: scaledWidth(50)
             }}>
                 {/* <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" /> */}
                 <View style={{ borderRadius: 20, overflow: "hidden" }}>
-                    <Image source={item.image} equalSize={50} resizeMode="cover" />
+                    <Image source={{ uri: item.image }} equalSize={50} resizeMode="cover" />
                 </View>
                 <View style={{
                     marginTop: scale(8), alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(46, 124, 190, 0.1)",

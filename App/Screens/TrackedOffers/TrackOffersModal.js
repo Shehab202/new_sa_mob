@@ -1,10 +1,10 @@
 import React, { Component, useEffect, useState } from 'react';
 import { Text, Button, Image, Icon, RadioButton, Input } from '../../Components';
-import { connect, useSelector } from 'react-redux';
+import { connect, useDispatch, useSelector } from 'react-redux';
 import { Platform, View, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback, KeyboardAvoidingView } from 'react-native';
 import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
-import { API_ENDPOINT } from '../../configs';
+import { API_ENDPOINT, API_ENDPOINT1 } from '../../configs';
 import colors from '../../Utils/colors';
 import { lineScale, scale, scaledHeight } from '../../Utils/responsiveUtils';
 import { useTranslation } from 'react-i18next';
@@ -13,15 +13,21 @@ import FilterRowItem from '../Search/FilterRowItem';
 import FilterInput from '../Search/FilterInput';
 import moment from 'moment';
 import Images from '../../Assets/Images';
+import { addCarOffersApi } from '../../Utils/api';
+import ShowMessage from '../../Utils/ShowMessage';
+import { refresh } from '../../Redux/list';
 
 const TrackOffersModal = (props) => {
     const { i18n, t } = useTranslation();
     const queryClient = useQueryClient();
-    const { rtl, token } = useSelector((state) => ({
+    const dispatch = useDispatch();
+    const { rtl, token, company } = useSelector((state) => ({
         rtl: state.lang.rtl,
-        token: state.auth.token
+        token: state.auth.token,
+        company: state.auth.company
     }));
     const { requestType } = props.route.params || {};
+    const [loading, setLoading] = useState(false);
     const [type, setType] = useState();
     const [classId, setClassId] = useState();
     const [brandId, setBrandId] = useState();
@@ -31,10 +37,24 @@ const TrackOffersModal = (props) => {
     const [inColorId, setInColorId] = useState();
     const [extColorId, setExtColorId] = useState();
     const [cityId, setCityId] = useState();
-    const [rangeFromData, setRangeFromData] = useState([]);
-    const [rangeToData, setRangeToData] = useState([]);
-    const [rangeFrom, setRangeFrom] = useState();
-    const [rangeTo, setRangeTo] = useState();
+
+    const [rangeFrom, setRangeFrom] = useState(null);
+    const [rangeTo, setRangeTo] = useState(null);
+
+    const getPriceFromArray = (rangeTo) => {
+        let from = [];
+        from = !rangeTo ? [...company.priceFilters] : company.priceFilters.filter(x => rangeTo && rangeTo > x);
+        return from;
+    }
+
+    const getPriceToArray = (rangeFrom) => {
+        let to = [];
+        to = !rangeFrom ? [...company.priceFilters] : company.priceFilters.filter(x => rangeFrom && rangeFrom < x);
+        return to;
+    }
+
+    const [rangeFromData, setRangeFromData] = useState(getPriceFromArray(rangeTo));
+    const [rangeToData, setRangeToData] = useState(getPriceToArray(rangeFrom));
 
     const brand = useQuery(['getBrand'], getBrandFn);
     const carType = useQuery(['getType', classId], () => getCarTypeFn(classId));
@@ -47,7 +67,7 @@ const TrackOffersModal = (props) => {
 
     async function getBrandFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/brand?all=true&removeLanguage=true`);
+            let response = await axios.get(`${API_ENDPOINT1}/brands?limit=1000`);
             return response.data.data;
         }
         catch (error) {
@@ -57,7 +77,7 @@ const TrackOffersModal = (props) => {
 
     async function getCarTypeFn(classId) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/carType?all=true&removeLanguage=true${classId ? `&classId=${classId.id}` : ''}`);
+            let response = await axios.get(`${API_ENDPOINT1}/car-types?limit=1000${classId ? `&class=${classId.id}` : ''}`);
             return response.data.data;
         }
         catch (error) {
@@ -67,7 +87,7 @@ const TrackOffersModal = (props) => {
 
     async function getClassFn(brandId) {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/class?all=true&removeLanguage=true${brandId ? `&brand=${brandId.id}` : ''}`);
+            let response = await axios.get(`${API_ENDPOINT1}/classes?limit=1000${brandId ? `&brand=${brandId.id}` : ''}`);
             return response.data.data;
         }
         catch (error) {
@@ -77,7 +97,7 @@ const TrackOffersModal = (props) => {
 
     async function getModelFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/model?all=true&removeLanguage=true`);
+            let response = await axios.get(`${API_ENDPOINT1}/models?limit=1000`);
             return response.data.data;
         }
         catch (error) {
@@ -87,7 +107,7 @@ const TrackOffersModal = (props) => {
 
     async function getStrTypeFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/structureType?all=true&removeLanguage=true`);
+            let response = await axios.get(`${API_ENDPOINT1}/structure-types?limit=1000`);
             return response.data.data;
         }
         catch (error) {
@@ -97,7 +117,7 @@ const TrackOffersModal = (props) => {
 
     async function getInColorFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/color?type=INTERIOR&all=true&removeLanguage=true`);
+            let response = await axios.get(`${API_ENDPOINT1}/colors?type=INTERIOR&limit=1000`);
             return response.data.data;
         }
         catch (error) {
@@ -107,7 +127,7 @@ const TrackOffersModal = (props) => {
 
     async function getExtColorFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/color?type=EXTERIOR&all=true&removeLanguage=true`);
+            let response = await axios.get(`${API_ENDPOINT1}/colors?type=EXTERIOR&limit=1000`);
             return response.data.data;
         }
         catch (error) {
@@ -117,12 +137,64 @@ const TrackOffersModal = (props) => {
 
     async function getCitiesFn() {
         try {
-            let response = await axios.get(`${API_ENDPOINT}/city?type=CAR&all=true`);
+            let response = await axios.get(`${API_ENDPOINT1}/car-locations?limit=1000`);
             return response.data.data;
         }
         catch (error) {
             throw new Error(error);
         }
+    }
+
+    const sendCarOfferRequest = () => {
+        if (!brandId) {
+            ShowMessage(`${t('brand')} ${t('required1')}`, 'info');
+            return;
+        }
+        let _values = {};
+        setLoading(true);
+        if (brandId && brandId.id) {
+            _values.brand = brandId.id;
+        }
+        if (classId && classId.id) {
+            _values.class = classId.id;
+        }
+        if (modelId && modelId.id) {
+            _values.model = modelId.id;
+        }
+        if (type && type.id) {
+            _values.carType = type.id;
+        }
+        if (strTypeId && strTypeId.id) {
+            _values.structureType = strTypeId.id;
+        }
+        if (status && status.id) {
+            _values.carStatus = status.id;
+        }
+        if (inColorId && inColorId.id) {
+            _values.interiorColor = inColorId.id;
+        }
+        if (extColorId && extColorId.id) {
+            _values.exteriorColor = extColorId.id;
+        }
+        if (cityId && cityId.id) {
+            _values.location = cityId.id;
+        }
+        if (rangeFrom) {
+            _values.fromPrice = rangeFrom;
+        }
+        if (rangeTo) {
+            _values.toPrice = rangeTo;
+        }
+        console.log("VALUES:::: ", _values);
+        addCarOffersApi(_values).then(res => {
+            setLoading(false);
+            console.log("RES::: ", res);
+            props.navigation.navigate('TrackOfferSuccessModal');
+            dispatch(refresh(['subList']));
+        }).catch(error => {
+            ShowMessage(error, 'fail');
+            setLoading(false);
+        })
     }
 
     let renderBrands = () => {
@@ -134,7 +206,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={brand.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: brand.data, title: t('chooseBrand'), withSearch: true, typeP: brandId, onApply: (type) => {
                             setBrandId(type);
@@ -151,7 +223,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{brandId ? typeof brandId.name === 'object' ? rtl ? brandId.name.ar : brandId.name.en : brandId.name : t('chooseBrand')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {brand.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -167,7 +239,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={carClass.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: carClass.data, title: t('chooseClass'), withSearch: true, typeP: classId, onApply: (type) => {
                             setClassId(type);
@@ -180,7 +252,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{classId ? typeof classId.name === 'object' ? rtl ? classId.name.ar : classId.name.en : classId.name : t('chooseClass')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {carClass.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -196,7 +268,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={carType.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: carType.data, title: t('chooseType'), typeP: type, onApply: (type) => {
                             setType(type);
@@ -208,7 +280,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{type ? typeof type.name === 'object' ? rtl ? type.name.ar : type.name.en : type.name : t('chooseType')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {carType.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -224,19 +296,19 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={model.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
-                        data: model.data, title: t('chooseModel'), typeP: modelId, onApply: (type) => {
+                        data: model.data, title: t('chooseModel'), changeProp: true, typeP: modelId, onApply: (type) => {
                             setModelId(type);
                         }
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('model')}</Text>
-                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{modelId ? typeof modelId.name === 'object' ? rtl ? modelId.name.ar : modelId.name.en : modelId.name : t('chooseModel')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{modelId ? modelId.year : t('chooseModel')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {model.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -252,7 +324,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={strType.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: strType.data, title: t('chooseStrType'), typeP: strTypeId, onApply: (type) => {
                             setStrTypeId(type);
@@ -264,7 +336,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{strTypeId ? typeof strTypeId.name === 'object' ? rtl ? strTypeId.name.ar : strTypeId.name.en : strTypeId.name : t('chooseStrType')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {strType.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -280,7 +352,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={brand.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: [{ id: 'NEW', name: t('new') }, { id: 'USED', name: t('used') }], title: t('chooseState'), typeP: status, onApply: (type) => {
                             setStatus(type);
@@ -292,7 +364,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{status ? typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name : t('chooseState')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {brand.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -308,7 +380,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={extColor.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: extColor.data, title: t('chooseExtColor'), withSearch: true, typeP: extColorId, onApply: (type) => {
                             setExtColorId(type);
@@ -320,7 +392,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{extColorId ? typeof extColorId.name === 'object' ? rtl ? extColorId.name.ar : extColorId.name.en : extColorId.name : t('chooseExtColor')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {extColor.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -336,7 +408,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={inColor.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: inColor.data, title: t('chooseIntColor'), withSearch: true, typeP: inColorId, onApply: (type) => {
                             setInColorId(type);
@@ -348,7 +420,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{inColorId ? typeof inColorId.name === 'object' ? rtl ? inColorId.name.ar : inColorId.name.en : inColorId.name : t('chooseIntColor')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {inColor.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -364,7 +436,7 @@ const TrackOffersModal = (props) => {
                 <TouchableOpacity style={{
                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
-                }} activeOpacity={0.8} onPress={() => {
+                }} activeOpacity={0.8} disabled={city.isLoading} onPress={() => {
                     props.navigation.navigate("ListModal", {
                         data: city.data, title: t('chooseCarLocation'), typeP: cityId, onApply: (type) => {
                             setCityId(type);
@@ -376,7 +448,7 @@ const TrackOffersModal = (props) => {
                         <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{cityId ? typeof cityId.name === 'object' ? rtl ? cityId.name.ar : cityId.name.en : cityId.name : t('chooseCarLocation')}</Text>
                     </View>
                     <View>
-                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                        {city.isLoading ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                     </View>
                 </TouchableOpacity>
             </View>
@@ -394,16 +466,20 @@ const TrackOffersModal = (props) => {
                     paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                 }} activeOpacity={0.8} onPress={() => {
                     props.navigation.navigate("ListModal", {
-                        data: rangeFromData, title: t('choosePrice'), typeP: rangeFrom, onApply: (type) => {
+                        data: rangeFromData, title: t('choosePrice'), typeP: rangeFrom, isPrice: true, onApply: (type) => {
                             setRangeFrom(type);
+                            setRangeToData(getPriceToArray(type));
                         }
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('priceFrom')}</Text>
-                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeFrom ? rangeFrom.name : t('choosePrice')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeFrom ? rangeFrom : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
+                    {rangeFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeFrom(); setRangeToData(getPriceToArray()); }}>
+                        <Icon name="closecircleo" type="AntDesign" color="black" size={9} />
+                    </TouchableOpacity> : null}
                 </TouchableOpacity>
                 <View style={{ marginHorizontal: scale(3) }} />
                 <TouchableOpacity style={{
@@ -411,16 +487,20 @@ const TrackOffersModal = (props) => {
                     paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                 }} activeOpacity={0.8} onPress={() => {
                     props.navigation.navigate("ListModal", {
-                        data: rangeToData, title: t('choosePrice'), typeP: rangeTo, onApply: (type) => {
+                        data: rangeToData, title: t('choosePrice'), typeP: rangeTo, isPrice: true, onApply: (type) => {
                             setRangeTo(type);
+                            setRangeFromData(getPriceFromArray(type));
                         }
                     });
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('priceTo')}</Text>
-                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeTo ? rangeTo.name : t('choosePrice')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeTo ? rangeTo : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
+                    {rangeTo ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeTo(); setRangeFromData(getPriceFromArray()); }}>
+                        <Icon name="closecircleo" type="AntDesign" color="black" size={9} />
+                    </TouchableOpacity> : null}
                 </TouchableOpacity>
             </View>
         );
@@ -490,9 +570,9 @@ const TrackOffersModal = (props) => {
                         shadowRadius: 10,
                         shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
                     }}>
-                        <Button title={t('follow')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                        <Button title={t('follow')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
-                                props.navigation.navigate('TrackOfferSuccessModal');
+                                sendCarOfferRequest();
                             }} />
                     </View>
                 </View>

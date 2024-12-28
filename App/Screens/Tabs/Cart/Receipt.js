@@ -56,9 +56,14 @@ const Receipt = (props) => {
                         <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(payment.remainder).toFixed(2)} ${t('EG')}`}</Text>
                     </View>
 
+                    {payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(payment.fastShipment).toFixed(2)} ${t('EG')}`}</Text>
+                    </View> : null}
+
                     {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${-parseFloat(payment.promocodeValue).toFixed(2)} ${t('EG')}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`-${parseFloat(payment.promocodeValue).toFixed(2)} ${t('EG')}`}</Text>
                     </View> : null}
                 </View>
             </View>

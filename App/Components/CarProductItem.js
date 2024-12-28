@@ -152,30 +152,31 @@ const CarProductItem = props => {
             });
     };
 
-    let addToCart = (add = false) => {
-        if (!add) {
-            let prods = cartProducts.slice();
-            let index = prods.findIndex(x => x.id === (data.id ? data.id : data._id));
-            if (index !== -1) {
-                prods.splice(index, 1);
-                modifyCart(prods, 0);
-            }
-        } else {
-            if (cartProducts.length > 0) {
-                setModalExistCartVisible(true);
-                return;
-            }
-            let prods = cartProducts.slice();
-            prods.push({
-                id: data.id ? data.id : data._id,
-                product: data,
-                quantity: 1,
-                price: priceAfterOffer * 1,
-            });
-            modifyCart(prods, 0);
-            showSuccess(t('Added successfully'));
+    const addToCart = async () => {
+        if (!user.id) {
+            navigation.navigate('LoginModal');
+            return;
         }
-    };
+        if (cartProducts.length > 0 && cartProducts[0].id === data.id) {
+            ShowMessage(t('productExists'), 'info');
+            return;
+        }
+        if (cartProducts.length > 0 && cartProducts[0].id !== data.id) {
+            navigation.navigate('AddToCartSuccessModal', {
+                replace: true, addOnConfirm: async () => {
+                    let response = await modifyCart([data], data.priceAfterOffer);
+                    if (response) {
+                        navigation.navigate('AddToCartSuccessModal');
+                    }
+                }
+            });
+            return;
+        }
+        let response = await modifyCart([data], data.priceAfterOffer);
+        if (response) {
+            navigation.navigate('AddToCartSuccessModal');
+        }
+    }
 
     let addRemoveFav = (isFav = false) => {
         setLoadingFav(true);
@@ -353,11 +354,7 @@ const CarProductItem = props => {
     const renderReserveButton = () => {
         return (
             <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
-                if (!token) {
-                    navigation.navigate('LoginModal');
-                    return;
-                }
-                modifyCart([data], data.priceAfterOffer);
+                addToCart();
             }}>
                 <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
                 <View style={{ marginHorizontal: scale(2) }} />

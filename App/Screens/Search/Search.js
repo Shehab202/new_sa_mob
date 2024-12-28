@@ -167,7 +167,7 @@ const Search = (props) => {
                     alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(12), borderColor: "#393939",
                     borderWidth: 1, borderRadius: 10, overflow: "hidden", height: scaledHeight(10)
                 }}>
-                    <Image source={bannerImage} style={{ flex: 1 }} resizeMode="cover" />
+                    <Image source={{ uri: bannerImage }} style={{ flex: 1 }} resizeMode="cover" />
                 </View>
             );
         }
@@ -206,7 +206,7 @@ const Search = (props) => {
                                 props.navigation.navigate('LoginModal');
                                 return;
                             }
-                            props.navigation.navigate('VehicleRequestModal', { requestType: "REQUEST", title: type === 'CARS_FOR_SALE' ? t('buyRequest') : t('importRequest') });
+                            props.navigation.navigate('VehicleRequestModal', { requestType: type === 'CARS_FOR_SALE' ? "BUY" : "IMPORT", title: type === 'CARS_FOR_SALE' ? t('buyRequest') : t('importRequest') });
                         }}>
                         <Icon name="plus" type="Entypo" color="white" size={11} style={{ marginTop: scale(4) }} />
                         <Text size={8} color="white" style={{ marginHorizontal: scale(2) }}>{type === 'CARS_FOR_SALE' ? t('buyRequest') : t('importRequest')}</Text>

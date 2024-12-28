@@ -74,6 +74,7 @@ export const autoLogin = async () => {
         }
         store.dispatch(initialized(init ? JSON.parse(init) : false));
         const resp = await getCompanyData();
+        console.log("COMPANY::::: ", resp);
         if (resp.data) {
             store.dispatch(setCompany(resp.data.data));
             await AsyncStorage.setItem('company', JSON.stringify(resp.data.data));

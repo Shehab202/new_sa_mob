@@ -30,14 +30,14 @@ const FilterModal = (props) => {
 
     const getPriceFromArray = (rangeTo) => {
         let from = [];
-        from = !rangeTo ? [...company.priceFilters] : company.priceFilters.filter(x =>  rangeTo && rangeTo > x);
+        from = !rangeTo ? [...company.priceFilters] : company.priceFilters.filter(x => rangeTo && rangeTo > x);
         return from;
     }
 
     const getPriceToArray = (rangeFrom) => {
         let to = [];
-        to = company.priceFilters.filter(x => rangeFrom && rangeFrom < x);
-        if (rangeFrom) {
+        to = !rangeFrom ? [...company.priceFilters] : company.priceFilters.filter(x => rangeFrom && rangeFrom < x);
+        if (company.priceFilters.length !== 0) {
             to.push(999999999);
         }
         return to;
@@ -80,7 +80,7 @@ const FilterModal = (props) => {
     const extColor = useQuery(['getExtColor', extColorText], () => getExtColorFn(extColorText));
     const city = useQuery('getCities', getCitiesFn);
 
-    const headers = { headers: { "Accept-Language":  rtl ? "ar" : "en" } };
+    const headers = { headers: { "Accept-Language": rtl ? "ar" : "en" } };
 
     async function getBrandFn(brandText) {
         try {
@@ -587,12 +587,12 @@ const FilterModal = (props) => {
                         <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{rangeFrom ? rangeFrom : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
-                    {rangeFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeFrom(); setRangeTo(); setRangeToData(getPriceToArray()); }}>
+                    {rangeFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeFrom(); setRangeToData(getPriceToArray()); }}>
                         <Icon name="closecircleo" type="AntDesign" color="black" size={9} />
                     </TouchableOpacity> : null}
                 </TouchableOpacity>
-                {rangeFrom ? <View style={{ marginHorizontal: scale(3) }} /> : null}
-                {rangeFrom ? <TouchableOpacity style={{
+                <View style={{ marginHorizontal: scale(3) }} />
+                <TouchableOpacity style={{
                     flex: 1, backgroundColor: "white", borderWidth: 1, borderColor: "#E6E9EA", borderRadius: 15, flexDirection: 'row',
                     paddingHorizontal: scale(10), paddingVertical: scale(6), alignItems: "center"
                 }} activeOpacity={0.8} onPress={() => {
@@ -611,7 +611,7 @@ const FilterModal = (props) => {
                     {rangeTo ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeTo(); setRangeFromData(getPriceFromArray()); }}>
                         <Icon name="closecircleo" type="AntDesign" color="black" size={9} />
                     </TouchableOpacity> : null}
-                </TouchableOpacity> : null}
+                </TouchableOpacity>
             </View>
         );
     }

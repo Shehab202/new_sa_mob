@@ -118,4 +118,5 @@ export default Images = {
     locGif: require('./locGif.gif'),
     buildingGif: require('./buildingGif.gif'),
     card: require('./card.png'),
+    profileGif: require('./profileGif.gif'),
 };
