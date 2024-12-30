@@ -17,7 +17,7 @@ const ChooseAddressModal = (props) => {
         addresses: state.address.addresses,
         rtl: state.lang.rtl,
     }))
-    const [data, setData] = useState(addresses.length > 0 ? addresses : [{ id: 1 }, { id: 2 }, { id: 3 }]);
+    // const [data, setData] = useState(addresses.length > 0 ? addresses : []);
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
@@ -53,8 +53,8 @@ const ChooseAddressModal = (props) => {
                                     chosenAddress(address);
                                     props.navigation.pop();
                                 }} />
-                            )} data={data}
-                            ListEmptyComponent={<View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('noResultsFound')}</Text></View>}
+                            )} data={addresses.length > 0 ? addresses : []}
+                            // ListEmptyComponent={<View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('noResultsFound')}</Text></View>}
                             ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}
                             ListFooterComponent={
                                 <TouchableOpacity activeOpacity={0.8} style={{
