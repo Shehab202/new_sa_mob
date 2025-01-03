@@ -213,7 +213,7 @@ const CarProductItem = props => {
             deleteSubscriptionApi(data.id).then(res => {
                 setLoadingSub(false);
                 setIsSubbed(false);
-                dispatch(refresh(['subList', 'homeList', 'searchList', 'subList']));
+                dispatch(refresh(['subList', 'homeList', 'searchList']));
                 ShowMessage(t('followOfferCanceled'), 'success');
             }).catch(error => {
                 setLoadingSub(false);
@@ -224,7 +224,7 @@ const CarProductItem = props => {
             addSubscriptionApi(data.id).then(res => {
                 setLoadingSub(false);
                 setIsSubbed(true);
-                dispatch(refresh(['subList', 'homeList', 'searchList', 'subList']));
+                dispatch(refresh(['subList', 'homeList', 'searchList']));
                 ShowMessage(t('followSuccess'), 'success');
             }).catch(error => {
                 setLoadingSub(false);

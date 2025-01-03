@@ -26,8 +26,8 @@ target 'syartak' do
   # React Native Maps dependencies
   rn_maps_path = '../node_modules/react-native-maps'
   pod 'react-native-google-maps', :path => rn_maps_path
-  pod 'GoogleMaps' => '6.2.1'
-  pod 'Google-Maps-iOS-Utils' => '4.1.0'
+  pod 'GoogleMaps' => '3.5.0'
+  pod 'Google-Maps-iOS-Utils' => '2.1.0'
     
   config = use_native_modules!
 

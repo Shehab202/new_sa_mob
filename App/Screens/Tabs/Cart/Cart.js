@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, TouchableOpacity, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Text } from '../../../Components';
@@ -34,8 +34,28 @@ const Cart = (props) => {
     const [error, setError] = useState(false);
     const [loadingOrder, setLoadingOrder] = useState(false);
     const [manualPaymentInfo, setManualPaymentInfo] = useState();
+    const [keybaordShow, setKeybaordShow] = useState(false);
 
     const dispatch = useDispatch();
+
+    useEffect(() => {
+        let subShow = null;
+        let subHide = null;
+        if (Platform.OS === 'ios') {
+            subShow = Keyboard.addListener('keyboardDidShow', (e) => {
+                setKeybaordShow(true);
+            });
+            subHide = Keyboard.addListener('keyboardDidHide', (e) => {
+                setKeybaordShow(false);
+            });
+        }
+        return () => {
+            if (Platform.OS === 'ios') {
+                subShow.remove();
+                subHide.remove();
+            }
+        }
+    }, []);
 
     useEffect(() => {
         setProduct(products.length > 0 ? products[0] : null);
@@ -286,24 +306,26 @@ const Cart = (props) => {
                     props.navigation.jumpTo('Home');
                 }
             }} />
-            <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, }}>
-                <ScrollView style={{ flex: 1, paddingTop: scale(10) }} contentContainerStyle={{ paddingBottom: scale(10) }}
-                    showsVerticalScrollIndicator={false}>
-                    {renderVehicle()}
-                    {renderExpressShipment()}
-                    {renderShipmentMethod()}
-                    <DiscountInput />
-                    <PaymentMethods submitTransferFrom={(values) => {
-                        setManualPaymentInfo(values);
-                        setTimeout(() => {
-                            confirmOrder();
-                        }, 150);
-                    }} />
-                </ScrollView>
-                <Receipt product={cartData.car} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {
-                    confirmOrder();
-                }} />
-            </View>
+            <KeyboardAvoidingView style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, }} enabled={Platform.OS === 'ios'} behavior="padding">
+                <View style={{ flex: 1 }}>
+                    <ScrollView style={{ flex: 1, paddingTop: scale(10) }} contentContainerStyle={{ paddingBottom: scale(10) }}
+                        showsVerticalScrollIndicator={false}>
+                        {renderVehicle()}
+                        {renderExpressShipment()}
+                        {renderShipmentMethod()}
+                        <DiscountInput />
+                        <PaymentMethods submitTransferFrom={(values) => {
+                            setManualPaymentInfo(values);
+                            setTimeout(() => {
+                                confirmOrder();
+                            }, 150);
+                        }} />
+                    </ScrollView>
+                    {keybaordShow ? null : <Receipt product={cartData.car} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {
+                        confirmOrder();
+                    }} />}
+                </View>
+            </KeyboardAvoidingView>
         </View>
     );
 }
