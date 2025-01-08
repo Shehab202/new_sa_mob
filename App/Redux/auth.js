@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-community/async-storage";
 import { createSlice } from "@reduxjs/toolkit";
-import { getCompanyData, getPaymentMethodsApi, getUserInfo, logoutApi, removeBearerAuth, setBearerAuth, setNotifToken } from "../Utils/api";
+import { getCompanyData, getInstallmentMethodsApi, getPaymentMethodsApi, getUserInfo, logoutApi, removeBearerAuth, setBearerAuth, setNotifToken } from "../Utils/api";
 import { store } from "./store";
 import messaging from '@react-native-firebase/messaging';
 import { clearCart, getCartData } from "./cart";
@@ -19,6 +19,7 @@ const authReducer = createSlice({
         gmail: false,
         company: {},
         paymentMethods: [],
+        installmentMethods: [],
         tmpVerify: {},
     },
     reducers: {
@@ -48,6 +49,9 @@ const authReducer = createSlice({
         setPaymentMethods: (state, action) => {
             state.paymentMethods = action.payload;
         },
+        setInstallmentMethods: (state, action) => {
+            state.installmentMethods = action.payload;
+        },
         setTmpVerify: (state, action) => {
             state.tmpVerify = action.payload;
         },
@@ -60,7 +64,6 @@ const authReducer = createSlice({
 });
 
 export const autoLogin = async () => {
-    getPaymentMethods();
     try {
         const tmpVerify = await AsyncStorage.getItem('TmpVerify');
         const user = await AsyncStorage.getItem('User');
@@ -165,14 +168,31 @@ export const setInitialized = async () => {
 
 export const getPaymentMethods = async () => {
     try {
-        let response = await getPaymentMethodsApi({ active: true });
+        let response = await getPaymentMethodsApi({ active: true, limit: 20 });
         if (response) {
             console.log("PAYMENT METHODS:::: ", response.data);
             store.dispatch(setPaymentMethods(response.data));
+            return true;
         }
+        return false;
     }
     catch (error) {
+        return false;
+    }
+}
 
+export const getInstallmentMethods = async () => {
+    try {
+        let response = await getInstallmentMethodsApi({ active: true, limit: 20 });
+        if (response) {
+            console.log("INSTALLMENT METHODS:::: ", response.data);
+            store.dispatch(setInstallmentMethods(response.data));
+            return true;
+        }
+        return false;
+    }
+    catch (error) {
+        return false;
     }
 }
 
@@ -192,5 +212,5 @@ export const setTmpVerifyStorage = async (tmpVerify, remove = false) => {
 
 
 export const { setLoginSocial, initialized, setUser, updateUser, setFcmToken,
-    setCompany, setPaymentMethods, setTmpVerify, logout } = authReducer.actions;
+    setCompany, setPaymentMethods, setInstallmentMethods, setTmpVerify, logout } = authReducer.actions;
 export default authReducer.reducer;

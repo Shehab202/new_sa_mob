@@ -27,6 +27,8 @@
         "search": "Search",
         "doneSuccess": "Done successfully",
         "chooseImageFrom": "Choose image from",
+        "update": "Update",
+        "updateNeeded": "There are updates for the app, please update",
 
         "/////////////////////////////////////////////////": "////////////////////////////////////",
         
@@ -561,8 +563,6 @@
         "followOfferCanceled": "Follow canceled successfully",
         "follow": "Follow",
         "followDataNeeded": "Car details required",
-        "update": "Update",
-        "updateNeeded": "There are updates for the app, please update",
         "enterAsVisitor": "Enter as a visitor",
         "My ordersLong": "My Orders",
         "moreLong": "More",
@@ -752,6 +752,9 @@
         "productExists": "Vehicle already exists in cart",
         "addedToCart1": "Are you sure you want to add the vehicle to the cart ?",
         "addedToCartMsg1": "The current vehicle in cart will be replaced",
-        "days": "days"
+        "days": "days",
+        "installmentServiceTitle": "Installment service",
+        "installmentWith": "Installment via",
+        "contactUsWith": "Contact us if you would like to know more"
     }
 }

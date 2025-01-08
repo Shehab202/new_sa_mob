@@ -9,7 +9,7 @@ import { setLangStorage } from '../../Redux/lang';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
-import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, getProductDetailsApi, getProductsApi } from '../../Utils/api';
+import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, getProductDetailsApi, getProductsApi, markAsViewedApi } from '../../Utils/api';
 import { API_ENDPOINT } from '../../configs';
 import ProductSlider from './ProductSlider';
 import ShareDetails from './ShareDetails';
@@ -41,6 +41,12 @@ const ProductDetails = (props) => {
         getProductDetails();
     }, []);
 
+    const markAsViewed = (id) => {
+        if (token) {
+            markAsViewedApi(id);
+        }
+    }
+
     const getProductDetails = () => {
         setLoading(true);
         getProductDetailsApi(id, user ? { userId: user.id } : {}).then(res => {
@@ -48,6 +54,7 @@ const ProductDetails = (props) => {
             getSimilarProducts(res.data.brand);
             setIsSubbed(res.data.followOffers);
             setLoading(false);
+            markAsViewed(id);
             console.log("RES:::: ", res.data);
         }).catch(error => {
             console.log("ERROR::: ", error);
@@ -167,6 +174,22 @@ const ProductDetails = (props) => {
         );
     }
 
+    const renderInstallment = () => {
+        if (data.includeInstallments) {
+            return (
+                <View style={{ borderTopWidth: 1, borderColor: "#E9E9E9", marginTop: scale(6), paddingTop: scale(6), paddingBottom: scale(4), flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20) }}>
+                    <Image source={Images.calendar} equalSize={7} resizeMode="contain" />
+                    <Text size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(4) }}>{t('installmentService')}</Text>
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate('InstallmentModal');
+                    }}>
+                        <Image source={Images.info2} equalSize={5.5} resizeMode="contain" />
+                    </TouchableOpacity>
+                </View>
+            );
+        }
+    }
+
     const renderColors = () => {
         return (
             <View style={{
@@ -260,16 +283,7 @@ const ProductDetails = (props) => {
                     }}>
                         {renderInfo()}
 
-                        <View style={{ borderTopWidth: 1, borderColor: "#E9E9E9", marginTop: scale(6), paddingTop: scale(6), paddingBottom: scale(4), flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20) }}>
-                            <Image source={Images.calendar} equalSize={7} resizeMode="contain" />
-                            <Text size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(4) }}>{t('installmentService')}</Text>
-                            <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
-                            }}>
-                                <Image source={Images.info2} equalSize={5.5} resizeMode="contain" />
-                            </TouchableOpacity>
-                        </View>
-
+                        {renderInstallment()}
                         {renderShipmentInfo()}
                         {renderColors()}
                         <ShareDetails id={data.id} views={data.numberOfViews} isFav={data.favorite} />

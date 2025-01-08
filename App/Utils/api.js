@@ -481,6 +481,19 @@ export const getPaymentMethodsApi = async (params) => {
     }
 }
 
+export const getInstallmentMethodsApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/installment-methods`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
 export const changePasswordApi = async (data) => {
     try {
         let response = await Api.post(`${API_ENDPOINT1}/auth/update-password`, data);
@@ -666,6 +679,19 @@ export const getCarOrderDetailApi = async (id) => {
 export const createCarRequestApi = async (data) => {
     try {
         let response = await Api.post(`${API_ENDPOINT1}/car-requests`, data, { headers: { 'Content-Type': 'multipart/form-data' }});
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const markAsViewedApi = async (id) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT1}/cars/${id}/mark-as-seen`);
         if (response.ok) {
             return response.data;
         }
