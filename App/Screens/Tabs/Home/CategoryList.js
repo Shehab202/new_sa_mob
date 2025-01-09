@@ -40,9 +40,9 @@ const CategoryList = (props) => {
 
     return (
         <View style={{ alignSelf: 'stretch' }}>
-            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(8), height: scaledHeight(16) }}>
+            <View style={{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(16) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
-                    contentContainerStyle={{ paddingEnd: scale(20) }} renderItem={({ item }) => renderRow(item)}
+                    contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
         </View>

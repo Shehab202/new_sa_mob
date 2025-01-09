@@ -53,9 +53,9 @@ const BenefitsList = (props) => {
                 </View>
                 <Image source={Images.sparkle} equalSize={6} style={{ transform: [{ scaleX: -1 }] }} resizeMode="contain" />
             </View>
-            <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginTop: scale(8), height: scaledHeight(19) }}>
+            <View style={{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(19) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
-                    contentContainerStyle={{ paddingEnd: scale(20) }} renderItem={({ item }) => renderRow(item)}
+                    contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
         </View>

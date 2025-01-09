@@ -74,6 +74,7 @@ const Cart = (props) => {
         getCarForCartApi(products[0].id, params).then(res => {
             setCartData(res.data);
             console.log("CAR CART::::: ", res.data);
+            setDeliveryType(res.data.car.deliveryMethod.id === 'BOTH' ? "HOME" : res.data.car.deliveryMethod.id);
             setLoading(false);
             setError(false);
         }).catch(error => {
@@ -190,6 +191,9 @@ const Cart = (props) => {
     }
 
     const renderShipmentMethod = () => {
+        if (cartData.car.deliveryMethod.id !== 'BOTH') {
+            return;
+        }
         return (
             <View style={{
                 marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",

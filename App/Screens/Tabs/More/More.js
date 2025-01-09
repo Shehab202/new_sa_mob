@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView } from 'react-native';
+import { TouchableOpacity, View, ScrollView, Linking } from 'react-native';
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Button, Header, Icon, Image, Text } from '../../../Components';
@@ -11,10 +11,11 @@ import OptionRow from './OptionRow';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
-    const { token, version, user } = useSelector(state => ({
+    const { token, version, user, rtl } = useSelector(state => ({
         token: state.auth.token,
         version: state.network.version,
         user: state.auth.user,
+        rtl: state.lang.rtl,
     }));
 
     useEffect(() => {
@@ -72,7 +73,9 @@ const More = (props) => {
 
                     <OptionRow image={Images.services} text={t('ourService')} big onPress={() => props.navigation.navigate('OurServices')} />
                     <OptionRow image={Images.branches} text={t('Our branches')} onPress={() => props.navigation.navigate('Branches')} />
-                    <OptionRow image={Images.info} text={t('whoAreWe')} small />
+                    <OptionRow image={Images.info} text={t('whoAreWe')} small onPress={() => {
+                        Linking.openURL(`https://test.yourcar-d.com/${rtl ? 'ar' : 'en'}/about-us`);
+                    }} />
 
                     <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('supportAndHelp')}</Text>

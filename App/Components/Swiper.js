@@ -11,7 +11,7 @@ import defaultStyles from "../Utils/defaultStyles";
 
 const Swiper = (props) => {
 
-    const { data, hidePagination, overrideResizeMode } = props;
+    const { data, overrideWidth, hidePagination, overrideResizeMode } = props;
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const renderItem = (item, index) => {
@@ -30,8 +30,8 @@ const Swiper = (props) => {
     if (data && data.length > 0) {
         return (
             <>
-                <Carousel sliderWidth={scaledWidth(100)} sliderHeight={scaledHeight(props.height)}
-                    itemWidth={scaledWidth(100)} itemHeight={scaledHeight(props.height)}
+                <Carousel sliderWidth={scaledWidth(overrideWidth ? overrideWidth : 100)} sliderHeight={scaledHeight(props.height)}
+                    itemWidth={scaledWidth(overrideWidth ? overrideWidth : 100)} itemHeight={scaledHeight(props.height)}
                     data={data} renderItem={({ item }, index) => renderItem(item, index)}
                     layout={'default'}
                     autoplayDelay={1000} autoplayInterval={3000} loop={true} autoplay={true}

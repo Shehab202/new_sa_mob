@@ -4,13 +4,14 @@ import { TouchableOpacity, View, ScrollView, I18nManager } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Header, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
-import { updateUser } from '../../Redux/auth';
+import { updateUser, UserData } from '../../Redux/auth';
 import { setLangStorage } from '../../Redux/lang';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import RNRestart from 'react-native-restart';
 import { updateProfileApi } from '../../Utils/api';
+import ShowMessage from '../../Utils/ShowMessage';
 
 const Settings = (props) => {
     const { t, i18n } = useTranslation();
@@ -19,54 +20,87 @@ const Settings = (props) => {
         user: state.auth.user,
         token: state.auth.token,
     }));
-    const [notifActive, setNotifActive] = useState(false);
+    // const [notifActive, setNotifActive] = useState(user.notification);
     const [notifLoading, setNotifLoading] = useState(false);
     const [loadingLang, setLoadingLang] = useState(false);
 
     const dispatch = useDispatch();
 
+    const toggleNotif = () => {
+        setNotifLoading(true);
+        updateProfileApi({ notification: !user.notification }).then(res => {
+            console.log("RES UPDATE:::: ", res);
+            ShowMessage(!user.notification ? t('startNotification') : t('stopNotification'), 'success');
+            UserData(res, true, true);
+            setNotifLoading(false);
+        }).catch(error => {
+            ShowMessage(error, 'fail');
+            setNotifLoading(false);
+        })
+    }
+
     const changeLang = (lang) => {
-        if (i18n.language === 'en' && lang === "ar") {
-            setLoadingLang(true);
-            updateProfileApi({ language: "ar" }).then(res => {
-                setLoadingLang(false);
-                setLangStorage(true);
-                dispatch(updateUser({ user: res }));
-                i18n.changeLanguage('ar').then(l => {
-                    I18nManager.allowRTL(true);
-                    I18nManager.forceRTL(true);
-                    RNRestart.Restart();
+        if (token) {
+            if (i18n.language === 'en' && lang === "ar") {
+                setLoadingLang(true);
+                updateProfileApi({ language: "ar" }).then(res => {
+                    setLoadingLang(false);
+                    setLangStorage(true);
+                    dispatch(updateUser({ user: res }));
+                    i18n.changeLanguage('ar').then(l => {
+                        I18nManager.allowRTL(true);
+                        I18nManager.forceRTL(true);
+                        RNRestart.Restart();
+                    });
+                }).catch(error => {
+                    setLoadingLang(false);
+                    setLangStorage(true);
+                    i18n.changeLanguage('ar').then(l => {
+                        I18nManager.allowRTL(true);
+                        I18nManager.forceRTL(true);
+                        RNRestart.Restart();
+                    });
                 });
-            }).catch(error => {
-                setLoadingLang(false);
-                setLangStorage(true);
-                i18n.changeLanguage('ar').then(l => {
-                    I18nManager.allowRTL(true);
-                    I18nManager.forceRTL(true);
-                    RNRestart.Restart();
+            }
+            else if (i18n.language === 'ar' && lang === 'en') {
+                setLoadingLang(true);
+                updateProfileApi({ language: "en" }).then(res => {
+                    setLoadingLang(false);
+                    setLangStorage(false);
+                    dispatch(updateUser({ user: res }));
+                    i18n.changeLanguage('en').then(l => {
+                        I18nManager.forceRTL(false);
+                        I18nManager.allowRTL(false);
+                        RNRestart.Restart();
+                    });
+                }).catch(error => {
+                    setLoadingLang(false);
+                    setLangStorage(false);
+                    i18n.changeLanguage('en').then(l => {
+                        I18nManager.forceRTL(false);
+                        I18nManager.allowRTL(false);
+                        RNRestart.Restart();
+                    });
                 });
-            });
+            }
         }
-        else if (i18n.language === 'ar' && lang === 'en') {
-            setLoadingLang(true);
-            updateProfileApi({ language: "en" }).then(res => {
-                setLoadingLang(false);
-                setLangStorage(false);
-                dispatch(updateUser({ user: res }));
-                i18n.changeLanguage('en').then(l => {
-                    I18nManager.forceRTL(false);
-                    I18nManager.allowRTL(false);
+        else {
+            if (i18n.language === 'en' && lang === "ar") {
+                setLangStorage(true);
+                i18n.changeLanguage('ar').then(l => {
+                    I18nManager.allowRTL(true);
+                    I18nManager.forceRTL(true);
                     RNRestart.Restart();
                 });
-            }).catch(error => {
-                setLoadingLang(false);
+            }
+            else if (i18n.language === 'ar' && lang === 'en') {
                 setLangStorage(false);
                 i18n.changeLanguage('en').then(l => {
                     I18nManager.forceRTL(false);
                     I18nManager.allowRTL(false);
                     RNRestart.Restart();
                 });
-            });
+            }
         }
     }
 
@@ -95,8 +129,8 @@ const Settings = (props) => {
                     </View>
                     <View style={{ paddingHorizontal: scale(10) }}>
                         <Switch disabled={notifLoading} onPress={() => {
-                            setNotifActive(!notifActive);
-                        }} active={notifActive} />
+                            toggleNotif();
+                        }} active={user.notification} />
                     </View>
                 </View> : null}
 

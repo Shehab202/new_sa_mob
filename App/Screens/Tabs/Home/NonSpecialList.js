@@ -66,9 +66,9 @@ const NonSpecialList = (props) => {
                 </TouchableOpacity>
             </View>
 
-            <View style={{ alignSelf: 'stretch', marginStart: scale(20), height: scaledWidth(65) }}>
+            <View style={{ alignSelf: 'stretch', height: scaledWidth(65) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
-                    contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
+                    contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
         </View>

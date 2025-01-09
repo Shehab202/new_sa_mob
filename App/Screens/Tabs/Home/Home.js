@@ -131,7 +131,7 @@ const Home = (props) => {
                 {/* <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
                     {_data}
                 </Swiper> */}
-                <CSwiper data={sliderData} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} hidePagination overrideResizeMode="stretch" />
+                <CSwiper data={sliderData} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} hidePagination overrideResizeMode="stretch" />
             </View>
         );
     }

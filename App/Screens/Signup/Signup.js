@@ -132,13 +132,13 @@ const Signup = (props) => {
                                 </View>
                                 {props.touched.r_password && props.errors.r_password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.r_password && props.errors.r_password}</Text> : null}
 
-                                <View style={{ marginTop: scale(10), flexDirection: 'row', alignItems: 'center' }}>
+                                <View style={{ marginTop: scale(16), flexDirection: 'row', }}>
                                     <RadioButton check active={active} borderRadius={7} borderColor={colors.textSecondary} size={5.5} innerSize={5.5} innerColor={colors.textSecondary} onPress={(val) => {
                                         setActive(val);
                                     }} />
-                                    <View style={{ flexDirection: 'row', alignItems: "center", marginHorizontal: scale(10), paddingBottom: scale(4) }}>
-                                        <Text color="white" size={8} style={{}}>{t('readTerms')}</Text>
-                                        <Text color={colors.textSecondary} size={8} line onPress={() => {
+                                    <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: "center", marginHorizontal: scale(10), paddingBottom: scale(4), flex: 1, flexWrap: 'wrap' }}>
+                                        <Text color="white" size={8} style={{ lineHeight: lineScale(10) }}>{t('readTerms')}</Text>
+                                        <Text color={colors.textSecondary} size={8} line style={{ lineHeight: lineScale(10) }} onPress={() => {
                                             navigation.navigate('Terms');
                                         }}>{t('terms and conditions')}</Text>
                                     </View>

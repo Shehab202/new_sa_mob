@@ -166,6 +166,7 @@ export const ForgetPassword = (props) => {
     let submitThirdStep = (values) => {
         setLoading(true);
         // console.log("VERIFY CODE:::: ", verificationCode);
+        console.log("DATA CHANGE PASS::: ", { phone: `+${country.cca2}${phone}`, password: values.password, code: verificationCode })
         confirmChangeApi({ phone: `+${country.cca2}${phone}`, password: values.password, code: verificationCode }).then(res => {
             setLoading(false);
             navigation.pop();

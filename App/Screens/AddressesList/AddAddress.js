@@ -79,14 +79,15 @@ const AddAddress = (props) => {
         city: yup.string().required(`${t('city')} ${t('required1')}`),
         region: yup.string().required(`${t('district')} ${t('required1')}`),
         street: yup.string().required(`${t('street')} ${t('required')}`),
-        // phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
+        phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
     let submit = (values) => {
-        // console.log("VALUES:::: ", values);
         let _values = { ...values };
         _values.lat = location.lat;
         _values.long = location.long;
+        _values.phone = `+${countryModal.cca2}${values.phone}`;
+        console.log("VALUES:::: ", _values);
         setLoading(true);
         if (edit) {
             // console.log("ID::: ", data.id);
@@ -122,7 +123,7 @@ const AddAddress = (props) => {
                 <Formik initialValues={{
                     name: data ? data.name : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
                     region: data ? data.region.id : '', street: data ? data.street : '',
-                    // phone: data ? data.phone : '',
+                    phone: data ? data.phone : '',
                 }} validationSchema={validationSchema} onSubmit={(values) => {
                     submit(values);
                 }}>
@@ -184,7 +185,7 @@ const AddAddress = (props) => {
                                                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
                                                 }} disabled={city.isFetching} activeOpacity={0.8} onPress={() => {
                                                     props.navigation.navigate("ListModal", {
-                                                        data: city.data, title: t('chooseGovernorate'), typeP: cityId, onApply: (type) => {
+                                                        data: city.data, title: t('chooseGovernorate'), withSearch: true, typeP: cityId, onApply: (type) => {
                                                             setCityId(type);
                                                             setRegionId();
                                                             form.setFieldValue('city', type.id);
@@ -211,7 +212,7 @@ const AddAddress = (props) => {
                                                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
                                                 }} disabled={region.isFetching} activeOpacity={0.8} onPress={() => {
                                                     props.navigation.navigate("ListModal", {
-                                                        data: region.data, title: t('chooseDistrict'), typeP: regionId, onApply: (type) => {
+                                                        data: region.data, title: t('chooseDistrict'), withSearch: true, typeP: regionId, onApply: (type) => {
                                                             setRegionId(type);
                                                             form.setFieldValue('region', type.id);
                                                         }
@@ -247,7 +248,7 @@ const AddAddress = (props) => {
                                         </View>
                                         {form.touched.street && form.errors.street ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.street && form.errors.street}</Text> : null}
 
-                                        {/* <View style={{
+                                        <View style={{
                                             alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
                                             backgroundColor: "white", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
                                             paddingHorizontal: scale(10), marginTop: scale(10),
@@ -257,14 +258,14 @@ const AddAddress = (props) => {
                                                 <Input {...form} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                     onChangeText={form.handleChange('phone')} keyboardType="number-pad" onBlur={form.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={form.values.phone} />
                                             </View>
-                                            <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} disabled={true} onPress={() => setCountryModalVisible(true)}>
+                                            <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} onPress={() => setCountryModalVisible(true)}>
                                                 <Flag countryCode={(countryModal.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
                                                 <Text color={colors.textSecondary} size={6.5}>{`+`}</Text>
                                                 <Text color={colors.textSecondary} size={6.5}>{`${countryModal.cca2}`}</Text>
                                                 <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
                                             </TouchableOpacity>
                                         </View>
-                                        {form.touched.phone && form.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.phone && form.errors.phone}</Text> : null} */}
+                                        {form.touched.phone && form.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.phone && form.errors.phone}</Text> : null}
 
                                     </View>
                                 </ScrollView>

@@ -23,6 +23,10 @@ const Row = (props) => {
     }));
     const [loading, setLoading] = useState(false);
 
+    // useEffect(() => {
+    //     console.log("ITEM::: ", item);
+    // }, []);
+
     const requestDelete = () => {
         setLoading(true);
         deleteAddressApi(item.id).then(res => {
