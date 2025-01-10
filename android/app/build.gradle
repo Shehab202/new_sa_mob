@@ -120,9 +120,9 @@ android {
         }
         release {
              if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
-                storeFile file('./Shecar.keystore')
+                storeFile file('./OTSfile.keystore')
                 storePassword 'ots123'
-                keyAlias 'shecar'
+                keyAlias 'ots'
                 keyPassword 'ots123'
             }
         }
