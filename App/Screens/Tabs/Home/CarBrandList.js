@@ -24,12 +24,12 @@ const CarBrandList = (props) => {
     const renderRow = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                navigation.navigate("Search", { name: item.name, brandImage: item.image });
+                navigation.navigate("Search", { name: item.name, brandImage: item.image, brandId: item.id });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(28)
             }}>
-                <Image source={{ uri: `${item.image}` }} equalSize={11} resizeMode="contain" />
+                <Image source={{ uri: `${item.image}` }} equalSize={14} resizeMode="contain" />
             </TouchableOpacity>
         );
     }

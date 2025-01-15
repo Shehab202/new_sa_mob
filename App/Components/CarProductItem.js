@@ -22,7 +22,7 @@ import colors from '../Utils/colors';
 import Images from '../Assets/Images';
 import defaultStyles from '../Utils/defaultStyles';
 import Switch from './Switch';
-import { addFavoriteApi, deleteSubscriptionApi, removeFavoriteApi } from '../Utils/api';
+import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, removeFavoriteApi } from '../Utils/api';
 
 const CarProductItem = props => {
     const {
@@ -62,6 +62,10 @@ const CarProductItem = props => {
     const [isSubbed, setIsSubbed] = useState(data.followOffers)
     const [totalPrice, setTotalPrice] = useState(0);
     const [priceAfterOffer, setPriceAfterOffer] = useState(0);
+
+    useEffect(() => {
+        setIsSubbed(data.followOffers);
+    }, [data.followOffers]);
 
     const lang = () => {
         return rtl ? "ar" : "en";

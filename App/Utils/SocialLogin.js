@@ -66,8 +66,8 @@ export const googleLogin = async (onSuccess, onError) => {
       loginHint: '', // [iOS] The user's ID, or email address, to be prefilled in the authentication UI if possible. [See docs here](https://developers.google.com/identity/sign-in/ios/api/interface_g_i_d_sign_in.html#a0a68c7504c31ab0b728432565f6e33fd)
       forceConsentPrompt: true, // [Android] if you want to show the authorization prompt at each login.
       accountName: '', // [Android] specifies an account name on the device that should be used
-      iosClientId:
-        '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
+      iosClientId: '578634367371-jnp7rm1dnh1nfqjhhkl9ps6eogha7c6g.apps.googleusercontent.com'
+        // '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
     });
   } else if (Platform.OS === 'android') {
     GoogleSignin.hasPlayServices().catch();

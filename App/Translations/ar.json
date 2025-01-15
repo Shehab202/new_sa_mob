@@ -755,6 +755,8 @@
         "days": "أيام",
         "installmentServiceTitle": "خدمة التقسيط",
         "installmentWith": "التقسيط عن طريق",
-        "contactUsWith": "تواصل معنا اذا كنت ترغب قي معرفة المزيد"
+        "contactUsWith": "تواصل معنا اذا كنت ترغب قي معرفة المزيد",
+        "sureDeleteAddress": "هل أنت متأكد من حذف العنوان ؟",
+        "sureDeleteCart": "هل أنت متأكد من حذف السيارة من عربة التسوق ؟"
     }
 }

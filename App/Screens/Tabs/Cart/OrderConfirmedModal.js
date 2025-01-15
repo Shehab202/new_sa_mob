@@ -19,6 +19,8 @@ const OrderConfirmedModal = (props) => {
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
             <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
+                dispatch(refresh('orderList'));
+                clearCart();
                 props.navigation.pop();
             }}>
                 <View style={{ flex: 1 }} />

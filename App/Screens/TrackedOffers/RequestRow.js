@@ -40,34 +40,50 @@ const RequestRow = (props) => {
             alignSelf: 'stretch', borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", marginHorizontal: scale(20),
             paddingHorizontal: scale(12), paddingVertical: scale(10)
         }}>
-            <View style={{ alignSelf: "stretch", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between" }}>
-                <View style={{ alignSelf: "stretch" }}>
+                <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
                     <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('brand')}</Text>
-                    {item.class ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('class')}</Text> : null}
-                    {item.carType ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('carType')}</Text> : null}
-                    {item.model ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('model')}</Text> : null}
-                    {item.structureType ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('structureType')}</Text> : null}
-                    {item.carStatus ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('status')}</Text> : null}
-                    {item.exteriorColor ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('extColor')}</Text> : null}
-                    {item.interiorColor ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('inColor')}</Text> : null}
-                    {item.location ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('carLocation')}</Text> : null}
-                    {item.fromPrice ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('priceFrom')}</Text> : null}
-                    {item.toPrice ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('priceTo')}</Text> : null}
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.brand.name === 'object' ? rtl ? item.brand.name.ar : item.brand.name.en : item.brand.name}</Text>
                 </View>
-                <View style={{ alignSelf: 'stretch', alignItems: "flex-end", flex: 1 }}>
-                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.brand.name === 'object' ? rtl ? item.brand.name.ar : item.brand.name.en : item.brand.name}</Text>
-                    {item.class ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.class.name === 'object' ? rtl ? item.class.name.ar : item.class.name.en : item.class.name}</Text> : null}
-                    {item.carType ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.carType.name === 'object' ? rtl ? item.carType.name.ar : item.carType.name.en : item.carType.name}</Text> : null}
-                    {item.model ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{item.model}</Text> : null}
-                    {item.structureType ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.structureType.name === 'object' ? rtl ? item.structureType.name.ar : item.structureType.name.en : item.structureType.name}</Text> : null}
-                    {item.carStatus ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.carStatus.name === 'object' ? rtl ? item.carStatus.name.ar : item.carStatus.name.en : item.carStatus.name}</Text> : null}
-                    {item.exteriorColor ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.exteriorColor.name === 'object' ? rtl ? item.exteriorColor.name.ar : item.exteriorColor.name.en : item.exteriorColor.name}</Text> : null}
-                    {item.interiorColor ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.interiorColor.name === 'object' ? rtl ? item.interiorColor.name.ar : item.interiorColor.name.en : item.interiorColor.name}</Text> : null}
-                    {item.location ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{typeof item.location.name === 'object' ? rtl ? item.location.name.ar : item.location.name.en : item.location.name}</Text> : null}
-                    {item.fromPrice ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{`${item.fromPrice} ${t('EG')}`}</Text> : null}
-                    {item.toPrice ? <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{`${item.toPrice} ${t('EG')}`}</Text> : null}
-                </View>
-            </View>
+                {item.class ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('class')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.class.name === 'object' ? rtl ? item.class.name.ar : item.class.name.en : item.class.name}</Text>
+                </View> : null}
+                {item.carType ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('carType')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.carType.name === 'object' ? rtl ? item.carType.name.ar : item.carType.name.en : item.carType.name}</Text>
+                </View> : null}
+                {item.model ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('model')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{item.model}</Text>
+                </View> : null}
+                {item.structureType ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('structureType')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.structureType.name === 'object' ? rtl ? item.structureType.name.ar : item.structureType.name.en : item.structureType.name}</Text>
+                </View> : null}
+                {item.carStatus ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('status')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.carStatus.name === 'object' ? rtl ? item.carStatus.name.ar : item.carStatus.name.en : item.carStatus.name}</Text>
+                </View> : null}
+                {item.exteriorColor ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('extColor')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.exteriorColor.name === 'object' ? rtl ? item.exteriorColor.name.ar : item.exteriorColor.name.en : item.exteriorColor.name}</Text>
+                </View> : null}
+                {item.interiorColor ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('inColor')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.interiorColor.name === 'object' ? rtl ? item.interiorColor.name.ar : item.interiorColor.name.en : item.interiorColor.name}</Text>
+                </View> : null}
+                {item.location ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('carLocation')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{typeof item.location.name === 'object' ? rtl ? item.location.name.ar : item.location.name.en : item.location.name}</Text>
+                </View> : null}
+                {item.fromPrice ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('priceFrom')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{`${item.fromPrice} ${t('EG')}`}</Text>
+                </View> : null}
+                {item.toPrice ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
+                    <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('priceTo')}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}>{`${item.toPrice} ${t('EG')}`}</Text>
+                </View> : null}
             <TouchableOpacity disabled={loading} activeOpacity={0.8} style={{
                 borderRadius: 20, flex: 1, backgroundColor: "#EDEDED", marginTop: scale(6),
                 paddingTop: scale(4), paddingBottom: scale(6), alignItems: 'center', justifyContent: 'center'

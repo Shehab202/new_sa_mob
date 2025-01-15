@@ -1,7 +1,7 @@
 import React, { Component, useEffect, useState } from 'react';
 import { Text, Button, Image, Icon, RadioButton } from '../../Components';
 import { connect, useSelector } from 'react-redux';
-import { Platform, View, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback, KeyboardAvoidingView } from 'react-native';
+import { Platform, View, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
 import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
 import { API_ENDPOINT, API_ENDPOINT1 } from '../../configs';
@@ -70,6 +70,7 @@ const FilterModal = (props) => {
     const [extColorOpen, setExtColorOpen] = useState(false);
     const [cityOpen, setCityOpen] = useState(false);
     const [rangeOpen, setRangeOpen] = useState(false);
+    const [keybaordShow, setKeybaordShow] = useState(false);
 
     const brand = useQuery(['getBrand', brandText], () => getBrandFn(brandText));
     const carType = useQuery(['getType', classId], () => getCarTypeFn(classId));
@@ -79,6 +80,21 @@ const FilterModal = (props) => {
     const inColor = useQuery(['getInColor', inColorText], () => getInColorFn(inColorText));
     const extColor = useQuery(['getExtColor', extColorText], () => getExtColorFn(extColorText));
     const city = useQuery('getCities', getCitiesFn);
+
+    useEffect(() => {
+        let subShow = null;
+        let subHide = null;
+        subShow = Keyboard.addListener('keyboardDidShow', (e) => {
+            setKeybaordShow(true);
+        });
+        subHide = Keyboard.addListener('keyboardDidHide', (e) => {
+            setKeybaordShow(false);
+        });
+        return () => {
+            subShow.remove();
+            subHide.remove();
+        }
+    }, []);
 
     const headers = { headers: { "Accept-Language": rtl ? "ar" : "en" } };
 
@@ -718,7 +734,7 @@ const FilterModal = (props) => {
                         </KeyboardAvoidingView>
                     </View>
 
-                    <View style={{
+                    {keybaordShow ? null : <View style={{
                         alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
                         shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
                         shadowColor: '#000000',
@@ -729,7 +745,7 @@ const FilterModal = (props) => {
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
                                 buildFilterParams();
                             }} />
-                    </View>
+                    </View>}
                 </View>
             </View>
         </View>

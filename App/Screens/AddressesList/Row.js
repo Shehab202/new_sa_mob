@@ -59,7 +59,11 @@ const Row = (props) => {
                     backgroundColor: "#F3F3F3", borderWidth: 1, borderColor: "#DBDBDB", alignItems: 'center',
                     justifyContent: "center", ...defaultStyles.circle(7)
                 }} activeOpacity={0.8} onPress={() => {
-                    requestDelete();
+                    navigation.navigate('DeleteAddressModal', {
+                        confirm: () => {
+                            requestDelete();
+                        }
+                    });
                 }}>
                     {loading ? <ActivityIndicator color={"#141513"} /> : <Icon name="delete" type="AntDesign" color="#141513" size={7} />}
                 </TouchableOpacity>

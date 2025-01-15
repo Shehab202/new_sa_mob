@@ -62,9 +62,9 @@ const InstallmentModal = (props) => {
                         <Text size={7} color="#636270" style={{ lineHeight: lineScale(10), paddingTop: scale(4) }}>{company.installment}</Text>
                         <Text size={7.5} bold style={{ lineHeight: lineScale(9.5), paddingTop: scale(4) }}>{t('installmentWith')}</Text>
                     </View>
-                    <View style={{ alignSelf: 'stretch', marginStart: scale(20), marginBottom: scale(6), height: scaledHeight(11) }}>
+                    <View style={{ alignSelf: 'stretch', marginBottom: scale(6), height: scaledHeight(11) }}>
                         <FlatList data={installmentMethods} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
-                            contentContainerStyle={{ paddingEnd: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
+                            contentContainerStyle={{ paddingHorizontal: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
                             ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
                     </View>
                     <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20) }}>
@@ -92,8 +92,8 @@ const InstallmentModal = (props) => {
                                     <Image source={Images.whatsGif} equalSize={8} resizeMode="contain" />
                                 </View>
 
-                                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                                    <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('whats')}</Text>
+                                <View style={{ flex: 1, justifyContent: "center", paddingStart: scale(8) }}>
+                                    <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('whats')}</Text>
                                 </View>
 
                                 <Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />
@@ -114,8 +114,8 @@ const InstallmentModal = (props) => {
                                     <Image source={Images.callGif} equalSize={8} resizeMode="contain" />
                                 </View>
 
-                                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                                    <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('call')}</Text>
+                                <View style={{ flex: 1, justifyContent: "center", paddingStart: scale(8) }}>
+                                    <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('call')}</Text>
                                 </View>
 
                                 <Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />

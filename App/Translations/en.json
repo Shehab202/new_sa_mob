@@ -755,6 +755,8 @@
         "days": "days",
         "installmentServiceTitle": "Installment service",
         "installmentWith": "Installment via",
-        "contactUsWith": "Contact us if you would like to know more"
+        "contactUsWith": "Contact us if you would like to know more",
+        "sureDeleteAddress": "Are you sure you want to delete the address ?",
+        "sureDeleteCart": "Are you sure you want to remove the car from the cart ?"
     }
 }

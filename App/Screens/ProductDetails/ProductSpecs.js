@@ -44,7 +44,7 @@ const ProductSpecs = (props) => {
                             {data.model ? renderInfoRow(Images.modelInfo, t('model'), data.model) : null}
                             {data.structureType ? renderInfoRow(Images.structureInfo, t('structureType'), typeof data.structureType.name === 'object' ? rtl ? data.structureType.name.ar : data.structureType.name.en : data.structureType.name, true) : null}
                             {data.carStatus ? renderInfoRow(Images.statusInfo, t('status'), typeof data.carStatus.name === 'object' ? rtl ? data.carStatus.name.ar : data.carStatus.name.en : data.carStatus.name, true) : null}
-                            {data.seats ? renderInfoRow(Images.seatInfo, t('class'), typeof data.seats.name === 'object' ? rtl ? data.seats.name.ar : data.seats.name.en : data.seats.name) : null}
+                            {data.seats ? renderInfoRow(Images.seatInfo, t('seatType'), typeof data.seats.name === 'object' ? rtl ? data.seats.name.ar : data.seats.name.en : data.seats.name) : null}
                             {data.counter ? renderInfoRow(Images.meterInfo, t('speedometer'), `${data.counter} ${t('km')}`) : null}
                         </View>
                         <View style={{ alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: "#E9E9E9" }} />

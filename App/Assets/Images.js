@@ -120,4 +120,5 @@ export default Images = {
     card: require('./card.png'),
     profileGif: require('./profileGif.gif'),
     splash: require('./splash.png'),
+    infoGif: require('./info.gif'),
 };

@@ -23,13 +23,13 @@ const Search = (props) => {
         searchList: state.list.searchList,
     }));
     const queryClient = useQueryClient();
-    const { name, type, brandImage, bannerImage, filterByFlag, category, sortProp } = props.route.params || {};
+    const { name, type, brandImage, bannerImage, filterByFlag, category, brandId, sortProp } = props.route.params || {};
     const [fetching, setFetching] = useState(false);
     const [text, setText] = useState('');
     const [page, setPage] = useState(1);
     const [pageCount, setPageCount] = useState(0);
     const [arrange, setArrange] = useState(sortProp ?? { name: t('all1'), id: 1, value: "" });
-    const [filterParams, setFilterParams] = useState({});
+    const [filterParams, setFilterParams] = useState(brandId ? { brands: brandId } : {});
     const [shipmentList, setShipmentList] = useState([]);
     const filterData = useRef();
 
@@ -96,9 +96,9 @@ const Search = (props) => {
         return (
             <View style={{
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12), alignSelf: 'center', marginBottom: scale(12),
-                backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(25)
+                backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(25), height: scaledHeight(9)
             }}>
-                <Image source={{ uri: `${API_ENDPOINT}${brandImage}` }} equalSize={11} resizeMode="contain" />
+                <Image source={{ uri: `${brandImage}` }} equalSize={14} resizeMode="contain" />
             </View>
         );
     }

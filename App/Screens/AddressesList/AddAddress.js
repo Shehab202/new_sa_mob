@@ -17,6 +17,7 @@ import axios from 'axios';
 import { API_ENDPOINT, API_ENDPOINT1, PHONE_REG_EXP } from '../../configs';
 import CountryPicker, { Flag } from 'react-native-country-picker-modal';
 import { appendAddress, updateAddressStorage } from '../../Redux/address';
+import libphonenumbers from 'libphonenumbers';
 
 const AddAddress = (props) => {
     const { t } = useTranslation();
@@ -34,10 +35,33 @@ const AddAddress = (props) => {
     const [regionId, setRegionId] = useState(data ? data.region : null);
     const [countryModal, setCountryModal] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
+    const [phoneEdit, setPhoneEdit] = useState('');
 
     const country = useQuery(['getCountry'], getCountryFn);
     const city = useQuery(['getCity', countryId], () => getCityFn(countryId));
     const region = useQuery(['getRegion', cityId], () => getRegionFn(cityId));
+
+    useEffect(() => {
+        if (edit) {
+            getPhoneCodeAndCCA2();
+        }
+    }, []);
+
+    const getPhoneCodeAndCCA2 = () => {
+        try {
+            const phoneUtil = libphonenumbers.PhoneNumberUtil.getInstance();
+            const number = phoneUtil.parseAndKeepRawInput(data.phone);
+            // console.log("COUTNRY CODE::: ", number.getCountryCode());
+            // console.log("COUNTRY CCA2:: ", phoneUtil.getRegionCodeForNumber(number));
+            // console.log("PARSE::: ", number.getNationalNumber())
+            setPhoneEdit(number.getNationalNumber());
+            setCountryModal({ countryCode: `${phoneUtil.getRegionCodeForNumber(number)}`, cca2: `${number.getCountryCode()}`, flag: `flag-${phoneUtil.getRegionCodeForNumber(number)}` });
+        }
+        catch (error) {
+            console.log("ERROR GET COUNTRY CODE DATA:::", error);
+            setPhoneEdit(data.phone);
+        }
+    }
 
     async function getCountryFn() {
         try {
@@ -120,10 +144,10 @@ const AddAddress = (props) => {
             <Header title={edit ? t('Edit address') : t('Add a new address')} />
             <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
 
-                <Formik initialValues={{
+                {(edit && phoneEdit) || !edit ? <Formik initialValues={{
                     name: data ? data.name : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
                     region: data ? data.region.id : '', street: data ? data.street : '',
-                    phone: data ? data.phone : '',
+                    phone: data ? `${phoneEdit}` : '',
                 }} validationSchema={validationSchema} onSubmit={(values) => {
                     submit(values);
                 }}>
@@ -283,7 +307,7 @@ const AddAddress = (props) => {
                             </>
                         </KeyboardAvoidingView>
                     )}
-                </Formik>
+                </Formik> : null}
                 {countryModalVisible && <CountryPicker visible={countryModalVisible} withFilter={true} countryCode={countryModal.countryCode} onClose={() => { setCountryModalVisible(false) }}
                     onSelect={(data) => {
                         setCountryModal({ countryCode: data.cca2, cca2: data.callingCode[0], flag: data.flag });

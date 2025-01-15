@@ -43,6 +43,8 @@ import OrderDetails from '../Screens/Tabs/MyOrders/OrderDetails';
 import FilterOrderModal from '../Screens/Tabs/MyOrders/FilterOrderModal';
 import Privacy from '../Screens/Privacy/Privacy';
 import InstallmentModal from '../Screens/ProductDetails/InstallmentModal';
+import DeleteAddressModal from '../Screens/AddressesList/DeleteAddressModal';
+import DeleteCartModal from '../Screens/Tabs/Cart/DeleteCartModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -91,6 +93,8 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="DeleteAccountModal" component={DeleteAccountModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="FilterOrderModal" component={FilterOrderModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="InstallmentModal" component={InstallmentModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="DeleteAddressModal" component={DeleteAddressModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="DeleteCartModal" component={DeleteCartModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

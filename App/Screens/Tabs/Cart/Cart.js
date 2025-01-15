@@ -149,7 +149,11 @@ const Cart = (props) => {
                     position: "absolute", right: scale(8), bottom: scale(8), backgroundColor: "#F3F3F3", borderWidth: 1, borderColor: "#DBDBDB", alignItems: 'center',
                     justifyContent: "center", ...defaultStyles.circle(7)
                 }} activeOpacity={0.8} onPress={() => {
-                    clearCart();
+                    props.navigation.navigate('DeleteCartModal', {
+                        confirm: () => {
+                            clearCart();
+                        }
+                    })
                 }}>
                     <Icon name="delete" type="AntDesign" color="#141513" size={7} />
                 </TouchableOpacity>
@@ -191,9 +195,6 @@ const Cart = (props) => {
     }
 
     const renderShipmentMethod = () => {
-        if (cartData.car.deliveryMethod.id !== 'BOTH') {
-            return;
-        }
         return (
             <View style={{
                 marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
@@ -205,23 +206,23 @@ const Cart = (props) => {
                 </View>
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale(8) }}>
-                    <TouchableOpacity activeOpacity={0.8} style={{
+                    {cartData.car.deliveryMethod.id !== 'BOTH' && cartData.car.deliveryMethod.id === 'SHOWROOM' ? null : <TouchableOpacity activeOpacity={0.8} style={{
                         flex: 1, backgroundColor: deliveryType === 'HOME' ? colors.buttonPrimary : "#ECECEC",
                         alignItems: 'center', justifyContent: "center", borderRadius: 20, paddingTop: scale(8), paddingBottom: scale(6)
                     }} onPress={() => {
                         setDeliveryType("HOME");
                     }}>
                         <Text color={deliveryType === 'HOME' ? "white" : "#636270"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('deliverToHome')}</Text>
-                    </TouchableOpacity>
-                    <View style={{ marginHorizontal: scale(2) }} />
-                    <TouchableOpacity activeOpacity={0.8} style={{
+                    </TouchableOpacity>}
+                    {cartData.car.deliveryMethod.id === 'BOTH' ? <View style={{ marginHorizontal: scale(2) }} /> : null}
+                    {cartData.car.deliveryMethod.id !== 'BOTH' && cartData.car.deliveryMethod.id === 'HOME' ? null : <TouchableOpacity activeOpacity={0.8} style={{
                         flex: 1, backgroundColor: deliveryType === 'SHOWROOM' ? colors.buttonPrimary : "#ECECEC",
                         alignItems: 'center', justifyContent: "center", borderRadius: 20, paddingTop: scale(8), paddingBottom: scale(6)
                     }} onPress={() => {
                         setDeliveryType("SHOWROOM");
                     }}>
                         <Text color={deliveryType === 'SHOWROOM' ? "white" : "#636270"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('recieveFromShowRoom')}</Text>
-                    </TouchableOpacity>
+                    </TouchableOpacity>}
                 </View>
 
                 {deliveryType === 'HOME' ? <TouchableOpacity activeOpacity={0.8} style={{
