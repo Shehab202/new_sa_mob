@@ -21,10 +21,11 @@ import CategoryList from './CategoryList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
-    const { sliderData, homeList, token } = useSelector(state => ({
+    const { sliderData, homeList, token, isConnected } = useSelector(state => ({
         sliderData: state.slider.sliderData,
         homeList: state.list.homeList,
         token: state.auth.token,
+        isConnected: state.network.isConnected,
     }));
     const [categoriesList, setCategoriesList] = useState([]);
     const [benefits, setBenefits] = useState([]);
@@ -51,38 +52,49 @@ const Home = (props) => {
     }, []);
 
     useEffect(() => {
-        getAllListsData();
-    }, [homeList]);
+        if (isConnected) {
+            getAllListsData();
+        }
+        else if (!isConnected) {
+            setLoading(false);
+        }
+    }, [homeList, isConnected]);
 
     const getAllListsData = async () => {
-        setLoading(true);
-        const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes] = await Promise.all([
-            getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({}), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-            getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true }), getSpecialListApi({ limit: 7 })]);
-        console.log("SHIPMENT:::: ");
-        if (categoriesRes && categoriesRes.data) {
-            setCategoriesList(categoriesRes.data);
+        try {
+            setLoading(true);
+            const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes] = await Promise.all([
+                getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({}), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
+                getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 7, showAtHome: true }), getSpecialListApi({ limit: 7 })]);
+            console.log("SHIPMENT:::: ");
+            if (categoriesRes && categoriesRes.data) {
+                setCategoriesList(categoriesRes.data);
+            }
+            if (appFeaturesRes && appFeaturesRes.data) {
+                setBenefits(appFeaturesRes.data);
+            }
+            if (shipmentCarsRes && shipmentCarsRes.data) {
+                setShipmentCars(shipmentCarsRes.data);
+            }
+            if (interiorColorRes && interiorColorRes.data) {
+                setInteriorColorCars(interiorColorRes.data);
+            }
+            if (mostViewedRes && mostViewedRes.data) {
+                setMostViewedCars(mostViewedRes.data);
+            }
+            if (carBrandsRes && carBrandsRes.data) {
+                console.log("BRANDS:::: ", carBrandsRes)
+                setCarBrands(carBrandsRes.data);
+            }
+            if (specialListRes && specialListRes.data) {
+                setNonSpecialList(specialListRes.data);
+            }
+            setLoading(false);
         }
-        if (appFeaturesRes && appFeaturesRes.data) {
-            setBenefits(appFeaturesRes.data);
+        catch (error) {
+            console.log("ERROR::: ", error);
+            setLoading(false);
         }
-        if (shipmentCarsRes && shipmentCarsRes.data) {
-            setShipmentCars(shipmentCarsRes.data);
-        }
-        if (interiorColorRes && interiorColorRes.data) {
-            setInteriorColorCars(interiorColorRes.data);
-        }
-        if (mostViewedRes && mostViewedRes.data) {
-            setMostViewedCars(mostViewedRes.data);
-        }
-        if (carBrandsRes && carBrandsRes.data) {
-            console.log("BRANDS:::: ", carBrandsRes)
-            setCarBrands(carBrandsRes.data);
-        }
-        if (specialListRes && specialListRes.data) {
-            setNonSpecialList(specialListRes.data);
-        }
-        setLoading(false);
     }
 
     const renderSwiperData = () => {
@@ -183,7 +195,7 @@ const Home = (props) => {
         }}>
             <Header imgBig noBack search fixed notif />
             <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }} bounces={false}
-                refreshControl={<RefreshControl refreshing={loading} onRefresh={() => getAllListsData()} />}>
+                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} onRefresh={() => getAllListsData()} />}>
                 {renderSwiperData()}
 
                 <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>

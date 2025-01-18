@@ -31,8 +31,10 @@ const AddressMap = (props) => {
         try {
             let permission = Platform.OS === 'ios' ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE : PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION;
             let checkResponse = await check(permission);
+            // console.log("CHECK RESPONSE:::: ", checkResponse);
             if (checkResponse !== RESULTS.GRANTED) {
                 let permissionResponse = await request(permission);
+                // console.log("REQUEST RESPONSE:::: ", permissionResponse);
                 if (permissionResponse === RESULTS.GRANTED) {
                     getLocation();
                     return;
@@ -43,15 +45,16 @@ const AddressMap = (props) => {
             getLocation();
         }
         catch (error) {
-
+            // console.log("REQUEST CHECK ERROR::: ", error);
         }
     }
 
     const getLocation = () => {
         Geolocation.getCurrentPosition(position => {
             const { latitude, longitude } = position.coords;
-            setLocation({ lat: position.coords.latitude, longitude: position.coords.longitude });
-            props.onLocationChange({ lat: position.coords.latitude, longitude: position.coords.longitude });
+            // console.log("COORDS SET:::: ", position.coords);
+            setLocation({ lat: position.coords.latitude, long: position.coords.longitude });
+            props.onLocationChange({ lat: position.coords.latitude, long: position.coords.longitude });
             if (mapRef.current) {
                 mapRef.current.animateToRegion({
                     latitude: latitude,
@@ -70,7 +73,7 @@ const AddressMap = (props) => {
     return (
         <View style={{ height: scaledHeight(30), borderRadius: 15, borderWidth: 1, borderColor: "#E8E8E8", marginHorizontal: scale(20), marginTop: scale(10), overflow: "hidden" }}>
             <MapView style={{ ...StyleSheet.absoluteFillObject }} provider="google" ref={mapRef}
-                initialRegion={{
+                region={{
                     latitude: location.lat, longitude: location.long, latitudeDelta: 0.005, longitudeDelta: 0.0004,
                 }} onLongPress={(e) => {
                     // console.log("LONG PRESSED:::: ", e.nativeEvent.coordinate);

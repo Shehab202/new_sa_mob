@@ -12,6 +12,7 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/respons
 import { API_ENDPOINT } from '../../configs';
 
 const ProductSlider = (props) => {
+    const { status } = props;
     const [current, setCurrent] = useState(props.images[0] ? props.images[0] : "");
     const [currentIndex, setCurrentIndex] = useState(0);
     const carouselRef = useRef();
@@ -30,6 +31,19 @@ const ProductSlider = (props) => {
         );
     }
 
+    const renderVehicleState = () => {
+        if (status && status.id !== 'AVAILABLE') {
+            return (
+                <View style={{
+                    position: 'absolute', top: scale(10), right: scale(10), alignItems: 'center', justifyContent: 'center',
+                    backgroundColor: "white", borderRadius: 20, paddingHorizontal: scale(10), zIndex: 501
+                }}>
+                    <Text color={colors.highlight} size={6} style={{ lineHeight: lineScale(8) }}>{typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name}</Text>
+                </View>
+            );
+        }
+    }
+
     if (props.images.length === 0) {
         return;
     }
@@ -37,6 +51,7 @@ const ProductSlider = (props) => {
     return (
         <View style={{ alignSelf: "stretch", paddingHorizontal: scale(20) }}>
             <View style={{ alignSelf: "stretch", marginBottom: scale(8) }}>
+                {renderVehicleState()}
                 <Image source={{ uri: `${props.images[currentIndex]}` }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1 }} height={30} resizeMode="cover" />
                 <View style={{ position: "absolute", bottom: scale(10), right: scale(8), backgroundColor: "rgba(0, 0, 0, 0.3)", borderRadius: 20, paddingHorizontal: scale(14) }}>
                     <Text color="white" size={6.5} style={{ lineHeight: lineScale(10) }}>{`${currentIndex + 1}/${props.images.length}`}</Text>

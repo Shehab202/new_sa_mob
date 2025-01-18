@@ -155,7 +155,7 @@ const AddAddress = (props) => {
                         <KeyboardAvoidingView style={{ flex: 1 }} enabled={Platform.OS === 'ios'} behavior="padding">
                             <>
                                 <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
-                                    <AddressMap edit={true} location={location} onLocationChange={(location) => {
+                                    <AddressMap edit={edit} location={location} onLocationChange={(location) => {
                                         setLocation(location);
                                     }} />
                                     <View style={{ flex: 1, alignSelf: "stretch", marginHorizontal: scale(20), paddingBottom: scale(6) }}>

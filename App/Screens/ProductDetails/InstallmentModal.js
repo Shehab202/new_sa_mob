@@ -84,8 +84,8 @@ const InstallmentModal = (props) => {
                                 paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                                 backgroundColor: "#EDEDED",
                             }} onPress={() => {
-                                if (company.phones && company.phones.length > 0) {
-                                    Linking.openURL(`whatsapp://send?phone=${company.phones[0]}`);
+                                if (company.contactUs && company.contactUs.whatsapp) {
+                                    Linking.openURL(`whatsapp://send?phone=${company.contactUs.whatsapp}`);
                                 }
                             }}>
                                 <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(11) }}>
@@ -108,7 +108,7 @@ const InstallmentModal = (props) => {
                                 paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                                 backgroundColor: "#EDEDED",
                             }} onPress={() => {
-                                Linking.openURL(`tel:${company.landlinePhone}`);
+                                Linking.openURL(`tel:${company.contactUs.landlinePhone}`);
                             }}>
                                 <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(11) }}>
                                     <Image source={Images.callGif} equalSize={8} resizeMode="contain" />

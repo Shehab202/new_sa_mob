@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, Linking } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -86,7 +86,9 @@ const ProductSpecs = (props) => {
         else if (choice === 'SPECS') {
             return (
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                    if (company.contactUs && company.contactUs.whatsapp) {
+                        Linking.openURL(`whatsapp://send?phone=${company.contactUs.whatsapp}`);
+                    }
                 }} style={{
                     flexDirection: 'row', borderWidth: 1, borderColor: "#D8D8D8", backgroundColor: "rgba(39, 186, 50, 0.17)", borderRadius: 20 + scale(10),
                     paddingHorizontal: scale(5), paddingVertical: scale(4), alignItems: "center", marginBottom: scale(6)

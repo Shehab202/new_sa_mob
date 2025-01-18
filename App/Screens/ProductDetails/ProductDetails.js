@@ -198,16 +198,16 @@ const ProductDetails = (props) => {
             }}>
                 {data.exteriorColor && data.exteriorColor.code ? <View style={{ alignSelf: 'stretch' }}>
                     <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('extColor')}</Text>
-                    <View style={{ marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", height: scaledHeight(3.5), backgroundColor: `${data.exteriorColor.code.includes('#') ? '' : '#'}${data.exteriorColor.code}` }} />
+                    <View style={{ marginTop: scale(4), borderWidth: 1, borderColor: "#E9E9E9", width: scaledWidth(14), borderRadius: 10, overflow: "hidden", height: scaledHeight(3.5), backgroundColor: `${data.exteriorColor.code.includes('#') ? '' : '#'}${data.exteriorColor.code}` }} />
                 </View> : null}
 
                 {data.interiorColor && (data.interiorColor.code || data.interiorColor.code2) ? <View style={{ alignSelf: "stretch", borderRightWidth: 1, borderColor: "#E9E9E9", marginHorizontal: scale(16), marginVertical: scale(2) }} /> : null}
 
                 {data.interiorColor && (data.interiorColor.code || data.interiorColor.code2) ? <View style={{ alignSelf: 'stretch' }}>
                     <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('inColor')}</Text>
-                    <View style={{ marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", flexDirection: "row", height: scaledHeight(3.5) }}>
+                    <View style={{ borderWidth: 1, borderColor: "#E9E9E9", marginTop: scale(4), width: scaledWidth(14), borderRadius: 10, overflow: "hidden", flexDirection: "row", height: scaledHeight(3.5) }}>
                         {data.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code.includes('#') ? '' : '#'}${data.interiorColor.code}` }} /> : null}
-                        <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
+                        <View style={{ borderRightWidth: 2, borderRightColor: "white", backgroundColor: "white" }} />
                         {data.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code2.includes('#') ? '' : '#'}${data.interiorColor.code2}` }} /> : null}
                     </View>
                 </View> : null}
@@ -216,15 +216,16 @@ const ProductDetails = (props) => {
     }
 
     const renderAction = () => {
-        if (subPage) {
+        if (subPage || data.status && data.status.id !== 'AVAILABLE') {
             return (
                 <TouchableOpacity disabled={loadingSub} activeOpacity={0.8} style={{
-                    borderRadius: 20, flex: 1, backgroundColor: "#EDEDED",
-                    paddingTop: scale(4), paddingBottom: scale(6), alignItems: 'center', justifyContent: 'center'
+                    borderRadius: 20, flex: 1, backgroundColor: !subPage && !isSubbed ? colors.buttonPrimary : "#EDEDED",
+                    paddingTop: scale(4), paddingBottom: scale(6), alignItems: 'center', justifyContent: 'center',
+                    elevation: !subPage && !isSubbed ? 2 : 0,
                 }} onPress={() => {
-                    addRemoveSubscription(false);
+                    addRemoveSubscription(subPage ? false : !isSubbed);
                 }}>
-                    {loadingSub ? <ActivityIndicator color={colors.textSecondary} size={responsiveFontSize(9)} /> : <Text color={colors.textSecondary} size={7.5}>{t('stopTrackingOffer')}</Text>}
+                    {loadingSub ? <ActivityIndicator color={!subPage && !isSubbed ? "white" : colors.textSecondary} size={responsiveFontSize(9)} /> : <Text color={!isSubbed && !subPage ? "white" : colors.textSecondary} size={7.5}>{!isSubbed && !subPage ? t('followedOffers') : t('stopTrackingOffer')}</Text>}
                 </TouchableOpacity>
             );
         }
@@ -276,7 +277,7 @@ const ProductDetails = (props) => {
             <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
                 <Header title={t('carDetails')} />
                 <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" bounces={false}>
-                    <ProductSlider images={Array.isArray(data.slider) && data.slider.length > 0 ? data.slider : []} />
+                    <ProductSlider status={data.status} images={Array.isArray(data.slider) && data.slider.length > 0 ? data.slider : []} />
                     <View style={{
                         flex: 1, flexGrow: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(18), alignSelf: "stretch",
                         paddingTop: scale(10), paddingBottom: scale(10)

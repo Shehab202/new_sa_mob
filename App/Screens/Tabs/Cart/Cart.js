@@ -35,6 +35,7 @@ const Cart = (props) => {
     const [loadingOrder, setLoadingOrder] = useState(false);
     const [manualPaymentInfo, setManualPaymentInfo] = useState();
     const [keybaordShow, setKeybaordShow] = useState(false);
+    const [notes, setNotes] = useState('');
 
     const dispatch = useDispatch();
 
@@ -105,6 +106,9 @@ const Cart = (props) => {
         }
         if (paymentMethod.type === 'MANUAL') {
             _data.payment.manualPaymentInfo = manualPaymentInfo;
+        }
+        if (notes) {
+            _data.notes = notes;
         }
         console.log("DATA ORDER CREATE:::: ", _data);
         setManualPaymentInfo();
@@ -192,6 +196,26 @@ const Cart = (props) => {
                 </View>
             );
         }
+    }
+
+    const renderNotes = () => {
+        return (
+            <View style={{
+                marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
+                borderTopWidth: 1, paddingTop: scale(10)
+            }}>
+                <View style={{
+                    alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
+                    backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(4), marginBottom: scale(4)
+                }}>
+                    <View style={{ flex: 1 }}>
+                        <Input name="notes" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                            onChangeText={(text) => setNotes(text)} placeholder={t('notes')} multiline cursorColor="black"
+                            style={{ color: "black", textAlignVertical: "top", height: scaledHeight(14), paddingTop: scale(4) }} />
+                    </View>
+                </View>
+            </View>
+        );
     }
 
     const renderShipmentMethod = () => {
@@ -319,6 +343,7 @@ const Cart = (props) => {
                         {renderExpressShipment()}
                         {renderShipmentMethod()}
                         <DiscountInput />
+                        {renderNotes()}
                         <PaymentMethods submitTransferFrom={(values) => {
                             setManualPaymentInfo(values);
                             setTimeout(() => {

@@ -40,29 +40,29 @@ const ContactUs = props => {
     });
 
     const socialMapping = {
-        "FACEBOOK": Images.facebookCU,
-        "LINKEDIN": Images.linkedCU,
-        "TWITTER": Images.XCU,
-        "YOUTUBE": Images.youtubeCU,
-        "TIKTOK": Images.tiktokCU,
-        "INSTAGRAM": Images.instaCU,
-        "SNAPCHAT": Images.snapCU,
-        "PINTEREST": Images.pinterestCU
+        "facebook": Images.facebookCU,
+        "linkedin": Images.linkedCU,
+        "twitter": Images.XCU,
+        "youtube": Images.youtubeCU,
+        "tiktok": Images.tiktokCU,
+        "instagram": Images.instaCU,
+        "snapchat": Images.snapCU,
+        "pinterest": Images.pinterestCU
     }
 
     const renderSocialLinks = () => {
         // console.log("COMPANY::::: ", company);
-        if (company.socialLinks && company.socialLinks.length > 0) {
-            let _links = company.socialLinks.map((item) => {
-                if (item.key === 'WEBSITE' || item.key === 'WHATSAPP') {
+        if (company.contactUs && company.contactUs.socials) {
+            let _links = Object.keys(company.contactUs.socials).map((item) => {
+                if (item === 'website' || item === 'whatsapp') {
                     return;
                 }
                 return (
-                    <TouchableOpacity key={item._id} activeOpacity={0.8} onPress={() => {
-                        Linking.openURL(`${item.value}`);
+                    <TouchableOpacity key={item} activeOpacity={0.8} onPress={() => {
+                        Linking.openURL(`${company.contactUs.socials[item]}`);
                     }} style={{ marginHorizontal: scale(5) }}>
                         <Image
-                            source={socialMapping[item.key]}
+                            source={socialMapping[item]}
                             // source={Images.facebookCU}
                             equalSize={7.5} resizeMode="contain" />
                     </TouchableOpacity>

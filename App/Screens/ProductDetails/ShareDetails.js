@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, ActivityIndicator } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, ActivityIndicator, Linking } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -19,10 +19,11 @@ import { useNavigation } from '@react-navigation/native';
 const ShareDetails = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
-    const { user, token, rtl } = useSelector(state => ({
+    const { user, token, rtl, company } = useSelector(state => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
+        company: state.auth.company,
     }));
     const dispatch = useDispatch();
     const { id, views, isFav } = props;
@@ -110,7 +111,9 @@ const ShareDetails = (props) => {
                 <View style={{ flexDirection: "row", alignItems: "center", }}>
                     <TouchableOpacity activeOpacity={0.8} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}
                         onPress={() => {
-
+                            if (company.contactUs && company.contactUs.whatsapp) {
+                                Linking.openURL(`whatsapp://send?phone=${company.contactUs.whatsapp}`);
+                            }
                         }}>
                         <Image source={Images.whatsGreen} equalSize={7} resizeMode="contain" />
                     </TouchableOpacity>

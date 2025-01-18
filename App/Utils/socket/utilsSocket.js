@@ -23,22 +23,22 @@ export const openUtilsSocket = () => {
     socketUtils.on('connect', () => { console.log("*********************************************") });
 
     socketUtils.on('NewUser', data => {
-        store.dispatch(updateUser(data));
+        // store.dispatch(updateUser(data));
     });
 
     socketUtils.on('Company', data => {
         console.log("COMPANY::::::: ", data);
-        store.dispatch(setCompany(data.company ? data.company : data));
-        AsyncStorage.setItem('company', JSON.stringify(data.company ? data.company : data));
+        // store.dispatch(setCompany(data.company ? data.company : data));
+        // AsyncStorage.setItem('company', JSON.stringify(data.company ? data.company : data));
     });
 
     socketUtils.on('NotificationsCount', data => {
-        store.dispatch(setNotifCount(data.count));
+        // store.dispatch(setNotifCount(data.count));
     });
 
     socketUtils.on('ChangeOrderStatus', data => {
         console.log('ChangeOrderStatus ChangeOrderStatus ', data);
-        store.dispatch(setOrder(data.order));
+        // store.dispatch(setOrder(data.order));
     });
 
     socketUtils.on('LogOut', data => {
