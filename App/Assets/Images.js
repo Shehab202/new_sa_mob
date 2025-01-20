@@ -121,4 +121,5 @@ export default Images = {
     profileGif: require('./profileGif.gif'),
     splash: require('./splash.png'),
     infoGif: require('./infoGif.gif'),
+    welcomeGif: require('./welcomeGif.gif'),
 };

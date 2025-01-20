@@ -19,7 +19,7 @@ const Empty = (props) => {
     if (!isConnected) {
         return (
             <View style={[{ flex: 1, alignItems: "center", justifyContent: 'center' }, props.customStyle]}>
-                <Icon name="wifi-off" type="MaterialIcons" color={colors.textPrimary} size={20} />
+                <Icon name="wifi-off" type="MaterialIcons" color={colors.textPrimary} size={28} />
                 <Text bold size={7.5} style={{ marginTop: scale(2) }}>{t('network_error')}</Text>
             </View>
         );

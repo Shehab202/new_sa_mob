@@ -2,6 +2,7 @@ import { createAction, createSlice } from "@reduxjs/toolkit";
 import { store } from "./store";
 import NetInfo from '@react-native-community/netinfo';
 import VersionCheck from 'react-native-version-check';
+import { reinitializeIfGotConnection } from "./auth";
 
 const networkReducer = createSlice({
     name: 'network',
@@ -22,6 +23,9 @@ const networkReducer = createSlice({
 export const initInternetConnection = async () => {
   NetInfo.addEventListener(state => {
     console.log("state.isConnected", state.isConnected)
+    if (state.isConnected && !store.getState().network.isConnected) {
+      reinitializeIfGotConnection();
+    }
     store.dispatch(setIsConnected(state.isConnected));
   });
 }

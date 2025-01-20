@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Keyboard, KeyboardAvoidingView, Platform, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import Images from "../../Assets/Images";
 import { Text, Image, Icon, Button, Input } from '../../Components';
 import { logoutFn } from "../../Redux/auth";
@@ -8,7 +8,9 @@ import colors from "../../Utils/colors";
 import defaultStyles from "../../Utils/defaultStyles";
 import { lineScale, scale, scaledHeight } from "../../Utils/responsiveUtils";
 import { StackActions, useNavigation } from '@react-navigation/native';
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { deleteAccountApi, getDeleteReasonsApi } from "../../Utils/api";
+import ShowMessage from "../../Utils/ShowMessage";
 
 const DeleteAccountModal = (props) => {
     const { t, i18n } = useTranslation();
@@ -17,8 +19,50 @@ const DeleteAccountModal = (props) => {
     const { rtl } = useSelector(state => ({
         rtl: state.lang.rtl,
     }))
+    const [reasons, setReasons] = useState([]);
+    const [loadingReasons, setLoadingReasons] = useState(false);
     const [reason, setReason] = useState();
+    const [reasonNeeded, setReasonNeeded] = useState(false);
     const [notes, setNotes] = useState();
+    const [loading, setLoading] = useState(false);
+
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        getReasons();
+    }, []);
+
+    const getReasons = () => {
+        setLoadingReasons(true);
+        getDeleteReasonsApi({ linit: 100 }).then(res => {
+            setReasons(res.data);
+            setLoadingReasons(false);
+        }).catch(error => {
+            setLoadingReasons(false);
+            ShowMessage(error, 'fail');
+        })
+    }
+
+    const deleteAccount = () => {
+        if (!reason) {
+            setReasonNeeded(true);
+            return;
+        }
+        let _data = { deleteReason: reason };
+        if (notes) {
+            _data.deleteNotes = notes;
+        }
+        setLoading(true);
+        deleteAccountApi(_data).then(res => {
+            setLoading(false);
+            ShowMessage(t('doneDeleteAccount'), 'success');
+            logoutFn();
+            navigation.pop(fromSettings ? 1 : 2);
+        }).catch(error => {
+            setLoading(false);
+            ShowMessage(error, 'fail');
+        })
+    }
 
     return (
         <KeyboardAvoidingView style={{ flex: 1, alignSelf: "stretch" }} behavior={Platform.OS === 'ios' ? "padding" : "height"}>
@@ -56,25 +100,27 @@ const DeleteAccountModal = (props) => {
                                 backgroundColor: "white", overflow: "hidden", marginHorizontal: scale(20),
                                 alignSelf: 'stretch', borderRadius: 15, borderWidth: 1, borderColor: "#D4D4D4"
                             }}>
-                                <TouchableOpacity style={{
+                                <TouchableOpacity disabled={loadingReasons} style={{
                                     alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
                                     justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(6)
                                 }} activeOpacity={0.8} onPress={() => {
                                     navigation.navigate("ListModal", {
-                                        data: [{ id: 'NEW', name: t('new') }, { id: 'USED', name: t('used') }], title: t('chooseReason'), typeP: reason, onApply: (type) => {
+                                        data: reasons, title: t('chooseReason'), typeP: reason, titleProp: true, onApply: (type) => {
                                             setReason(type);
+                                            setReasonNeeded(false);
                                         }
                                     });
                                 }}>
                                     <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
                                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('deleteReason')}</Text>
-                                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{reason ? typeof reason.name === 'object' ? rtl ? reason.name.ar : reason.name.en : reason.name : t('chooseReason')}</Text>
+                                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{reason ? typeof reason.title === 'object' ? rtl ? reason.title.ar : reason.title.en : reason.title : t('chooseReason')}</Text>
                                     </View>
                                     <View>
-                                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />
+                                        {loadingReasons ? <ActivityIndicator color={colors.textSecondary} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={10} />}
                                     </View>
                                 </TouchableOpacity>
                             </View>
+                            {reasonNeeded ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(24) }}>{`${t('deleteReason')} ${t('required')}`}</Text> : null}
 
                             <View style={{
                                 alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
@@ -98,9 +144,9 @@ const DeleteAccountModal = (props) => {
                                 shadowRadius: 10,
                                 shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
                             }}>
-                                <Button title={t('confirmDeleteAccount')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2}
+                                <Button title={t('confirmDeleteAccount')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}
                                     style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
-                                        navigation.pop(fromSettings ? 1 : 2);
+                                        deleteAccount();
                                     }} />
                             </View>
                         </View>

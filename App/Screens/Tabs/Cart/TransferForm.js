@@ -19,8 +19,9 @@ import moment from 'moment';
 const TransferForm = (props) => {
     const { t } = useTranslation();
     const { submitTransferFrom } = props;
-    const { formList } = useSelector((state) => ({
+    const { formList, rtl } = useSelector((state) => ({
         formList: state.list.formList,
+        rtl: state.lang.rtl
     }))
     const [country, setCountry] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
@@ -115,19 +116,20 @@ const TransferForm = (props) => {
 
             <View style={{
                 alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
-                backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10), flexDirection: 'row'
+                backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
             }}>
-                <View style={{ flex: 1 }}>
                     <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
-                    <Input {...formik} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                        onChangeText={formik.handleChange('phone')} keyboardType="number-pad" onBlur={formik.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={formik.values.phone} />
-                </View>
-                <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} onPress={() => setCountryModalVisible(true)}>
-                    <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
-                    <Text color={colors.textSecondary} size={6.5}>{`+`}</Text>
-                    <Text color={colors.textSecondary} size={6.5}>{`${country.cca2}`}</Text>
-                    <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
-                </TouchableOpacity>
+                    <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
+                        <Input {...formik} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                            onChangeText={formik.handleChange('phone')} keyboardType="number-pad" onBlur={formik.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={formik.values.phone} />
+
+                        <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(8) }} onPress={() => setCountryModalVisible(true)}>
+                            <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} />
+                            <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`+`}</Text>
+                            <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`${country.cca2}`}</Text>
+                            <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} style={{ marginTop: scale(2) }} />
+                        </TouchableOpacity>
+                    </View>
             </View>
             {formik.touched.phone && formik.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.phone && formik.errors.phone}</Text> : null}
 

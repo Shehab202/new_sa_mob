@@ -274,20 +274,20 @@ const AddAddress = (props) => {
 
                                         <View style={{
                                             alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
-                                            backgroundColor: "white", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
-                                            paddingHorizontal: scale(10), marginTop: scale(10),
+                                            backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
                                         }}>
-                                            <View style={{ flex: 1 }}>
-                                                <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
-                                                <Input {...form} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
+                                            <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
+                                                <Input {...form} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                     onChangeText={form.handleChange('phone')} keyboardType="number-pad" onBlur={form.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={form.values.phone} />
+
+                                                <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(8) }} onPress={() => setCountryModalVisible(true)}>
+                                                    <Flag countryCode={(countryModal.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} />
+                                                    <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`+`}</Text>
+                                                    <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`${countryModal.cca2}`}</Text>
+                                                    <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} style={{ marginTop: scale(2) }} />
+                                                </TouchableOpacity>
                                             </View>
-                                            <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} onPress={() => setCountryModalVisible(true)}>
-                                                <Flag countryCode={(countryModal.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
-                                                <Text color={colors.textSecondary} size={6.5}>{`+`}</Text>
-                                                <Text color={colors.textSecondary} size={6.5}>{`${countryModal.cca2}`}</Text>
-                                                <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
-                                            </TouchableOpacity>
                                         </View>
                                         {form.touched.phone && form.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.phone && form.errors.phone}</Text> : null}
 

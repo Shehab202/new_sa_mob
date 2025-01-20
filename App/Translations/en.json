@@ -757,6 +757,14 @@
         "installmentWith": "Installment via",
         "contactUsWith": "Contact us if you would like to know more",
         "sureDeleteAddress": "Are you sure you want to delete the address ?",
-        "sureDeleteCart": "Are you sure you want to remove the car from the cart ?"
+        "sureDeleteCart": "Are you sure you want to remove the car from the cart ?",
+        "brands": "Brands",
+        "delReason1": "I couldn’t find the required car",
+        "delReason2": "Car prices are too high",
+        "delReason3": "I faced technical issues with the app",
+        "delReason4": "I no longer need to use the app",
+        "doneDeleteAccount": "Account deleted successfully",
+        "registerMsg": "Thank you for registering",
+        "browseApp": "Browse the app"
     }
 }

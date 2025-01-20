@@ -88,14 +88,17 @@ const Cart = (props) => {
     const confirmOrder = () => {
         if (deliveryType === 'HOME' && !address) {
             ShowMessage(t('plsChooseAddress'), 'info');
+            setLoadingOrder(false);
             return;
         }
         if (!paymentMethod) {
             ShowMessage(t('plsChoosePaymentMethod'), 'info');
+            setLoadingOrder(false);
             return;
         }
         if (paymentMethod.type === 'MANUAL' && !manualPaymentInfo) {
             dispatch(refresh(['formList']));
+            setLoadingOrder(false);
             return;
         }
         let _data = { car: cartData.car.id };
@@ -346,6 +349,7 @@ const Cart = (props) => {
                         {renderNotes()}
                         <PaymentMethods submitTransferFrom={(values) => {
                             setManualPaymentInfo(values);
+                            setLoadingOrder(true);
                             setTimeout(() => {
                                 confirmOrder();
                             }, 150);

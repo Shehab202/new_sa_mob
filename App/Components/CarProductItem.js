@@ -284,7 +284,7 @@ const CarProductItem = props => {
     const renderIncExMessage = () => {
         if (data.include) {
             return (
-                <Text color={colors.textTriary} size={5.5} style={{ lineHeight: lineScale(7.5) }}>
+                <Text color={colors.textTriary} numberOfLines={1} size={5.5} style={{ lineHeight: lineScale(!rtl ? 5.5 : 6.5) }}>
                     {typeof data.include.name === 'object' ? rtl ? data.include.name.ar : data.include.name.en : data.include.name}
                 </Text>
             );
@@ -327,9 +327,9 @@ const CarProductItem = props => {
 
                     {renderIncExMessage()}
 
-                    <View style={{ flexDirection: 'row', paddingTop: scale(2) }}>
+                    <View style={{ flexDirection: 'row', paddingTop: scale(!rtl ? 0 : 2) }}>
                         <Icon name="eye" type="SimpleLineIcons" color="#1A1A1A" size={6} />
-                        <Text color={colors.textTriary} size={5.5} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(Platform.OS === 'ios' ? 5.5 : 6.5) }}>{`${data.numberOfViews} ${t('person')}`}</Text>
+                        <Text color={colors.textTriary} size={5.5} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(Platform.OS === 'ios' ? 5.5 : !rtl ? 5.5 : 6.5) }}>{`${data.numberOfViews} ${t('person')}`}</Text>
                         {renderColors()}
                     </View>
 
@@ -390,16 +390,16 @@ const CarProductItem = props => {
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)
-        }, expand ? { width: scaledWidth(65) } : {}, padding ? { marginHorizontal: scale(20) } : {}]}>
+        }, expand ? { width: scaledWidth(68) } : {}, padding ? { marginHorizontal: scale(20) } : {}]}>
 
-            <Image source={{ uri: `${data.image}` }} style={{ flex: 1, height: scaledHeight(18), borderRadius: 10, overflow: 'hidden' }} resizeMode="cover" />
+            <Image source={{ uri: `${data.image}` }} style={{ flex: 1, height: scaledHeight(24), borderRadius: 10, overflow: 'hidden' }} resizeMode={"cover"} />
             {renderVehicleState()}
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
                 <View style={{}}>
-                    <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(data.hasOffer ? data.priceAfterOffer : data.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
-                    {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}>{`${parseFloat(data.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                    <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)} ${t('EG')}`}</Text>
+                    {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}>{`${parseInt(data.priceExchange)} ${t('EG')}`}</Text> : null}
                 </View>
                 {renderAction()}
             </View>

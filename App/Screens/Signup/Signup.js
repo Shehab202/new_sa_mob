@@ -44,6 +44,9 @@ const Signup = (props) => {
             ShowMessage(t('registrationSuccess'), 'success');
             setTmpVerifyStorage({}, true);
             props.navigation.pop(resume ? 2 : 2);
+            setTimeout(() => {
+                props.navigation.navigate('WelcomeModal');
+            }, 2000);
         }).catch(error => {
             setLoading(false);
             ShowMessage(error, 'fail');

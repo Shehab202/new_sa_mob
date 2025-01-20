@@ -1,0 +1,108 @@
+import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Linking, Platform, RefreshControl } from 'react-native';
+import FastImage from 'react-native-fast-image';
+import { useDispatch, useSelector } from 'react-redux';
+import Images from '../../Assets/Images';
+import { Button, Empty, Header, Icon, Image, Input, LottieLoading, Text } from '../../Components';
+import { getCarBrandsApi } from '../../Utils/api';
+import colors from '../../Utils/colors';
+import defaultStyles from '../../Utils/defaultStyles';
+import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
+
+const Brands = (props) => {
+    const { t } = useTranslation();
+    const { name } = props.route.params ?? {};
+    const { rtl } = useSelector((state) => ({
+        rtl: state.lang.rtl,
+    }))
+
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(false);
+    const [page, setPage] = useState(1);
+    const [pageCount, setPageCount] = useState(1);
+
+    useEffect(() => {
+        loadData(page);
+    }, [page]);
+
+    const loadData = (page) => {
+        console.log("PAGE::::::: ", page);
+        if (page > pageCount && pageCount !== 0) {
+            return;
+        }
+        setLoading(true);
+        getCarBrandsApi({ page: page, limit: 24 }).then(res => {
+            console.log("BRANDSSS::::: ", res.data);
+            setPageCount(res.data.pageCount)
+            setData(data.length === 0 ? res.data : [...data, ...res.data]);
+            setLoading(false);
+            setError(false);
+        }).catch(error => {
+            console.log("ERROR::::: ", error);
+            setError(true);
+            setLoading(false);
+        })
+    }
+
+    const Row = (item) => {
+        return (
+            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                props.navigation.navigate("Search", { name: item.name, brandImage: item.image, brandId: item.id });
+            }} style={{
+                flex: 1, marginHorizontal: scale(5),
+                alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
+                backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", marginBottom: scale(12)
+            }}>
+                {/* <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" /> */}
+                <View style={{ borderRadius: 20, overflow: "hidden" }}>
+                    <FastImage source={{ uri: `${item.image}` }} style={{ width: scaledWidth(35), height: scaledWidth(35) }} resizeMode="cover" />
+                </View>
+            </TouchableOpacity>
+        );
+    }
+
+    if (error) {
+        return (
+            <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
+                <Header title={name} />
+                <View style={{
+                    flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20,
+                    paddingHorizontal: scale(15), marginTop: scale(4), alignItems: 'center', justifyContent: 'center', paddingBottom: scale(10), ...defaultStyles.iosBottomMargin()
+                }}>
+                    <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('ui-error-happened')}</Text>
+                    <Button title={t('ui-retry')} style={{ alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(2), paddingTop: scale(2) }} radius={20}
+                        backgroundColor={colors.buttonPrimary} color="white" onPress={() => {
+                            setPage(1);
+                            loadData(1);
+                        }} />
+                </View>
+            </View>
+        );
+    }
+
+    return (
+        <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
+            <Header title={name} />
+            <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, paddingHorizontal: scale(15), marginTop: scale(4) }}>
+                <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1 }}
+                    contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
+                    data={data} keyExtractor={(item) => item.id}
+                    ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />}
+                    renderItem={({ item }) => Row(item)} numColumns={2}
+                    onEndReachedThreshold={0.2}
+                    onEndReached={(d) => setPage(prev => prev + 1)}
+                    refreshControl={<RefreshControl refreshing={loading && data.length > 0} onRefresh={() => {
+                        setPage(1);
+                        loadData(1);
+                    }} />}
+                    windowSize={21}
+                    ListFooterComponent={loading && data.length > 0 ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
+                />
+            </View>
+        </View>
+    );
+}
+
+export default Brands;

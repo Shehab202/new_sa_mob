@@ -19,7 +19,7 @@ export const removeBearerAuth = () => {
     Api.deleteHeader('Authorization');
 }
 
-export const getCompanyData = async () => {
+export const getCompanyDataApi = async () => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/company`);
         return response;
@@ -113,6 +113,19 @@ export const forgetPasswordByPhoneApi = async (data) => {
 export const confirmCodeApi = async (data) => {
     try {
         let response = await Api.post(`${API_ENDPOINT1}/auth/verify-signup`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const confirmCodeUpdatePhoneApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/auth/update-phone`, data);
         if (response.ok) {
             return response.data;
         }
@@ -692,6 +705,32 @@ export const createCarRequestApi = async (data) => {
 export const markAsViewedApi = async (id) => {
     try {
         let response = await Api.put(`${API_ENDPOINT1}/cars/${id}/mark-as-seen`);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const deleteAccountApi = async (data) => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT1}/auth/delete-my-account`, data);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getDeleteReasonsApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/delete-reasons`, params);
         if (response.ok) {
             return response.data;
         }

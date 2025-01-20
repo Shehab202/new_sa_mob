@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-community/async-storage";
 import { createSlice } from "@reduxjs/toolkit";
-import { getCompanyData, getInstallmentMethodsApi, getPaymentMethodsApi, getUserInfo, logoutApi, removeBearerAuth, setBearerAuth, setNotifToken } from "../Utils/api";
+import { getCompanyDataApi, getInstallmentMethodsApi, getPaymentMethodsApi, getUserInfo, logoutApi, removeBearerAuth, setBearerAuth, setNotifToken } from "../Utils/api";
 import { store } from "./store";
 import messaging from '@react-native-firebase/messaging';
 import { clearCart, getCartData } from "./cart";
@@ -8,6 +8,7 @@ import { closeSocket, startSocket } from "../Utils/socket";
 import { clearSocketState } from "./socket";
 import { clearAddressesData, getAddressesData } from "./address";
 import { refresh } from "./list";
+import { getSlider, getSliderCatrgory } from "./slider";
 
 const authReducer = createSlice({
     name: 'auth',
@@ -76,17 +77,7 @@ export const autoLogin = async () => {
             store.dispatch(setTmpVerify(JSON.parse(tmpVerify)));
         }
         store.dispatch(initialized(init ? JSON.parse(init) : false));
-        const resp = await getCompanyData();
-        console.log("COMPANY::::: ", resp);
-        if (resp.data) {
-            store.dispatch(setCompany(resp.data.data));
-            await AsyncStorage.setItem('company', JSON.stringify(resp.data.data));
-        } else {
-            var company = await AsyncStorage.getItem('company');
-            if (company) {
-                store.dispatch(setCompany(JSON.parse(company)));
-            }
-        }
+        getCompanyData();
         if (user) {
             initFirebase(JSON.parse(token));
             store.dispatch(setUser({ user: JSON.parse(user), token: JSON.parse(token) }));
@@ -100,7 +91,7 @@ export const autoLogin = async () => {
                 // AsyncStorage.setItem('User', JSON.stringify(userRes.data.data));
             }
             catch (error) {
-    
+
             }
             return true;
         }
@@ -126,6 +117,25 @@ export const UserData = async (data, remeber, update) => {
     initFirebase(data.session.id);
     getAddressesData();
 };
+
+export const getCompanyData = async () => {
+    try {
+        const resp = await getCompanyDataApi();
+        console.log("COMPANY::::: ", resp);
+        if (resp.data) {
+            store.dispatch(setCompany(resp.data.data));
+            await AsyncStorage.setItem('company', JSON.stringify(resp.data.data));
+        } else {
+            var company = await AsyncStorage.getItem('company');
+            if (company) {
+                store.dispatch(setCompany(JSON.parse(company)));
+            }
+        }
+    }
+    catch (error) {
+        console.log("ERROR COMPANY::::: ", error)
+    }
+}
 
 export const logoutFn = async () => {
     try {
@@ -210,6 +220,13 @@ export const setTmpVerifyStorage = async (tmpVerify, remove = false) => {
     }
 }
 
+export const reinitializeIfGotConnection = async () => {
+    getSlider(); getSliderCatrgory(); getPaymentMethods(); getInstallmentMethods();
+    getCompanyData(); startSocket();
+    if (store.getState().auth.token) {
+        initFirebase(store.getState().auth.token); startSocket(); getAddressesData(); 
+    }
+}
 
 export const { setLoginSocial, initialized, setUser, updateUser, setFcmToken,
     setCompany, setPaymentMethods, setInstallmentMethods, setTmpVerify, logout } = authReducer.actions;

@@ -10,6 +10,7 @@ import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import { API_ENDPOINT } from '../../configs';
+import FastImage from 'react-native-fast-image';
 
 const ProductSlider = (props) => {
     const { status } = props;
@@ -26,7 +27,9 @@ const ProductSlider = (props) => {
                 setCurrent(item);
                 setCurrentIndex(index);
             }}>
-                <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" />
+                {/* <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" /> */}
+                <FastImage source={{ uri: `${item}` }} style={{ height: scaledHeight(8), width: scaledWidth(25), borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }}
+                    resizeMode="cover" defaultSource={defaultStyles.imageDefaultIcon} />
             </TouchableOpacity>
         );
     }
@@ -59,7 +62,7 @@ const ProductSlider = (props) => {
             </View>
 
             <View style={[{ alignSelf: "stretch" }, props.images.length > 3 ? {} : { alignItems: "center" }]}>
-                <FlatList data={props.images} style={{ }} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />}
+                <FlatList data={props.images} style={{}} nestedScrollEnabled={true} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />}
                     renderItem={({ item, index }) => renderImage(item, index)} contentContainerStyle={{ paddingHorizontal: scale(2), height: scaledHeight(8) }} ref={carouselRef} />
                 {currentIndex === props.images.length - 1 ? null : <TouchableOpacity style={{ position: "absolute", right: scale(6), top: scaledHeight(2), zIndex: 201, backgroundColor: colors.textSecondary, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(7) }}
                     activeOpacity={0.8} onPress={() => {

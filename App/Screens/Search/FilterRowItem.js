@@ -13,7 +13,7 @@ const FilterRowItem = (props) => {
     const { company } = useSelector((state) => ({
         company: state.auth.company,
     }));
-    const { data, checked, onCheck, changeProp, isPrice } = props;
+    const { data, checked, onCheck, changeProp, titleProp, isPrice } = props;
     const rtl = useSelector(state => state.lang.rtl);
     const [active, setActive] = useState(!checked ? false : isPrice ? checked === data : checked.id === data.id);
 
@@ -24,6 +24,9 @@ const FilterRowItem = (props) => {
     let getPropName = () => {
         if (changeProp) {
             return "year";
+        }
+        if (titleProp) {
+            return "title";
         }
         return "name";
     }

@@ -64,7 +64,7 @@ const ProductDetails = (props) => {
     }
 
     const getSimilarProducts = (brand) => {
-        getProductsApi({ brand: [brand.id], limit: 10 }).then(res => {
+        getProductsApi({ similar: id, limit: 10 }).then(res => {
             setSimilarData(res.data);
         }).catch(error => {
 
@@ -276,7 +276,8 @@ const ProductDetails = (props) => {
         return (
             <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
                 <Header title={t('carDetails')} />
-                <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" bounces={false}>
+                <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled"
+                    bounces={false} nestedScrollEnabled={true}>
                     <ProductSlider status={data.status} images={Array.isArray(data.slider) && data.slider.length > 0 ? data.slider : []} />
                     <View style={{
                         flex: 1, flexGrow: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(18), alignSelf: "stretch",

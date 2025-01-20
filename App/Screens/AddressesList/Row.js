@@ -48,7 +48,7 @@ const Row = (props) => {
                 chosenAddress(item);
             }
         }}>
-            <Image source={Images.pin} equalSize={6} resizeMode="contain" />
+            <Image source={Images.location} equalSize={6} resizeMode="contain" />
             <View style={{ flex: 1, paddingHorizontal: scale(10) }}>
                 <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{item.name}</Text>
                 <Text size={6.5} color={colors.textFourth} style={{ lineHeight: lineScale(8.5) }}>{item.street}</Text>

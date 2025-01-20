@@ -37,7 +37,7 @@ const DeleteCartModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
                         <Image source={Images.infoGif} equalSize={24} resizeMode="contain" />
-                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10), textAlign: 'center' }}>{t('sureDeleteCart')}</Text>
+                        <Text size={8} bold style={{ paddingTop: scale(6), paddingHorizontal: scale(20), lineHeight: lineScale(10), textAlign: 'center' }}>{t('sureDeleteCart')}</Text>
                     </View>
 
                     <View style={{

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { View, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import * as yup from 'yup';
 import Images from "../../Assets/Images";
-import { confirmChangeApi, confirmCodeApi, confirmPhoneCodeApi, forgetPasswordByPhoneApi, verifyPhoneApi, verifyPhoneFromProfileApi, verifyPhonePasswordApi } from "../../Utils/api";
+import { confirmChangeApi, confirmCodeApi, confirmCodeUpdatePhoneApi, confirmPhoneCodeApi, forgetPasswordByPhoneApi, verifyPhoneApi, verifyPhoneFromProfileApi, verifyPhonePasswordApi } from "../../Utils/api";
 import colors from "../../Utils/colors";
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from "../../Utils/responsiveUtils";
 import { Icon, Text, Input, CodeInput, Image, Header, Button } from "../../Components";
@@ -20,11 +20,15 @@ import { StackActions, useNavigation } from "@react-navigation/native";
 import ShowMessage from "../../Utils/ShowMessage";
 import { setTmpVerifyStorage } from "../../Redux/auth";
 import { PHONE_REG_EXP } from "../../configs";
+import { useSelector } from "react-redux";
 
 export const ForgetPassword = (props) => {
     const { t, i18n } = useTranslation();
     const navigation = useNavigation();
     const { register, activation, onDone } = props.route.params || {};
+    const { rtl } = useSelector(state => ({
+        rtl: state.lang.rtl,
+    }))
     const [phone, setPhone] = useState(props.route.params && props.route.params.phone ? props.route.params.phone : '');
     const [country, setCountry] = useState(props.route.params && props.route.params.country ?
         { countryCode: props.route.params.country.countryCode, cca2: props.route.params.country.cca2, flag: props.route.params.country.flag } : { countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
@@ -129,19 +133,28 @@ export const ForgetPassword = (props) => {
         }
         setLoading(true);
         console.log("SUBMIT CODE:::: ", { phone: `+${country.cca2}${phone}`, code: code });
-        if (register || activation) {
+        if (register) {
             confirmCodeApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
                 setLoading(false);
                 // setCodeConfirmed(true);
                 if (timer) {
                     clearInterval(timer);
                 }
-                if (activation) {
-                    onDone(res.code);
-                    return;
-                }
                 setTmpVerifyStorage({ phone: `+${country.cca2}${phone}`, code: res.code });
                 props.navigation.dispatch(StackActions.replace('Signup'));
+            }).catch(error => {
+                setLoading(false);
+                ShowMessage(error, 'fail');
+            })
+        }
+        else if (activation) {
+            confirmCodeUpdatePhoneApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
+                setLoading(false);
+                // setCodeConfirmed(true);
+                if (timer) {
+                    clearInterval(timer);
+                }
+                onDone(res.code);
             }).catch(error => {
                 setLoading(false);
                 ShowMessage(error, 'fail');
@@ -187,20 +200,20 @@ export const ForgetPassword = (props) => {
                         <Text size={7} color={"white"} style={{ textAlignVertical: "center", textAlign: "center" }}>{register || activation ? t('enterPhoneToGetActiveCode') : t('enterPhoneToGetCode')}</Text>
                         <View style={{
                             alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "rgba(223, 223, 223, 0.2)",
-                            backgroundColor: "rgba(164, 164, 164, 0.12)", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
-                            paddingHorizontal: scale(10), marginTop: scale(16)
+                            backgroundColor: "rgba(164, 164, 164, 0.12)", paddingHorizontal: scale(10), marginTop: scale(16)
                         }}>
-                            <View style={{ flex: 1 }}>
-                                <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
-                                <Input {...props} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                            <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
+                            <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
+                                <Input {...props} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                     onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} />
+
+                                <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(8) }} onPress={() => setCountryModalVisible(true)}>
+                                    <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} />
+                                    <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`+`}</Text>
+                                    <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`${country.cca2}`}</Text>
+                                    <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} style={{ marginTop: scale(2) }} />
+                                </TouchableOpacity>
                             </View>
-                            <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} onPress={() => setCountryModalVisible(true)}>
-                                <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
-                                <Text color={colors.textSecondary} size={6.5}>{`+`}</Text>
-                                <Text color={colors.textSecondary} size={6.5}>{`${country.cca2}`}</Text>
-                                <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
-                            </TouchableOpacity>
                         </View>
                         <View style={{ alignSelf: 'stretch' }}>
                             {props.touched.phone && props.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.phone && props.errors.phone}</Text> : null}

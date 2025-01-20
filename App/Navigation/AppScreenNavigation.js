@@ -45,6 +45,8 @@ import Privacy from '../Screens/Privacy/Privacy';
 import InstallmentModal from '../Screens/ProductDetails/InstallmentModal';
 import DeleteAddressModal from '../Screens/AddressesList/DeleteAddressModal';
 import DeleteCartModal from '../Screens/Tabs/Cart/DeleteCartModal';
+import Brands from '../Screens/Brands/Brands';
+import WelcomeModal from '../Screens/Tabs/Home/WelcomeModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -73,6 +75,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="Category" component={Category} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Profile" component={Profile} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="OrderDetails" component={OrderDetails} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="Brands" component={Brands} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
@@ -95,6 +98,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="InstallmentModal" component={InstallmentModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="DeleteAddressModal" component={DeleteAddressModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="DeleteCartModal" component={DeleteCartModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="WelcomeModal" component={WelcomeModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

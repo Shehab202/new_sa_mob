@@ -43,6 +43,16 @@ const CarBrandList = (props) => {
                     <Text bold size={7}>{t('browseBasedOnBrand')}</Text>
                     <Text size={6.5} color={"#5C5C5C"} style={{ lineHeight: lineScale(7.5), marginTop: scale(4) }}>{t('groupOfCars')}</Text>
                 </View>
+
+                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                    navigation.navigate("Brands", { name: t('brands') });
+                }} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
+                    <View style={{ paddingHorizontal: scale(3) }} />
+                    <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary, ...defaultStyles.circle(6) }}>
+                        <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" reverse size={9} />
+                    </View>
+                </TouchableOpacity>
             </View>
 
             <View style={{ alignSelf: 'stretch', marginTop: scale(6), height: scaledHeight(9) }}>

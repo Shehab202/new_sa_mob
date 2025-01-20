@@ -26,7 +26,7 @@ const ProductSpecs = (props) => {
                 <View style={{ alignItems: 'center', justifyContent: "center", backgroundColor: "#ECECEC", ...defaultStyles.circle(8) }}>
                     <Image source={image} equalSize={big ? 5 : 4.5} resizeMode="contain" />
                 </View>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, justifyContent: 'center' }}>
                     <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(6), marginTop: scale(4) }}>{`${title}: ${text}`}</Text>
                 </View>
             </View>
@@ -68,6 +68,27 @@ const ProductSpecs = (props) => {
         }
     }
 
+    const renderWhats = () => {
+        return (
+            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                if (company.contactUs && company.contactUs.whatsapp) {
+                    Linking.openURL(`whatsapp://send?phone=${company.contactUs.whatsapp}`);
+                }
+            }} style={{
+                flexDirection: 'row', borderWidth: 1, borderColor: "#D8D8D8", backgroundColor: "rgba(39, 186, 50, 0.17)", borderRadius: 20 + scale(10),
+                paddingHorizontal: scale(5), paddingVertical: scale(4), alignItems: "center", marginBottom: scale(6)
+            }}>
+                <View style={{ backgroundColor: "white", alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(12) }}>
+                    <Image source={Images.whatsGif} equalSize={8} resizeMode="contain" />
+                </View>
+                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
+                    <Text color="#308612" size={6.5} style={{ lineHeight: lineScale(9) }}>{t('specsInfoSend')}</Text>
+                </View>
+                <Icon name="arrow-back-ios" type="MaterialIcons" color={"#308612"} size={8} reverse style={{ paddingHorizontal: scale(10) }} />
+            </TouchableOpacity>
+        );
+    }
+
     const renderSpecs = () => {
         if (choice === "SPECS" && data.additionalSpecifications && data.additionalSpecifications.length > 0) {
             let _all = data.additionalSpecifications.map((item, index) => {
@@ -79,29 +100,13 @@ const ProductSpecs = (props) => {
             });
             return (
                 <View style={{ alignSelf: "stretch" }}>
+                    {renderWhats()}
                     {_all}
                 </View>
             );
         }
         else if (choice === 'SPECS') {
-            return (
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                    if (company.contactUs && company.contactUs.whatsapp) {
-                        Linking.openURL(`whatsapp://send?phone=${company.contactUs.whatsapp}`);
-                    }
-                }} style={{
-                    flexDirection: 'row', borderWidth: 1, borderColor: "#D8D8D8", backgroundColor: "rgba(39, 186, 50, 0.17)", borderRadius: 20 + scale(10),
-                    paddingHorizontal: scale(5), paddingVertical: scale(4), alignItems: "center", marginBottom: scale(6)
-                }}>
-                    <View style={{ backgroundColor: "white", alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(12) }}>
-                        <Image source={Images.whatsGif} equalSize={8} resizeMode="contain" />
-                    </View>
-                    <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                        <Text color="#308612" size={6.5} style={{ lineHeight: lineScale(9) }}>{t('specsInfoSend')}</Text>
-                    </View>
-                    <Icon name="arrow-back-ios" type="MaterialIcons" color={"#308612"} size={8} reverse style={{ paddingHorizontal: scale(10) }} />
-                </TouchableOpacity>
-            );
+            return renderWhats();
         }
         return;
     }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View, Linking, Alert } from 'react-native';
-import { Header, Icon, Image, Text, Swiper as CSwiper } from '../../../Components';
+import { Header, Icon, Image, Text, Swiper as CSwiper, Empty } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
 import Swiper from 'react-native-swiper';
@@ -189,6 +189,19 @@ const Home = (props) => {
         );
     }
 
+    if (!isConnected) {
+        return (
+            <View style={{
+                flex: 1, backgroundColor: colors.statusBarPrimary
+            }}>
+                <Header imgBig noBack search fixed notif />
+                <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
+                    <Empty />
+                </View>
+            </View>
+        );
+    }
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
@@ -200,20 +213,6 @@ const Home = (props) => {
 
                 <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
                     <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
-
-                        {/* <View style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), marginTop: scale(8) }}>
-                            <ImageBackground source={Images.carsInShow} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
-                                <TouchableOpacity activeOpacity={0.8} onPress={() => { props.navigation.navigate('Search', { type: "CARS_FOR_SALE", name: t('CARS_FOR_SALE') }) }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
-                                    <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_SALE')}</Text>
-                                </TouchableOpacity>
-                            </ImageBackground>
-                            <View style={{ paddingHorizontal: scale(4) }} />
-                            <ImageBackground source={Images.carsImport} style={{ flex: 1, height: scaledHeight(15), borderRadius: 20, overflow: "hidden" }} resizeMode="stretch">
-                                <TouchableOpacity activeOpacity={0.8} onPress={() => { props.navigation.navigate('Search', { type: "CARS_FOR_IMPORT", name: t('CARS_FOR_IMPORT') }) }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
-                                    <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{t('CARS_FOR_IMPORT')}</Text>
-                                </TouchableOpacity>
-                            </ImageBackground>
-                        </View> */}
 
                         <CategoryList data={categoriesList} />
 
@@ -227,6 +226,7 @@ const Home = (props) => {
                                 return;
                             }
                             props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
+                            // props.navigation.navigate('WelcomeModal');
                         }}>
                             <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
                                 <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />

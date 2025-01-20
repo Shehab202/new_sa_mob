@@ -11,17 +11,37 @@ import OptionRow from './OptionRow';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
-    const { token, version, user, rtl } = useSelector(state => ({
+    const { token, version, user, rtl, company } = useSelector(state => ({
         token: state.auth.token,
         version: state.network.version,
         user: state.auth.user,
         rtl: state.lang.rtl,
+        company: state.auth.company,
     }));
 
     useEffect(() => {
         console.log("USER:::: ", user);
         console.log("TOKEN::: ", token);
     }, []);
+
+    const renderSponsors = () => {
+        if (company?.sponsors && company?.sponsors.length > 0) {
+            let _sponsors = company.sponsors.map((item) => {
+                return (
+                    <Image key={item} source={{ uri: `${item}` }} style={{ margin: scale(8) }} width={30} height={8} resizeMode="contain" />
+                );
+            });
+            return (
+                <View style={{
+                    alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(46, 124, 190, 0.09)",
+                    borderRadius: 15, paddingVertical: scale(8), paddingHorizontal: scale(10), marginVertical: scale(10), 
+                    flexDirection: "row", marginHorizontal: scale(20), flexWrap: "wrap"
+                }}>
+                    {_sponsors}
+                </View>
+            );
+        }
+    }
 
     return (
         <View style={{
@@ -93,20 +113,22 @@ const More = (props) => {
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     </>}
 
-                    <View style={{
+                    {/* <View style={{
                         alignSelf: "stretch", alignItems: "center", justifyContent: "space-between", backgroundColor: "rgba(46, 124, 190, 0.09)",
                         borderRadius: 15, paddingVertical: scale(10), paddingHorizontal: scale(15), marginVertical: scale(10), flexDirection: "row", marginHorizontal: scale(20),
                     }}>
                         <Image source={Images.sbc} width={30} height={8} resizeMode="contain" />
                         <Image source={Images.vat} width={20} height={8} resizeMode="contain" />
                         <Image source={Images.mci} width={30} height={8} resizeMode="contain" />
-                    </View>
+                    </View> */}
+
+                    {renderSponsors()}
 
                     <View style={{
                         alignSelf: "stretch", borderTopLeftRadius: 15, borderTopRightRadius: 15, backgroundColor: "#F1F1F1",
                         paddingHorizontal: scale(10), paddingVertical: scale(10),
                     }}>
-                        <Text size={6.5} style={{ textAlignVertical: "center", textAlign: "center" }}>{`${t('appRegister')} ${t('appRegisterNumber')}`}</Text>
+                        {company?.appVerifyText ? <Text size={6.5} style={{ textAlignVertical: "center", textAlign: "center" }}>{company.appVerifyText}</Text> : null}
                         <Text size={6.5} style={{ textAlignVertical: "center", textAlign: "center" }} color="#7D7D7D">{version}</Text>
                     </View>
                 </ScrollView>

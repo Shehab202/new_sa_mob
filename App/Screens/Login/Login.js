@@ -143,20 +143,20 @@ const Login = (props) => {
                         <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20), marginTop: scale(20) }}>
                             <View style={{
                                 alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "rgba(223, 223, 223, 0.2)",
-                                backgroundColor: "rgba(164, 164, 164, 0.12)", flexDirection: 'row', alignItems: 'center', justifyContent: "space-between",
-                                paddingHorizontal: scale(10),
+                                backgroundColor: "rgba(164, 164, 164, 0.12)", paddingHorizontal: scale(10),
                             }}>
-                                <View style={{ flex: 1 }}>
-                                    <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
-                                    <Input {...props} name="phone" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
+                                <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
+                                    <Input {...props} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} />
+
+                                    <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(8) }} onPress={() => setCountryModalVisible(true)}>
+                                        <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} />
+                                        <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`+`}</Text>
+                                        <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`${country.cca2}`}</Text>
+                                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} style={{ marginTop: scale(2) }} />
+                                    </TouchableOpacity>
                                 </View>
-                                <TouchableOpacity style={{ flexDirection: 'row-reverse', alignItems: 'center' }} onPress={() => setCountryModalVisible(true)}>
-                                    <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} flagStyle={{ width: scaledWidth(7), marginEnd: 0, marginStart: 0, marginBottom: 2 }} />
-                                    <Text color={colors.textSecondary} size={6.5}>{`+`}</Text>
-                                    <Text color={colors.textSecondary} size={6.5}>{`${country.cca2}`}</Text>
-                                    <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} />
-                                </TouchableOpacity>
                             </View>
                             {props.touched.phone && props.errors.phone ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.phone && props.errors.phone}</Text> : null}
 
