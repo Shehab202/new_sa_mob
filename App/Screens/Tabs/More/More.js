@@ -8,6 +8,7 @@ import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, scale, scaledWidth } from '../../../Utils/responsiveUtils';
 import OptionRow from './OptionRow';
+import Share from 'react-native-share';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
@@ -24,6 +25,19 @@ const More = (props) => {
         console.log("TOKEN::: ", token);
     }, []);
 
+    const share = () => {
+        Share.open({
+            title: '',
+            message: rtl ? `اطلب سيارتك الفخمة بأفضل الاسعار من خلال تطبيق سيارتك غير` + '\n' + t('android') + '\n' + company.androidUrl + '\n' +
+                t('ios') + '\n' + company.iosUrl
+                : `Order your luxury car at the best prices through your car application` + '\n' + t('android') + '\n' + company.androidUrl + '\n' +
+                t('ios') + '\n' + company.iosUrl,
+            subject: 'Share Link',
+        }).catch(error => {
+            console.log("SHARE ERROR::: ", error);
+        })
+    }
+
     const renderSponsors = () => {
         if (company?.sponsors && company?.sponsors.length > 0) {
             let _sponsors = company.sponsors.map((item) => {
@@ -34,7 +48,7 @@ const More = (props) => {
             return (
                 <View style={{
                     alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(46, 124, 190, 0.09)",
-                    borderRadius: 15, paddingVertical: scale(8), paddingHorizontal: scale(10), marginVertical: scale(10), 
+                    borderRadius: 15, paddingVertical: scale(8), paddingHorizontal: scale(10), marginVertical: scale(10),
                     flexDirection: "row", marginHorizontal: scale(20), flexWrap: "wrap"
                 }}>
                     {_sponsors}
@@ -53,7 +67,7 @@ const More = (props) => {
             <View style={{ flexDirection: 'row', alignItems: "center", justifyContent: "space-between", paddingHorizontal: scale(20) }}>
                 <View style={{ borderWidth: 3, borderColor: colors.buttonPrimary, alignItems: 'center', backgroundColor: "black", justifyContent: 'center', overflow: 'hidden', ...defaultStyles.circle(16) }}>
                     <View style={{ backgroundColor: "white", alignItems: 'center', justifyContent: 'center', ...defaultStyles.circle(13) }}>
-                    <Image source={Images.profileGif} style={{ ...defaultStyles.circle(10) }} resizeMode="contain" />
+                        <Image source={Images.profileGif} style={{ ...defaultStyles.circle(10) }} resizeMode="contain" />
                     </View>
                 </View>
                 <View style={{ flex: 1, paddingHorizontal: scale(8), justifyContent: 'center' }}>
@@ -104,7 +118,9 @@ const More = (props) => {
                     <OptionRow image={Images.privacy} text={t('Privacy policy')} onPress={() => props.navigation.navigate('Privacy')} />
                     <OptionRow image={Images.faq} text={t('commonQuestions')} onPress={() => props.navigation.navigate('FAQ')} />
                     <OptionRow image={Images.contact} text={t('contactUs')} onPress={() => props.navigation.navigate('ContactUs')} />
-                    <OptionRow image={Images.share} text={t('shareApp')} share small />
+                    <OptionRow image={Images.share} text={t('shareApp')} share small onPress={() => {
+                        share();
+                    }} />
 
                     {!token ? null : <>
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />

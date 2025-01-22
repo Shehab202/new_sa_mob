@@ -35,34 +35,18 @@ const PersonalProfile = (props) => {
         phone: yup.string().matches(PHONE_REG_EXP, `${t('Telephone number')} ${t('not_valid')}`).required(`${t('Telephone number')} ${t('required')}`),
     });
 
-    let update = (values) => {
-        setLoading(true);
-        let _values = { ...values, phone: `+${country.cca2}${values.phone}` };
-        if (!values.code) {
-            delete _values.phone;
-        }
-        console.log("VALUES:::: ", _values);
-        updateProfileApi(_values).then(res => {
-            console.log("RES UPDATE:::: ", res);
-            ShowMessage(t('Done edit Profile successfully'), 'success');
-            UserData(res, true, true);
-            setLoading(false);
-        }).catch(error => {
-            ShowMessage(error, 'fail');
-            setLoading(false);
-        })
-    }
-
-    const onSubmit = (values) => {
+    const updatePhone = (values, newUser) => {
         if (user.phone !== values.phone || country.cca2 !== user.countryCode) {
             setLoading(true);
             verifyPhoneApi({ phone: `+${country.cca2}${values.phone}` }).then(res => {
+                console.log("RES VERIFY:::: ", res);
                 setLoading(false);
                 navigation.navigate('ForgetPassword', {
                     activation: true, phone: values.phone, country: country, onDone: (code) => {
                         setCode(code);
                         navigation.pop();
-                        update({ ...values, code: code });
+                        UserData({ ...newUser, phone: values.phone, countryCode: country.cca2, countryKey: country.countryCode }, true, true);
+                        ShowMessage(t('Done edit Profile successfully'), 'success');
                     }
                 });
             }).catch(error => {
@@ -72,7 +56,24 @@ const PersonalProfile = (props) => {
             })
             return;
         }
-        update(values);
+        else {
+            ShowMessage(t('Done edit Profile successfully'), 'success');
+            UserData(newUser, true, true);
+            setLoading(false);
+        }
+    }
+
+    const onSubmit = (values) => {
+        setLoading(true);
+        let _values = { ...values, phone: `+${country.cca2}${values.phone}` };
+        console.log("VALUES:::: ", _values);
+        updateProfileApi(_values).then(res => {
+            console.log("RES UPDATE:::: ", res);
+            updatePhone(values, res);
+        }).catch(error => {
+            ShowMessage(error, 'fail');
+            setLoading(false);
+        })
     }
 
     return (
@@ -105,11 +106,11 @@ const PersonalProfile = (props) => {
                                     <Input {...props} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={props.values.phone} />
 
-                                    <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(8) }} onPress={() => setCountryModalVisible(true)}>
+                                    <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(Platform.OS === 'ios' ? 2 : 8) }} onPress={() => setCountryModalVisible(true)}>
                                         <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} />
                                         <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`+`}</Text>
                                         <Text color={colors.textSecondary} size={6.5} style={{ marginBottom: scale(2) }}>{`${country.cca2}`}</Text>
-                                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} style={{ marginTop: scale(2) }} />
+                                        <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={9} style={{ marginTop: scale(Platform.OS === 'ios' ? 0 : 2) }} />
                                     </TouchableOpacity>
                                 </View>
                             </View>

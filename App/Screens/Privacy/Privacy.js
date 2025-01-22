@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View, ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
-import { Header, Image, Text } from '../../Components';
+import { Empty, Header, Image, LottieLoading, Text } from '../../Components';
 import colors from '../../Utils/colors';
 import { scale } from '../../Utils/responsiveUtils';
 import sanitizeHtml from 'sanitize-html';
@@ -15,13 +15,23 @@ const Privacy = (props) => {
         rtl: state.lang.rtl,
     }));
     const [cleanHtml, setCleanHtml] = useState();
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         getCleanHtml();
     }, []);
 
     const getCleanHtml = () => {
-        setCleanHtml(sanitizeHtml(company.privacy ?? ''));
+        try {
+            setTimeout(async () => {
+                let sanitized = await sanitizeHtml(company.privacy ?? '');
+                setCleanHtml(sanitized);
+                setLoading(false);
+            }, 100);
+        }
+        catch (error) {
+            setLoading(false);
+        }
     }
 
     return (
@@ -30,23 +40,9 @@ const Privacy = (props) => {
         }}>
             <Header title={t('Privacy policy')} navigation={props.navigation} />
             <ScrollView showsVerticalScrollIndicator={false} style={{
-                flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20,
-            }} contentContainerStyle={{ paddingHorizontal: scale(20), paddingVertical: scale(20) }}>
-                {cleanHtml ? <RenderHtml source={{ html: cleanHtml }} /> : null}
-                {/* {company.privacy && company.privacy.length > 0 ? company.privacy.map((item, index) => (
-                    <View style={{ alignSelf: 'stretch', marginBottom: scale(6) }}>
-                        <Text color={colors.textPrimary} bold size={7.5}>{typeof item.title === 'object' ? rtl ? item.title.ar : item.title.en : item.title}</Text>
-                        <Text color="#636270" size={6} style={{ marginTop: scale(4) }}>{typeof item.description === 'object' ? rtl ? item.description.ar : item.description.en : item.description}</Text>
-                    </View>
-                )) : <Text color={'#636270'} size={6.5}>
-                    {company.privacy
-                        ? company.privacy.ar
-                            ? rtl
-                                ? company.privacy.ar
-                                : company.privacy.en
-                            : company.privacy
-                        : ''}
-                </Text>} */}
+                flex: 1, backgroundColor: colors.textFourth, borderTopRightRadius: 20, borderTopLeftRadius: 20,
+            }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: scale(20), paddingVertical: scale(20) }}>
+                {loading ? <LottieLoading loading={true} style={{ flex: 1, alignSelf: "stretch" }} /> : cleanHtml ? <RenderHtml source={{ html: cleanHtml }} /> : <Empty text={t('noDataFound')} />}
             </ScrollView>
         </View>
     );

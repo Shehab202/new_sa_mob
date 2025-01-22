@@ -1,0 +1,31 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.syartak",
+            "sha256_cert_fingerprints": [
+                "FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C",
+                "DA:97:75:25:8E:30:F1:14:67:6C:E0:A7:CA:42:26:02:9C:CE:8D:A3:7A:26:D3:23:03:BB:7B:38:E2:18:B1:8D"
+            ]
+        }
+    }
+]
+
+{
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "org.ots.syartak",
+                "paths": [
+                    "*"
+                ]
+            }
+        ]
+    }
+}
+
+"https://test.yourcar-d.com/.well-known/apple-app-site-association"

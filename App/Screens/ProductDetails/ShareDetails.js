@@ -15,6 +15,8 @@ import ShowMessage from '../../Utils/ShowMessage';
 import { addFavoriteApi, removeFavoriteApi } from '../../Utils/api';
 import { refresh } from '../../Redux/list';
 import { useNavigation } from '@react-navigation/native';
+import Share from 'react-native-share';
+import RNFetchBlob from 'react-native-fetch-blob';
 
 const ShareDetails = (props) => {
     const { t } = useTranslation();
@@ -26,15 +28,16 @@ const ShareDetails = (props) => {
         company: state.auth.company,
     }));
     const dispatch = useDispatch();
-    const { id, views, isFav } = props;
+    const { id, views, isFav, shareData } = props;
     const [link, setLink] = useState('');
     const [fav, setFav] = useState(isFav);
     const [loadingFav, setLoadingFav] = useState(false);
+    const [loadingShare, setLoadingShare] = useState(false);
 
     const generateLink = () => {
-        let url = `p=${id}${user && user.id ? `&ui=${user.id}` : ""}`;
+        let url = `${id}`;
         url = encodeURIComponent(url);
-        let _link = `${APPLINK}/share?${url}`;
+        let _link = `${APPLINK}car/${url}`;
         // console.log("LINKKK:::: ", _link);
         setLink(_link);
     }
@@ -42,6 +45,56 @@ const ShareDetails = (props) => {
     useEffect(() => {
         generateLink();
     }, []);
+
+    const lang = () => {
+        return rtl ? "ar" : "en";
+    }
+
+    const share = async () => {
+        setLoadingShare(true);
+        let filePath = null;
+        const configOptions = { fileCache: true };
+        RNFetchBlob.config(configOptions)
+            .fetch('GET', `${shareData.image}`)
+            .then(resp => {
+                filePath = resp.path();
+                RNFetchBlob.fs
+                    .readFile(filePath, 'base64')
+                    .then(async newData => {
+                        let base64Data = `data:image/png;base64,` + newData;
+                        setLoadingShare(false);
+                        await Share.open({
+                            title: '',
+                            message:
+                                t('orderYourCar') +
+                                ' - ' +
+                                `${typeof shareData.name === 'object' ? shareData.name[lang] : shareData.name}` +
+                                ' - ' +
+                                t('model') +
+                                ` "${shareData.model}"` +
+                                '\n' +
+                                t('thePrice') +
+                                ` ${parseInt(shareData.priceAfterOffer)} ${t('EG')} ` +
+                                t('through1') +
+                                '\n' + `${APPLINK}car/${id}`,
+                            subject: 'Share Link',
+                            url: base64Data,
+                        }).catch(error => {
+                            // user didn't share
+                            console.log("SHARE ERROR::: ", error);
+                            setLoadingShare(false);
+                        });
+                    })
+                    .catch(error => {
+                        console.log("SHARE ERROR::: ", error);
+                        setLoadingShare(false);
+                    });
+            })
+            .catch(error => {
+                console.log("SHARE ERROR::: ", error);
+                setLoadingShare(false);
+            });
+    }
 
     let addRemoveFav = (isFav = false) => {
         setLoadingFav(true);
@@ -118,10 +171,10 @@ const ShareDetails = (props) => {
                         <Image source={Images.whatsGreen} equalSize={7} resizeMode="contain" />
                     </TouchableOpacity>
                     <View style={{ marginHorizontal: scale(3) }} />
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
-
+                    <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} onPress={() => {
+                        share();
                     }} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
-                        <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={{ marginLeft: -scale(2) }} />
+                        {loadingShare ? <ActivityIndicator color={"black"} /> : <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={{ marginLeft: -scale(2) }} />}
                     </TouchableOpacity>
                 </View>
             </View>

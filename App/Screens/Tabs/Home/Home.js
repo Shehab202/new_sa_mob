@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View, Linking, Alert } from 'react-native';
+import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View, Linking, Alert, PlatformColor, Platform } from 'react-native';
 import { Header, Icon, Image, Text, Swiper as CSwiper, Empty } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
@@ -207,52 +207,54 @@ const Home = (props) => {
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
             <Header imgBig noBack search fixed notif />
-            <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }} bounces={false}
-                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} onRefresh={() => getAllListsData()} />}>
-                {renderSwiperData()}
+            <ScrollView style={{ flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}
+                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} tintColor={"white"} style={Platform.OS === 'ios' ? { backgroundColor: colors.statusBarPrimary } : {}} onRefresh={() => getAllListsData()} />}>
+                <View style={{ flex: 1, flexGrow: 1, backgroundColor: colors.statusBarPrimary }}>
+                    {renderSwiperData()}
 
-                <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
-                    <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+                    <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
+                        <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
 
-                        <CategoryList data={categoriesList} />
+                            <CategoryList data={categoriesList} />
 
-                        <TouchableOpacity activeOpacity={0.8} style={{
-                            alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),
-                            paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
-                            backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
-                        }} onPress={() => {
-                            if (!token) {
-                                props.navigation.navigate('LoginModal');
-                                return;
-                            }
-                            props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
-                            // props.navigation.navigate('WelcomeModal');
-                        }}>
-                            <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
-                                <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />
-                            </View>
+                            <TouchableOpacity activeOpacity={0.8} style={{
+                                alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),
+                                paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
+                                backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
+                            }} onPress={() => {
+                                if (!token) {
+                                    props.navigation.navigate('LoginModal');
+                                    return;
+                                }
+                                props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
+                                // props.navigation.navigate('WelcomeModal');
+                            }}>
+                                <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
+                                    <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />
+                                </View>
 
-                            <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                                <Text size={7} color={"white"}>{t('carSell')}</Text>
-                            </View>
+                                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
+                                    <Text size={7} color={"white"}>{t('carSell')}</Text>
+                                </View>
 
-                            {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
-                        </TouchableOpacity>
+                                {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
+                            </TouchableOpacity>
 
-                        <BenefitsList data={benefits} />
-                        <CarsInShipmentList data={shipmentCars} />
-                        <CarBrandList data={carBrands} />
-                        <InteriorColorList data={interiorColorCars} />
+                            <BenefitsList data={benefits} />
+                            <CarsInShipmentList data={shipmentCars} />
+                            <CarBrandList data={carBrands} />
+                            <InteriorColorList data={interiorColorCars} />
 
-                        <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
+                            <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
 
-                        {renderAdSwiper()}
+                            {renderAdSwiper()}
 
-                        {renderExtraServices()}
+                            {renderExtraServices()}
 
-                        <MostViewedList data={mostViewedCars} />
+                            <MostViewedList data={mostViewedCars} />
 
-                        <NonSpecialList data={nonSpecialList} />
+                            <NonSpecialList data={nonSpecialList} />
+                        </View>
                     </View>
                 </View>
             </ScrollView>

@@ -46,6 +46,16 @@
 				<string>org.ots.syartak</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>https://test.yourcar-d.com/</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>https://test.yourcar-d.com/</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
@@ -72,6 +82,13 @@
 		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
+			<key>apis-test.195.35.56.151.sslip.io</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
 			<key>applinks:sayartk-applepay.vercel.app</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
@@ -80,13 +97,6 @@
 				<true/>
 			</dict>
 			<key>applinks:www.yourcar-d.com</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<true/>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-			<key>apis-test.195.35.56.151.sslip.io</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>

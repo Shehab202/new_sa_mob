@@ -15,7 +15,7 @@ export const PASSWORD_REG_EXP = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[
 
 export const GOOGLE_PLACES_APIKEY = 'AIzaSyAIPdQDlkHItPSXz1Vy2nyhbKIaV29qroY';
 export const GOOGLE_MAPS_GEOCODING = "https://maps.googleapis.com/maps/api/geocode/json";
-export const APPLINK = "www.yourcar-d.com"
+export const APPLINK = "https://test.yourcar-d.com/"
 
 export const IOS_STORE_LINK = "https://apps.apple.com/eg/app/%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%83-%D8%BA%D9%8A%D8%B1/id1626728467";
 export const ANDROID_STORE_LINK = "https://play.google.com/store/apps/details?id=com.syartak&gl=US";

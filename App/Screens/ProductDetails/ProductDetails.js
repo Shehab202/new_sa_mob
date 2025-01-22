@@ -288,7 +288,8 @@ const ProductDetails = (props) => {
                         {renderInstallment()}
                         {renderShipmentInfo()}
                         {renderColors()}
-                        <ShareDetails id={data.id} views={data.numberOfViews} isFav={data.favorite} />
+                        <ShareDetails id={data.id} shareData={{ model: data.model, name: data.name, priceAfterOffer: data.priceAfterOffer, image: data.image }}
+                            views={data.numberOfViews} isFav={data.favorite} />
                         <ProductSpecs data={data} />
                         <SimilarProducts data={similarData} />
                     </View>

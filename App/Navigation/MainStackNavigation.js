@@ -8,6 +8,7 @@ import defaultStyles from '../Utils/defaultStyles';
 import UpdateNeeded from '../Screens/UpdateNeeded/UpdateNeeded';
 import Intro from '../Screens/Intro/Intro';
 import AppScreenNavigation from './AppScreenNavigation';
+import linking from '../DeepLinking';
 
 const Stack = createNativeStackNavigator();
 
@@ -18,7 +19,7 @@ const MainStackNavigation = (props) => {
     }, []);
 
     return (
-        <NavigationContainer>
+        <NavigationContainer linking={linking}>
             <Stack.Navigator initialRouteName={props.actionText}>
                 <Stack.Screen name="AppScreenNavigation" component={AppScreenNavigation} options={defaultStyles.statusBarPrimary} />
                 <Stack.Screen name="UpdateNeeded" component={UpdateNeeded} options={defaultStyles.statusBarPrimary} />

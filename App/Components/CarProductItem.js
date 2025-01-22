@@ -5,7 +5,7 @@
 import React, { useEffect, useState } from 'react';
 import { Text, Image, Icon, Button } from '../Components';
 import ShowMessage from '../Utils/ShowMessage';
-import { API_ENDPOINT } from '../configs';
+import { API_ENDPOINT, APPLINK } from '../configs';
 import { modifyCart } from "../Redux/cart";
 import { refresh } from "../Redux/list";
 import axios from 'axios';
@@ -53,7 +53,6 @@ const CarProductItem = props => {
     const [loadingFav, setLoadingFav] = useState(false);
     const [modalLoginVisible, setModalLoginVisible] = useState(false);
     const [loadingShare, setLoadingShare] = useState(false);
-    const [shareOptions, setShareOptions] = useState({});
     const [inCart, setInCart] = useState(false);
     const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
     const [modalWarningVisible, setModalWarningVisible] = useState(false);
@@ -71,52 +70,8 @@ const CarProductItem = props => {
         return rtl ? "ar" : "en";
     }
 
-    let shareSetup = async (price) => {
-        let link1 = `https://syartak/share?id=${data.id ? data.id : data._id}`;
-        const link = await dynamicLinks().buildShortLink(
-            {
-                link: link1,
-                // domainUriPrefix is created in your Firebase console
-                domainUriPrefix: 'https://syartak.page.link',
-                android: {
-                    packageName: 'com.syartak',
-                },
-                ios: {
-                    bundleId: 'org.ots.syartak',
-                    appStoreId: '1626728467',
-                },
-            },
-            'SHORT',
-        );
-        setShareOptions({
-            title: '',
-            message:
-                t('orderYourCar') +
-                ' - ' +
-                `${typeof data.name === 'object' ? data.name[lang] : data.name}` +
-                ' - ' +
-                t('model') +
-                ` "${typeof data.model.name === 'object' ? data.model.name[lang] : data.model.name}"` +
-                '\n' +
-                t('thePrice') +
-                ` ${price} ${t('EG')} ` +
-                t('through1') +
-                '\n' + link,
-            url: '',
-            subject: 'Share Link',
-        });
-    }
-
     useEffect(() => {
-        // console.log("DATA::::: ", data.id);
-        // let prices = calculatePrice(data, props.company);
-        // if (prices[0] === 0 && prices[1] === 0) {
-        //     prices[0] = data.price; prices[1] = data.priceAfterOffer;
-        // }
-        // setTotalPrice(prices[0]);
-        // setPriceAfterOffer(prices[1]);
         setFav(props.fav ? props.fav : data.favorite);
-        // shareSetup(prices[1]);
     }, [data]);
 
     useEffect(() => {
@@ -132,7 +87,7 @@ const CarProductItem = props => {
         let filePath = null;
         const configOptions = { fileCache: true };
         RNFetchBlob.config(configOptions)
-            .fetch('GET', `${API_ENDPOINT}${data.image}`)
+            .fetch('GET', `${data.image}`)
             .then(resp => {
                 setLoadingShare(false);
                 filePath = resp.path();
@@ -141,17 +96,33 @@ const CarProductItem = props => {
                     .then(async newData => {
                         let base64Data = `data:image/png;base64,` + newData;
                         await Share.open({
-                            ...shareOptions,
+                            title: '',
+                            message:
+                                t('orderYourCar') +
+                                ' - ' +
+                                `${typeof data.name === 'object' ? data.name[lang] : data.name}` +
+                                ' - ' +
+                                t('model') +
+                                ` "${data.model}"` +
+                                '\n' +
+                                t('thePrice') +
+                                ` ${parseInt(data.priceAfterOffer)} ${t('EG')} ` +
+                                t('through1') +
+                                '\n' + `${APPLINK}car/${data.id}`,
+                            subject: 'Share Link',
                             url: base64Data,
                         }).catch(error => {
                             // user didn't share
+                            console.log("SHARE ERROR::: ", error);
                         });
                     })
                     .catch(error => {
+                        console.log("SHARE ERROR::: ", error);
                         setLoadingShare(false);
                     });
             })
             .catch(error => {
+                console.log("SHARE ERROR::: ", error);
                 setLoadingShare(false);
             });
     };
@@ -239,14 +210,14 @@ const CarProductItem = props => {
 
     const renderShare = () => {
         return (
-            <TouchableOpacity activeOpacity={0.8} style={{
+            <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} style={{
                 alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
                 borderColor: "#E4E4E4", ...defaultStyles.circle(7),
             }}
                 onPress={() => {
-
+                    share();
                 }}>
-                <Icon name="share-outline" type="Ionicons" color="#1A1A1A" size={7} />
+                {loadingShare ? <ActivityIndicator color="#1A1A1A" /> : <Icon name="share-outline" type="Ionicons" color="#1A1A1A" size={7} />}
             </TouchableOpacity>
         );
     }
@@ -284,7 +255,7 @@ const CarProductItem = props => {
     const renderIncExMessage = () => {
         if (data.include) {
             return (
-                <Text color={colors.textTriary} numberOfLines={1} size={5.5} style={{ lineHeight: lineScale(!rtl ? 5.5 : 6.5) }}>
+                <Text color={colors.textTriary} numberOfLines={1} size={5.5} style={{ lineHeight: lineScale(!rtl ? Platform.OS === 'ios' ? 4.5 : 5.5 : Platform.OS === 'ios' ? 5 : 6.5) }}>
                     {typeof data.include.name === 'object' ? rtl ? data.include.name.ar : data.include.name.en : data.include.name}
                 </Text>
             );
@@ -323,7 +294,7 @@ const CarProductItem = props => {
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', paddingTop: scale(6), paddingStart: scale(4) }}>
                 <View style={{ flex: 1, }}>
                     <Text bold size={6.5} style={{ lineHeight: lineScale(7.5) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
-                    <Text size={5.5} color={colors.textTriary} style={{ lineHeight: lineScale(6.5), paddingTop: scale(2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
+                    <Text size={5.5} color={colors.textTriary} style={{ lineHeight: lineScale(6.5), paddingTop: scale(Platform.OS === 'ios' ? 0 : 2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
 
                     {renderIncExMessage()}
 
