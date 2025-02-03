@@ -37,14 +37,14 @@ const DiscountInput = (props) => {
                 {discountCode ? <TouchableOpacity activeOpacity={0.8} style={{
                     backgroundColor: "#7EA91A", alignItems: "center", justifyContent: "center",
                     ...defaultStyles.circle(7)
-                }} onPress={() => {
+                }} disabled={true} onPress={() => {
 
                 }}>
                     <Icon name="check" type="FontAwesome" color="white" size={8} />
-                </TouchableOpacity> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary} 
-                style={{ paddingHorizontal: scale(20) }} loading={loading} onPress={() => {
-
-                }} />}
+                </TouchableOpacity> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary}
+                    style={{ paddingHorizontal: scale(20) }} loading={loading} onPress={() => {
+                        props.onConfirmPromo(code);
+                    }} />}
             </View>
 
             {discountCode ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')} ${20.0} ${t('EG')} ${t('discountCodeMsg2')}`}</Text> : null}

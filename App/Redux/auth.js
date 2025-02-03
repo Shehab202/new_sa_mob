@@ -225,7 +225,7 @@ export const reinitializeIfGotConnection = async () => {
     getSlider(); getSliderCatrgory(); getPaymentMethods(); getInstallmentMethods();
     getCompanyData(); startSocket();
     if (store.getState().auth.token) {
-        initFirebase(store.getState().auth.token); startSocket(); getAddressesData(); 
+        initFirebase(store.getState().auth.token); startSocket(); getAddressesData(); getCartData();
     }
 }
 

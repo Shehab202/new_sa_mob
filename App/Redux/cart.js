@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-community/async-storage';
 import { createSlice } from "@reduxjs/toolkit";
+import { addCarToCartApi, clearCarFromCartApi, getCarForCartApi } from '../Utils/api';
 import { store } from "./store";
 
 const cartReducer = createSlice({
@@ -26,9 +27,6 @@ const cartReducer = createSlice({
       state.price = action.payload.price;
       state.productsCount = action.payload.products.length;
     },
-    setDiscountCode: (state, action) => {
-      state.discountCode = action.payload;
-    },
     setPaymentMethod: (state, action) => {
       state.paymentMethod = action.payload;
     },
@@ -45,49 +43,38 @@ const cartReducer = createSlice({
 
 export const getCartData = async () => {
   try {
-    const cartData = await AsyncStorage.getItem('cartData');
-    const discount = await AsyncStorage.getItem('DiscountCode');
-    if (cartData) {
-      const parseDate = JSON.parse(cartData);
-      store.dispatch(setModifyCart({ products: parseDate.products, price: parseDate.price }));
-    }
-    if (discount) {
-      store.dispatch(setDiscountCode(JSON.parse(discount)));
+    const response = await getCarForCartApi();
+    if (response.data) {
+      console.log("RESPONSE CART::: ", response.data);
+      store.dispatch(setModifyCart({ products: [response.data.car], price: response.data.car.price }));
     }
   }
   catch (error) {
-
+    console.log("GET CART DATA ERROR:::: ", error);
   }
 }
 
 export const modifyCart = async (products, price) => {
   try {
     store.dispatch(setModifyCart({ products: products, price: price }));
-    await AsyncStorage.removeItem('cartData');
-    await AsyncStorage.setItem('cartData', JSON.stringify({ products: products, price: price }));
+    const response = await addCarToCartApi({ car: products[0].id });
     return true;
   }
   catch (error) {
+    console.log("MODIFY CART ERROR::: ", error);
     return false;
   }
 };
 
-export const setDiscountCodeStorage = async (code) => {
+export const clearCart = async () => {
   try {
-    store.dispatch(setDiscountCode(code));
-    await AsyncStorage.removeItem('DiscountCode');
-    await AsyncStorage.setItem('DiscountCode', JSON.stringify(code));
+    store.dispatch(setClearCart());
+    clearCarFromCartApi();
   }
   catch (error) {
-    return false;
+    console.log("CLEAR CART ERROR::: ", error);
   }
 }
 
-export const clearCart = async () => {
-  store.dispatch(setClearCart());
-  await AsyncStorage.removeItem('cartData');
-  await AsyncStorage.removeItem('DiscountCode');
-}
-
-export const { setProducts, setPrice, setProductsCount, setModifyCart, setPaymentMethod, setDiscountCode, setClearCart } = cartReducer.actions;
+export const { setProducts, setPrice, setProductsCount, setModifyCart, setPaymentMethod, setClearCart } = cartReducer.actions;
 export default cartReducer.reducer;

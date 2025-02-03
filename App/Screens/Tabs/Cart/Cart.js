@@ -25,8 +25,8 @@ const Cart = (props) => {
         paymentMethod: state.cart.paymentMethod,
         company: state.auth.company
     }));
-    const [product, setProduct] = useState(products.length > 0 ? products[0] : null);
     const [expressActivated, setExpressActivated] = useState(false);
+    const [promoCode, setPromoCode] = useState('');
     const [deliveryType, setDeliveryType] = useState('HOME');
     const [address, setAddress] = useState();
     const [cartData, setCartData] = useState();
@@ -59,11 +59,10 @@ const Cart = (props) => {
     }, []);
 
     useEffect(() => {
-        setProduct(products.length > 0 ? products[0] : null);
         if (products.length > 0) {
             getCarForCart();
         }
-    }, [products, expressActivated]);
+    }, [products, expressActivated, promoCode]);
 
     const getCarForCart = () => {
         if (!cartData)
@@ -72,7 +71,10 @@ const Cart = (props) => {
         if (expressActivated) {
             params.fastShipment = true;
         }
-        getCarForCartApi(products[0].id, params).then(res => {
+        if (promoCode) {
+            params.promocode = promoCode;
+        }
+        getCarForCartApi(params).then(res => {
             setCartData(res.data);
             console.log("CAR CART::::: ", res.data);
             setDeliveryType(res.data.car.deliveryMethod.id === 'BOTH' ? "HOME" : res.data.car.deliveryMethod.id);
@@ -310,7 +312,7 @@ const Cart = (props) => {
         );
     }
 
-    if ((products.length === 0 || !product) || !cartData) {
+    if (products.length === 0 || !cartData) {
         return (
             <View style={{
                 flex: 1, backgroundColor: colors.statusBarPrimary
@@ -350,7 +352,7 @@ const Cart = (props) => {
                         {renderVehicle()}
                         {renderExpressShipment()}
                         {renderShipmentMethod()}
-                        <DiscountInput />
+                        <DiscountInput onConfirmPromo={(code) => setPromoCode(code)} />
                         {renderNotes()}
                         <PaymentMethods submitTransferFrom={(values) => {
                             setManualPaymentInfo(values);

@@ -661,9 +661,9 @@ export const getAppFAQApi = async (params) => {
     }
 }
 
-export const getCarForCartApi = async (id, params) => {
+export const getCarForCartApi = async (params) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/car-orders/${id}/cart`, params);
+        let response = await Api.post(`${API_ENDPOINT1}/cart/prepare`, params);
         if (response.ok) {
             return response.data;
         }
@@ -755,6 +755,32 @@ export const deleteAccountApi = async (data) => {
 export const getDeleteReasonsApi = async (params) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/delete-reasons`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const addCarToCartApi = async (params) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/cart`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const clearCarFromCartApi = async () => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT1}/cart`);
         if (response.ok) {
             return response.data;
         }
