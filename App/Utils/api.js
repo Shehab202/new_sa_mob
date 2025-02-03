@@ -123,9 +123,15 @@ export const confirmCodeApi = async (data) => {
     }
 }
 
-export const confirmCodeUpdatePhoneApi = async (data) => {
+export const confirmCodeUpdatePhoneApi = async (data, session) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/auth/update-phone`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/update-phone`, data,
+            session ? {
+                headers: {
+                    Authorization: `Bearer ${session}`,
+                }
+            } : {});
+            // console.log("RESPONSE::: ", response);
         if (response.ok) {
             return response.data;
         }
@@ -249,9 +255,22 @@ export const getProductsApi = async (params) => {
 
 export const getNotifApi = async (page = 1) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/notif`, { page: page });
+        let response = await Api.get(`${API_ENDPOINT}/notifications`, { page: page });
         if (response.ok) {
             return { data: response.data, pageCount: response.data.pageCount };
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const markAsReadApi = async () => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT}/notifications/mark-all-as-read`);
+        if (response.ok) {
+            return response.data;
         }
         throw response.data;
     }
@@ -520,9 +539,14 @@ export const changePasswordApi = async (data) => {
     }
 }
 
-export const updateProfileApi = async (data) => {
+export const updateProfileApi = async (data, session) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/auth/update-profile`, data);
+        let response = await Api.post(`${API_ENDPOINT1}/auth/update-profile`, data, session ? {
+            headers: {
+                Authorization: `Bearer ${session}`
+            }
+        } : {});
+        console.log("RESPONSE::: ", response);
         if (response.ok) {
             return response.data;
         }
@@ -691,7 +715,7 @@ export const getCarOrderDetailApi = async (id) => {
 
 export const createCarRequestApi = async (data) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/car-requests`, data, { headers: { 'Content-Type': 'multipart/form-data' }});
+        let response = await Api.post(`${API_ENDPOINT1}/car-requests`, data, { headers: { 'Content-Type': 'multipart/form-data' } });
         if (response.ok) {
             return response.data;
         }

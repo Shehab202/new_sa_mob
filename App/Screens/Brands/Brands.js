@@ -21,7 +21,7 @@ const Brands = (props) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
     const [page, setPage] = useState(1);
-    const [pageCount, setPageCount] = useState(1);
+    const [pageCount, setPageCount] = useState(0);
 
     useEffect(() => {
         loadData(page);
@@ -33,9 +33,9 @@ const Brands = (props) => {
             return;
         }
         setLoading(true);
-        getCarBrandsApi({ page: page, limit: 24 }).then(res => {
-            console.log("BRANDSSS::::: ", res.data);
-            setPageCount(res.data.pageCount)
+        getCarBrandsApi({ page: page, limit: 24, active: true }).then(res => {
+            console.log("BRANDSSS::::: ", res);
+            setPageCount(res.pageCount)
             setData(data.length === 0 ? res.data : [...data, ...res.data]);
             setLoading(false);
             setError(false);
@@ -48,10 +48,10 @@ const Brands = (props) => {
 
     const Row = (item) => {
         return (
-            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+            <TouchableOpacity key={`ind_${item.id}`} activeOpacity={0.8} onPress={() => {
                 props.navigation.navigate("Search", { name: item.name, brandImage: item.image, brandId: item.id });
             }} style={{
-                flex: 1, marginHorizontal: scale(5),
+                flex: 0.5, marginHorizontal: scale(5),
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", marginBottom: scale(12)
             }}>
@@ -92,14 +92,21 @@ const Brands = (props) => {
                     ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />}
                     renderItem={({ item }) => Row(item)} numColumns={2}
                     onEndReachedThreshold={0.2}
-                    onEndReached={(d) => setPage(prev => prev + 1)}
+                    onEndReached={(d) => {
+                        if (data.length > 0) {
+                            setPage(prev => {
+                                if (prev > pageCount && pageCount !== 0) {
+                                    return prev;
+                                }
+                                return prev + 1;
+                            });
+                        }
+                    }}
                     refreshControl={<RefreshControl refreshing={loading && data.length > 0} onRefresh={() => {
                         setPage(1);
                         loadData(1);
                     }} />}
-                    windowSize={21}
-                    ListFooterComponent={loading && data.length > 0 ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
-                />
+                    windowSize={21} />
             </View>
         </View>
     );

@@ -2,7 +2,7 @@
   "project_info": {
     "project_number": "1070974083078",
     "project_id": "syartak-9976b",
-    "storage_bucket": "syartak-9976b.appspot.com"
+    "storage_bucket": "syartak-9976b.firebasestorage.app"
   },
   "client": [
     {
@@ -22,11 +22,11 @@
           }
         },
         {
-          "client_id": "1070974083078-9d3t9kjhoq93881c3p6f2urpuqhphkej.apps.googleusercontent.com",
+          "client_id": "1070974083078-tfabm3arttpcbjsusr8j70omupb38fg1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.syartak",
-            "certificate_hash": "a72f92037fa6f9bb65a48d258a4d0137a56bbcf1"
+            "certificate_hash": "a7ff9b9876dbb96c7638900177f7fca16698eb5f"
           }
         },
         {
@@ -45,6 +45,14 @@
             {
               "client_id": "1070974083078-q87fbdnhs5qqegee4s7s8gvhpg5sb5st.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "1070974083078-79dh3a3grt9pvop3e3qr4lmvmli7ncuh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.ots.syartak",
+                "app_store_id": "1626728467"
+              }
             }
           ]
         }

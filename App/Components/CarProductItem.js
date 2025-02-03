@@ -11,7 +11,6 @@ import { refresh } from "../Redux/list";
 import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
-import dynamicLinks from '@react-native-firebase/dynamic-links';
 import { ActivityIndicator, Platform, TouchableOpacity, View } from 'react-native';
 import { calculatePrice } from "../Utils/HelperFunctions";
 import { useNavigation } from '@react-navigation/native';
@@ -212,7 +211,7 @@ const CarProductItem = props => {
         return (
             <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} style={{
                 alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
-                borderColor: "#E4E4E4", ...defaultStyles.circle(7),
+                borderColor: "#E4E4E4", marginTop: scale(6), ...defaultStyles.circle(7),
             }}
                 onPress={() => {
                     share();
@@ -265,7 +264,7 @@ const CarProductItem = props => {
     const renderColors = () => {
         if (data.interiorColor && (data.interiorColor.code || data.interiorColor.code2) && (showColors || !homeItem)) {
             return (
-                <View style={{ marginHorizontal: scale(4), width: scaledWidth(9), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.5) }}>
+                <View style={{ marginHorizontal: scale(4), width: scaledWidth(9), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.6), borderColor: "#E9E9E9", borderWidth: 1 }}>
                     {data.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code.includes('#') ? '' : '#'}${data.interiorColor.code}` }} /> : null}
                     <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
                     {data.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.interiorColor.code2.includes('#') ? '' : '#'}${data.interiorColor.code2}` }} /> : null}

@@ -766,6 +766,7 @@
         "delReason4": "لم أعد بحاجة لاستخدام التطبيق",
         "doneDeleteAccount": "تم حذف الحساب بنجاح",
         "registerMsg": "شكراً لك على تسجيلك",
-        "browseApp": "تصفح التطبيق"
+        "browseApp": "تصفح التطبيق",
+        "suppliers": "مصدر الوارد"
     }
 }

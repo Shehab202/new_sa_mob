@@ -22,13 +22,13 @@ const FinishedOrders = (props) => {
     const [pageCount, setPageCount] = useState(0);
 
     const ordersData = useInfiniteQuery(['getCarOrdersFinished', text, category, orderList],
-        ({ pageParam = 1 }) => getCartOrdersFn(text, category, pageParam), {
+        ({ pageParam = 1 }) => getCartOrdersFinishedFn(text, category, pageParam), {
         getNextPageParam: (lastPage, allPages) => {
             return allPages.length + 1 > pageCount ? undefined : allPages.length + 1;
         }
     });
 
-    async function getCartOrdersFn(text, category, page) {
+    async function getCartOrdersFinishedFn(text, category, page) {
         let params = { search: text, page: page, finished: true };
         if (category) {
             params.category = category;

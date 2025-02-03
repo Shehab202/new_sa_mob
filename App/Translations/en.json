@@ -766,6 +766,7 @@
         "delReason4": "I no longer need to use the app",
         "doneDeleteAccount": "Account deleted successfully",
         "registerMsg": "Thank you for registering",
-        "browseApp": "Browse the app"
+        "browseApp": "Browse the app",
+        "suppliers": "Suppliers"
     }
 }

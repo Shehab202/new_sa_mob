@@ -7,7 +7,7 @@ import { Empty, Header, Image, LottieLoading, RadioButton, Switch, Text } from '
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
-import { getNotifApi } from '../../Utils/api';
+import { getNotifApi, markAsReadApi } from '../../Utils/api';
 import NotifRow from './NotifRow';
 
 const Notifications = (props) => {
@@ -19,7 +19,7 @@ const Notifications = (props) => {
 
     const [notifications, setnotifications] = useState([]);
     const [page, setPage] = useState(1);
-    const [pageCount, setPageCount] = useState(1);
+    const [pageCount, setPageCount] = useState(0);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
 
@@ -43,11 +43,30 @@ const Notifications = (props) => {
             setnotifications(notifications.length === 0 ? res.data.data : [...notifications, ...res.data.data]);
             setLoading(false);
             setError(false);
+            markAsRead();
         }).catch(error => {
             console.log("ERROR::::: ", error);
             setError(true);
             setLoading(false);
         })
+    }
+
+    const markAsRead = () => {
+        markAsReadApi();
+    }
+
+    if (error) {
+        return (
+            <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
+                <Header title={t('Notifications')} />
+                <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+                    <Empty retry={() => {
+                        setPage(1);
+                        getNotifs(1);
+                    }} />
+                </View>
+            </View>
+        );
     }
 
     return (
@@ -58,13 +77,21 @@ const Notifications = (props) => {
                 renderItem={({ item }) => <NotifRow item={item} />}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noNotifsFound')} subText={t('pleaseTryAgain')} image={Images.emptyNotif} />}
                 onEndReachedThreshold={0.2}
-                onEndReached={(d) => setPage(prev => prev + 1)}
+                onEndReached={(d) => {
+                    if (notifications.length > 0) {
+                        setPage(prev => {
+                            if (prev > pageCount && pageCount !== 0) {
+                                return prev;
+                            }
+                            return prev + 1;
+                        });
+                    }
+                }}
                 refreshControl={<RefreshControl refreshing={loading && notifications.length > 0} onRefresh={() => {
                     setPage(1);
                     getNotifs(1);
                 }} />}
-                ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}
-                ListFooterComponent={loading && notifications.length > 0 ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null} />
+                ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />} />
         </View>
     );
 }

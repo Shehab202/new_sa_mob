@@ -1,59 +1,59 @@
 /* eslint-disable no-shadow */
 import {Platform} from 'react-native';
 import {GoogleSignin, statusCodes} from '@react-native-community/google-signin';
-import {
-  LoginManager,
-  AccessToken,
-  GraphRequest,
-  GraphRequestManager,
-} from 'react-native-fbsdk';
+// import {
+//   LoginManager,
+//   AccessToken,
+//   GraphRequest,
+//   GraphRequestManager,
+// } from 'react-native-fbsdk';
 
-export const facebookLogin = (onSuccess, onError) => {
-  LoginManager.logInWithPermissions(['email']).then(
-    result => {
-      if (result.isCancelled) {
-      } else {
-        AccessToken.getCurrentAccessToken().then(data => {
-          const requestCallback = (error, result) => {
-            if (error) {
-              onError(error);
-            } else {
-              let newData = {
-                socialId: result.id,
-                name: `${result.first_name} ${result.last_name}`,
-                image: result.picture.data.url,
-                socialMediaType: 'FACEBOOK',
-              };
-              if (result.email) {
-                newData.email = result.email;
-              }
-              if (result.phone) {
-                newData.phone = result.phone;
-              }
-              onSuccess(newData);
-            }
-          };
-          const request = new GraphRequest(
-            '/me',
-            {
-              accessToken: data.accessToken,
-              parameters: {
-                fields: {
-                  string: 'email,first_name,last_name,picture.type(large)',
-                },
-              },
-            },
-            requestCallback,
-          );
-          new GraphRequestManager().addRequest(request).start();
-        });
-      }
-    },
-    error => {
-      onError(error);
-    },
-  );
-};
+// export const facebookLogin = (onSuccess, onError) => {
+//   LoginManager.logInWithPermissions(['email']).then(
+//     result => {
+//       if (result.isCancelled) {
+//       } else {
+//         AccessToken.getCurrentAccessToken().then(data => {
+//           const requestCallback = (error, result) => {
+//             if (error) {
+//               onError(error);
+//             } else {
+//               let newData = {
+//                 socialId: result.id,
+//                 name: `${result.first_name} ${result.last_name}`,
+//                 image: result.picture.data.url,
+//                 socialMediaType: 'FACEBOOK',
+//               };
+//               if (result.email) {
+//                 newData.email = result.email;
+//               }
+//               if (result.phone) {
+//                 newData.phone = result.phone;
+//               }
+//               onSuccess(newData);
+//             }
+//           };
+//           const request = new GraphRequest(
+//             '/me',
+//             {
+//               accessToken: data.accessToken,
+//               parameters: {
+//                 fields: {
+//                   string: 'email,first_name,last_name,picture.type(large)',
+//                 },
+//               },
+//             },
+//             requestCallback,
+//           );
+//           new GraphRequestManager().addRequest(request).start();
+//         });
+//       }
+//     },
+//     error => {
+//       onError(error);
+//     },
+//   );
+// };
 
 export const googleLogin = async (onSuccess, onError) => {
   if (Platform.OS === 'ios') {

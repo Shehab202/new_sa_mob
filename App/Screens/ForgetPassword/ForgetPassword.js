@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { View, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import * as yup from 'yup';
 import Images from "../../Assets/Images";
-import { confirmChangeApi, confirmCodeApi, confirmCodeUpdatePhoneApi, confirmPhoneCodeApi, forgetPasswordByPhoneApi, verifyPhoneApi, verifyPhoneFromProfileApi, verifyPhonePasswordApi } from "../../Utils/api";
+import { confirmChangeApi, confirmCodeApi, confirmCodeUpdatePhoneApi, confirmPhoneCodeApi, forgetPasswordByPhoneApi, updateProfileApi, verifyPhoneApi, verifyPhoneFromProfileApi, verifyPhonePasswordApi } from "../../Utils/api";
 import colors from "../../Utils/colors";
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from "../../Utils/responsiveUtils";
 import { Icon, Text, Input, CodeInput, Image, Header, Button } from "../../Components";
@@ -25,7 +25,7 @@ import { useSelector } from "react-redux";
 export const ForgetPassword = (props) => {
     const { t, i18n } = useTranslation();
     const navigation = useNavigation();
-    const { register, activation, onDone } = props.route.params || {};
+    const { register, activation, socialLogin, sessionToken, onDone } = props.route.params || {};
     const { rtl } = useSelector(state => ({
         rtl: state.lang.rtl,
     }))
@@ -94,7 +94,22 @@ export const ForgetPassword = (props) => {
 
     let submitFirstStep = (values) => {
         setLoading(true);
-        if (activation || register) {
+        if (register && socialLogin) {
+            updateProfileApi({ phone: `+${country.cca2}${values.phone}` }, sessionToken).then(res => {
+                setLoading(false);
+                console.log("RESONSE VERIFY:::: ", res);
+                setPhone(values.phone);
+                setTime(120);
+                setTimeout(() => {
+                    setTimer();
+                }, 150);
+            }).catch(error => {
+                console.log("ERRRO:::: ", error);
+                setLoading(false);
+                ShowMessage(error, 'fail');
+            })
+        }
+        else if (activation || register) {
             verifyPhoneApi({ phone: `+${country.cca2}${values.phone}` }).then(res => {
                 setLoading(false);
                 console.log("RESONSE VERIFY:::: ", res);
@@ -133,7 +148,7 @@ export const ForgetPassword = (props) => {
         }
         setLoading(true);
         console.log("SUBMIT CODE:::: ", { phone: `+${country.cca2}${phone}`, code: code });
-        if (register) {
+        if (register && !socialLogin) {
             confirmCodeApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
                 setLoading(false);
                 // setCodeConfirmed(true);
@@ -147,14 +162,15 @@ export const ForgetPassword = (props) => {
                 ShowMessage(error, 'fail');
             })
         }
-        else if (activation) {
-            confirmCodeUpdatePhoneApi({ phone: `+${country.cca2}${phone}`, code: code }).then(res => {
+        else if (activation || socialLogin) {
+            console.log("SESSION::: ", sessionToken);
+            confirmCodeUpdatePhoneApi({ phone: `+${country.cca2}${phone}`, code: code }, sessionToken).then(res => {
                 setLoading(false);
                 // setCodeConfirmed(true);
                 if (timer) {
                     clearInterval(timer);
                 }
-                onDone(res.code);
+                onDone(res, country);
             }).catch(error => {
                 setLoading(false);
                 ShowMessage(error, 'fail');

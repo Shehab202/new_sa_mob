@@ -4,7 +4,6 @@ import { NavigationContainer } from '@react-navigation/native';
 import { store } from './Redux/store';
 import { Provider } from 'react-redux';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import appsFlyer from 'react-native-appsflyer';
 import { getLang } from './Redux/lang';
 import { initInternetConnection, isOldVersion } from './Redux/network';
@@ -23,14 +22,6 @@ const App = () => {
     const [initialScreen, setInitialScreen] = useState('');
     const client = new QueryClient();
 
-    const _handleAppStateChange = (nextAppState) => {
-        console.log(' nextAppState ', nextAppState);
-        if (nextAppState === 'active') {
-            if (Platform.OS === 'ios')
-                PushNotificationIOS.setApplicationIconBadgeNumber(0);
-        }
-    };
-
     const initializeAppFlyer = () => {
         appsFlyer.initSdk(
             {
@@ -48,7 +39,6 @@ const App = () => {
     }
 
     useEffect(() => {
-        AppState.addEventListener('change', _handleAppStateChange);
         startApp();
     }, []);
 

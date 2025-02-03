@@ -111,6 +111,20 @@ const Login = (props) => {
         loginSocialApi(data).then(res => {
             console.log("RESPONSE::: ", res);
             if (res && res.ok) {
+                if (!res.data.user.mobile) {
+                    navigation.navigate('ForgetPassword', {
+                        socialLogin: true, sessionToken: res.data.session.id, register: true, onDone: (user, c) => {
+                            UserData({
+                                user: user,
+                                session: res.data.session
+                            }, remember);
+                            ShowMessage(t('loginSuccess'));
+                            props.navigation.pop(2);
+                        }
+                    });
+                    setLoadingSocial(false);
+                    return;
+                }
                 UserData(res.data, remember);
                 ShowMessage(t('loginSuccess'));
                 props.navigation.pop();
@@ -223,24 +237,6 @@ const Login = (props) => {
                     }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
                         {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.google} equalSize={6} resizeMode="contain" />}
                     </TouchableOpacity>
-                    {/* <TouchableOpacity  activeOpacity={0.8} onPress={() => {
-                        facebookLogin(
-                            data => {
-                                setLoadingSocial(true);
-                                onSubmitSocialMedia({
-                                    ...data,
-                                    version: version,
-                                    type: Platform.OS
-                                });
-                            },
-                            error => {
-                                setLoadingSocial(false);
-                                ShowMessage(t('error'), 'fail');
-                            },
-                        );
-                    }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
-                        {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.facebook} width={7} height={3} resizeMode="contain" />}
-                    </TouchableOpacity> */}
                 </View>
 
                 <Button style={{

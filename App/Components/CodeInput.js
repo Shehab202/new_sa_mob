@@ -32,6 +32,7 @@ const CodeInput = (props) => {
         }
         else {
             _code[index] = text;
+            inputRefs.current[index === 0 ? 0 : index - 1].focus();
             setCode([..._code]);
             if (props.onChange) {
                 _code = _code.join('');

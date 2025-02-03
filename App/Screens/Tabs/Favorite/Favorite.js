@@ -20,6 +20,7 @@ const Favorite = (props) => {
     }));
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(false);
 
     const getFavList = () => {
         if (!token) {
@@ -30,15 +31,30 @@ const Favorite = (props) => {
         getFavoriteApi({ limit: 50 }).then(res => {
             setData(res.data);
             setLoading(false);
+            setError(false);
         }).catch(error => {
             ShowMessage(error, 'fail');
             setLoading(false);
+            setError(true);
         })
     }
-    
+
     useEffect(() => {
         getFavList();
     }, [token, favList]);
+
+    if (error) {
+        return (
+            <View style={{
+                flex: 1, backgroundColor: colors.statusBarPrimary
+            }}>
+                <Header titleBig={t('favLong')} noBack notif />
+                <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+                    <Empty retry={() => getFavList()} />
+                </View>
+            </View>
+        );
+    }
 
     return (
         <View style={{

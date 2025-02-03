@@ -48,7 +48,6 @@ const FilterModal = (props) => {
     const [classText, setClassText] = useState('');
     const [brandId, setBrandId] = useState(filterParams?.brandId ?? { id: -1, name: t('all') });
     const [brandText, setBrandText] = useState('');
-    const [modelId, setModelId] = useState(null);
     const [modelFrom, setModelFrom] = useState(filterParams?.modelFrom ?? null);
     const [modelTo, setModelTo] = useState(filterParams?.modelTo ?? null);
     const [strTypeId, setStrTypeId] = useState(filterParams?.strTypeId ?? { id: -1, name: t('all') });
@@ -58,6 +57,8 @@ const FilterModal = (props) => {
     const [extColorId, setExtColorId] = useState(filterParams?.extColorId ?? { id: -1, name: t('all') });
     const [extColorText, setExtColorText] = useState('');
     const [cityId, setCityId] = useState(filterParams?.cityId ?? { id: -1, name: t('all') });
+    const [carTagsId, setCarTagsId] = useState(filterParams?.carTagId ?? { id: -1, name: t('all') });
+    const [supplierId, setSupplierId] = useState(filterParams?.supplierId ?? { id: -1, name: t('all') })
     const [rangeFromData, setRangeFromData] = useState(getPriceFromArray(rangeTo));
     const [rangeToData, setRangeToData] = useState(getPriceToArray(rangeFrom));
     const [brandOpen, setBrandOpen] = useState(false);
@@ -69,7 +70,8 @@ const FilterModal = (props) => {
     const [inColorOpen, setInColorOpen] = useState(false);
     const [extColorOpen, setExtColorOpen] = useState(false);
     const [cityOpen, setCityOpen] = useState(false);
-    const [rangeOpen, setRangeOpen] = useState(false);
+    const [carTagsOpen, setCarTagsOpen] = useState(false);
+    const [supplierOpen, setSupplierOpen] = useState(false);
     const [keybaordShow, setKeybaordShow] = useState(false);
 
     const brand = useQuery(['getBrand', brandText], () => getBrandFn(brandText));
@@ -80,6 +82,8 @@ const FilterModal = (props) => {
     const inColor = useQuery(['getInColor', inColorText], () => getInColorFn(inColorText));
     const extColor = useQuery(['getExtColor', extColorText], () => getExtColorFn(extColorText));
     const city = useQuery('getCities', getCitiesFn);
+    const carTags = useQuery('getCarTags', getCarTagsFn);
+    const suppliers = useQuery('getSuppliers', getSuppliersFn);
 
     useEffect(() => {
         let subShow = null;
@@ -171,6 +175,26 @@ const FilterModal = (props) => {
     async function getCitiesFn() {
         try {
             let response = await axios.get(`${API_ENDPOINT1}/car-locations?type=COUNTRY&limit=1000`, headers);
+            return response.data.data;
+        }
+        catch (error) {
+            throw new Error(error);
+        }
+    }
+
+    async function getCarTagsFn() {
+        try {
+            let response = await axios.get(`${API_ENDPOINT1}/car-tags?limit=1000`, headers);
+            return response.data.data;
+        }
+        catch (error) {
+            throw new Error(error);
+        }
+    }
+
+    async function getSuppliersFn() {
+        try {
+            let response = await axios.get(`${API_ENDPOINT1}/suppliers?limit=1000`, headers);
             return response.data.data;
         }
         catch (error) {
@@ -581,6 +605,84 @@ const FilterModal = (props) => {
         );
     }
 
+    let renderCarTags = () => {
+        return (
+            <View style={{
+                marginHorizontal: scale(24), backgroundColor: carTagsOpen ? "#ECECEC" : "white", overflow: "hidden",
+                alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: carTagsOpen ? 0 : 1, borderColor: "#D4D4D4"
+            }}>
+                <TouchableOpacity style={{
+                    alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
+                    justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(10)
+                }} activeOpacity={0.8} onPress={() => {
+                    setCarTagsOpen(!carTagsOpen);
+                }}>
+                    <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
+                        <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{t('notSpecialCategory')}</Text>
+                        {carTagsId && carTagsId.id !== -1 && !carTagsOpen ? <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{carTagsId.name}</Text> : null}
+                    </View>
+                    <View>
+                        {carTagsOpen ? <Icon name="keyboard-arrow-up" type="MaterialIcons" color={"black"} size={12} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={12} />}
+                    </View>
+                </TouchableOpacity>
+                {!carTagsOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
+                    contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
+                        <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={carTagsId} onCheck={(val) => {
+                            setCarTagsId(val);
+                        }} />
+                    </View>}
+                    nestedScrollEnabled={true}
+                    renderItem={({ item, index }) => (
+                        <FilterRowItem data={item} index={index} checked={carTagsId} onCheck={(val) => {
+                            setCarTagsId(val);
+                        }} />
+                    )} data={carTags.data}
+                    ListEmptyComponent={carTags.isFetching ? <View style={{ alignSelf: 'stretch', alignItems: "center", justifyContent: "center", paddingVertical: scale(10) }}><ActivityIndicator color={"black"} /></View>
+                        : carTags.error ? <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('ui-error')}</Text></View> : null} />}
+            </View>
+        );
+    }
+
+    let renderSuppliers = () => {
+        return (
+            <View style={{
+                marginHorizontal: scale(24), backgroundColor: supplierOpen ? "#ECECEC" : "white", overflow: "hidden",
+                alignSelf: 'stretch', borderRadius: 15, marginTop: scale(8), borderWidth: supplierOpen ? 0 : 1, borderColor: "#D4D4D4"
+            }}>
+                <TouchableOpacity style={{
+                    alignSelf: 'stretch', flexDirection: 'row', alignItems: "center",
+                    justifyContent: "space-between", paddingHorizontal: scale(10), paddingVertical: scale(10)
+                }} activeOpacity={0.8} onPress={() => {
+                    setSupplierOpen(!supplierOpen);
+                }}>
+                    <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(4) }}>
+                        <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{t('suppliers')}</Text>
+                        {supplierId && supplierId.id !== -1 && !supplierOpen ? <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{supplierId.name}</Text> : null}
+                    </View>
+                    <View>
+                        {supplierOpen ? <Icon name="keyboard-arrow-up" type="MaterialIcons" color={"black"} size={12} /> : <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={12} />}
+                    </View>
+                </TouchableOpacity>
+                {!supplierOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
+                    contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
+                        <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={supplierId} onCheck={(val) => {
+                            setSupplierId(val);
+                        }} />
+                    </View>}
+                    nestedScrollEnabled={true}
+                    renderItem={({ item, index }) => (
+                        <FilterRowItem data={item} index={index} checked={supplierId} onCheck={(val) => {
+                            setSupplierId(val);
+                        }} />
+                    )} data={suppliers.data}
+                    ListEmptyComponent={suppliers.isFetching ? <View style={{ alignSelf: 'stretch', alignItems: "center", justifyContent: "center", paddingVertical: scale(10) }}><ActivityIndicator color={"black"} /></View>
+                        : suppliers.error ? <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('ui-error')}</Text></View> : null} />}
+            </View>
+        );
+    }
+
     let renderRange = () => {
         return (
             <View style={{
@@ -656,6 +758,12 @@ const FilterModal = (props) => {
         if (cityId && cityId.id !== -1) {
             _filter.locations = cityId.id;
         }
+        if (carTagsId && carTagsId.id !== -1) {
+            _filter.tags = carTagsId.id;
+        }
+        if (supplierId && supplierId.id !== -1) {
+            _filter.suppliers = supplierId.id;
+        }
         if (inColorId && inColorId.id !== -1) {
             _filter.interiorColors = inColorId.id;
         }
@@ -678,6 +786,8 @@ const FilterModal = (props) => {
         _filterData.modelTo = modelTo;
         _filterData.strTypeId = strTypeId;
         _filterData.cityId = cityId;
+        _filterData.carTagId = carTagsId;
+        _filterData.supplierId = supplierId;
         _filterData.inColorId = inColorId;
         _filterData.extColorId = extColorId;
         _filterData.status = status;
@@ -726,6 +836,8 @@ const FilterModal = (props) => {
                                 {renderModel()}
                                 {renderStrType()}
                                 {renderCity()}
+                                {renderCarTags()}
+                                {renderSuppliers()}
                                 {renderInColor()}
                                 {renderExtColor()}
                                 {renderStatus()}

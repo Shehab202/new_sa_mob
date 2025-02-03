@@ -24,8 +24,6 @@ const PersonalProfile = (props) => {
         user: state.auth.user,
         rtl: state.lang.rtl,
     }));
-    const [code, setCode] = useState('');
-    const [countryCode, setCountryCode] = useState(user.countryCode);
     const [country, setCountry] = useState({ countryCode: user.countryKey, cca2: user.countryCode, flag: `flag-${(user.countryKey).toLowerCase()}` });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -42,10 +40,9 @@ const PersonalProfile = (props) => {
                 console.log("RES VERIFY:::: ", res);
                 setLoading(false);
                 navigation.navigate('ForgetPassword', {
-                    activation: true, phone: values.phone, country: country, onDone: (code) => {
-                        setCode(code);
+                    activation: true, phone: values.phone, country: country, onDone: (user, c) => {
                         navigation.pop();
-                        UserData({ ...newUser, phone: values.phone, countryCode: country.cca2, countryKey: country.countryCode }, true, true);
+                        UserData(user, true, true);
                         ShowMessage(t('Done edit Profile successfully'), 'success');
                     }
                 });

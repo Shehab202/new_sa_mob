@@ -18,6 +18,8 @@ import CarBrandList from './CarBrandList';
 import MostViewedList from './MostViewedList';
 import NonSpecialList from './NonSpecialList';
 import CategoryList from './CategoryList';
+import messaging from '@react-native-firebase/messaging';
+import { displayNotification } from '../../../Utils/handleNotification';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -48,6 +50,8 @@ const Home = (props) => {
 
     useEffect(() => {
         console.log("TOKEN::: ", token);
+        messaging().onMessage(displayNotification);
+        messaging().setBackgroundMessageHandler(displayNotification);
         handleDeepLink();
     }, []);
 

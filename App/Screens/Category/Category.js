@@ -38,9 +38,9 @@ const Category = (props) => {
     const Row = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                props.navigation.navigate("Search", { name: name, bannerImage: item.cover });
+                props.navigation.navigate("Search", { name: name, bannerImage: item.cover, tags: item.id });
             }} style={{
-                alignItems: 'center', justifyContent: 'center', alignSelf: "stretch", flex: 1, marginBottom: scale(14), 
+                alignItems: 'center', justifyContent: 'center', alignSelf: "stretch", flex: 0.5, marginBottom: scale(14), 
                 marginHorizontal: scale(5),
             }}>
                 {/* <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" /> */}

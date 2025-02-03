@@ -19,6 +19,7 @@ import CarProductItem from '../../Components/CarProductItem';
 import { refresh } from '../../Redux/list';
 import ShowMessage from '../../Utils/ShowMessage';
 import { modifyCart } from '../../Redux/cart';
+import ProductVideo from './ProductVideo';
 
 const ProductDetails = (props) => {
     const { t } = useTranslation();
@@ -151,8 +152,8 @@ const ProductDetails = (props) => {
                     <Text bold size={8} style={{ lineHeight: lineScale(10) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
                     <Text size={6} color={colors.textTriary} style={{ lineHeight: lineScale(8), paddingTop: scale(2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
                     <View style={{ flexDirection: 'row', alignItems: "center" }}>
-                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}>{`${parseFloat(data.hasOffer ? data.priceAfterOffer : data.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
-                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}>{`${parseFloat(data.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}>{`${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)} ${t('EG')}`}</Text>
+                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}>{`${parseInt(data.priceExchange)} ${t('EG')}`}</Text> : null}
                     </View>
                     {renderIncExMessage()}
                 </View>
@@ -277,7 +278,7 @@ const ProductDetails = (props) => {
             <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
                 <Header title={t('carDetails')} />
                 <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled"
-                    bounces={false} nestedScrollEnabled={true}>
+                    bounces={false} nestedScrollEnabled={true} overScrollMode={"never"}>
                     <ProductSlider status={data.status} images={Array.isArray(data.slider) && data.slider.length > 0 ? data.slider : []} />
                     <View style={{
                         flex: 1, flexGrow: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, marginTop: scale(18), alignSelf: "stretch",
@@ -291,6 +292,7 @@ const ProductDetails = (props) => {
                         <ShareDetails id={data.id} shareData={{ model: data.model, name: data.name, priceAfterOffer: data.priceAfterOffer, image: data.image }}
                             views={data.numberOfViews} isFav={data.favorite} />
                         <ProductSpecs data={data} />
+                        <ProductVideo videoUrl={data.video} />
                         <SimilarProducts data={similarData} />
                     </View>
                 </ScrollView>

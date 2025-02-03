@@ -3,10 +3,10 @@ import { closeUtilsSocket, openUtilsSocket } from "./utilsSocket"
 
 export const startSocket = () => {
     openUtilsSocket();
-    openChatSocket();
+    // openChatSocket();
 }
 
 export const closeSocket = () => {
     closeUtilsSocket();
-    closeChatSocket();
+    // closeChatSocket();
 }

@@ -159,6 +159,7 @@ const initFirebase = async (token) => {
     setBearerAuth(token);
     store.dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
     const fcmToken = await messaging().getToken();
+    console.log("FCM TOKEN::: ", fcmToken);
     if (fcmToken) {
         store.dispatch(setFcmToken(fcmToken));
         AsyncStorage.setItem('deviceToken', fcmToken);

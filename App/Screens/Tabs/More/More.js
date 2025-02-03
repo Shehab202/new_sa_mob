@@ -42,14 +42,14 @@ const More = (props) => {
         if (company?.sponsors && company?.sponsors.length > 0) {
             let _sponsors = company.sponsors.map((item) => {
                 return (
-                    <Image key={item} source={{ uri: `${item}` }} style={{ margin: scale(8) }} width={30} height={8} resizeMode="contain" />
+                    <Image key={item} source={{ uri: `${item}` }} style={{ flex: 1, margin: scale(8) }} height={8} resizeMode="contain" />
                 );
             });
             return (
                 <View style={{
                     alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(46, 124, 190, 0.09)",
                     borderRadius: 15, paddingVertical: scale(8), paddingHorizontal: scale(10), marginVertical: scale(10),
-                    flexDirection: "row", marginHorizontal: scale(20), flexWrap: "wrap"
+                    flexDirection: "row", marginHorizontal: scale(20),
                 }}>
                     {_sponsors}
                 </View>
@@ -80,7 +80,7 @@ const More = (props) => {
                         }} />}
                 </View>
                 <View style={{ alignItems: 'center', justifyContent: "space-between", flexDirection: 'row' }}>
-                    {token && !(user.provider && (user.provider.id === 'google' || user.provider.id === 'apple')) ? <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                    {token ? <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate("Profile");
                     }}
                         style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
@@ -125,7 +125,6 @@ const More = (props) => {
                     {!token ? null : <>
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                         <OptionRow image={Images.logout} text={t('sign out')} logout onPress={() => { props.navigation.navigate('LogoutModal') }} />
-                        {user.provider && (user.provider.id === 'google' || user.provider.id === 'apple') ? <OptionRow image={Images.deleteIcon} text={t('deleteAccount')} logout onPress={() => { props.navigation.navigate('DeleteAccountModal') }} /> : null}
                         <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     </>}
 

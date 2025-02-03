@@ -117,6 +117,11 @@ const Cart = (props) => {
         setManualPaymentInfo();
         setLoadingOrder(true);
         createCarOrderApi(_data).then(res => {
+            if (paymentMethod.type === 'GATEWAY') {
+                console.log("ORDER::: ", res);
+                setLoadingOrder(false);
+                return;
+            }
             props.navigation.navigate('OrderConfirmedModal');
             setLoadingOrder(false);
         }).catch(error => {

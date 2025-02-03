@@ -23,13 +23,19 @@ const Search = (props) => {
         searchList: state.list.searchList,
     }));
     const queryClient = useQueryClient();
-    const { name, type, brandImage, bannerImage, filterByFlag, category, brandId, sortProp } = props.route.params || {};
+    const { name, type, brandImage, bannerImage, filterByFlag, category, brandId, tags, sortProp } = props.route.params || {};
     const [fetching, setFetching] = useState(false);
     const [text, setText] = useState('');
     const [page, setPage] = useState(1);
     const [pageCount, setPageCount] = useState(0);
+    const startFilter = () => {
+        let _filter = {};
+        brandId ? _filter.brands = brandId : null;
+        tags ? _filter.tags = tags : null;
+        return _filter;
+    }
     const [arrange, setArrange] = useState(sortProp ?? { name: t('all1'), id: 1, value: "" });
-    const [filterParams, setFilterParams] = useState(brandId ? { brands: brandId } : {});
+    const [filterParams, setFilterParams] = useState(startFilter());
     const [shipmentList, setShipmentList] = useState([]);
     const filterData = useRef();
 

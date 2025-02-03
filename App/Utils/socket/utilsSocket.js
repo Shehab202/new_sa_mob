@@ -6,7 +6,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import VersionCheck from 'react-native-version-check';
 import { store } from '../../Redux/store';
 import { setCompany, updateUser } from '../../Redux/auth';
-import { setNotifCount, setOrder } from '../../Redux/socket';
+import { setNotifCount } from '../../Redux/socket';
 
 let socketUtils = null;
 export const openUtilsSocket = () => {
@@ -32,8 +32,8 @@ export const openUtilsSocket = () => {
         // AsyncStorage.setItem('company', JSON.stringify(data.company ? data.company : data));
     });
 
-    socketUtils.on('NotificationsCount', data => {
-        // store.dispatch(setNotifCount(data.count));
+    socketUtils.on('unread-notifications', data => {
+        store.dispatch(setNotifCount(data.count));
     });
 
     socketUtils.on('ChangeOrderStatus', data => {

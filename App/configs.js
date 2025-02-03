@@ -7,7 +7,8 @@ export const API_ENDPOINT1 = 'https://test-api.yourcar-d.com/api'
 // http://apis.195.35.56.151.sslip.io/api New production API
 // http://apis.195.35.56.151.sslip.io/scalar
 // https://www.yourcar-d.com/Sayartk-Backend
-export const API_SOKET = 'https://www.yourcar-d.com:3000';
+export const API_SOKET = 'wss://test-api.yourcar-d.com';
+export const API_PAYMENT = 'https://eu-test.oppwa.com/v1/paymentWidgets.js?';
 export const DEFAULT_RTL = true;
 
 export const PHONE_REG_EXP = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
