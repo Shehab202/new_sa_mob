@@ -13,7 +13,7 @@ import { clearCart } from "../../../Redux/cart";
 
 const OrderConfirmedModal = (props) => {
     const { t, i18n } = useTranslation();
-
+    const { fromGateway } = props.route.params || {};
     const dispatch = useDispatch();
 
     return (
@@ -21,7 +21,7 @@ const OrderConfirmedModal = (props) => {
             <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
                 dispatch(refresh('orderList'));
                 clearCart();
-                props.navigation.pop();
+                props.navigation.pop(fromGateway ? 2 : 1);
             }}>
                 <View style={{ flex: 1 }} />
             </TouchableWithoutFeedback>
@@ -36,7 +36,7 @@ const OrderConfirmedModal = (props) => {
                 }} activeOpacity={0.8} onPress={() => {
                     dispatch(refresh('orderList'));
                     clearCart();
-                    props.navigation.pop();
+                    props.navigation.pop(fromGateway ? 2 : 1);
                 }}>
                     <Icon name="close" type="Ionicons" color={"#919BA9"} size={11} />
                 </TouchableOpacity>

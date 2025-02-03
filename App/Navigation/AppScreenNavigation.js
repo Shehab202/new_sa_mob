@@ -47,6 +47,7 @@ import DeleteAddressModal from '../Screens/AddressesList/DeleteAddressModal';
 import DeleteCartModal from '../Screens/Tabs/Cart/DeleteCartModal';
 import Brands from '../Screens/Brands/Brands';
 import WelcomeModal from '../Screens/Tabs/Home/WelcomeModal';
+import GatewayPayment from '../Screens/Tabs/Cart/GatewayPayment';
 
 const Stack = createNativeStackNavigator();
 
@@ -76,6 +77,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="Profile" component={Profile} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="OrderDetails" component={OrderDetails} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Brands" component={Brands} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="GatewayPayment" component={GatewayPayment} options={defaultStyles.statusBarPrimary} />
             {/* { MODALS } */}
             <Stack.Screen name="LogoutModal" component={LogoutModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="LoginModal" component={LoginModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />

@@ -37,7 +37,7 @@ const ShareDetails = (props) => {
     const generateLink = () => {
         let url = `${id}`;
         url = encodeURIComponent(url);
-        let _link = `${APPLINK}/${url}`;
+        let _link = `${APPLINK}car/${url}`;
         // console.log("LINKKK:::: ", _link);
         setLink(_link);
     }
@@ -77,7 +77,7 @@ const ShareDetails = (props) => {
                                     t('thePrice') +
                                     ` ${parseInt(shareData.priceAfterOffer)} ${t('EG')} ` +
                                     t('through1') +
-                                    '\n' + `${APPLINK}/${id}`,
+                                    '\n' + `${APPLINK}car/${id}`,
                                 subject: 'Share Link',
                                 url: base64Data,
                                 social: Share.Social.WHATSAPP,
