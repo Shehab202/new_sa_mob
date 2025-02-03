@@ -38,7 +38,7 @@ const AddToCartSuccessModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
                         {replace ? null : <Image source={Images.trackSuccessGif} equalSize={27} resizeMode="contain" />}
-                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10) }}>{replace ? t('addedToCart1') : t('addedToCart')}</Text>
+                        <Text size={8} bold style={{ textAlign: "center", paddingTop: scale(6), lineHeight: lineScale(10), marginHorizontal: scale(20) }}>{replace ? t('addedToCart1') : t('addedToCart')}</Text>
                         <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(50) }}>{replace ? t('addedToCartMsg1') : t('addedToCartMsg')}</Text>
                     </View>
 

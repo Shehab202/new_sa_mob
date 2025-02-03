@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView } from 'react-native';
+import { TouchableOpacity, View, ScrollView, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import { Empty, Header, Image, LottieLoading, Text } from '../../Components';
 import colors from '../../Utils/colors';
@@ -41,7 +41,7 @@ const Terms = (props) => {
         }}>
             <Header title={t('terms and conditions')} navigation={props.navigation} />
             <ScrollView showsVerticalScrollIndicator={false} style={{
-                flex: 1, backgroundColor: colors.textFourth, borderTopRightRadius: 20, borderTopLeftRadius: 20,
+                flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.textFourth, borderTopRightRadius: 20, borderTopLeftRadius: 20,
             }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: scale(20), paddingVertical: scale(20) }}>
                 {loading ? <LottieLoading loading={true} style={{ flex: 1, alignSelf: "stretch" }} /> : cleanHtml ? <RenderHtml source={{ html: cleanHtml }} /> : <Empty text={t('noDataFound')} />}
             </ScrollView>

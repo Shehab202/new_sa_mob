@@ -139,18 +139,18 @@ export const getCompanyData = async () => {
 
 export const logoutFn = async () => {
     try {
-        const deviceToken = await AsyncStorage.getItem('deviceToken');
-        await AsyncStorage.removeItem('deviceToken');
-        await AsyncStorage.removeItem('User');
-        await AsyncStorage.removeItem('Token');
-        await AsyncStorage.removeItem('TmpVerify');
         closeSocket();
         clearCart();
         clearAddressesData();
         store.dispatch(clearSocketState());
         logoutApi();
+        store.dispatch(logout());
+        const deviceToken = await AsyncStorage.getItem('deviceToken');
+        await AsyncStorage.removeItem('deviceToken');
+        await AsyncStorage.removeItem('User');
+        await AsyncStorage.removeItem('Token');
+        await AsyncStorage.removeItem('TmpVerify');
     } catch (error) { }
-    store.dispatch(logout());
     removeBearerAuth();
     store.dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
 };

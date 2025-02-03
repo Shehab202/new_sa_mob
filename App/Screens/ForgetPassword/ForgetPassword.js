@@ -249,7 +249,7 @@ export const ForgetPassword = (props) => {
             {Platform.OS === 'ios' ? <CodeField
                 ref={ref}
                 {...fieldProps}
-                rootStyle={{ marginTop: scale(16), flexDirection: 'row-reverse' }}
+                rootStyle={{ marginTop: scale(16), flexDirection: rtl ? 'row-reverse' : 'row' }}
                 // Use `caretHidden={false}` when users can't paste a text value, because context menu doesn't appear
                 value={value}
                 onChangeText={(val) => {

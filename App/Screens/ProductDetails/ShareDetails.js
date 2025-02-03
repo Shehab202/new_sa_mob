@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, ActivityIndicator, Linking } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, ActivityIndicator, Linking, Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -199,7 +199,7 @@ const ShareDetails = (props) => {
                     <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} onPress={() => {
                         share();
                     }} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
-                        {loadingShare ? <ActivityIndicator color={"black"} /> : <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={{ marginLeft: -scale(2) }} />}
+                        {loadingShare ? <ActivityIndicator color={"black"} /> : <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={{ marginLeft: Platform.OS === 'ios' && !rtl ? scale(2) : -scale(2) }} />}
                     </TouchableOpacity>
                 </View>
             </View>

@@ -12,7 +12,7 @@ import { useSelector } from "react-redux";
 
 const ChooseAddressModal = (props) => {
     const { t, i18n } = useTranslation();
-    const { chosenAddress } = props.route.params ?? {}; 
+    const { chosenAddress } = props.route.params ?? {};
     const { addresses, rtl } = useSelector(state => ({
         addresses: state.address.addresses,
         rtl: state.lang.rtl,
@@ -87,7 +87,13 @@ const ChooseAddressModal = (props) => {
                                 alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0,
                                 marginHorizontal: scale(20), marginVertical: scale(12), flexDirection: 'row', alignItems: "center"
                             }} onPress={() => {
-                                props.navigation.navigate('AddAddress');
+                                if (Platform.OS === 'ios') {
+                                    props.navigation.pop();
+                                    props.navigation.navigate('AddAddress');
+                                }
+                                else {
+                                    props.navigation.navigate('AddAddress');
+                                }
                             }}>
                             <Icon name="plus" type="Entypo" color="white" size={11} style={{ marginTop: scale(4) }} />
                             <Text size={8} color="white" style={{ marginHorizontal: scale(2) }}>{t('Add a new address')}</Text>

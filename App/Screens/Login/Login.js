@@ -66,10 +66,12 @@ const Login = (props) => {
             // else {
             //   data.email = `ap${appleAuthRequestResponse.user}@apple.com`;
             // }
-            data.name =
-                appleAuthRequestResponse.fullName.givenName +
-                ' ' +
-                appleAuthRequestResponse.fullName.familyName;
+            if (appleAuthRequestResponse.fullName.familyName && appleAuthRequestResponse.fullName.givenName) {
+                data.name =
+                    appleAuthRequestResponse.fullName.givenName +
+                    ' ' +
+                    appleAuthRequestResponse.fullName.familyName;
+            }
             // data.version = version;
             // data.type = Platform.OS;
             if (appleAuthRequestResponse.identityToken) {

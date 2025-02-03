@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { TouchableOpacity, Text, StyleSheet, ActivityIndicator, Platform} from 'react-native';
+import { TouchableOpacity, Text, StyleSheet, ActivityIndicator, Platform, Keyboard} from 'react-native';
 import defaultStyles from "../Utils/defaultStyles";
 import { responsiveFontSize, scale, scaledWidth } from "../Utils/responsiveUtils";
 
@@ -52,11 +52,16 @@ const Button = (props) => {
         }
     );
 
+    const handlePress = () => {
+        Keyboard.dismiss();
+        onPress();
+    }
+
     return (
         <TouchableOpacity {...rest}
             style={[defaultStyles.button, backgroundColor && { backgroundColor: backgroundColor }, radius && { borderRadius: scale(radius) },
                 elevationProps, radiusProps, style]}
-            onPress={loading ? undefined : onPress} activeOpacity={0.9}>
+            onPress={loading ? undefined : handlePress} activeOpacity={0.9}>
             {loading ? <ActivityIndicator color={defaultStyles.buttonLoading} size={responsiveFontSize(7)} style={{ paddingVertical: scale(8) }} /> :
                 <>
                     {title && <Text style={[bold ? defaultStyles.textBold : semiBold ? defaultStyles.textSemiBold : defaultStyles.text, color && { color: color }, size && { fontSize: responsiveFontSize(Platform.OS === 'ios' ? size - 0.5 : size) }]}>{title}</Text>}
