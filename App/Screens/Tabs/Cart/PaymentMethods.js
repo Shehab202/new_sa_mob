@@ -48,6 +48,28 @@ const PaymentMethods = (props) => {
         getPaymentMethodsIfError();
     }, []);
 
+    const renderPaymentDetails = () => {
+        if (company?.paymentDetails && company.paymentDetails.length > 0) {
+            let _bullets = company.paymentDetails.map((item, index) => {
+                return (
+                    <View key={`bullet_${index}`} style={{ flexDirection: 'row', marginTop: scale(6) }}>
+                        <Icon name="checkmark-circle" type="Ionicons" color={colors.textSecondary} size={10} />
+                        <View style={{ flex: 1, paddingStart: scale(6), paddingTop: scale(2) }}>
+                            <Text size={7} style={{ lineHeight: lineScale(9) }}>{item}</Text>
+                        </View>
+                    </View>
+                );
+            });
+
+            return (
+                <View style={{ marginTop: scale(5), alignSelf: "stretch" }}>
+                    {_bullets}
+                </View>
+            );
+        }
+        return;
+    }
+
     const Row = (item) => {
         // console.log("PAYMENTS METHODS:::: ", item);
         return (
@@ -74,28 +96,7 @@ const PaymentMethods = (props) => {
         }}>
             <Text bold size={8} style={{ lineHeight: lineScale(10), textAlign: 'center' }}>{t('choosePaymentMethod')}</Text>
 
-            <View style={{ marginTop: scale(10), alignSelf: "stretch" }}>
-                <View style={{ flexDirection: 'row', }}>
-                    <Icon name="checkmark-circle" type="Ionicons" color={colors.textSecondary} size={10} />
-                    <View style={{ flex: 1, paddingStart: scale(6) }}>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{`${t('orderStep1_1')} ${1000} ${t('EG')} ${t('orderStep1_2')}`}</Text>
-                    </View>
-                </View>
-
-                <View style={{ flexDirection: 'row', marginTop: scale(6) }}>
-                    <Icon name="checkmark-circle" type="Ionicons" color={colors.textSecondary} size={10} />
-                    <View style={{ flex: 1, paddingStart: scale(6) }}>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{`${t('orderStep2')}`}</Text>
-                    </View>
-                </View>
-
-                <View style={{ flexDirection: 'row', marginTop: scale(6) }}>
-                    <Icon name="checkmark-circle" type="Ionicons" color={colors.textSecondary} size={10} />
-                    <View style={{ flex: 1, paddingStart: scale(6) }}>
-                        <Text size={7} style={{ lineHeight: lineScale(9), marginTop: scale(4) }}>{`${t('orderStep3')}`}</Text>
-                    </View>
-                </View>
-            </View>
+            {renderPaymentDetails()}
 
             <FlatList style={{ flex: 1, minHeight: scaledHeight(22) }} contentContainerStyle={{ marginTop: scale(12), marginBottom: scale(10) }}
                 numColumns={3} ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}

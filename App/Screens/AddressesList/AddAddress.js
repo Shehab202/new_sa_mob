@@ -164,7 +164,7 @@ const AddAddress = (props) => {
                                             backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
                                         }}>
                                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('addressName')}</Text>
-                                            <Input {...form} name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                            <Input {...form} name="name" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                 onChangeText={form.handleChange('name')} onBlur={form.handleBlur('name')} placeholder={t('addressName')} cursorColor="black" style={{ color: "black" }} value={form.values.name} />
                                         </View>
                                         {form.touched.name && form.errors.name ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.name && form.errors.name}</Text> : null}
@@ -267,7 +267,7 @@ const AddAddress = (props) => {
                                             backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
                                         }}>
                                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('detailedAddress')}</Text>
-                                            <Input {...form} name="street" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                            <Input {...form} name="street" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                 onChangeText={form.handleChange('street')} onBlur={form.handleBlur('street')} placeholder={t('detailedAddress')} cursorColor="black" style={{ color: "black" }} value={form.values.street} />
                                         </View>
                                         {form.touched.street && form.errors.street ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{form.touched.street && form.errors.street}</Text> : null}
@@ -278,7 +278,7 @@ const AddAddress = (props) => {
                                         }}>
                                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
                                             <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
-                                                <Input {...form} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                                <Input {...form} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                     onChangeText={form.handleChange('phone')} keyboardType="number-pad" onBlur={form.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={form.values.phone} />
 
                                                 <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(Platform.OS === 'ios' ? 2 : 8) }} onPress={() => setCountryModalVisible(true)}>

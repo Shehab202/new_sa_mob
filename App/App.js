@@ -14,7 +14,7 @@ import { initReactI18next } from "react-i18next";
 import en from './Translations/en.json';
 import ar from './Translations/ar.json';
 import { autoLogin, getInstallmentMethods, getPaymentMethods } from './Redux/auth';
-import { getSlider, getSliderCatrgory } from './Redux/slider';
+import { getSlider, getSliderBenefits } from './Redux/slider';
 import MainStackNavigation from './Navigation/MainStackNavigation';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -63,7 +63,7 @@ const App = () => {
             return;
         }
 
-        const [userExist, slider, sliderCat, payment, installment] = await Promise.all([autoLogin(), getSlider(), getSliderCatrgory(), getPaymentMethods(), getInstallmentMethods()]);
+        const [userExist, slider, sliderBenefits, payment, installment] = await Promise.all([autoLogin(), getSlider(), getSliderBenefits(), getPaymentMethods(), getInstallmentMethods()]);
 
         initializeAppFlyer();
 

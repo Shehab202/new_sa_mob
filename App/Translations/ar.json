@@ -681,7 +681,7 @@
         "chooseCarLocation": "اختر موقع وجود السيارة",
         "requestSentSuccessfully": "تم إرسال طلبك بنجاح",
         "trackSuccessMsg": "تم تقديم طلب وسيتم اشعارك بالعروض المناسبة لطلبك",
-        "notSpecialCategory": "أقسام سيارتك المميزة",
+        "notSpecialCategory": "الأقسام المميزة لسيارتك غير",
         "buyRequest": "طلب شراء خاص",
         "importRequest": "طلب استيراد خاص",
         "addedToCart": "تم إضافة السيارة الى عربة التسوق",
@@ -768,6 +768,7 @@
         "doneDeleteAccount": "تم حذف الحساب بنجاح",
         "registerMsg": "شكراً لك على تسجيلك",
         "browseApp": "تصفح التطبيق",
-        "suppliers": "مصدر الوارد"
+        "suppliers": "مصدر الوارد",
+        "notifDeletedSuccess": "تم حذف الاشعار بنجاح"
     }
 }

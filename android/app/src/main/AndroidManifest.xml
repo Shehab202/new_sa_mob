@@ -62,7 +62,8 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="test.yourcar-d.com" />
+                    android:host="test.yourcar-d.com"
+                    android:pathPrefix="/car" />
             </intent-filter>
       </activity>
     </application>

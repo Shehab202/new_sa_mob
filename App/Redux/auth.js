@@ -8,7 +8,7 @@ import { closeSocket, startSocket } from "../Utils/socket";
 import { clearSocketState } from "./socket";
 import { clearAddressesData, getAddressesData } from "./address";
 import { refresh } from "./list";
-import { getSlider, getSliderCatrgory } from "./slider";
+import { getSlider, getSliderBenefits } from "./slider";
 
 const authReducer = createSlice({
     name: 'auth',
@@ -222,7 +222,7 @@ export const setTmpVerifyStorage = async (tmpVerify, remove = false) => {
 }
 
 export const reinitializeIfGotConnection = async () => {
-    getSlider(); getSliderCatrgory(); getPaymentMethods(); getInstallmentMethods();
+    getSlider(); getSliderBenefits(); getPaymentMethods(); getInstallmentMethods();
     getCompanyData(); startSocket();
     if (store.getState().auth.token) {
         initFirebase(store.getState().auth.token); startSocket(); getAddressesData(); getCartData();

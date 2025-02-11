@@ -163,7 +163,7 @@ const Login = (props) => {
                             }}>
                                 <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
                                 <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
-                                    <Input {...props} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                    <Input {...props} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} />
 
                                     <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(Platform.OS === 'ios' ? 2 : 8) }} onPress={() => setCountryModalVisible(true)}>
@@ -183,7 +183,7 @@ const Login = (props) => {
                             }}>
                                 <View style={{ flex: 1 }}>
                                     <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('passwordV')}</Text>
-                                    <Input {...props} name="password" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                    <Input {...props} name="password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={props.handleChange('password')} keyboardType="password" onBlur={props.handleBlur('password')} placeholder={"*********"} secureTextEntry={showSecure} />
                                 </View>
                                 <TouchableOpacity activeOpacity={1} onPress={() => {

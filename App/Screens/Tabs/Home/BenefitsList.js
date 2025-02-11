@@ -32,9 +32,12 @@ const BenefitsList = (props) => {
         //     </View>
         // );
         return (
-            <View style={{ width: scaledWidth(60), height: scaledHeight(18), borderRadius: 20, overflow: "hidden" }}>
+            <TouchableOpacity activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"}
+                style={{ width: scaledWidth(60), height: scaledHeight(18), borderRadius: 20, overflow: "hidden" }} onPress={() => {
+
+                }}>
                 <Image source={{ uri: `${item.image}` }} resizeMode="cover" style={{ flex: 1, height: scaledHeight(18) }} />
-            </View>
+            </TouchableOpacity>
         );
     }
 

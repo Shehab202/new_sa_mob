@@ -59,7 +59,7 @@ export default {
         flex: 1,
         color: "white",
         fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic',
-        paddingTop: Platform.OS === 'ios' ? scale(5) : scale(4),
+        paddingTop: Platform.OS === 'ios' ? scale(5) : scale(0),
         paddingBottom: Platform.OS === 'ios' ? scale(7) : scale(8)
     },
     inputPlaceholderColor: "#8D8D8D",

@@ -682,7 +682,7 @@
         "chooseCarLocation": "Choose car location",
         "requestSentSuccessfully": "Your request has been sent successfully",
         "trackSuccessMsg": "A request has been submitted and you will be notified of offers appropriate to your request",
-        "notSpecialCategory": "\"Your car\" special categories",
+        "notSpecialCategory": "Special categories of Your car different",
         "buyRequest": "Special purchase order",
         "importRequest": "Special import request",
         "addedToCart": "The vehicle has been added to the cart",
@@ -768,6 +768,7 @@
         "doneDeleteAccount": "Account deleted successfully",
         "registerMsg": "Thank you for registering",
         "browseApp": "Browse the app",
-        "suppliers": "Suppliers"
+        "suppliers": "Suppliers",
+        "notifDeletedSuccess": "Notification deleted successfully"
     }
 }

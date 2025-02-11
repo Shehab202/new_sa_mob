@@ -30,7 +30,7 @@ const Notifications = (props) => {
     useEffect(() => {
         setPage(1);
         getNotifs(1);
-    }, [props.notifList]);
+    }, [notifList]);
 
     const getNotifs = (page) => {
         if (page > pageCount && pageCount !== 0) {
@@ -40,7 +40,7 @@ const Notifications = (props) => {
         getNotifApi(page).then(res => {
             console.log("NOTIFSS::::: ", res.data.data);
             setPageCount(res.data.pageCount)
-            setnotifications(notifications.length === 0 ? res.data.data : [...notifications, ...res.data.data]);
+            setnotifications(page === 1 ? res.data.data : [...notifications, ...res.data.data]);
             setLoading(false);
             setError(false);
             markAsRead();

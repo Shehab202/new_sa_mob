@@ -30,7 +30,7 @@ const DiscountInput = (props) => {
                 <Image source={Images.discountGif} equalSize={10} resizeMode="contain" />
                 <View style={{ flex: 1, paddingHorizontal: scale(4) }}>
                     <Text color="#141513" size={7} style={{ lineHeight: lineScale(8.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('discountCode')}</Text>
-                    <Input name="discount" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                    <Input name="discount" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                         onChangeText={(text) => { setCode(text) }} placeholder={t('discountCode')} cursorColor="black" style={{ color: "black" }} />
                 </View>
 

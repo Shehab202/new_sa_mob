@@ -41,7 +41,8 @@ export const getHomeSliderApi = async () => {
 
 export const setNotifToken = async (fcmToken) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT}/addToken`, { token: fcmToken, type: Platform.OS === 'ios' ? 'ios' : 'android' });
+        let response = await Api.put(`${API_ENDPOINT1}/auth/add-token`, { token: fcmToken, type: Platform.OS === 'ios' ? 'ios' : 'android' });
+        console.log("RESPONSE FCM TOKEN:::: ", response);
         return response;
     } catch (error) {
         throw new Error(error);
@@ -255,7 +256,7 @@ export const getProductsApi = async (params) => {
 
 export const getNotifApi = async (page = 1) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT}/notifications`, { page: page });
+        let response = await Api.get(`${API_ENDPOINT1}/notifications/my-notifications`, { page: page });
         if (response.ok) {
             return { data: response.data, pageCount: response.data.pageCount };
         }
@@ -268,7 +269,7 @@ export const getNotifApi = async (page = 1) => {
 
 export const markAsReadApi = async () => {
     try {
-        let response = await Api.put(`${API_ENDPOINT}/notifications/mark-all-as-read`);
+        let response = await Api.put(`${API_ENDPOINT1}/notifications/mark-all-as-read`);
         if (response.ok) {
             return response.data;
         }
@@ -781,6 +782,19 @@ export const addCarToCartApi = async (params) => {
 export const clearCarFromCartApi = async () => {
     try {
         let response = await Api.delete(`${API_ENDPOINT1}/cart`);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const deleteMyNotifApi = async (id) => {
+    try {
+        let response = await Api.delete(`${API_ENDPOINT1}/notifications/my-notifications/${id}`);
         if (response.ok) {
             return response.data;
         }

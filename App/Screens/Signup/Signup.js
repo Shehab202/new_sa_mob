@@ -77,7 +77,7 @@ const Signup = (props) => {
                                 }}>
                                     <View style={{ flex: 1 }}>
                                         <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('name')}</Text>
-                                        <Input {...props} name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                        <Input {...props} name="name" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                             onChangeText={props.handleChange('name')} onBlur={props.handleBlur('name')} placeholder={t('name')} />
                                     </View>
                                 </View>
@@ -90,7 +90,7 @@ const Signup = (props) => {
                                 }}>
                                     <View style={{ flex: 1 }}>
                                         <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('email')}</Text>
-                                        <Input {...props} name="email" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                        <Input {...props} name="email" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                             onChangeText={props.handleChange('email')} keyboardType="email-address" onBlur={props.handleBlur('email')} placeholder={"username@mail.com"} />
                                     </View>
                                 </View>
@@ -103,7 +103,7 @@ const Signup = (props) => {
                                 }}>
                                     <View style={{ flex: 1 }}>
                                         <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('passwordV')}</Text>
-                                        <Input {...props} name="password" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                        <Input {...props} name="password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                             onChangeText={(text) => {
                                                 props.handleChange('password')(text);
                                                 setPassword(text);
@@ -124,7 +124,7 @@ const Signup = (props) => {
                                 }}>
                                     <View style={{ flex: 1 }}>
                                         <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('confirmPassword')}</Text>
-                                        <Input {...props} name="r_password" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                        <Input {...props} name="r_password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                             onChangeText={props.handleChange('r_password')} keyboardType="password" onBlur={props.handleBlur('r_password')} placeholder={"*********"} secureTextEntry={showSecureNew} />
                                     </View>
                                     <TouchableOpacity activeOpacity={1} onPress={() => {

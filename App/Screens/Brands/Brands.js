@@ -36,7 +36,7 @@ const Brands = (props) => {
         getCarBrandsApi({ page: page, limit: 24, active: true }).then(res => {
             console.log("BRANDSSS::::: ", res);
             setPageCount(res.pageCount)
-            setData(data.length === 0 ? res.data : [...data, ...res.data]);
+            setData(data.length === 0 || page === 1 ? res.data : [...data, ...res.data]);
             setLoading(false);
             setError(false);
         }).catch(error => {

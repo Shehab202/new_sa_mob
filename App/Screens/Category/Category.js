@@ -31,14 +31,14 @@ const Category = (props) => {
             setLoading(false);
         }).catch(error => {
             setLoading(false);
-            ShowMessage(t('error'), 'fail');
+            ShowMessage(error, 'fail');
         })
     }
 
     const Row = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                props.navigation.navigate("Search", { name: name, bannerImage: item.cover, tags: item.id });
+                props.navigation.navigate("Search", { name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, bannerImage: item.cover, tags: item.id });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', alignSelf: "stretch", flex: 0.5, marginBottom: scale(14), 
                 marginHorizontal: scale(5),

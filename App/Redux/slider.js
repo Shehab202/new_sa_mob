@@ -1,5 +1,5 @@
 import { createAction, createSlice } from "@reduxjs/toolkit";
-import { getHomeSliderApi } from "../Utils/api";
+import { getAppFeaturesApi, getHomeSliderApi } from "../Utils/api";
 import { store } from "./store";
 
 const sliderReducer = createSlice({
@@ -8,9 +8,9 @@ const sliderReducer = createSlice({
         loading: false,
         error: false,
         sliderData: [],
-        loadingCategory: false,
-        errorCategory: false,
-        sliderDataCategory: [],
+        loadingSliderBenefits: false,
+        errorSliderBenefits: false,
+        sliderBenefits: [],
     },
     reducers: {
         setLoadingSlider: (state, action) => {
@@ -23,32 +23,32 @@ const sliderReducer = createSlice({
             state.error = false;
             state.sliderData = action.payload;
         },
-        setLoadingSliderCategory: (state, action) => {
-            state.loadingCategory = action.payload.loadingCategory;
-            state.errorCategory = action.payload.errorCategory;
-            state.sliderDataCategory = [];
+        setLoadingSliderBenefits: (state, action) => {
+            state.loadingSliderBenefits = action.payload.loadingSliderBenefits;
+            state.errorSliderBenefits = action.payload.errorSliderBenefits;
+            state.sliderBenefits = [];
         },
-        setSliderCategory: (state, action) => {
-            state.loadingCategory = false;
-            state.errorCategory = false;
-            state.sliderDataCategory = action.payload;
+        setSliderBenefits: (state, action) => {
+            state.loadingSliderBenefits = false;
+            state.errorSliderBenefits = false;
+            state.sliderBenefits = action.payload;
         },
     }
 });
 
-export const getSliderCatrgory = async () => {
-    store.dispatch(setLoadingSliderCategory({ loadingCategory: true, errorCategory: false }));
+export const getSliderBenefits = async () => {
+    store.dispatch(setLoadingSliderBenefits({ loadingSliderBenefits: true, errorSliderBenefits: false }));
     try {
-        let res = await getHomeSliderApi();
+        let res = await getAppFeaturesApi({ type: "SALE" });
         if (res && res.data) {
-            store.dispatch(setSliderCategory(res.data.data[0].category.slider));
+            store.dispatch(setSliderBenefits(res.data));
             return;
         }
-        store.dispatch(setLoadingSliderCategory({ loadingCategory: false, errorCategory: true }));
+        store.dispatch(setLoadingSliderBenefits({ loadingSliderBenefits: false, errorSliderBenefits: true }));
         return;
     }
     catch (error) {
-        store.dispatch(setLoadingSliderCategory({ loadingCategory: false, errorCategory: true }));
+        store.dispatch(setLoadingSliderBenefits({ loadingSliderBenefits: false, errorSliderBenefits: true }));
         return;
     }
 };
@@ -71,5 +71,5 @@ export const getSlider = async flag => {
     }
 };
 
-export const { setLoadingSlider, setSlider, setLoadingSliderCategory, setSliderCategory } = sliderReducer.actions;
+export const { setLoadingSlider, setSlider, setLoadingSliderBenefits, setSliderBenefits } = sliderReducer.actions;
 export default sliderReducer.reducer;

@@ -14,13 +14,16 @@ import PersonalProfile from './PersonalProfile';
 
 const Profile = props => {
     const { t } = useTranslation();
+    const { user } = useSelector((state) => ({
+        user: state.auth.user,
+    }))
     const [choice, setChoice] = useState("PROFILE");
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
             <Header title={t('personalProfile')} />
 
-            <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "space-between", flexDirection: 'row', paddingHorizontal: scale(20) }}>
+            {user.provider_id ? null : <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "space-between", flexDirection: 'row', paddingHorizontal: scale(20) }}>
                 <TouchableOpacity activeOpacity={0.8} onPress={() => {
                     setChoice("PROFILE");
                 }} style={{
@@ -38,11 +41,11 @@ const Profile = props => {
                 }}>
                     <Text color={choice === 'PROFILE' ? "#C0C0C0" : "white"} size={6.5}>{t('changePassword')}</Text>
                 </TouchableOpacity>
-            </View>
+            </View>}
 
 
             <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(16) }}>
-                {choice === 'PROFILE' ? <PersonalProfile /> : <ChangePassword />}
+                {user.provider_id ? <PersonalProfile /> : choice === 'PROFILE' ? <PersonalProfile /> : <ChangePassword />}
             </View>
         </View>
     );

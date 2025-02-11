@@ -22,6 +22,7 @@ const Branches = (props) => {
     const [activeId, setActiveId] = useState();
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(false);
 
     useEffect(() => {
         loadData();
@@ -31,12 +32,27 @@ const Branches = (props) => {
         setLoading(true);
         getBranchesApi({ limit: 100 }).then(res => {
             setData(res.data);
+            setError(false);
             // console.log("RESULT BRANCHES:::: ", res.data);
             setLoading(false);
         }).catch(error => {
+            setError(true);
             setLoading(false);
-            ShowMessage(t('error'), 'fail');
+            ShowMessage(error, 'fail');
         })
+    }
+
+    if (error) {
+        return (
+            <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
+                <Header title={t('Our branches')} />
+                <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+                    <Empty retry={() => {
+                        loadData();
+                    }} />
+                </View>
+            </View>
+        );
     }
 
     return (

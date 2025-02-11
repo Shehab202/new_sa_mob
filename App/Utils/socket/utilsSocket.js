@@ -7,20 +7,29 @@ import VersionCheck from 'react-native-version-check';
 import { store } from '../../Redux/store';
 import { setCompany, updateUser } from '../../Redux/auth';
 import { setNotifCount } from '../../Redux/socket';
+import { refresh } from '../../Redux/list';
 
 let socketUtils = null;
 export const openUtilsSocket = () => {
-    socketUtils = io(`${API_SOKET}/utils`, {
-        query: store.getState().auth.token
+    console.log("TRY OPENING SOCKET:::::::::")
+    socketUtils = io(`${API_SOKET}`, {
+        extraHeaders: store.getState().auth.token
             ? {
-                id: store.getState().auth.user.id,
-                version: VersionCheck.getCurrentVersion(),
-                versionType: Platform.OS === 'ios' ? 'ios' : 'android',
+                authorization: `Bearer ${store.getState().auth.token}`
             }
             : {},
     });
 
-    socketUtils.on('connect', () => { console.log("*********************************************") });
+    socketUtils.on('connect', () => { console.log("CONNECTED TO SOCKET::::::::::::::::") });
+
+    socketUtils.on("error", (error) => {
+        // revert to classic upgrade
+        console.log("CONNECTION ERROR WITH SOCKET::::::: ", error);
+        // console.log("CONNECTION ERROR WITH SOCKET::::::: ", error.req);
+        // console.log("CONNECTION ERROR WITH SOCKET::::::: ", error.code);
+        // console.log("CONNECTION ERROR WITH SOCKET::::::: ", error.context);
+        // socketUtils.io.opts.transports = ["polling", "websocket"];
+    });
 
     socketUtils.on('NewUser', data => {
         // store.dispatch(updateUser(data));
@@ -34,6 +43,10 @@ export const openUtilsSocket = () => {
 
     socketUtils.on('unread-notifications', data => {
         store.dispatch(setNotifCount(data.count));
+    });
+
+    socketUtils.on('order status', data => {
+        store.dispatch(refresh(['orderList']));
     });
 
     socketUtils.on('ChangeOrderStatus', data => {

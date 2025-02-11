@@ -66,7 +66,7 @@ const TransferForm = (props) => {
                 backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
             }}>
                 <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('transfererName')}</Text>
-                <Input {...formik} name="name" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                <Input {...formik} name="name" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                     onChangeText={formik.handleChange('name')} onBlur={formik.handleBlur('name')} placeholder={t('transfererName')} cursorColor="black" style={{ color: "black" }} value={formik.values.name} />
             </View>
             {formik.touched.name && formik.errors.name ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.name && formik.errors.name}</Text> : null}
@@ -76,7 +76,7 @@ const TransferForm = (props) => {
                 backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(10),
             }}>
                 <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('The amount')}</Text>
-                <Input {...formik} name="price" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                <Input {...formik} name="price" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                     onChangeText={formik.handleChange('price')} onBlur={formik.handleBlur('price')} placeholder={t('The amount')} cursorColor="black" style={{ color: "black" }} value={formik.values.price} keyboardType="number-pad" />
             </View>
             {formik.touched.price && formik.errors.price ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{formik.touched.price && formik.errors.price}</Text> : null}
@@ -87,7 +87,7 @@ const TransferForm = (props) => {
                     backgroundColor: "white", paddingHorizontal: scale(10), flex: 1,
                 }}>
                     <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('bankName')}</Text>
-                    <Input {...formik} name="bankName" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4), flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                    <Input {...formik} name="bankName" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                         onChangeText={formik.handleChange('bankName')} onBlur={formik.handleBlur('bankName')} placeholder={t('bankName')} cursorColor="black" style={{ color: "black" }} value={formik.values.bankName} />
                 </View>
 
@@ -120,7 +120,7 @@ const TransferForm = (props) => {
             }}>
                     <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
                     <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
-                        <Input {...formik} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                        <Input {...formik} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch', }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                             onChangeText={formik.handleChange('phone')} keyboardType="number-pad" onBlur={formik.handleBlur('phone')} placeholder={"123456789"} cursorColor="black" style={{ color: "black" }} value={formik.values.phone} />
 
                         <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(Platform.OS === 'ios' ? 2 : 8) }} onPress={() => setCountryModalVisible(true)}>

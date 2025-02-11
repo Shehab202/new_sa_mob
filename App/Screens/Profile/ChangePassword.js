@@ -63,7 +63,7 @@ const ChangePassword = (props) => {
                             }}>
                                 <View style={{ flex: 1 }}>
                                     <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Current password')}</Text>
-                                    <Input {...props} name="current_password" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                    <Input {...props} name="current_password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={props.handleChange('current_password')} onBlur={props.handleBlur('current_password')} placeholder={"*********"} cursorColor="black" style={{ color: "black" }}
                                         keyboardType="password" secureTextEntry={showSecure} />
                                 </View>
@@ -82,7 +82,7 @@ const ChangePassword = (props) => {
                             }}>
                                 <View style={{ flex: 1 }}>
                                     <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('newPassword')}</Text>
-                                    <Input {...props} name="new_password" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                    <Input {...props} name="new_password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={(text) => {
                                             props.handleChange('new_password')(text);
                                             setPassword(text);
@@ -104,7 +104,7 @@ const ChangePassword = (props) => {
                             }}>
                                 <View style={{ flex: 1 }}>
                                     <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('confirm password')}</Text>
-                                    <Input {...props} name="confirm_password" containerStyle={{ alignSelf: 'stretch', height: scaledHeight(Platform.OS === 'ios' ? 3.5 : 4) }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                                    <Input {...props} name="confirm_password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={props.handleChange('confirm_password')} onBlur={props.handleBlur('confirm_password')} placeholder={"*********"} cursorColor="black" style={{ color: "black" }}
                                         keyboardType="password" secureTextEntry={showSecureNewRepeat} />
                                 </View>
