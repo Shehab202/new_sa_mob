@@ -58,6 +58,7 @@ export const getSlider = async flag => {
     store.dispatch(setLoadingSlider({ loading: true, error: false }));
     try {
         let res = await getHomeSliderApi();
+        console.log("SLIDER HOME:::: ", res.data);
         if (res && res.data) {
             store.dispatch(setSlider(res.data.data));
             return true;

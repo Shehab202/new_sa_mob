@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, View, TouchableOpacity } from 'react-native';
-import { API_ENDPOINT } from "../configs";
+import { API_ENDPOINT, API_ENDPOINT1, API_ENDPOINT1_ASSET } from "../configs";
 import { scale, scaledHeight, scaledWidth } from "../Utils/responsiveUtils";
 import { Image } from "../Components";
 import Carousel, { Pagination } from 'react-native-snap-carousel';
@@ -11,16 +11,17 @@ import defaultStyles from "../Utils/defaultStyles";
 
 const Swiper = (props) => {
 
-    const { data, overrideWidth, hidePagination, overrideResizeMode } = props;
+    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath } = props;
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const renderItem = (item, index) => {
         return (
-            <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(100), alignSelf: 'center' }} key={index} onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
+            <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(100), alignSelf: 'center' }} key={index} disabled={deepPath ? !item.referenceType || item?.referenceType.id === "NONE" : false}
+                onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
                 <Image
                     source={{
-                        uri: typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT}${item.image}`
-                            : item.includes('http') ? `${item}` : `${API_ENDPOINT}${item}`
+                        uri: deepPath ? `${API_ENDPOINT1_ASSET}${item?.image?.path}` : typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT1_ASSET}${item.image}`
+                            : item.includes('http') ? `${item}` : `${API_ENDPOINT1_ASSET}${item}`
                     }}
                     height={props.height} style={[props.itemStyle, { flex: 1 }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} />
             </TouchableOpacity>

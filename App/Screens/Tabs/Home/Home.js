@@ -108,7 +108,7 @@ const Home = (props) => {
         }
 
         return (
-            <CSwiper data={sliderData} height={22} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} />
+            <CSwiper data={sliderData} deepPath={true} height={22} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} />
         );
     }
 
@@ -215,7 +215,7 @@ const Home = (props) => {
             <ScrollView style={{ flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}
                 refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} tintColor={"white"} style={Platform.OS === 'ios' ? { backgroundColor: colors.statusBarPrimary } : {}} onRefresh={() => getAllListsData()} />}>
                 <View style={{ flex: 1, flexGrow: 1, backgroundColor: colors.statusBarPrimary }}>
-                    {/* {renderSwiperData()} */}
+                    {renderSwiperData()}
 
                     <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
                         <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>

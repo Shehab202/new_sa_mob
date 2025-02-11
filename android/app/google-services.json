@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "1070974083078-jktnprn0s7jcqciifihk3mur5594nr2n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.syartak",
+            "certificate_hash": "a72f92037fa6f9bb65a48d258a4d0137a56bbcf1"
+          }
+        },
+        {
           "client_id": "1070974083078-tfabm3arttpcbjsusr8j70omupb38fg1.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
