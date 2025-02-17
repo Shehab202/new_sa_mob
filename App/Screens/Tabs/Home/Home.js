@@ -20,6 +20,7 @@ import NonSpecialList from './NonSpecialList';
 import CategoryList from './CategoryList';
 import messaging from '@react-native-firebase/messaging';
 import { displayNotification } from '../../../Utils/handleNotification';
+import { goToRefrernce } from '../../../Utils/HelperFunctions';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -71,7 +72,7 @@ const Home = (props) => {
             const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes] = await Promise.all([
                 getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({ type: "IMPORT" }), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
                 getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 })]);
-            console.log("SHIPMENT:::: ");
+            console.log("SHIPMENT:::: ", categoriesRes.data);
             if (categoriesRes && categoriesRes.data) {
                 setCategoriesList(categoriesRes.data);
             }
@@ -108,7 +109,7 @@ const Home = (props) => {
         }
 
         return (
-            <CSwiper data={sliderData} deepPath={true} height={22} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} />
+            <CSwiper data={sliderData} deepPath={true} height={22} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
         );
     }
 
@@ -132,7 +133,7 @@ const Home = (props) => {
         let _data = sliderBenefits.map((item, index) => {
             return (
                 <TouchableOpacity key={item.id} activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"} onPress={() => {
-
+                    goToRefrernce(item, navigation);
                 }}>
                     <Image source={{ uri: `${item.image}` }} resizeMode="cover" height={18} style={{ alignSelf: "stretch", borderRadius: 10, overflow: "hidden" }} />
                 </TouchableOpacity>
@@ -148,7 +149,8 @@ const Home = (props) => {
                 {/* <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
                     {_data}
                 </Swiper> */}
-                <CSwiper data={sliderBenefits} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }} hidePagination overrideResizeMode="stretch" />
+                <CSwiper data={sliderBenefits} deepPath={true} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }}
+                    hidePagination overrideResizeMode="stretch" onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
             </View>
         );
     }

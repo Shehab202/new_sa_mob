@@ -44,9 +44,10 @@ const Settings = (props) => {
             if (i18n.language === 'en' && lang === "ar") {
                 setLoadingLang(true);
                 updateProfileApi({ language: "ar" }).then(res => {
+                    // console.log("RES::: ", res);
                     setLoadingLang(false);
                     setLangStorage(true);
-                    dispatch(updateUser({ user: res }));
+                    UserData(res, true, true);
                     i18n.changeLanguage('ar').then(l => {
                         I18nManager.allowRTL(true);
                         I18nManager.forceRTL(true);
@@ -65,9 +66,10 @@ const Settings = (props) => {
             else if (i18n.language === 'ar' && lang === 'en') {
                 setLoadingLang(true);
                 updateProfileApi({ language: "en" }).then(res => {
+                    // console.log("RES::: ", res);
                     setLoadingLang(false);
                     setLangStorage(false);
-                    dispatch(updateUser({ user: res }));
+                    UserData(res, true, true);
                     i18n.changeLanguage('en').then(l => {
                         I18nManager.forceRTL(false);
                         I18nManager.allowRTL(false);

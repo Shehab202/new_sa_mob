@@ -33,7 +33,7 @@ const SimilarProducts = (props) => {
                 </View>
             </View>
 
-            <View style={{ alignSelf: 'stretch', marginTop: scale(6), height: scaledHeight(35) }}>
+            <View style={{ alignSelf: 'stretch', alignItems: "flex-start", marginTop: scale(6), height: scaledHeight(35) }}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem expand showColors />}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />

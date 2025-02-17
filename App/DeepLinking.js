@@ -12,6 +12,12 @@ const linking = {
                         parse: {
                             id: id => `${id}`
                         }
+                    },
+                    OrderDetails: {
+                        path: 'orders/:id',
+                        parse: {
+                            id: id => `${id}`
+                        }
                     }
                 }
             },

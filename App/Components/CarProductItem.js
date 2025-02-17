@@ -12,7 +12,6 @@ import axios from 'axios';
 import Share from 'react-native-share';
 import RNFetchBlob from 'react-native-fetch-blob';
 import { ActivityIndicator, Platform, TouchableOpacity, View } from 'react-native';
-import { calculatePrice } from "../Utils/HelperFunctions";
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';

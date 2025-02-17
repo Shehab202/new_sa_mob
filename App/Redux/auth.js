@@ -9,6 +9,8 @@ import { clearSocketState } from "./socket";
 import { clearAddressesData, getAddressesData } from "./address";
 import { refresh } from "./list";
 import { getSlider, getSliderBenefits } from "./slider";
+import notifee from "@notifee/react-native";
+import { registerForegroundAndBackgroundEvents } from "../Utils/handleNotification";
 
 const authReducer = createSlice({
     name: 'auth',
@@ -158,6 +160,7 @@ export const logoutFn = async () => {
 const initFirebase = async (token) => {
     setBearerAuth(token);
     store.dispatch(refresh(['favList', 'homeList', 'searchList', 'subList']));
+    await setUpNotification();
     const fcmToken = await messaging().getToken();
     console.log("FCM TOKEN::: ", fcmToken);
     if (fcmToken) {
@@ -166,6 +169,13 @@ const initFirebase = async (token) => {
         setNotifToken(fcmToken);
     }
 };
+
+export const setUpNotification = async () => {
+    await notifee.requestPermission();
+    await messaging().requestPermission();
+    await messaging().registerDeviceForRemoteMessages();
+    registerForegroundAndBackgroundEvents();
+}
 
 export const setInitialized = async () => {
     try {

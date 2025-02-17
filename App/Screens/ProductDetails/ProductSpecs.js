@@ -61,7 +61,7 @@ const ProductSpecs = (props) => {
 
                     <View style={{ alignSelf: 'stretch' }}>
                         {data.location ? renderInfoRow(Images.carLocInfo, t('carLocation'), typeof data.location.name === 'object' ? rtl ? data.location.name.ar : data.location.name.en : data.location.name) : null}
-                        {data.supplyPeriod ? renderInfoRow(Images.importTimeInfo, t('supplyPeriodForKSA'), `${data.supplyPeriod} ${t('day')}`) : null}
+                        {data.supplyPeriod ? renderInfoRow(Images.importTimeInfo, t('supplyPeriodForKSA'), `${data.supplyPeriod}`) : null}
                     </View>
                 </View>
             );

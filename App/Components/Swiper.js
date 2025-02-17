@@ -20,7 +20,7 @@ const Swiper = (props) => {
                 onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
                 <Image
                     source={{
-                        uri: deepPath ? `${API_ENDPOINT1_ASSET}${item?.image?.path}` : typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT1_ASSET}${item.image}`
+                        uri: typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT1_ASSET}${item.image}`
                             : item.includes('http') ? `${item}` : `${API_ENDPOINT1_ASSET}${item}`
                     }}
                     height={props.height} style={[props.itemStyle, { flex: 1 }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} />

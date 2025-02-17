@@ -1,3 +1,4 @@
+import { Linking } from 'react-native';
 import { GOOGLE_API_KEY, GOOGLE_MAPS_GEOCODING } from "../configs";
 import { Api } from "./api";
 
@@ -67,52 +68,25 @@ export const parsePagedQueryData = (pagedData) => {
     return [];
 }
 
-export const calculatePrice = (price, currency) => {
-    // console.log('data in price 1', data, CompanyStaticData)
-    let totalPrice = price
-    if (currency) {
-        let totalPriceExchange = price * currency?.exchangePrice
-        let totalPriceExchange_1 = currency?.shippingValueOutsideSaudi * currency?.exchangePrice
-
-        let totalPrice_1 = totalPriceExchange + totalPriceExchange_1;
-        // console.log('c_1',totalPrice_1)
-        let totalPrice_2 = totalPrice_1 + (totalPrice_1 * (Number(currency?.customsFees) / 100));
-        // console.log('c_2',totalPrice)
-        let totalPrice_3 = totalPrice_2 + (totalPrice_2 * (Number(currency?.valueAddedTax) / 100));
-        // console.log('c_3',totalPrice)
-        let customsFeesAtPortInSaudi = Number(totalPrice_3) + (Number(currency?.customsFeesAtPortInSaudi))
-        let carWarrantyFees = Number(customsFeesAtPortInSaudi) + (Number(currency?.carWarrantyFees))
-        let shippingValueToCompany = Number(carWarrantyFees) + (Number(currency?.shippingValueToCompany))
-        let feesForPlates = Number(shippingValueToCompany) + (Number(currency?.feesForPlates))
-        let additionalCosts = Number(feesForPlates) + (Number(currency?.additionalCosts))
-        let anotherFees = Number(additionalCosts) + (Number(currency?.anotherFees))
-        totalPrice = Math.ceil(anotherFees / 1000) * 1000;
-        // console.log('data in price 2', totalPrice)
-
-        return parseInt(totalPrice);
+export const goToRefrernce = (data, nav) => {
+    console.log("DATA REFERENCE OF SLIDER:::: ", data);
+    if (!data || !data.referenceType || !data.reference) {
+        return;
     }
-    return parseInt(price);
-}
-
-export const calculatePriceOrder = (prod) => {
-    if (prod.currency) {
-        let totalPriceExchange = prod?.product?.priceAfterOffer * prod?.exchangePrice
-        let totalPriceExchange_1 = prod?.shippingValueOutsideSaudi * prod?.exchangePrice
-
-        let totalPrice_1 = totalPriceExchange + totalPriceExchange_1;
-        // console.log('c_1',totalPrice_1)
-        let totalPrice_2 = totalPrice_1 + (totalPrice_1 * (Number(prod?.customsFees) / 100));
-        // console.log('c_2',totalPrice)
-        let totalPrice_3 = totalPrice_2 + (totalPrice_2 * (Number(prod?.valueAddedTax) / 100));
-        // console.log('c_3',totalPrice)
-        let customsFeesAtPortInSaudi = Number(totalPrice_3) + (Number(prod?.customsFeesAtPortInSaudi))
-        let carWarrantyFees = Number(customsFeesAtPortInSaudi) + (Number(prod?.carWarrantyFees))
-        let shippingValueToCompany = Number(carWarrantyFees) + (Number(prod?.shippingValueToCompany))
-        let feesForPlates = Number(shippingValueToCompany) + (Number(prod?.feesForPlates))
-        let additionalCosts = Number(feesForPlates) + (Number(prod?.additionalCosts))
-        let anotherFees = Number(additionalCosts) + (Number(prod?.anotherFees))
-        let totalPrice = Math.ceil(anotherFees/1000)*1000;
-        return parseInt(totalPrice);
-      }
-      return parseInt(prod?.product?.priceAfterOffer);
+    if (data.referenceType.id === 'external') {
+        Linking.openURL(data.reference);
+        return;
+    }
+    if (data.referenceType.id === 'category') {
+        nav.navigate('Search', { category: data.reference });
+        return;
+    }
+    if (data.referenceType.id === 'car') {
+        nav.navigate('ProductDetails', { id: data.reference });
+        return;
+    }
+    if (data.referenceType.id === 'car_tag') {
+        nav.navigate('Search', { tags: data.reference });
+        return;
+    }
 }
