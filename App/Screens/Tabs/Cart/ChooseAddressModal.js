@@ -61,7 +61,13 @@ const ChooseAddressModal = (props) => {
                                     marginHorizontal: scale(20), borderWidth: 1, borderColor: "#ECECEC", flexDirection: 'row', marginTop: scale(8),
                                     paddingHorizontal: scale(10), paddingTop: scale(8), paddingBottom: scale(10), borderRadius: 10, alignItems: "center"
                                 }} onPress={() => {
-
+                                    if (Platform.OS === 'ios') {
+                                        props.navigation.pop();
+                                        props.navigation.navigate('AddAddress');
+                                    }
+                                    else {
+                                        props.navigation.navigate('AddAddress');
+                                    }
                                 }}>
                                     <Image source={Images.bullsEyeGif} equalSize={7} resizeMode="contain" />
                                     <View style={{ flex: 1, paddingHorizontal: scale(10) }}>
