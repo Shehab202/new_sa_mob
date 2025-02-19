@@ -9,6 +9,7 @@ import { scale } from "../../Utils/responsiveUtils";
 
 const ShipmentModal = (props) => {
     const { t, i18n } = useTranslation();
+    const { location } = props.route.params ?? {};
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
@@ -35,9 +36,9 @@ const ShipmentModal = (props) => {
                     paddingTop: scale(25), ...defaultStyles.iosBottomMargin()
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(16), paddingTop: scale(14), paddingHorizontal: scale(20) }}>
-                        <Image source={Images.airplaneGif} equalSize={22} resizeMode="contain" />
-                        <Text size={8.5} bold style={{ paddingTop: scale(10), textAlign: 'center' }}>{t('shipmentMainMsg')}</Text>
-                        <Text size={7} color="#636270" style={{ textAlign: 'center' }}>{t('shipmentMsgDesc')}</Text>
+                        <Image source={{ uri: `${location.image}` }} equalSize={22} resizeMode="contain" />
+                        <Text size={8.5} bold style={{ paddingTop: scale(10), textAlign: 'center' }}>{location.title}</Text>
+                        <Text size={7} color="#636270" style={{ textAlign: 'center' }}>{location.description}</Text>
                     </View>
                 </View>
             </View>

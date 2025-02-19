@@ -27,7 +27,7 @@ const NonSpecialList = (props) => {
     const renderRow = (item) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                navigation.navigate("Search", { name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, bannerImage: item.cover });
+                navigation.navigate("Search", { name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, bannerImage: item.cover, tags: item.id });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', width: scaledWidth(50)
             }}>

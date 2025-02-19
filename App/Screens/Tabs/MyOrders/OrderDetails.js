@@ -123,7 +123,7 @@ const OrderDetails = (props) => {
                     alignSelf: 'stretch', alignItems: 'center', justifyContent: "center", borderRadius: 15, marginTop: scale(4),
                     paddingTop: scale(6), paddingBottom: scale(4), backgroundColor: colors.buttonPrimary, marginBottom: scale(4)
                 }}>
-                    <Text size={6.5} color={"white"} style={{ lineHeight: lineScale(8.5) }}>{typeof data.status.name === 'object' ? rtl ? data.status.name.ar : data.status.name.en : data.status.name}</Text>
+                    <Text size={6.5} color={"white"} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(2), textAlign: 'center' }}>{typeof data.status.name === 'object' ? rtl ? data.status.name.ar : data.status.name.en : data.status.name}</Text>
                 </View>
             </View>
 

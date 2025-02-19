@@ -171,9 +171,9 @@ const Search = (props) => {
             return (
                 <View style={{
                     alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(12), borderColor: "#393939",
-                    borderWidth: 1, borderRadius: 10, overflow: "hidden", height: scaledHeight(10)
+                    borderWidth: 1, borderRadius: 10, overflow: "hidden", height: scaledHeight(11)
                 }}>
-                    <Image source={{ uri: bannerImage }} style={{ flex: 1 }} resizeMode="cover" />
+                    <Image source={{ uri: bannerImage }} style={{ flex: 1 }} resizeMode="contain" />
                 </View>
             );
         }

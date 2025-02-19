@@ -769,6 +769,7 @@
         "registerMsg": "Thank you for registering",
         "browseApp": "Browse the app",
         "suppliers": "Suppliers",
-        "notifDeletedSuccess": "Notification deleted successfully"
+        "notifDeletedSuccess": "Notification deleted successfully",
+        "allowNotifSettings": "Notifications has to be enabled from app settings"
     }
 }

@@ -24,7 +24,7 @@ const PersonalProfile = (props) => {
         user: state.auth.user,
         rtl: state.lang.rtl,
     }));
-    const [country, setCountry] = useState({ countryCode: user.countryKey, cca2: user.countryCode, flag: `flag-${(user.countryKey).toLowerCase()}` });
+    const [country, setCountry] = useState({ countryCode: user.countryKey, cca2: user.countryCode, flag: user?.countryKey ? `flag-${(user.countryKey).toLowerCase()}` : "" });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [loading, setLoading] = useState(false);
 

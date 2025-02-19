@@ -54,7 +54,6 @@ const Home = (props) => {
         console.log("TOKEN::: ", token);
         messaging().onMessage(displayNotification);
         messaging().setBackgroundMessageHandler(displayNotification);
-        handleDeepLink();
     }, []);
 
     useEffect(() => {

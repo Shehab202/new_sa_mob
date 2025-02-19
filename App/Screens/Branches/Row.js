@@ -34,35 +34,35 @@ const Row = props => {
                 </View>
 
                 <View style={{ alignSelf: 'stretch', marginTop: scale(8) }}>
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row' }}>
+                    {item.landlinePhone ? <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row' }}>
                         <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: "black", ...defaultStyles.circle(8) }}>
                             <Icon name="phone-android" type="MaterialIcons" color="white" size={8} />
                         </View>
                         <Text size={7} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 10 : 11), paddingHorizontal: scale(6) }}>{item.landlinePhone}</Text>
-                    </TouchableOpacity>
+                    </TouchableOpacity> : null}
 
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', marginTop: scale(8) }}>
+                    {item.phone ? <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', marginTop: scale(8) }}>
                         <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: "black", ...defaultStyles.circle(8) }}>
                             <Icon name="phone-android" type="MaterialIcons" color="white" size={8} />
                         </View>
                         <Text size={7} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 10 : 11), paddingHorizontal: scale(6) }}>{item.phone}</Text>
-                    </TouchableOpacity>
+                    </TouchableOpacity> : null}
 
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', marginTop: scale(8) }}>
+                    {item.phone2 ? <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', marginTop: scale(8) }}>
                         <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: "black", ...defaultStyles.circle(8) }}>
                             <Icon name="phone-android" type="MaterialIcons" color="white" size={8} />
                         </View>
                         <Text size={7} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 10 : 11), paddingHorizontal: scale(6) }}>{item.phone2}</Text>
-                    </TouchableOpacity>
+                    </TouchableOpacity> : null}
 
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', flexDirection: 'row', marginTop: scale(8) }}>
+                    {item.address ? <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', flexDirection: 'row', marginTop: scale(8) }}>
                         <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: "black", ...defaultStyles.circle(8) }}>
                             <Icon name="location" type="EvilIcons" color="white" size={10} />
                         </View>
                         <View style={{ flex: 1, paddingTop: scale(2) }}>
                             <Text size={7} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 9 : 10), paddingHorizontal: scale(6) }}>{item.address}</Text>
                         </View>
-                    </TouchableOpacity>
+                    </TouchableOpacity> : null}
 
                     <TouchableOpacity activeOpacity={0.8} style={{
                         alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),

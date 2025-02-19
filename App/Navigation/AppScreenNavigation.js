@@ -69,7 +69,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="Branches" component={Branches} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="ContactUs" component={ContactUs} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="Search" component={Search} options={defaultStyles.statusBarPrimary} />
-            <Stack.Screen name="ProductDetails" component={ProductDetails} options={defaultStyles.statusBarPrimary} />
+            <Stack.Screen name="ProductDetails" component={ProductDetails} options={{ ...defaultStyles.statusBarPrimary, animation: 'none' }} />
             <Stack.Screen name="AddressesList" component={AddressesList} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="AddAddress" component={AddAddress} options={defaultStyles.statusBarPrimary} />
             <Stack.Screen name="TrackedOffers" component={TrackedOffers} options={defaultStyles.statusBarPrimary} />

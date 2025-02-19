@@ -48,10 +48,11 @@ const DeleteAccountModal = (props) => {
             setReasonNeeded(true);
             return;
         }
-        let _data = { deleteReason: reason };
+        let _data = { deleteReason: reason.id };
         if (notes) {
             _data.deleteNotes = notes;
         }
+        // console.log("DELETE DATA::: ", _data)
         setLoading(true);
         deleteAccountApi(_data).then(res => {
             setLoading(false);

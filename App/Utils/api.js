@@ -742,7 +742,8 @@ export const markAsViewedApi = async (id) => {
 
 export const deleteAccountApi = async (data) => {
     try {
-        let response = await Api.delete(`${API_ENDPOINT1}/auth/delete-my-account`, data);
+        let response = await Api.delete(`${API_ENDPOINT1}/auth/delete-my-account`, data, { data: data });
+        // console.log("DELETE RESPONSE:::: ", response);
         if (response.ok) {
             return response.data;
         }

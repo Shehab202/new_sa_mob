@@ -52,16 +52,16 @@ const NotifRow = (props) => {
                 <Button title={item.notification.subjectType === 'ALERT_PRODUCT' ? t('showCar') : t('showOrder')} color={"white"} size={7} radius={20}
                     style={{ width: scaledWidth(35) }} backgroundColor={colors.buttonPrimary} onPress={() => {
                         if (item.notification.subjectType === 'car_order') {
-                            navigation.navigate('MyOrders');
+                            navigation.navigate('OrderDetails', { id: item.notification.subject.id });
                         }
                     }} /> : null}
             {item.notification.image ? <Image source={{ uri: `${item.notification.image}` }} style={{ flex: 1, borderRadius: 20, height: scaledHeight(20) }} resizeMode="cover" /> : null}
 
-            <TouchableOpacity disabled={loading} activeOpacity={0.8} onPress={() => {
+            {/* <TouchableOpacity disabled={loading} activeOpacity={0.8} onPress={() => {
                 deleteNotif();
             }} style={{ position: 'absolute', top: scale(6), right: scale(8), alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: "#DBDBDB", backgroundColor: "#F3F3F3", ...defaultStyles.circle(8) }}>
                 {loading ? <ActivityIndicator color={"black"} /> : <Icon name="delete" type="AntDesign" color="black" size={8} />}
-            </TouchableOpacity>
+            </TouchableOpacity> */}
         </View>
     );
 }

@@ -29,7 +29,7 @@ const AddressMap = (props) => {
 
     const _requestPermission = async () => {
         try {
-            let permission = Platform.OS === 'ios' ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE : PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION;
+            let permission = Platform.OS === 'ios' ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
             let checkResponse = await check(permission);
             // console.log("CHECK RESPONSE:::: ", checkResponse);
             if (checkResponse !== RESULTS.GRANTED) {

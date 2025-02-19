@@ -11,11 +11,34 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
+import notifee, { EventType } from "@notifee/react-native";
 
 const CarBrandList = (props) => {
     const navigation = useNavigation();
     const { t, i18n } = useTranslation();
     const { data } = props;
+
+    const onDisplayNotification = async () => {
+        // Request permissions (required for iOS)
+        await notifee.requestPermission()
+    
+        // Create a channel (required for Android)
+        const channelId = await notifee.createChannel({
+          id: 'default1',
+          name: 'Default Channel',
+        });
+    
+        // Display a notification
+        await notifee.displayNotification({
+          title: 'Notification Title',
+          body: 'Main body content of the notification',
+          android: {
+            channelId,
+            smallIcon: 'ic_notification', // optional, defaults to 'ic_launcher'.
+            // pressAction is needed if you want the notification to open the app when pressed
+          },
+        });
+      }
 
     if (!data || data.length === 0) {
         return;
@@ -25,6 +48,7 @@ const CarBrandList = (props) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
                 navigation.navigate("Search", { name: item.name, brandImage: item.image, brandId: item.id });
+                // onDisplayNotification();
             }} style={{
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(28)

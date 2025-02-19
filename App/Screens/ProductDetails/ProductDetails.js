@@ -162,17 +162,19 @@ const ProductDetails = (props) => {
     }
 
     const renderShipmentInfo = () => {
-        return (
-            <View style={{ paddingHorizontal: scale(20), backgroundColor: "rgba(46, 124, 190, 0.15)", flexDirection: 'row', paddingVertical: scale(10) }}>
-                <Image source={Images.airShipment} equalSize={5.5} resizeMode="contain" />
-                <Text size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(4) }}>{t('inAirShipment')}</Text>
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                    props.navigation.navigate('ShipmentModal');
-                }}>
-                    <Image source={Images.info2} equalSize={5.5} resizeMode="contain" />
-                </TouchableOpacity>
-            </View>
-        );
+        if (data.location && data.location.categoryType.id === "CARS_FOR_IMPORT") {
+            return (
+                <View style={{ paddingHorizontal: scale(20), backgroundColor: "rgba(46, 124, 190, 0.15)", flexDirection: 'row', paddingVertical: scale(10) }}>
+                    <Image source={{ uri: `${data.location.image}` }} equalSize={5.5} resizeMode="contain" />
+                    <Text size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(4) }}>{t('inAirShipment')}</Text>
+                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                        props.navigation.navigate('ShipmentModal', { location: data.location });
+                    }}>
+                        <Image source={Images.info2} equalSize={5.5} resizeMode="contain" />
+                    </TouchableOpacity>
+                </View>
+            );
+        }
     }
 
     const renderInstallment = () => {

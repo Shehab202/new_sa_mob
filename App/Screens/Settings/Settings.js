@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Header, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -12,6 +12,8 @@ import { scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import RNRestart from 'react-native-restart';
 import { updateProfileApi } from '../../Utils/api';
 import ShowMessage from '../../Utils/ShowMessage';
+import { check, PERMISSIONS, request, openSettings } from 'react-native-permissions';
+import notifee, { AuthorizationStatus } from "@notifee/react-native";
 
 const Settings = (props) => {
     const { t, i18n } = useTranslation();
@@ -26,8 +28,60 @@ const Settings = (props) => {
 
     const dispatch = useDispatch();
 
-    const toggleNotif = () => {
+    const toggleNotif = async () => {
         setNotifLoading(true);
+        if (!user.notification) {
+            if (Platform.OS === 'android') {
+                try {
+                    let checkResult = await check(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+                    console.log("CHECK RESULT:::: ", checkResult);
+                    if (checkResult !== 'granted' && checkResult !== 'unavailable') {
+                        let requestResult = await request(PERMISSIONS.ANDROID.POST_NOTIFICATIONS);
+                        console.log("REQUEST RESULT:::: ", requestResult);
+                        if (requestResult === 'granted' || requestResult === 'unavailable') {
+                            updateReceiveNotifStatus();
+                        }
+                        else {
+                            setNotifLoading(false);
+                            ShowMessage(t('allowNotifSettings'), 'info');
+                        }
+                    }
+                    else {
+                        updateReceiveNotifStatus();
+                    }
+                }
+                catch (error) {
+                    console.log("ERROR::: ", error);
+                    ShowMessage(t('allowNotifSettings'), 'info');
+                    setNotifLoading(false);
+                    openSettings('notifications');
+                }
+            }
+            else {
+                try {
+                    let response = await notifee.requestPermission();
+                    if (response === AuthorizationStatus.AUTHORIZED) {
+                        updateReceiveNotifStatus();
+                    }
+                    else {
+                        ShowMessage(t('allowNotifSettings'), 'info');
+                        setNotifLoading(false);
+                        openSettings('notifications');
+                    }
+                }
+                catch (error) {
+                    ShowMessage(t('allowNotifSettings'), 'info');
+                    setNotifLoading(false);
+                    openSettings('notifications');
+                }
+            }
+        }
+        else {
+            updateReceiveNotifStatus();
+        }
+    }
+
+    const updateReceiveNotifStatus = () => {
         updateProfileApi({ notification: !user.notification }).then(res => {
             console.log("RES UPDATE:::: ", res);
             ShowMessage(!user.notification ? t('startNotification') : t('stopNotification'), 'success');

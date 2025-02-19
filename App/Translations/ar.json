@@ -769,6 +769,7 @@
         "registerMsg": "شكراً لك على تسجيلك",
         "browseApp": "تصفح التطبيق",
         "suppliers": "مصدر الوارد",
-        "notifDeletedSuccess": "تم حذف الاشعار بنجاح"
+        "notifDeletedSuccess": "تم حذف الاشعار بنجاح",
+        "allowNotifSettings": "يجب إتاحة الإشعارات من الإعدادات"
     }
 }
