@@ -28,7 +28,7 @@ const OrderRow = (props) => {
         }}>
             <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), }}>{moment(data.createdAt).format("DD/MM/YYYY - hh:mm A")}</Text>
             <Text bold size={7} style={{ lineHeight: lineScale(9), marginBottom: scale(2) }}>{`${t('orderNum')}: ${data.orderNumber}`}</Text>
-            <Text color={colors.textSecondary} bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{`${parseFloat(data.payment.finalPrice).toFixed(2)} ${t('EG')}`}</Text>
+            <Text color={colors.textSecondary} bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{`${parseInt(data.payment.finalPrice)} ${t('EG')}`}</Text>
 
             <View style={{
                 alignSelf: "flex-start", alignItems: 'center', justifyContent: "center", borderRadius: 15, marginTop: scale(4),

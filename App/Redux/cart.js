@@ -44,8 +44,8 @@ const cartReducer = createSlice({
 export const getCartData = async () => {
   try {
     const response = await getCarForCartApi();
+    console.log("RESPONSE CART::: ", response);
     if (response.data) {
-      console.log("RESPONSE CART::: ", response.data);
       store.dispatch(setModifyCart({ products: [response.data.car], price: response.data.car.price }));
     }
   }

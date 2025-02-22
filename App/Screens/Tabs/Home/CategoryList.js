@@ -27,7 +27,7 @@ const CategoryList = (props) => {
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         navigation.navigate('Search', { category: item.id, type: item.type.id, name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, filterByFlag: item.filterByFlag })
                     }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
-                        <Text color="white" size={7} style={{ lineHeight: lineScale(8) }}>{typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name}</Text>
+                        <Text color="white" size={7} style={{ lineHeight: lineScale(8), textAlign: 'center' }}>{typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name}</Text>
                     </TouchableOpacity>
                 </ImageBackground>
             </View>

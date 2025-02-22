@@ -7,7 +7,7 @@ import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, 
 import { API_ENDPOINT, API_PAYMENT, APPLINK, PHONE_REG_EXP } from '../../../configs';
 import { clearCart, setPaymentMethod } from '../../../Redux/cart';
 import { refresh } from '../../../Redux/list';
-import { createCarOrderApi, getCarForCartApi } from '../../../Utils/api';
+import { createCarOrderApi, getCarForCartApi, getCarOrderDetailApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
@@ -45,7 +45,27 @@ const GatewayPayment = (props) => {
 
     const onPaymentSuccess = () => {
         setHideView(true);
-        props.navigation.navigate('OrderConfirmedModal', { fromGateway: true });
+        setLoading(true);
+        getCarOrderDetailApi(data.id).then(res => {
+            console.log("CAR ORDER DETAILS:::: ", res);
+            if (res.data.payment.transactionCompleted) {
+                setLoading(false);
+                props.navigation.navigate('OrderConfirmedModal', { fromGateway: true });
+                return;
+            }
+            ShowMessage(res.data.status.name, 'fail');
+            setTimeout(() => {
+                setLoading(false);
+                props.navigation.pop();
+            }, 100);
+        }).catch(error => {
+            console.log("ERROR ORDER::: ", error);
+            ShowMessage(error, 'fail');
+            setTimeout(() => {
+                setLoading(false);
+                props.navigation.pop();
+            }, 100);
+        })
     }
 
     return (
@@ -68,6 +88,9 @@ const GatewayPayment = (props) => {
                     onLoadEnd={() => {
                         setLoading(false);
                     }} />}
+                {hideView && loading ? <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+                    <LottieLoading style={{ flex: 1 }} loading={loading} />
+                </View> : null}
             </View>
         </View>
     );

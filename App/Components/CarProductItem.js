@@ -294,8 +294,6 @@ const CarProductItem = props => {
                     <Text bold size={6.5} style={{ lineHeight: lineScale(7.5) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
                     <Text size={5.5} color={colors.textTriary} style={{ lineHeight: lineScale(6.5), paddingTop: scale(Platform.OS === 'ios' ? 0 : 2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
 
-                    {renderIncExMessage()}
-
                     <View style={{ flexDirection: 'row', paddingTop: scale(!rtl ? 0 : 2) }}>
                         <Icon name="eye" type="SimpleLineIcons" color="#1A1A1A" size={6} />
                         <Text color={colors.textTriary} size={5.5} style={{ paddingHorizontal: scale(4), lineHeight: lineScale(Platform.OS === 'ios' ? 5.5 : !rtl ? 5.5 : 6.5) }}>{`${data.numberOfViews} ${t('person')}`}</Text>
@@ -361,7 +359,7 @@ const CarProductItem = props => {
             paddingHorizontal: scale(5), paddingVertical: scale(4)
         }, expand ? { width: scaledWidth(68) } : {}, padding ? { marginHorizontal: scale(20) } : {}]}>
 
-            <Image source={{ uri: `${data.image}` }} style={{ flex: 1, height: scaledHeight(24), borderRadius: 10, overflow: 'hidden' }} resizeMode={"cover"} />
+            <Image source={{ uri: `${data.image}` }} style={{ flex: 1, height: scaledHeight(26), borderRadius: 10, overflow: 'hidden' }} resizeMode={"cover"} />
             {renderVehicleState()}
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
@@ -369,6 +367,7 @@ const CarProductItem = props => {
                 <View style={{}}>
                     <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)} ${t('EG')}`}</Text>
                     {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}>{`${parseInt(data.priceExchange)} ${t('EG')}`}</Text> : null}
+                    {renderIncExMessage()}
                 </View>
                 {renderAction()}
             </View>

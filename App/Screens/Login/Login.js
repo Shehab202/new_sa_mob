@@ -122,6 +122,9 @@ const Login = (props) => {
                             }, remember);
                             ShowMessage(t('loginSuccess'));
                             props.navigation.pop(2);
+                            setTimeout(() => {
+                                navigation.navigate('WelcomeModal');
+                            }, 2000);
                         }
                     });
                     setLoadingSocial(false);

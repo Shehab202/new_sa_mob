@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import AsyncStorage from "@react-native-community/async-storage";
 import { createSlice } from "@reduxjs/toolkit";
 import { getCompanyDataApi, getInstallmentMethodsApi, getPaymentMethodsApi, getUserInfo, logoutApi, removeBearerAuth, setBearerAuth, setNotifToken } from "../Utils/api";
@@ -5,7 +6,7 @@ import { store } from "./store";
 import messaging from '@react-native-firebase/messaging';
 import { clearCart, getCartData } from "./cart";
 import { closeSocket, startSocket } from "../Utils/socket";
-import { clearSocketState } from "./socket";
+import { clearSocketState, getNotifCount } from "./socket";
 import { clearAddressesData, getAddressesData } from "./address";
 import { refresh } from "./list";
 import { getSlider, getSliderBenefits } from "./slider";
@@ -46,9 +47,6 @@ const authReducer = createSlice({
         setFcmToken: (state, action) => {
             state.fcmToken = action.payload;
         },
-        setNotifCount: (state, action) => {
-            state.notifCount = action.payload;
-        },
         setPaymentMethods: (state, action) => {
             state.paymentMethods = action.payload;
         },
@@ -86,6 +84,7 @@ export const autoLogin = async () => {
             startSocket();
             getCartData();
             getAddressesData();
+            getNotifCount();
             try {
                 // let userRes = await getUserInfo();
                 // console.log("USER RES::::: ", userRes);
@@ -117,7 +116,9 @@ export const UserData = async (data, remeber, update) => {
         await AsyncStorage.setItem('Token', JSON.stringify(data.session.id));
     }
     initFirebase(data.session.id);
+    getNotifCount();
     getAddressesData();
+    getCartData();
 };
 
 export const getCompanyData = async () => {
@@ -192,7 +193,13 @@ export const getPaymentMethods = async () => {
         let response = await getPaymentMethodsApi({ active: true, limit: 20 });
         if (response) {
             console.log("PAYMENT METHODS:::: ", response.data);
-            store.dispatch(setPaymentMethods(response.data));
+            let _response = [...response.data];
+            let _index = _response.findIndex(item => (item.name.includes('pple') || item.name.includes('ابل') || item.name.includes('أبل')) && Platform.OS === 'android');
+            if (_index !== -1) {
+                _response.splice(_index, 1);
+            }
+            console.log("PAYMENT METHODS AFTER::: ", _response);
+            store.dispatch(setPaymentMethods(_response));
             return true;
         }
         return false;

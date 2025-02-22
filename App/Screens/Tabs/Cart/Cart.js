@@ -148,8 +148,8 @@ const Cart = (props) => {
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof cartData.car.name === 'object' ? cartData.car.name[lang()] : cartData.car.name}</Text>
                     <View style={{ marginVertical: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
-                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}>{`${parseFloat(cartData.car.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseInt(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange)} ${t('EG')}`}</Text>
+                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}>{`${parseInt(cartData.car.priceExchange)} ${t('EG')}`}</Text> : null}
                     </View>
                     {cartData.car.interiorColor && (cartData.car.interiorColor.code || cartData.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
@@ -351,7 +351,7 @@ const Cart = (props) => {
                     <ScrollView style={{ flex: 1, paddingTop: scale(10) }} contentContainerStyle={{ paddingBottom: scale(10) }}
                         showsVerticalScrollIndicator={false}>
                         {renderVehicle()}
-                        {renderExpressShipment()}
+                        {/* {renderExpressShipment()} */}
                         {renderShipmentMethod()}
                         <DiscountInput onConfirmPromo={(code) => setPromoCode(code)} />
                         {renderNotes()}

@@ -40,7 +40,7 @@ const Privacy = (props) => {
         }}>
             <Header title={t('Privacy policy')} navigation={props.navigation} />
             <ScrollView showsVerticalScrollIndicator={false} style={{
-                flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.textFourth, borderTopRightRadius: 20, borderTopLeftRadius: 20,
+                flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.whiteOpacityLight, borderTopRightRadius: 20, borderTopLeftRadius: 20,
             }} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: scale(20), paddingVertical: scale(20) }}>
                 {loading ? <LottieLoading loading={true} style={{ flex: 1, alignSelf: "stretch" }} /> : cleanHtml ? <RenderHtml source={{ html: cleanHtml }} /> : <Empty text={t('noDataFound')} />}
             </ScrollView>

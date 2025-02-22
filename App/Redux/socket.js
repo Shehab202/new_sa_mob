@@ -32,5 +32,27 @@ const socketReducer = createSlice({
     }
 });
 
+export const getNotifCount = async () => {
+    try {
+        let count = await AsyncStorage.getItem('NotifCount');
+        if (JSON.parse(count)) {
+            store.dispatch(setNotifCount(JSON.parse(count)));
+        }
+    }
+    catch (error) {
+
+    }
+}
+
+export const setNotifCountSotrage = async (count) => {
+    store.dispatch(setNotifCount(count));
+    try {
+        await AsyncStorage.setItem('NotifCount', JSON.stringify(count));
+    }
+    catch (error) {
+
+    }
+}
+
 export const { setNotifCount, setMessageCount, setTripsCount, setOrder, clearSocketState } = socketReducer.actions;
 export default socketReducer.reducer;

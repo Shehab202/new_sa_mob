@@ -16,6 +16,7 @@ export default {
     buttonPrimary: '#7B9EBC',
     primaryOpacity: "rgba(243, 243, 243, 0.1)",
     whiteOpacity: "rgba(255,255,255,0.1)",
+    whiteOpacityLight: "rgba(255,255,255,0.6)", 
 
     success: '#6CC165',
     failure: '#E30613',
