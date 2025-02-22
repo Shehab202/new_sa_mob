@@ -56,6 +56,16 @@
 				<string>test.yourcar-d.com</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>yourcar-d.com</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>yourcar-d.com</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
@@ -103,10 +113,17 @@
 				<key>NSIncludesSubdomains</key>
 				<true/>
 			</dict>
+			<key>applinks:oppwa.com</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
 		</dict>
 	</dict>
 	<key>NSAppleMusicUsageDescription</key>
-	<string>This allow سيارتك غير to upload files you sellect</string>
+	<string>This allow سيارتك غير to upload files you select</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>This allow سيارتك غير to use Bluetooth</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>

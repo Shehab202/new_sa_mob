@@ -253,7 +253,7 @@ const CarProductItem = props => {
     const renderIncExMessage = () => {
         if (data.include) {
             return (
-                <Text color={colors.textTriary} numberOfLines={1} size={5.5} style={{ lineHeight: lineScale(!rtl ? Platform.OS === 'ios' ? 4.5 : 5.5 : Platform.OS === 'ios' ? 5 : 6.5) }}>
+                <Text color={colors.textTriary} numberOfLines={!rtl ? 2 : 1} size={5.5} style={{ lineHeight: lineScale(!rtl ? Platform.OS === 'ios' ? 4.5 : 5.5 : Platform.OS === 'ios' ? 5 : 6.5) }}>
                     {typeof data.include.name === 'object' ? rtl ? data.include.name.ar : data.include.name.en : data.include.name}
                 </Text>
             );
@@ -364,7 +364,7 @@ const CarProductItem = props => {
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
-                <View style={{}}>
+                <View style={{ flex: 1 }}>
                     <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)} ${t('EG')}`}</Text>
                     {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}>{`${parseInt(data.priceExchange)} ${t('EG')}`}</Text> : null}
                     {renderIncExMessage()}
