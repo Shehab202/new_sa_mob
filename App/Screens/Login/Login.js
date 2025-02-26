@@ -214,7 +214,7 @@ const Login = (props) => {
                     )}
                 </Formik>
 
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(5) }}>
+                {Platform.OS !== 'ios' ? <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignSelf: 'stretch', marginHorizontal: scale(20), marginTop: scale(5) }}>
                     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
                         <View style={{ alignSelf: 'stretch', borderBottomWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.2)" }} />
                     </View>
@@ -222,10 +222,10 @@ const Login = (props) => {
                     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
                         <View style={{ alignSelf: 'stretch', borderBottomWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.2)" }} />
                     </View>
-                </View>
+                </View> : null}
 
-                <View style={{ alignSelf: "stretch", marginTop: scale(12), alignItems: 'center', justifyContent: 'center', flexDirection: 'row' }}>
-                    {Platform.OS === 'ios' ?
+                {Platform.OS !== 'ios' ?  <View style={{ alignSelf: "stretch", marginTop: scale(12), alignItems: 'center', justifyContent: 'center', flexDirection: 'row' }}>
+                    {Platform.OS === '' ?
                         <TouchableOpacity activeOpacity={0.8} onPress={() => {
                             signIn();
                         }} disabled={loadingSocial || loading} style={{ backgroundColor: "white", alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
@@ -242,7 +242,7 @@ const Login = (props) => {
                     }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
                         {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.google} equalSize={6} resizeMode="contain" />}
                     </TouchableOpacity>
-                </View>
+                </View> : null}
 
                 <Button style={{
                     marginTop: scale(16), borderWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.24)", paddingBottom: scale(8),
