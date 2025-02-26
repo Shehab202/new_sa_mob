@@ -44,7 +44,7 @@ export default {
     icon: {
         color: 'white'
     },
-    imageDefaultIcon: Images.logoWithTextImg,
+    imageDefaultIcon: Images.logoDefault,
     inputTitleText: {
         fontSize: responsiveFontSize(Platform.OS === 'ios' ? 6 : 6.5),
         color: colors.textPrimary,
