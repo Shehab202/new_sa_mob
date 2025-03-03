@@ -162,11 +162,11 @@ const ProductDetails = (props) => {
     }
 
     const renderShipmentInfo = () => {
-        if (data.location && data.location.categoryType.id === "CARS_FOR_IMPORT") {
+        if (data.location && data.location.categoryType.id === "CARS_FOR_IMPORT" && data.location.type.id !== 'COUNTRY') {
             return (
                 <View style={{ paddingHorizontal: scale(20), backgroundColor: "rgba(46, 124, 190, 0.15)", flexDirection: 'row', paddingVertical: scale(10) }}>
                     <Image source={{ uri: `${data.location.image}` }} equalSize={5.5} resizeMode="contain" />
-                    <Text size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(4) }}>{t('inAirShipment')}</Text>
+                    <Text size={6.5} style={{ lineHeight: lineScale(8.5), paddingHorizontal: scale(4) }}>{data.location.name}</Text>
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate('ShipmentModal', { location: data.location });
                     }}>

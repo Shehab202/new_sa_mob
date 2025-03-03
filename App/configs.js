@@ -19,6 +19,9 @@ export const API_SOKET = 'wss://api.yourcar-d.com';
 export const API_PAYMENT = 'https://oppwa.com';
 // https://eu-test.oppwa.com
 // https://oppwa.com
+export const WEB_LINK = 'https://yourcar-d.com';
+// https://test.yourcar-d.com
+// https://yourcar-d.com
 export const DEFAULT_RTL = true;
 
 export const PHONE_REG_EXP = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;

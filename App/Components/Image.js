@@ -41,7 +41,7 @@ const Image = (props) => {
     const renderDefault = () => {
         return (
             <View style={{ ...StyleSheet.absoluteFillObject, justifyContent: 'center', alignItems: 'center' }}>
-                <NImage source={defaultStyles.imageDefaultIcon} resizeMode="contain" style={{ flex: Platform.OS === 'ios' ? 0.3 : 0.5, opacity: Platform.OS === 'ios' ? 0.5 : 0.6 }} />
+                <NImage source={defaultStyles.imageDefaultIcon} resizeMode="contain" style={{ flex: Platform.OS === 'ios' ? 0.3 : 0.5, opacity: Platform.OS === 'ios' ? 0.6 : 0.6 }} />
             </View>
         );
     }

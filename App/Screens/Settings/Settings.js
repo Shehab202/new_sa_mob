@@ -60,7 +60,7 @@ const Settings = (props) => {
             else {
                 try {
                     let response = await notifee.requestPermission();
-                    if (response === AuthorizationStatus.AUTHORIZED) {
+                    if (response.authorizationStatus === AuthorizationStatus.AUTHORIZED) {
                         updateReceiveNotifStatus();
                     }
                     else {

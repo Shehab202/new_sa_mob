@@ -9,6 +9,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, scale, scaledWidth } from '../../../Utils/responsiveUtils';
 import OptionRow from './OptionRow';
 import Share from 'react-native-share';
+import { WEB_LINK } from '../../../configs';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
@@ -108,14 +109,20 @@ const More = (props) => {
                     <OptionRow image={Images.services} text={t('ourService')} big onPress={() => props.navigation.navigate('OurServices')} />
                     <OptionRow image={Images.branches} text={t('Our branches')} onPress={() => props.navigation.navigate('Branches')} />
                     <OptionRow image={Images.info} text={t('whoAreWe')} small onPress={() => {
-                        Linking.openURL(`https://test.yourcar-d.com/${rtl ? 'ar' : 'en'}/about-us`);
+                        Linking.openURL(`${WEB_LINK}/${rtl ? 'ar' : 'en'}/about-us`);
                     }} />
 
                     <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('supportAndHelp')}</Text>
 
-                    <OptionRow image={Images.terms} text={t('terms and conditions')} onPress={() => props.navigation.navigate('Terms')} />
-                    <OptionRow image={Images.privacy} text={t('Privacy policy')} onPress={() => props.navigation.navigate('Privacy')} />
+                    <OptionRow image={Images.terms} text={t('terms and conditions')} onPress={() => {
+                        // props.navigation.navigate('Terms');
+                        Linking.openURL(`${WEB_LINK}/${rtl ? "ar" : "en"}/terms-and-conditions`);
+                        }} />
+                    <OptionRow image={Images.privacy} text={t('Privacy policy')} onPress={() => {
+                        // props.navigation.navigate('Privacy');
+                        Linking.openURL(`${WEB_LINK}/${rtl ? "ar" : "en"}/privacy-policy`);
+                        }} />
                     <OptionRow image={Images.faq} text={t('commonQuestions')} onPress={() => props.navigation.navigate('FAQ')} />
                     <OptionRow image={Images.contact} text={t('contactUs')} onPress={() => props.navigation.navigate('ContactUs')} />
                     <OptionRow image={Images.share} text={t('shareApp')} share small onPress={() => {

@@ -15,6 +15,33 @@ import WebView from 'react-native-webview';
 
 const ProductVideo = (props) => {
     const { videoUrl } = props;
+    const [videoId, setVideoId] = useState('');
+
+    useEffect(() => {
+        getVideoId();
+    }, []);
+
+    const getVideoId = () => {
+        if (!videoUrl) {
+            return;
+        }
+        // console.log("VIDEO URL:::: ", videoUrl);
+        if (videoUrl.includes('watch')) {
+            let id = videoUrl.split(['='])[1];
+            // console.log("ID:::: ", id);
+            setVideoId(id);
+        }
+        else if (videoUrl.includes('tu.be') && videoUrl.includes("?si")) {
+            let id = videoUrl.substring(videoUrl.indexOf(".be/") + 4, videoUrl.lastIndexOf("?si"));
+            // console.log("ID:::: ", id);
+            setVideoId(id);
+        }
+        else if (videoUrl.includes('tu.be')) {
+            let id = videoUrl.substring(videoUrl.indexOf(".be/") + 4, videoUrl.length);
+            // console.log("ID:::: ", id);
+            setVideoId(id);
+        }
+    }
 
     if (!videoUrl) {
         return;
@@ -23,7 +50,7 @@ const ProductVideo = (props) => {
     return (
         <View style={{ alignSelf: 'stretch', marginTop: scale(6), marginHorizontal: scale(20), borderTopWidth: 1, borderTopColor: "#E9E9E9", paddingTop: scale(12) }}>
             <View style={{ height: scaledHeight(20), borderRadius: 20, alignSelf: 'stretch', overflow: "hidden" }}>
-                <WebView overScrollMode='never' source={{ uri: `${videoUrl}` }} allowsFullscreenVideo={true} javaScriptEnabled={true} />
+                <WebView overScrollMode='never' source={{ uri: !videoId ? `${videoUrl}` : `https://www.youtube.com/embed/${videoId}` }} allowsFullscreenVideo={true} javaScriptEnabled={true} />
             </View>
         </View>
     );

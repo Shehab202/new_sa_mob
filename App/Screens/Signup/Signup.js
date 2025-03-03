@@ -1,6 +1,6 @@
 import React, { useState, useEffect, act } from "react";
 import { useTranslation } from "react-i18next";
-import { Keyboard, ScrollView, TouchableWithoutFeedback, View, TouchableOpacity, ActivityIndicator, Platform } from 'react-native';
+import { Keyboard, ScrollView, TouchableWithoutFeedback, View, TouchableOpacity, ActivityIndicator, Platform, Linking } from 'react-native';
 import Images from "../../Assets/Images";
 import { Button, Header, Icon, Image, Input, RadioButton, Text } from "../../Components";
 import colors from "../../Utils/colors";
@@ -13,13 +13,14 @@ import { useNavigation } from "@react-navigation/native";
 import ShowMessage from "../../Utils/ShowMessage";
 import { loginApi, loginSocialApi, signupApi } from "../../Utils/api";
 import { setTmpVerifyStorage, setUser, UserData } from "../../Redux/auth";
-import { PASSWORD_REG_EXP } from "../../configs";
+import { PASSWORD_REG_EXP, WEB_LINK } from "../../configs";
 
 const Signup = (props) => {
     const { t, i18n } = useTranslation();
     const navigation = useNavigation();
-    const { tmpVerify } = useSelector(state => ({
+    const { tmpVerify, rtl } = useSelector(state => ({
         tmpVerify: state.auth.tmpVerify,
+        rtl: state.lang.rtl,
     }));
     const { resume } = props.route.params || {};
     const [loading, setLoading] = useState(false);
@@ -142,7 +143,8 @@ const Signup = (props) => {
                                     <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: "center", marginHorizontal: scale(10), paddingBottom: scale(4), flex: 1, flexWrap: 'wrap' }}>
                                         <Text color="white" size={8} style={{ lineHeight: lineScale(10) }}>{t('readTerms')}</Text>
                                         <Text color={colors.textSecondary} size={8} line style={{ lineHeight: lineScale(10) }} onPress={() => {
-                                            navigation.navigate('Terms');
+                                            Linking.openURL(`${WEB_LINK}/${rtl ? "ar" : "en"}/terms-and-conditions`);
+                                            // navigation.navigate('Terms');
                                         }}>{t('terms and conditions')}</Text>
                                     </View>
                                 </View>

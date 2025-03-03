@@ -273,14 +273,14 @@ const CarProductItem = props => {
     }
 
     const renderShipmentData = () => {
-        if (shipment) {
+        if (shipment && data.location && data.location.categoryType.id === "CARS_FOR_IMPORT" && data.location.type.id !== 'COUNTRY') {
             return (
                 <View style={{
                     marginTop: scale(3), borderRadius: 20, borderWidth: 1, borderColor: colors.textSecondary, paddingVertical: scale(2),
                     paddingHorizontal: scale(8), flexDirection: 'row', alignItems: 'center', alignSelf: "flex-start"
                 }}>
-                    <Image source={Images.airShipment} equalSize={4} resizeMode="contain" />
-                    <Text size={5.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(8.5) }}>{t('inAirShipment')}</Text>
+                    <Image source={{ uri: `${data.location.image}` }} equalSize={4} resizeMode="contain" />
+                    <Text size={5.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(8.5) }}>{data.location.name}</Text>
                     <Icon name="info" type="MaterialIcons" color={colors.textSecondary} size={8} />
                 </View>
             );
@@ -327,7 +327,7 @@ const CarProductItem = props => {
             <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
                 addToCart();
             }}>
-                <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
+                <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type.id === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
                 <View style={{ marginHorizontal: scale(2) }} />
                 <Icon name="arrowleft" type="AntDesign" size={7} reverse color="white" />
             </Button>
