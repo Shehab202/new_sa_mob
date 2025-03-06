@@ -152,8 +152,8 @@ const ProductDetails = (props) => {
                     <Text bold size={8} style={{ lineHeight: lineScale(10) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
                     <Text size={6} color={colors.textTriary} style={{ lineHeight: lineScale(8), paddingTop: scale(2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
                     <View style={{ flexDirection: 'row', alignItems: "center" }}>
-                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}>{`${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)} ${t('EG')}`}</Text>
-                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}>{`${parseInt(data.priceExchange)} ${t('EG')}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text>{` ${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)}`}</Text>
+                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(data.priceExchange)}`}</Text> : null}
                     </View>
                     {renderIncExMessage()}
                 </View>

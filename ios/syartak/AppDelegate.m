@@ -26,6 +26,15 @@
   [super application:application didFinishLaunchingWithOptions:launchOptions];
   [RNSplashScreen show];
 //  return [super application:application didFinishLaunchingWithOptions:launchOptions];
+//  for (NSString* family in [UIFont familyNames])
+//  {
+//      NSLog(@"%@", family);
+//
+//      for (NSString* name in [UIFont fontNamesForFamilyName: family])
+//      {
+//          NSLog(@"Family name:  %@", name);
+//      }
+//  }
   return YES;
 }
 

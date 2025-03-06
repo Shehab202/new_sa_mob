@@ -51,8 +51,8 @@ const OrderDetails = (props) => {
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof data.car.name === 'object' ? rtl ? data.car.name.ar : data.car.name.en : data.car.name}</Text>
                     <View style={{ marginVertical: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseFloat(data.car.hasOffer ? data.car.priceAfterOffer : data.car.priceExchange).toFixed(2)} ${t('EG')}`}</Text>
-                        {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}>{`${parseFloat(data.car.priceExchange).toFixed(2)} ${t('EG')}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.car.hasOffer ? data.car.priceAfterOffer : data.car.priceExchange).toFixed(2)}`}</Text>
+                        {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text> {`${parseFloat(data.car.priceExchange).toFixed(2)}`}</Text> : null}
                     </View>
                     {data.car.interiorColor && (data.car.interiorColor.code || data.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
@@ -75,7 +75,7 @@ const OrderDetails = (props) => {
                         {`${t('transfererName')} : ${data.payment.manualPaymentInfo.name}`}
                     </Text>
                     <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                        {`${t('The amount')} : ${data.payment.manualPaymentInfo.price} ${t('EG')}`}
+                        {`${t('The amount')}`} {":"} <Text color={"#141513"} size={7.2} currency>{"SAR"}</Text> {`${data.payment.manualPaymentInfo.price}`}
                     </Text>
                     <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
                         {`${t('bankName')} : ${data.payment.manualPaymentInfo.bankName}`}
@@ -177,27 +177,27 @@ const OrderDetails = (props) => {
                     <View style={{ alignSelf: 'stretch', paddingTop: scale(12), paddingBottom: scale(6), paddingHorizontal: scale(20) }}>
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(data.payment.carOrderAdvance).toFixed(2)} ${t('EG')}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.carOrderAdvance).toFixed(2)}`}</Text>
                         </View>
 
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(data.payment.remainder).toFixed(2)} ${t('EG')}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.remainder).toFixed(2)}`}</Text>
                         </View>
 
                         {data.payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(data.payment.fastShipment).toFixed(2)} ${t('EG')}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.fastShipment).toFixed(2)}`}</Text>
                         </View> : null}
 
                         {data.payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{`-${parseFloat(data.payment.promocodeValue).toFixed(2)} ${t('EG')}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.promocodeValue).toFixed(2)}`}</Text>
                         </View> : null}
 
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Total Price')}</Text>
-                            <Text color={colors.textSecondary} bold size={7} style={{ lineHeight: lineScale(9) }}>{`${parseFloat(data.payment.finalPrice).toFixed(2)} ${t('EG')}`}</Text>
+                            <Text color={colors.textSecondary} bold size={7} style={{ lineHeight: lineScale(9) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.finalPrice).toFixed(2)}`}</Text>
                         </View>
                     </View>
                 </View>

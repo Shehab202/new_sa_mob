@@ -12,6 +12,7 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 
 const DiscountInput = (props) => {
     const { t } = useTranslation();
+    const { value } = props;
     const { discountCode } = useSelector(state => ({
         discountCode: state.cart.discountCode,
     }))
@@ -47,7 +48,7 @@ const DiscountInput = (props) => {
                     }} />}
             </View>
 
-            {discountCode ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')} ${20.0} ${t('EG')} ${t('discountCodeMsg2')}`}</Text> : null}
+            {value ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')}`} <Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${value}`} {`${t('discountCodeMsg2')}`}</Text> : null}
         </View>
     );
 }

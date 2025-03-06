@@ -74,8 +74,9 @@ const PaymentMethods = (props) => {
         // console.log("PAYMENTS METHODS:::: ", item);
         return (
             <TouchableOpacity style={{
-                borderColor: chosenMethod.id === item.id ? colors.textSecondary : "#ECECEC", borderWidth: 1, borderRadius: 15, alignItems: 'center', justifyContent: "center",
-                marginHorizontal: scale(4), alignSelf: "stretch", paddingBottom: scale(4), paddingTop: scale(4), minWidth: scaledWidth(28)
+                borderColor: chosenMethod.id === item.id ? "black" : "#ECECEC", borderWidth: Platform.OS === 'ios' ? chosenMethod.id === item.id ? 1 : 0 : 1, borderRadius: 10, 
+                alignItems: 'center', justifyContent: "center", backgroundColor: "white",
+                marginHorizontal: scale(4), alignSelf: "stretch", paddingBottom: scale(4), paddingTop: scale(4), minWidth: scaledWidth(28), ...defaultStyles.elevationGame()
             }} activeOpacity={0.8} onPress={() => {
                 setChosenMethod(item);
                 dispatch(setPaymentMethod(item));

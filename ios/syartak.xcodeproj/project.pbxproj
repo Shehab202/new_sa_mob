@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* syartakTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* syartakTests.m */; };
+		04AE156E2D79F36800B1CEA3 /* sar-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = 04AE156D2D79F36800B1CEA3 /* sar-Regular.otf */; };
 		04BB00BA2CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04BB00B82CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf */; };
 		04BB00BB2CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04BB00B92CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf */; };
 		04F9CDC82C2F1C0800AEA767 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 04F9CDC72C2F1C0800AEA767 /* PrivacyInfo.xcprivacy */; };
@@ -46,6 +47,7 @@
 		00E356EE1AD99517003FC87E /* syartakTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = syartakTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* syartakTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = syartakTests.m; sourceTree = "<group>"; };
+		04AE156D2D79F36800B1CEA3 /* sar-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "sar-Regular.otf"; sourceTree = "<group>"; };
 		04BB00B82CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoKufiArabic-Bold.ttf"; sourceTree = "<group>"; };
 		04BB00B92CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NotoKufiArabic-Regular.ttf"; sourceTree = "<group>"; };
 		04F9CDC72C2F1C0800AEA767 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -191,6 +193,7 @@
 		FAE86332283DB4CC00501B97 /* fonts */ = {
 			isa = PBXGroup;
 			children = (
+				04AE156D2D79F36800B1CEA3 /* sar-Regular.otf */,
 				04BB00B82CAC7F0F003DC308 /* NotoKufiArabic-Bold.ttf */,
 				04BB00B92CAC7F0F003DC308 /* NotoKufiArabic-Regular.ttf */,
 				FAE86336283DB4CC00501B97 /* Dubai-Medium.ttf */,
@@ -312,6 +315,7 @@
 				FAE8636A283DB4CD00501B97 /* Dubai-Bold.ttf in Resources */,
 				FAE86359283DB4CD00501B97 /* Cairo-SemiBold.ttf in Resources */,
 				FAE862F2283DAFA700501B97 /* LaunchScreen.xib in Resources */,
+				04AE156E2D79F36800B1CEA3 /* sar-Regular.otf in Resources */,
 				FAE86366283DB4CD00501B97 /* Cairo-Bold.ttf in Resources */,
 				FAE862EF283DAF9E00501B97 /* GoogleService-Info.plist in Resources */,
 				04F9CDC82C2F1C0800AEA767 /* PrivacyInfo.xcprivacy in Resources */,

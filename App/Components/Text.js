@@ -14,6 +14,7 @@ const Text = (props) => {
         semiBold,
         bold,
         line,
+        currency,
         ...rest
     } = props;
     return (
@@ -22,6 +23,7 @@ const Text = (props) => {
             bold ? { fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Bold' : 'helvetica-neue-w23-for-sky-bd' } : { fontFamily: Platform.OS === 'ios' ? 'NotoKufiArabic-Regular' : 'Helvetica_Neue_LT_Arabic' },
             color ? { color: color } : null,
             line ? { textDecorationLine: 'underline' } : null,
+            currency ? { fontFamily: Platform.OS === 'ios' ? "sarRegular" : "sar-Regular" } : {},
             size ? { fontSize: responsiveFontSize(Platform.OS === 'ios' ? size - 0.5 : size) } : {}, style]}>
             {props.children}
         </NText>

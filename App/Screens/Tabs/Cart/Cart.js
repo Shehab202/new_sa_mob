@@ -148,8 +148,8 @@ const Cart = (props) => {
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof cartData.car.name === 'object' ? cartData.car.name[lang()] : cartData.car.name}</Text>
                     <View style={{ marginVertical: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}>{`${parseInt(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange)} ${t('EG')}`}</Text>
-                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}>{`${parseInt(cartData.car.priceExchange)} ${t('EG')}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseInt(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange)}`}</Text>
+                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(cartData.car.priceExchange)}`}</Text> : null}
                     </View>
                     {cartData.car.interiorColor && (cartData.car.interiorColor.code || cartData.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
@@ -198,7 +198,7 @@ const Cart = (props) => {
                             <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('fastShipmentMsg')} ${company?.airShipment.fromPeriod} ${t('to')} ${company?.airShipment.toPeriod} ${t('days')}`}</Text>
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{`+ ${company?.airShipment.additionalCosts} ${t('EG')}`}</Text>
+                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{"+ "}<Text color={colors.textSecondary} size={7.2} currency>{"SAR"}</Text>{` ${company?.airShipment.additionalCosts}`}</Text>
                             <RadioButton circle toggle active={expressActivated} borderColor={colors.textSecondary} size={5} innerSize={3.5} innerColor={expressActivated ? colors.textSecondary : "white"} onPress={(val) => {
                                 setExpressActivated(!expressActivated);
                             }} style={{ marginHorizontal: scale(6) }} />
@@ -353,7 +353,7 @@ const Cart = (props) => {
                         {renderVehicle()}
                         {/* {renderExpressShipment()} */}
                         {renderShipmentMethod()}
-                        <DiscountInput onConfirmPromo={(code) => setPromoCode(code)} />
+                        <DiscountInput value={cartData.payment.promocodeValue} onConfirmPromo={(code) => setPromoCode(code)} />
                         {renderNotes()}
                         <PaymentMethods submitTransferFrom={(values) => {
                             setManualPaymentInfo(values);
