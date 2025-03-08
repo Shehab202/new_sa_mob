@@ -39,9 +39,9 @@ const ProductSlider = (props) => {
             return (
                 <View style={{
                     position: 'absolute', top: scale(10), right: scale(10), alignItems: 'center', justifyContent: 'center',
-                    backgroundColor: "white", borderRadius: 20, paddingHorizontal: scale(10), zIndex: 501
+                    backgroundColor: colors.highlight, borderRadius: 20, paddingHorizontal: scale(10), zIndex: 501
                 }}>
-                    <Text color={colors.highlight} size={6} style={{ lineHeight: lineScale(8) }}>{typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name}</Text>
+                    <Text color={"white"} size={6} style={{ lineHeight: lineScale(8) }}>{typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name}</Text>
                 </View>
             );
         }

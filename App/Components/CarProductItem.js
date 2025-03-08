@@ -242,9 +242,9 @@ const CarProductItem = props => {
             return (
                 <View style={{
                     position: 'absolute', top: scale(10), right: scale(10), alignItems: 'center', justifyContent: 'center',
-                    backgroundColor: "white", borderRadius: 20, paddingHorizontal: scale(10)
+                    backgroundColor: colors.highlight, borderRadius: 20, paddingHorizontal: scale(10)
                 }}>
-                    <Text color={colors.highlight} size={6} style={{ lineHeight: lineScale(8) }}>{typeof data.status.name === 'object' ? rtl ? data.status.name.ar : data.status.name.en : data.status.name}</Text>
+                    <Text color={"white"} size={6} style={{ lineHeight: lineScale(8) }}>{typeof data.status.name === 'object' ? rtl ? data.status.name.ar : data.status.name.en : data.status.name}</Text>
                 </View>
             );
         }
