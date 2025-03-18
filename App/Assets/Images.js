@@ -12,6 +12,7 @@ export default Images = {
 
     // Images
     logoDefault: require('./logoDefault.png'),
+    logoDefaultSmall: require('./logoDefaultSmall.png'),
     lottieImg: require('./loading.json'),
     logo: require('./logo.png'),
     logoBorder: require('./logoBorder.png'),

@@ -1,5 +1,5 @@
 import { createAction, createSlice } from "@reduxjs/toolkit";
-import { getAppFeaturesApi, getHomeSliderApi } from "../Utils/api";
+import { getAdCategories, getAdsOfCategory, getAppFeaturesApi, getHomeSliderApi } from "../Utils/api";
 import { store } from "./store";
 
 const sliderReducer = createSlice({
@@ -11,6 +11,7 @@ const sliderReducer = createSlice({
         loadingSliderBenefits: false,
         errorSliderBenefits: false,
         sliderBenefits: [],
+        adsCategory: [],
     },
     reducers: {
         setLoadingSlider: (state, action) => {
@@ -33,6 +34,9 @@ const sliderReducer = createSlice({
             state.errorSliderBenefits = false;
             state.sliderBenefits = action.payload;
         },
+        setAdsCategories: (state, action) => {
+            state.adsCategory = action.payload;
+        }
     }
 });
 
@@ -72,5 +76,26 @@ export const getSlider = async flag => {
     }
 };
 
-export const { setLoadingSlider, setSlider, setLoadingSliderBenefits, setSliderBenefits } = sliderReducer.actions;
+export const getAdsCategories = async () => {
+    try {
+        let adsCategoriesResponse = await getAdCategories({ limit: 100 });
+        let adsResponse = await getAdsOfCategory({ limit: 200 });
+        console.log("ADS CATEGORIES::: ", adsCategoriesResponse.data);
+        console.log("ADS RESPONSE::: ", adsResponse.data);
+        let adsCategories = [...adsCategoriesResponse.data];
+        adsResponse.data.map((item, index) => {
+            let _index = adsCategories.findIndex(x => x.id === item.category);
+            if (_index !== -1) {
+                adsCategories[_index].ads ? adsCategories[_index].ads.push(item) : adsCategories[_index] = { ...adsCategories[_index], ads: [item] };
+            }
+        });
+        console.log("ADS CATEGORIES AFTERRR::::: ", adsCategories);
+        store.dispatch(setAdsCategories(adsCategories));
+    }
+    catch (error) {
+
+    }
+}
+
+export const { setLoadingSlider, setSlider, setLoadingSliderBenefits, setSliderBenefits, setAdsCategories } = sliderReducer.actions;
 export default sliderReducer.reducer;

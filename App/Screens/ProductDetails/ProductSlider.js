@@ -29,7 +29,7 @@ const ProductSlider = (props) => {
             }}>
                 {/* <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" /> */}
                 <FastImage source={{ uri: `${item}` }} style={{ height: scaledHeight(8), width: scaledWidth(25), borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }}
-                    resizeMode="cover" defaultSource={defaultStyles.imageDefaultIcon} />
+                    resizeMode="cover" defaultSource={Images.logoDefaultSmall} />
             </TouchableOpacity>
         );
     }

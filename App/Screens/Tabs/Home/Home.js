@@ -21,6 +21,8 @@ import CategoryList from './CategoryList';
 import messaging from '@react-native-firebase/messaging';
 import { displayNotification } from '../../../Utils/handleNotification';
 import { goToRefrernce } from '../../../Utils/HelperFunctions';
+import Stories from '../../Stories/Stories';
+import { getAdsCategories } from '../../../Redux/slider';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -68,6 +70,7 @@ const Home = (props) => {
     const getAllListsData = async () => {
         try {
             setLoading(true);
+            getAdsCategories();
             const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes] = await Promise.all([
                 getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({ type: "IMPORT" }), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
                 getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 })]);
@@ -219,6 +222,7 @@ const Home = (props) => {
                     {renderSwiperData()}
 
                     <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>
+                        <Stories />
                         <View style={{ flex: 1, backgroundColor: "white", alignSelf: 'stretch', borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
 
                             <CategoryList data={categoriesList} />

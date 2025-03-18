@@ -22,7 +22,7 @@ const Signup = (props) => {
         tmpVerify: state.auth.tmpVerify,
         rtl: state.lang.rtl,
     }));
-    const { resume } = props.route.params || {};
+    const { resume, fromIntro } = props.route.params || {};
     const [loading, setLoading] = useState(false);
     const [showSecure, setShowSecure] = useState(true);
     const [showSecureNew, setShowSecureNew] = useState(true);
@@ -44,7 +44,7 @@ const Signup = (props) => {
             setLoading(false);
             ShowMessage(t('registrationSuccess'), 'success');
             setTmpVerifyStorage({}, true);
-            props.navigation.pop(resume ? 2 : 2);
+            fromIntro ? navigation.replace('AppScreenNavigation') : props.navigation.pop(resume ? 2 : 2);
             setTimeout(() => {
                 props.navigation.navigate('WelcomeModal');
             }, 2000);

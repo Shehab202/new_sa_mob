@@ -14,7 +14,7 @@ import { initReactI18next } from "react-i18next";
 import en from './Translations/en.json';
 import ar from './Translations/ar.json';
 import { autoLogin, getInstallmentMethods, getPaymentMethods } from './Redux/auth';
-import { getSlider, getSliderBenefits } from './Redux/slider';
+import { getAdsCategories, getSlider, getSliderBenefits } from './Redux/slider';
 import MainStackNavigation from './Navigation/MainStackNavigation';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -64,7 +64,6 @@ const App = () => {
         }
 
         const [userExist, slider, sliderBenefits, payment, installment] = await Promise.all([autoLogin(), getSlider(), getSliderBenefits(), getPaymentMethods(), getInstallmentMethods()]);
-
         initializeAppFlyer();
 
         setInitialScreen(store.getState().auth.init ? "AppScreenNavigation" : "Intro");

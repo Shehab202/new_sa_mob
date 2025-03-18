@@ -74,7 +74,7 @@ const PaymentMethods = (props) => {
         // console.log("PAYMENTS METHODS:::: ", item);
         return (
             <TouchableOpacity style={{
-                borderColor: chosenMethod.id === item.id ? "black" : "#ECECEC", borderWidth: Platform.OS === 'ios' ? chosenMethod.id === item.id ? 1 : 0 : 1, borderRadius: 10, 
+                borderColor: chosenMethod.id === item.id ? "black" : "#ECECEC", borderWidth: Platform.OS === 'ios' ? chosenMethod.id === item.id ? 1 : 0 : 1, borderRadius: 10,
                 alignItems: 'center', justifyContent: "center", backgroundColor: "white",
                 marginHorizontal: scale(4), alignSelf: "stretch", paddingBottom: scale(4), paddingTop: scale(4), minWidth: scaledWidth(28), ...defaultStyles.elevationGame()
             }} activeOpacity={0.8} onPress={() => {
@@ -82,10 +82,9 @@ const PaymentMethods = (props) => {
                 dispatch(setPaymentMethod(item));
             }}>
                 <Image source={{ uri: `${item.image}` }} width={16} height={5} resizeMode="contain" />
-                <View style={{ alignSelf: 'stretch', alignItems: 'center' }}>
-                    {item.name.includes('pple') || item.name.includes('ابل') || item.name.includes('أبل') ? null :
-                        <Text color={"#636270"} numberOfLines={1} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(4) }}>{item.name}</Text>}
-                </View>
+                {item.name.includes('pple') || item.name.includes('ابل') || item.name.includes('أبل') ? null : <View style={{ alignSelf: 'stretch', alignItems: 'center' }}>
+                    <Text color={"#636270"} numberOfLines={1} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(4) }}>{item.name}</Text>
+                </View>}
             </TouchableOpacity>
         );
     }

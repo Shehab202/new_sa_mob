@@ -805,3 +805,29 @@ export const deleteMyNotifApi = async (id) => {
         throw error;
     }
 }
+
+export const getAdCategories = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/ad-categories`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getAdsOfCategory = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/ads`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}

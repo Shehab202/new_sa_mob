@@ -30,6 +30,7 @@ const Login = (props) => {
         version: state.network.version,
         tmpVerify: state.auth.tmpVerify,
     }));
+    const { fromIntro } = props.route.params || {};
     const [country, setCountry] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -95,7 +96,7 @@ const Login = (props) => {
             if (res && res.ok) {
                 UserData(res.data, remember);
                 ShowMessage(t('loginSuccess'), 'success');
-                props.navigation.pop();
+                fromIntro ? navigation.replace('AppScreenNavigation') : props.navigation.pop();
             }
             else {
                 ShowMessage(res.data.message, 'fail');
@@ -121,7 +122,7 @@ const Login = (props) => {
                                 session: res.data.session
                             }, remember);
                             ShowMessage(t('loginSuccess'));
-                            props.navigation.pop(2);
+                            fromIntro ? navigation.replace('AppScreenNavigation') : props.navigation.pop(2);
                             setTimeout(() => {
                                 navigation.navigate('WelcomeModal');
                             }, 2000);
@@ -132,7 +133,7 @@ const Login = (props) => {
                 }
                 UserData(res.data, remember);
                 ShowMessage(t('loginSuccess'));
-                props.navigation.pop();
+                fromIntro ? navigation.replace('AppScreenNavigation') : props.navigation.pop();
             }
             else {
                 ShowMessage(res.data.message, 'fail');
@@ -250,7 +251,7 @@ const Login = (props) => {
                 }} disabled={loadingSocial || loading} radius={22} onPress={() => {
                     // console.log("TMP VERIFY::: ", tmpVerify);
                     if (tmpVerify.code) {
-                        navigation.navigate('Signup', { resume: true });
+                        navigation.navigate('Signup', { resume: true, fromIntro: fromIntro });
                         ShowMessage(t('continueRegistration'), 'info');
                     }
                     else {
@@ -262,7 +263,7 @@ const Login = (props) => {
                     <Text size={8} color={colors.textSecondary} onPress={() => {
                         // console.log("TMP VERIFY::: ", tmpVerify);
                         if (tmpVerify.code) {
-                            navigation.navigate('Signup', { resume: true });
+                            navigation.navigate('Signup', { resume: true, fromIntro: fromIntro });
                             ShowMessage(t('continueRegistration'), 'info');
                         }
                         else {
@@ -274,7 +275,7 @@ const Login = (props) => {
                 <Button style={{
                     marginTop: scale(12), borderWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.24)", paddingBottom: scale(8),
                     paddingTop: scale(8), flexDirection: 'row', marginHorizontal: scale(20)
-                }} disabled={loadingSocial || loading} radius={22} onPress={() => { navigation.pop() }}>
+                }} disabled={loadingSocial || loading} radius={22} onPress={() => { fromIntro ? navigation.replace('AppScreenNavigation') : navigation.pop() }}>
                     <Icon type="AntDesign" name="user" color="white" size={10} />
                     <Text size={8} color="white" style={{ paddingHorizontal: scale(4) }}>{t('continueAsVisitor')}</Text>
                 </Button>
