@@ -33,6 +33,8 @@
       android:allowBackup="true"
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
+      android:largeHeap="true"
+      android:hardwareAccelerated="false"
       android:screenOrientation="portrait"
       android:requestLegacyExternalStorage="true">
         <meta-data
