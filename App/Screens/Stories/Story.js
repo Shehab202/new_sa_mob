@@ -1,11 +1,11 @@
 import { useNavigation } from '@react-navigation/native';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, FlatList, I18nManager, Platform, Animated, TouchableWithoutFeedback, Linking } from 'react-native';
+import { TouchableOpacity, View, ScrollView, FlatList, I18nManager, Platform, Animated, TouchableWithoutFeedback, Linking, Image } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
-import { Header, Icon, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
+import { Header, Icon, LottieLoading, RadioButton, Switch, Text } from '../../Components';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
@@ -46,7 +46,7 @@ const Story = (props) => {
 
     const renderContent = () => {
         if (adCategory.ads[step].image) {
-            return <FastImage source={{ uri: `${adCategory.ads[step].image}` }} style={{ flex: 1, width: scaledWidth(90), overflow: "hidden", borderRadius: 15 }} resizeMode={FastImage.resizeMode.stretch} defaultSource={Images.logoDefaultSmall} onLoadStart={() => {
+            return <Image source={{ uri: `${adCategory.ads[step].image}` }} style={{ flex: 1, width: scaledWidth(90), overflow: "hidden", borderRadius: 15 }} resizeMode={"cover"} defaultSource={Images.logoDefaultSmall} onLoadStart={() => {
                 setLoaded(false);
             }} onLoadEnd={() => {
                 setLoaded(true);
