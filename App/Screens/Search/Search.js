@@ -233,7 +233,7 @@ const Search = (props) => {
                 <FlatList showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
                     onEndReachedThreshold={0.2} style={{ flex: 1 }}
                     ListHeaderComponent={renderShipmentList()}
-                    contentContainerStyle={[{ flexGrow: 1 }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? {} : { paddingBottom: scale(6), ...defaultStyles.iosBottomMargin() }]}
+                    contentContainerStyle={[{ flexGrow: 1 }, type === 'CARS_FOR_SALE' || type === 'CARS_FOR_IMPORT' ? { paddingBottom: scale(8) } : { paddingBottom: scale(6), ...defaultStyles.iosBottomMargin() }]}
                     onEndReached={(d) => searchData.fetchNextPage()} keyboardShouldPersistTaps="handled"
                     ListEmptyComponent={searchData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptySearch} text={t('noSearchFound')} subText={t('pleaseTryAgain')} />}
                     data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} padding />}

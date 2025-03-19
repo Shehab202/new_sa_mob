@@ -1,3 +1,4 @@
+import Clipboard from '@react-native-clipboard/clipboard';
 import moment from 'moment';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -161,6 +162,16 @@ const OrderDetails = (props) => {
                             <Text size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Payment method')}</Text>
                             <Text size={6.5} color={colors.textSecondary} style={{ lineHeight: lineScale(8.5) }}>{typeof data.payment.method.name === 'object' ? rtl ? data.payment.method.name.ar : data.payment.method.name.en : data.payment.method.name}</Text>
                         </View>
+
+                        {data.payment.method.type === 'AUTOMATIC' ? <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: scale(4) }}>
+                            <Text size={6.5} style={{ marginHorizontal: scale(6) }}>{data.payment.checkoutId}</Text>
+                            <TouchableOpacity style={{ }} activeOpacity={0.8} onPress={() => {
+                                Clipboard.setString(`${data.payment.checkoutId}`);
+                                ShowMessage(t('doneCopy'), 'info');
+                            }}>
+                                <Icon name="copy-outline" type="Ionicons" color="#808080" size={9} />
+                            </TouchableOpacity>
+                        </View> : null}
                     </View>
 
                     {renderManualPaymentInfo()}

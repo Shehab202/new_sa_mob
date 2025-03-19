@@ -48,7 +48,7 @@ const TabNavigation = (props) => {
                 tabBarHideOnKeyboard: true,
             })}
         >
-            <Tab.Screen name="Home" component={Home} options={{ ...defaultStyles.statusBarPrimary }} />
+            <Tab.Screen name="Home" component={Home} options={{ ...defaultStyles.statusBarPrimary, unmountOnBlur: false }} />
             <Tab.Screen name="MyOrders" component={MyOrders} listeners={({ navigation }) => ({
                 tabPress: (e) => {
                     if (!store.getState().auth.token) {
@@ -73,7 +73,7 @@ const TabNavigation = (props) => {
                     }
                 }
             })} options={defaultStyles.statusBarPrimary} />
-            <Tab.Screen name="More" component={More} options={defaultStyles.statusBarPrimary} />
+            <Tab.Screen name="More" component={More} options={{ ...defaultStyles.statusBarPrimary, unmountOnBlur: false }} />
         </Tab.Navigator>
     );
 }

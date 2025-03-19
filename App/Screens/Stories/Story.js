@@ -19,6 +19,7 @@ const Story = (props) => {
     }));
     const [step, setStep] = useState(0);
     const [loaded, setLoaded] = useState(false);
+    const [pausedStep, setPausedStep] = useState(-1);
 
     const moveToAnotherContent = () => {
         if (adCategory.ads.length <= step + 1) {
@@ -33,7 +34,7 @@ const Story = (props) => {
         let _steps = adCategory.ads.map((item, index) => {
             return (
                 <View key={`segment_${index}`} style={{ width: scaledWidth(90) / adCategory.ads.length - scale(4), marginHorizontal: scale(2), backgroundColor: "white", height: scaledHeight(0.7), borderRadius: 5, overflow: "hidden" }}>
-                    <StoryLineSegment width={scaledWidth(90) / adCategory.ads.length - scale(4)} loaded={loaded} step={index} currentStep={step} onFinish={() => {
+                    <StoryLineSegment width={scaledWidth(90) / adCategory.ads.length - scale(4)} loaded={loaded} step={index} currentStep={step} pausedStep={pausedStep} onFinish={() => {
                         moveToAnotherContent();
                     }} />
                 </View>
@@ -45,7 +46,7 @@ const Story = (props) => {
 
     const renderContent = () => {
         if (adCategory.ads[step].image) {
-            return <FastImage source={{ uri: `${adCategory.ads[step].image}` }} style={{ flex: 1, width: scaledWidth(90), overflow: "hidden", borderRadius: 15 }} resizeMode="cover" defaultSource={Images.logoDefaultSmall} onLoadStart={() => {
+            return <FastImage source={{ uri: `${adCategory.ads[step].image}` }} style={{ flex: 1, width: scaledWidth(90), overflow: "hidden", borderRadius: 15 }} resizeMode={FastImage.resizeMode.stretch} defaultSource={Images.logoDefaultSmall} onLoadStart={() => {
                 setLoaded(false);
             }} onLoadEnd={() => {
                 setLoaded(true);
@@ -67,9 +68,12 @@ const Story = (props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.8)" }}>
-            <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', marginTop: scale(15), flexDirection: 'row', ...defaultStyles.iosMargin() }}>
+            <TouchableOpacity activeOpacity={1} style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', marginTop: scale(15), flexDirection: 'row', ...defaultStyles.iosMargin() }}
+                onPress={() => {
+                    moveToAnotherContent();
+                }}>
                 {renderSteps()}
-            </View>
+            </TouchableOpacity>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: scale(20), marginTop: scale(15) }}>
                 <TouchableOpacity activeOpacity={0.8} style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: "white", ...defaultStyles.circle(10) }} onPress={() => {
                     navigation.pop();
@@ -79,7 +83,7 @@ const Story = (props) => {
                 <Text color="white" size={7.5} style={{ marginHorizontal: scale(10), lineHeight: lineScale(9), marginTop: scale(6) }}>{adCategory.name}</Text>
             </View>
             <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
-                moveToAnotherContent();
+                setPausedStep(pausedStep !== -1 ? -1 : step);
             }}>
                 <View style={{ flex: 1, marginTop: scale(10), marginBottom: scale(20), alignItems: 'center', justifyContent: 'center', borderRadius: 15, ...defaultStyles.iosBottomMargin() }}>
                     {renderContent()}

@@ -6,11 +6,12 @@ import Images from '../../../Assets/Images';
 import { Button, Header, Icon, Image, Text } from '../../../Components';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
-import { lineScale, scale, scaledWidth } from '../../../Utils/responsiveUtils';
+import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 import OptionRow from './OptionRow';
 import Share from 'react-native-share';
 import { WEB_LINK } from '../../../configs';
 import { CommonActions } from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
@@ -44,7 +45,7 @@ const More = (props) => {
         if (company?.sponsors && company?.sponsors.length > 0) {
             let _sponsors = company.sponsors.map((item) => {
                 return (
-                    <Image key={item} source={{ uri: `${item}` }} style={{ flex: 1, margin: scale(8) }} height={8} resizeMode="contain" />
+                    <FastImage key={item} source={{ uri: `${item}` }} style={{ flex: 1, margin: scale(8), height: scaledHeight(8) }} defaultSource={Images.logoDefaultSmall} resizeMode="contain" />
                 );
             });
             return (

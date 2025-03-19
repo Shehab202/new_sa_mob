@@ -23,6 +23,7 @@ import { displayNotification } from '../../../Utils/handleNotification';
 import { goToRefrernce } from '../../../Utils/HelperFunctions';
 import Stories from '../../Stories/Stories';
 import { getAdsCategories } from '../../../Redux/slider';
+import FastImage from 'react-native-fast-image';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -123,7 +124,7 @@ const Home = (props) => {
             }} onPress={() => {
                 props.navigation.navigate('HomeContactModal');
             }}>
-                <Image source={Images.contactFloat} equalSize={8} resizeMode="contain" />
+                <FastImage source={Images.contactFloat} style={{ width: scaledWidth(8), height: scaledWidth(8) }} resizeMode="contain" />
             </TouchableOpacity>
         );
     }
@@ -137,7 +138,7 @@ const Home = (props) => {
                 <TouchableOpacity key={item.id} activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"} onPress={() => {
                     goToRefrernce(item, navigation);
                 }}>
-                    <Image source={{ uri: `${item.image}` }} resizeMode="cover" height={18} style={{ alignSelf: "stretch", borderRadius: 10, overflow: "hidden" }} />
+                    <FastImage source={{ uri: `${item.image}` }} resizeMode="cover" style={{ alignSelf: "stretch", height: scaledHeight(18), borderRadius: 10, overflow: "hidden" }} defaultSource={Images.logoDefaultSmall} />
                 </TouchableOpacity>
             );
         });
@@ -169,28 +170,28 @@ const Home = (props) => {
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate('ServiceUnavailableModal');
                     }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <Image source={Images.accessories} equalSize={18} resizeMode="contain" />
+                        <FastImage source={Images.accessories} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
                         <Text size={6}>{t('ACCESSORIES')}</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate('ServiceUnavailableModal');
                     }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <Image source={Images.spareParts} equalSize={18} resizeMode="contain" />
+                        <FastImage source={Images.spareParts} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
                         <Text size={6}>{t('SPARE_PARTS')}</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate('ServiceUnavailableModal');
                     }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <Image source={Images.maintenance} equalSize={18} resizeMode="contain" />
+                        <FastImage source={Images.maintenance} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
                         <Text size={6}>{t('MAINTENANCE')}</Text>
                     </TouchableOpacity>
 
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate('ServiceUnavailableModal');
                     }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <Image source={Images.carWash} equalSize={18} resizeMode="contain" />
+                        <FastImage source={Images.carWash} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
                         <Text size={6}>{t('WASH_POLISH_PROTECT')}</Text>
                     </TouchableOpacity>
                 </View>
@@ -240,7 +241,7 @@ const Home = (props) => {
                                 // props.navigation.navigate('WelcomeModal');
                             }}>
                                 <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
-                                    <Image source={Images.carRequest} equalSize={7} resizeMode="contain" />
+                                    <FastImage source={Images.carRequest} style={{ width: scaledWidth(7), height: scaledWidth(7) }} resizeMode="contain" />
                                 </View>
 
                                 <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>

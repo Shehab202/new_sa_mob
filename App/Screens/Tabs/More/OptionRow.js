@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View, ScrollView } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Button, Header, Icon, Image, Text } from '../../../Components';
@@ -24,7 +25,7 @@ const OptionRow = (props) => {
                 }
             }}>
             <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
-                <Image source={image} equalSize={small ? 5.5 : big ? 6.5 : 6} resizeMode="contain" />
+                <FastImage source={image} style={{ width: scaledWidth(small ? 5.5 : big ? 6.5 : 6), height: scaledWidth(small ? 5.5 : big ? 6.5 : 6) }} resizeMode="contain" />
             </View>
 
             <View style={{ flex: 1, paddingHorizontal: scale(15), justifyContent: "center" }}>

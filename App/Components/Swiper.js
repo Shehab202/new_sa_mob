@@ -7,6 +7,8 @@ import { Image } from "../Components";
 import Carousel, { Pagination } from 'react-native-snap-carousel';
 import colors from "../Utils/colors";
 import defaultStyles from "../Utils/defaultStyles";
+import FastImage from "react-native-fast-image";
+import Images from "../Assets/Images";
 
 
 const Swiper = (props) => {
@@ -18,12 +20,11 @@ const Swiper = (props) => {
         return (
             <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(100), alignSelf: 'center' }} key={index} disabled={deepPath ? !item.referenceType || item?.referenceType.id === "NONE" : false}
                 onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
-                <Image
+                <FastImage
                     source={{
                         uri: typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT1_ASSET}${item.image}`
                             : item.includes('http') ? `${item}` : `${API_ENDPOINT1_ASSET}${item}`
-                    }}
-                    height={props.height} style={[props.itemStyle, { flex: 1 }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} />
+                    }} style={[props.itemStyle, { flex: 1, height: scaledHeight(props.height) }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} defaultSource={Images.logoDefaultSmall} />
             </TouchableOpacity>
         );
     }

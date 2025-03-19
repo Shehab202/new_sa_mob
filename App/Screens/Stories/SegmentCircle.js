@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View, ScrollView, I18nManager, Platform } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import Svg, { Circle, G, Path } from 'react-native-svg';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
@@ -56,7 +57,7 @@ const SegmentCircle = (props) => {
                     </G>
                 </Svg>
                 <View style={{ position: 'absolute', width: scaledWidth(16), height: scaledWidth(16), top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
-                    <Image source={{ uri: `${adCategory.image}` }} resizeMode="stretch"
+                    <FastImage source={{ uri: `${adCategory.image}` }} resizeMode="stretch" defaultSource={Images.logoDefaultSmall}
                         style={{ width: scaledWidth(12), height: scaledWidth(12), borderRadius: scaledWidth(12) / 2 }} />
                 </View>
             </TouchableOpacity>

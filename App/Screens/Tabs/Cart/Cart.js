@@ -125,6 +125,13 @@ const Cart = (props) => {
                 setLoadingOrder(false);
                 return;
             }
+            else if (paymentMethod.type === 'AUTOMATIC') {
+                props.navigation.navigate('OrderDetails', { id: res.data.id });
+                setLoadingOrder(false);
+                dispatch(refresh('orderList'));
+                clearCart();
+                return;
+            }
             props.navigation.navigate('OrderConfirmedModal');
             setLoadingOrder(false);
         }).catch(error => {
