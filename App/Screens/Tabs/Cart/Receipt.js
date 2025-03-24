@@ -42,28 +42,28 @@ const Receipt = (props) => {
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Total Price')}</Text>
                         {renderIncExMessage()}
                     </View>
-                    <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(payment.finalPrice).toFixed(2)}`}</Text>
+                    <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.finalPrice)}`}</Text>
                 </View>
 
                 <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(payment.carOrderAdvance).toFixed(2)}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
                     </View>
 
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(payment.remainder).toFixed(2)}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.remainder)}`}</Text>
                     </View>
 
                     {payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(payment.fastShipment).toFixed(2)}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.fastShipment)}`}</Text>
                     </View> : null}
 
                     {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(payment.promocodeValue).toFixed(2)}`}</Text>
+                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.promocodeValue)}`}</Text>
                     </View> : null}
                 </View>
             </View>
@@ -94,7 +94,7 @@ const Receipt = (props) => {
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale(10), marginBottom: scale(10) }}>
                 <View style={{ flex: 1, }}>
                     <Text bold size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>{t('carAdvancePayment')}</Text>
-                    <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text> {`${parseFloat(payment.carOrderAdvance).toFixed(2)}`}</Text>
+                    <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
                 </View>
                 <View style={{ alignSelf: 'stretch', justifyContent: "center" }}>
                     <Button title={t('confirmPay')} radius={25} size={7.5} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}

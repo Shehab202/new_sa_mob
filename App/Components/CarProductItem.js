@@ -22,6 +22,7 @@ import defaultStyles from '../Utils/defaultStyles';
 import Switch from './Switch';
 import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, removeFavoriteApi } from '../Utils/api';
 import FastImage from 'react-native-fast-image';
+import { cdnImage } from '../Utils/HelperFunctions';
 
 const CarProductItem = props => {
     const {
@@ -360,7 +361,7 @@ const CarProductItem = props => {
             paddingHorizontal: scale(5), paddingVertical: scale(4)
         }, expand ? { width: scaledWidth(68) } : {}, padding ? { marginHorizontal: scale(20) } : {}]}>
 
-            <FastImage source={{ uri: `${data.image}` }} style={{ flex: 1, height: scaledHeight(26), borderRadius: 10, overflow: 'hidden' }} resizeMode={"cover"} defaultSource={Images.logoDefaultSmall} />
+            <FastImage source={{ uri: cdnImage(`${data.image}`, 80, scaledWidth(90)), priority: FastImage.priority.high }} style={{ flex: 1, height: scaledHeight(26), borderRadius: 10, overflow: 'hidden' }} resizeMode={"cover"} defaultSource={Images.logoDefaultSmall} />
             {renderVehicleState()}
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />

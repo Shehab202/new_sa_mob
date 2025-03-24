@@ -147,7 +147,7 @@ const PersonalProfile = (props) => {
                         <View style={{
                             alignSelf: 'stretch', elevation: 2, backgroundColor: "white",
                             borderWidth: Platform.OS === 'ios' ? 0 : 1, marginTop: scale(12), borderColor: "rgba(0, 0, 0, 0.11)",
-                            ...defaultStyles.elevationGame(0.6, "#000000"), ...defaultStyles.iosBottomMargin()
+                            ...defaultStyles.elevationGame(0.6, "#A1A1A1"), ...defaultStyles.iosBottomMargin()
                         }}>
                             <Button title={t('save')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}
                                 style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={props.handleSubmit} />

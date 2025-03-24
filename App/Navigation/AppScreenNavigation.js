@@ -49,6 +49,7 @@ import Brands from '../Screens/Brands/Brands';
 import WelcomeModal from '../Screens/Tabs/Home/WelcomeModal';
 import GatewayPayment from '../Screens/Tabs/Cart/GatewayPayment';
 import Story from '../Screens/Stories/Story';
+import ImageZoom from '../Screens/ProductDetails/ImageZoom';
 
 const Stack = createNativeStackNavigator();
 
@@ -103,6 +104,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="DeleteCartModal" component={DeleteCartModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="WelcomeModal" component={WelcomeModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="Story" component={Story} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="ImageZoom" component={ImageZoom} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

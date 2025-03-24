@@ -19,8 +19,10 @@ import CountryPicker, { Flag } from 'react-native-country-picker-modal';
 import { StackActions, useNavigation } from "@react-navigation/native";
 import ShowMessage from "../../Utils/ShowMessage";
 import { setTmpVerifyStorage } from "../../Redux/auth";
-import { PHONE_REG_EXP } from "../../configs";
+import { PASSWORD_REG_EXP, PHONE_REG_EXP } from "../../configs";
 import { useSelector } from "react-redux";
+import { convertArabicToEnglishNumbers } from "../../Utils/HelperFunctions";
+import PasswordCheckComp from "../../Components/PasswordCheckComp";
 
 export const ForgetPassword = (props) => {
     const { t, i18n } = useTranslation();
@@ -65,7 +67,8 @@ export const ForgetPassword = (props) => {
     });
 
     let validationSchemaPassword = yup.object({
-        password: yup.string().required(`${t('password')} ${t('required1')}`).min(6, `${t('password')} ${t('password_length')} 6 ${t('chars_and_numbers')}`),
+        password: yup.string()
+            .matches(PASSWORD_REG_EXP, `${t('chars_and_numbers')}`).required(`${t('passwordV')} ${t('required1')}`),
         confirmPassword: yup.string().oneOf([password], t('must_match')).required(`${t('confirmPassword')} ${t('required1')}`),
     });
 
@@ -221,7 +224,7 @@ export const ForgetPassword = (props) => {
                             <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('Telephone number')}</Text>
                             <View style={{ flex: 1, flexDirection: rtl ? 'row' : 'row-reverse' }}>
                                 <Input {...props} name="phone" containerStyle={{ flex: 1, alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                    onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} />
+                                    onChangeText={props.handleChange('phone')} keyboardType="number-pad" onBlur={props.handleBlur('phone')} placeholder={"123456789"} value={props.values.phone} />
 
                                 <TouchableOpacity style={{ flexDirection: rtl ? 'row-reverse' : 'row', alignItems: 'center', marginTop: -scale(Platform.OS === 'ios' ? 2 : 8) }} onPress={() => setCountryModalVisible(true)}>
                                     <Flag countryCode={(country.countryCode).toUpperCase()} flagSize={responsiveFontSize(9)} />
@@ -252,8 +255,9 @@ export const ForgetPassword = (props) => {
                 rootStyle={{ marginTop: scale(16), flexDirection: rtl ? 'row-reverse' : 'row' }}
                 // Use `caretHidden={false}` when users can't paste a text value, because context menu doesn't appear
                 value={value}
-                onChangeText={(val) => {
+                onChangeText={(_val) => {
                     // console.log("VAL LENGTH:::: ", val);
+                    let val = convertArabicToEnglishNumbers(_val);
                     if (val.length === 4) {
                         setValue(val);
                         submitCode(val);
@@ -339,7 +343,8 @@ export const ForgetPassword = (props) => {
                             </TouchableOpacity>
                         </View>
                         <View style={{ alignSelf: 'stretch' }}>
-                            {props.touched.password && props.errors.password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.password && props.errors.password}</Text> : null}
+                            {/* {props.touched.password && props.errors.password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.password && props.errors.password}</Text> : null} */}
+                            <PasswordCheckComp dark password={password} />
                         </View>
 
                         <View style={{
@@ -372,22 +377,24 @@ export const ForgetPassword = (props) => {
 
     return (
         <TouchableWithoutFeedback style={{ flex: 1 }} onPress={Keyboard.dismiss}>
-            <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps={'handled'}>
-                <Header title={register ? t('new registration') : ''} />
-                <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
-                    <Image source={activation || register ? Images.phoneCode : Images.lock} equalSize={30} resizeMode="contain" />
-                </View>
-                <View style={{ flex: 1, alignSelf: 'stretch', paddingHorizontal: scale(20) }}>
-                    <View style={{ alignItems: 'center', justifyContent: 'center', alignSelf: 'center', paddingTop: scale(20), paddingBottom: scale(5) }}>
-                        <Text bold size={8.5} color="white">{activation || register ? firstStep ? t('Telephone number') : t('activatePhoneNumber') : t('Forgot your password ?')}</Text>
+            <KeyboardAvoidingView style={{ flex: 1 }} enabled={Platform.OS === 'ios'} behavior="padding">
+                <ScrollView style={{ flex: 1, backgroundColor: colors.statusBarPrimary }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps={'handled'}>
+                    <Header title={register ? t('new registration') : ''} />
+                    <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}>
+                        <Image source={activation || register ? Images.phoneCode : Images.lock} equalSize={30} resizeMode="contain" />
                     </View>
-                    {phone && codeConfirmed ? thirdStep : phone ? secondStep : firstStep}
-                </View>
-                {countryModalVisible && <CountryPicker visible={countryModalVisible} withFilter={true} countryCode={country.countryCode} onClose={() => { setCountryModalVisible(false) }}
-                    onSelect={(data) => {
-                        setCountry({ countryCode: data.cca2, cca2: data.callingCode[0], flag: data.flag });
-                    }} excludeCountries={['AQ', 'IL']} />}
-            </ScrollView>
+                    <View style={{ flex: 1, alignSelf: 'stretch', paddingHorizontal: scale(20) }}>
+                        <View style={{ alignItems: 'center', justifyContent: 'center', alignSelf: 'center', paddingTop: scale(20), paddingBottom: scale(5) }}>
+                            <Text bold size={8.5} color="white">{activation || register ? firstStep ? t('Telephone number') : t('activatePhoneNumber') : t('Forgot your password ?')}</Text>
+                        </View>
+                        {phone && codeConfirmed ? thirdStep : phone ? secondStep : firstStep}
+                    </View>
+                    {countryModalVisible && <CountryPicker visible={countryModalVisible} withFilter={true} countryCode={country.countryCode} onClose={() => { setCountryModalVisible(false) }}
+                        onSelect={(data) => {
+                            setCountry({ countryCode: data.cca2, cca2: data.callingCode[0], flag: data.flag });
+                        }} excludeCountries={['AQ', 'IL']} />}
+                </ScrollView>
+            </KeyboardAvoidingView>
         </TouchableWithoutFeedback>
     );
 }

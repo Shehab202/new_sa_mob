@@ -32,6 +32,7 @@ export default Images = {
     share: require('./share.png'),
     terms: require('./terms.png'),
     track: require('./track.png'),
+    settings: require('./settings.png'),
     vat: require('./vat.png'),
     emptyAddresses: require('./emptyAddresses.png'),
     emptyCart: require('./emptyCart.png'),

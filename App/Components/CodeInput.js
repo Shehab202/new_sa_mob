@@ -3,6 +3,7 @@ import { View, TextInput } from 'react-native';
 import { useSelector } from "react-redux";
 import colors from "../Utils/colors";
 import defaultStyles from "../Utils/defaultStyles";
+import { convertArabicToEnglishNumbers } from "../Utils/HelperFunctions";
 
 const CodeInput = (props) => {
     const rtl = useSelector(state => state.lang.rtl);
@@ -10,7 +11,8 @@ const CodeInput = (props) => {
     const inputRefs = useRef(new Array(props.size || 4).fill({}));
     const inpRef = useRef();
 
-    const handleInput = (text, index) => {
+    const handleInput = (_text, index) => {
+        let text = convertArabicToEnglishNumbers(_text);
         let _code = code.slice();
         if (text) {
             _code[index] = text;

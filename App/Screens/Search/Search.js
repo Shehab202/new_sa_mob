@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -239,6 +239,7 @@ const Search = (props) => {
                     data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} padding />}
                     ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
                     ListFooterComponent={searchData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
+                    removeClippedSubviews={true}
                 />
                 {renderRequestButton()}
             </View>

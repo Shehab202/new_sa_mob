@@ -15,6 +15,7 @@ import { PASSWORD_REG_EXP, PHONE_REG_EXP } from '../../configs';
 import { useNavigation } from '@react-navigation/native';
 import { changePasswordApi } from '../../Utils/api';
 import ShowMessage from '../../Utils/ShowMessage';
+import PasswordCheckComp from '../../Components/PasswordCheckComp';
 
 const ChangePassword = (props) => {
     const { t } = useTranslation();
@@ -30,8 +31,7 @@ const ChangePassword = (props) => {
     const [showSecureNewRepeat, setShowSecureNewRepeat] = useState(true);
 
     let validationSchema = yup.object({
-        current_password: yup.string()
-            .matches(PASSWORD_REG_EXP, `${t('chars_and_numbers')}`).required(`${t('passwordV')} ${t('required1')}`),
+        current_password: yup.string().required(`${t('passwordV')} ${t('required1')}`),
         new_password: yup.string()
             .matches(PASSWORD_REG_EXP, `${t('chars_and_numbers')}`).required(`${t('passwordV')} ${t('required1')}`),
         confirm_password: yup.string().oneOf([password], t('must_match')).required(`${t('confirmPassword')} ${t('required1')}`),
@@ -95,7 +95,8 @@ const ChangePassword = (props) => {
                                     <Icon name={!showSecureNew ? "eye-off" : "eye"} type="Ionicons" size={10} style={{ paddingHorizontal: scale(10) }} color={"#C9CECF"} />
                                 </TouchableOpacity>
                             </View>
-                            {props.touched.new_password && props.errors.new_password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.new_password && props.errors.new_password}</Text> : null}
+                            {/* {props.touched.new_password && props.errors.new_password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.new_password && props.errors.new_password}</Text> : null} */}
+                            <PasswordCheckComp password={password} />
 
                             <View style={{
                                 alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",
@@ -119,7 +120,7 @@ const ChangePassword = (props) => {
                         <View style={{
                             alignSelf: 'stretch', elevation: 2, backgroundColor: "white",
                             borderWidth: Platform.OS === 'ios' ? 0 : 1, marginTop: scale(12), borderColor: "rgba(0, 0, 0, 0.11)",
-                            ...defaultStyles.elevationGame(0.6, "#000000"), ...defaultStyles.iosBottomMargin()
+                            ...defaultStyles.elevationGame(0.6, "#A1A1A1"), ...defaultStyles.iosBottomMargin()
                         }}>
                             <Button title={t('save')} radius={20} size={8} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}
                                 style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={props.handleSubmit} />

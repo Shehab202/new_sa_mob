@@ -11,6 +11,8 @@ import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import { API_ENDPOINT } from '../../configs';
 import FastImage from 'react-native-fast-image';
+import { useNavigation } from '@react-navigation/native';
+import { cdnImage } from '../../Utils/HelperFunctions';
 
 const ProductSlider = (props) => {
     const { status } = props;
@@ -20,6 +22,7 @@ const ProductSlider = (props) => {
     const { rtl } = useSelector(state => ({
         rtl: state.lang.rtl,
     }));
+    const navigation = useNavigation();
 
     const renderImage = (item, index) => {
         return (
@@ -28,7 +31,7 @@ const ProductSlider = (props) => {
                 setCurrentIndex(index);
             }}>
                 {/* <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" /> */}
-                <FastImage source={{ uri: `${item}` }} style={{ height: scaledHeight(8), width: scaledWidth(25), borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }}
+                <FastImage source={{ uri: cdnImage(`${item}`, 75, scaledWidth(30)), priority: FastImage.priority.high }} style={{ height: scaledHeight(8), width: scaledWidth(25), borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }}
                     resizeMode="cover" defaultSource={Images.logoDefaultSmall} />
             </TouchableOpacity>
         );
@@ -55,7 +58,11 @@ const ProductSlider = (props) => {
         <View style={{ alignSelf: "stretch", paddingHorizontal: scale(20) }}>
             <View style={{ alignSelf: "stretch", marginBottom: scale(8) }}>
                 {renderVehicleState()}
-                <Image source={{ uri: `${props.images[currentIndex]}` }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1 }} height={30} resizeMode="cover" />
+                <TouchableOpacity activeOpacity={1} onPress={() => {
+                    navigation.navigate('ImageZoom', { image: `${props.images[currentIndex]}` });
+                }}>
+                    <FastImage source={{ uri: cdnImage(`${props.images[currentIndex]}`, 90, scaledWidth(90)), priority: FastImage.priority.high }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1, height: scaledHeight(30) }} defaultSource={Images.logoDefaultSmall} resizeMode="cover" />
+                </TouchableOpacity>
                 <View style={{ position: "absolute", bottom: scale(10), right: scale(8), backgroundColor: "rgba(0, 0, 0, 0.3)", borderRadius: 20, paddingHorizontal: scale(14) }}>
                     <Text color="white" size={6.5} style={{ lineHeight: lineScale(10) }}>{`${currentIndex + 1}/${props.images.length}`}</Text>
                 </View>

@@ -89,13 +89,13 @@ const More = (props) => {
                         style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
                         <Icon name="edit-3" type="Feather" color="white" size={8} />
                     </TouchableOpacity> : null}
-                    <View style={{ marginHorizontal: scale(4) }} />
+                    {/* <View style={{ marginHorizontal: scale(4) }} />
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         props.navigation.navigate("Settings");
                     }}
                         style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(9) }}>
                         <Icon name="settings" type="Feather" color="white" size={8} />
-                    </TouchableOpacity>
+                    </TouchableOpacity> */}
                 </View>
             </View>
 
@@ -104,8 +104,8 @@ const More = (props) => {
                     contentContainerStyle={{ paddingTop: scale(3) }}>
                     {token ? <OptionRow image={Images.track} text={t('trackOffers')} onPress={() => props.navigation.navigate('TrackedOffers')} /> : null}
                     {token ? <OptionRow image={Images.location} text={t('addresses')} onPress={() => props.navigation.navigate('AddressesList')} /> : null}
-
-                    {token ? <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} /> : null}
+                    <OptionRow image={Images.settings} text={t('Settings')} small onPress={() => props.navigation.navigate('Settings')} />
+                    <View style={{ alignSelf: "stretch", borderTopColor: "#E9E9E9", borderTopWidth: 1, marginTop: scale(10), marginHorizontal: scale(20) }} />
                     <Text bold size={8} style={{ paddingHorizontal: scale(20) }}>{t('aboutSyartak')}</Text>
 
                     <OptionRow image={Images.services} text={t('ourService')} big onPress={() => {

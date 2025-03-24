@@ -1,5 +1,5 @@
 import { Linking } from 'react-native';
-import { GOOGLE_API_KEY, GOOGLE_MAPS_GEOCODING } from "../configs";
+import { GOOGLE_API_KEY, GOOGLE_MAPS_GEOCODING, WEB_LINK } from "../configs";
 import { Api } from "./api";
 
 export const compareObjects = (obj1, obj2) => {
@@ -28,8 +28,8 @@ export const geoCodeAddress = async (address, isId) => {
             && response.data.results && response.data.results.length > 0) {
             return response.data.results[0].geometry.location;
         }
-        else { 
-            throw response.data ? response.data.status : 'error'; 
+        else {
+            throw response.data ? response.data.status : 'error';
         }
     }
     catch (error) {
@@ -45,8 +45,8 @@ export const reverseGeoCodeLocation = async (location) => {
             && response.data.results && response.data.results.length > 0) {
             return response.data.results[0].formatted_address;
         }
-        else { 
-            throw response.data ? response.data.status : 'error'; 
+        else {
+            throw response.data ? response.data.status : 'error';
         }
     }
     catch (error) {
@@ -89,4 +89,14 @@ export const goToRefrernce = (data, nav) => {
         nav.navigate('Search', { tags: data.reference });
         return;
     }
+}
+
+export const convertArabicToEnglishNumbers = (text) => {
+    return text.replace(/[٠١٢٣٤٥٦٧٨٩]/g, (digit) =>
+        "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(digit)]
+    );
+}
+
+export const cdnImage = (image, quality = 75, width = 100) => {
+    return new URL(`/cdn-cgi/image/width=${width},quality=${quality},format=auto/${image}`, WEB_LINK).href;
 }

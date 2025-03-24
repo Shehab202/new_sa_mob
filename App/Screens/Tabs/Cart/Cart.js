@@ -160,7 +160,7 @@ const Cart = (props) => {
                     </View>
                     {cartData.car.interiorColor && (cartData.car.interiorColor.code || cartData.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
-                        <View style={{ marginHorizontal: scale(2), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(2) }}>
+                        <View style={{ marginHorizontal: scale(4), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(3), borderColor: "#E9E9E9", borderWidth: 1 }}>
                             {cartData.car.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code.includes('#') ? '' : '#'}${cartData.car.interiorColor.code}` }} /> : null}
                             <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
                             {cartData.car.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code2.includes('#') ? '' : '#'}${cartData.car.interiorColor.code2}` }} /> : null}

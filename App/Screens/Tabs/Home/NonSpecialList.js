@@ -11,6 +11,8 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
+import FastImage from 'react-native-fast-image';
+import { cdnImage } from '../../../Utils/HelperFunctions';
 
 const NonSpecialList = (props) => {
     const navigation = useNavigation();
@@ -33,7 +35,7 @@ const NonSpecialList = (props) => {
             }}>
                 {/* <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" /> */}
                 <View style={{ borderRadius: 20, overflow: "hidden" }}>
-                    <Image source={{ uri: item.image }} equalSize={50} resizeMode="cover" />
+                    <FastImage source={{ uri: cdnImage(item.image, 75, scaledWidth(50)) }} style={{ width: scaledWidth(50), height: scaledWidth(50) }} resizeMode="cover" />
                 </View>
                 <View style={{
                     marginTop: scale(8), alignSelf: "stretch", alignItems: "center", justifyContent: "center", backgroundColor: "rgba(46, 124, 190, 0.1)",

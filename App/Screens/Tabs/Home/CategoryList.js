@@ -11,6 +11,7 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
+import { cdnImage } from '../../../Utils/HelperFunctions';
 
 const CategoryList = (props) => {
     const navigation = useNavigation();
@@ -23,7 +24,7 @@ const CategoryList = (props) => {
     const renderRow = (item) => {
         return (
             <View style={{ alignSelf: 'stretch', borderRadius: 20, height: scaledHeight(15), overflow: "hidden" }}>
-                <ImageBackground source={{ uri: `${item.image}` }} style={{ backgroundColor: colors.textFourth, width: scaledWidth(45), flex: 1, overflow: "hidden" }} resizeMode="stretch">
+                <ImageBackground source={{ uri: cdnImage(`${item.image}`, 80, scaledWidth(60)) }} style={{ backgroundColor: colors.textFourth, width: scaledWidth(45), flex: 1, overflow: "hidden" }} resizeMode="stretch">
                     <TouchableOpacity activeOpacity={0.8} onPress={() => {
                         navigation.navigate('Search', { category: item.id, type: item.type.id, name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, filterByFlag: item.filterByFlag })
                     }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>

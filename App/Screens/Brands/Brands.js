@@ -8,6 +8,7 @@ import { Button, Empty, Header, Icon, Image, Input, LottieLoading, Text } from '
 import { getCarBrandsApi } from '../../Utils/api';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
+import { cdnImage } from '../../Utils/HelperFunctions';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 
 const Brands = (props) => {
@@ -57,7 +58,7 @@ const Brands = (props) => {
             }}>
                 {/* <Image source={{ uri: `${API_ENDPOINT}${item.image}` }} equalSize={11} resizeMode="contain" /> */}
                 <View style={{ borderRadius: 20, overflow: "hidden" }}>
-                    <FastImage source={{ uri: `${item.image}` }} style={{ width: scaledWidth(35), height: scaledWidth(35) }} resizeMode="cover" />
+                    <FastImage source={{ uri: cdnImage(`${item.image}`, 95, scaledWidth(90)) }} style={{ width: scaledWidth(35), height: scaledWidth(35) }} resizeMode="cover" defaultSource={Images.logoDefaultSmall} />
                 </View>
             </TouchableOpacity>
         );

@@ -531,7 +531,7 @@ const VehicleRequestModal = (props) => {
                                 }}>
                                     <Text color="#141513" size={7} style={{ lineHeight: lineScale(8.5), paddingTop: scale(8), paddingBottom: 0, paddingHorizontal: scale(4) }}>{requestType === 'SELL' ? t('requiredAmount') : t('upperLimit')}</Text>
                                     <Input {...formik} name="price" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                                        onChangeText={formik.handleChange('price')} onBlur={formik.handleBlur('price')} placeholder={t('writePrice')} cursorColor="black" style={{ color: "black" }} keyboardType="number-pad" />
+                                        onChangeText={formik.handleChange('price')} onBlur={formik.handleBlur('price')} placeholder={t('writePrice')} cursorColor="black" style={{ color: "black" }} keyboardType="number-pad" value={formik.values.price} />
                                 </View>
                                 {formik.touched.price && formik.errors.price ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(24) }}>{formik.touched.price && formik.errors.price}</Text> : null}
 

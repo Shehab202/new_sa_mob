@@ -142,19 +142,19 @@ const AddAddress = (props) => {
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
             <Header title={edit ? t('Edit address') : t('Add a new address')} />
-            <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
+            <KeyboardAvoidingView style={{ flex: 1 }} enabled={Platform.OS === 'ios'} behavior="padding">
+                <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
 
-                {(edit && phoneEdit) || !edit ? <Formik initialValues={{
-                    name: data ? data.name : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
-                    region: data ? data.region.id : '', street: data ? data.street : '',
-                    phone: data ? `${phoneEdit}` : '',
-                }} validationSchema={validationSchema} onSubmit={(values) => {
-                    submit(values);
-                }}>
-                    {form => (
-                        <KeyboardAvoidingView style={{ flex: 1 }} enabled={Platform.OS === 'ios'} behavior="padding">
+                    {(edit && phoneEdit) || !edit ? <Formik initialValues={{
+                        name: data ? data.name : '', country: data ? data.country.id : '', city: data ? data.city.id : '',
+                        region: data ? data.region.id : '', street: data ? data.street : '',
+                        phone: data ? `${phoneEdit}` : '',
+                    }} validationSchema={validationSchema} onSubmit={(values) => {
+                        submit(values);
+                    }}>
+                        {form => (
                             <>
-                                <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+                                <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                                     <AddressMap edit={edit} location={location} onLocationChange={(location) => {
                                         setLocation(location);
                                     }} />
@@ -305,14 +305,14 @@ const AddAddress = (props) => {
                                         onPress={form.handleSubmit} />
                                 </View>
                             </>
-                        </KeyboardAvoidingView>
-                    )}
-                </Formik> : null}
-                {countryModalVisible && <CountryPicker visible={countryModalVisible} withFilter={true} countryCode={countryModal.countryCode} onClose={() => { setCountryModalVisible(false) }}
-                    onSelect={(data) => {
-                        setCountryModal({ countryCode: data.cca2, cca2: data.callingCode[0], flag: data.flag });
-                    }} excludeCountries={['AQ', 'IL']} />}
-            </View>
+                        )}
+                    </Formik> : null}
+                    {countryModalVisible && <CountryPicker visible={countryModalVisible} withFilter={true} countryCode={countryModal.countryCode} onClose={() => { setCountryModalVisible(false) }}
+                        onSelect={(data) => {
+                            setCountryModal({ countryCode: data.cca2, cca2: data.callingCode[0], flag: data.flag });
+                        }} excludeCountries={['AQ', 'IL']} />}
+                </View>
+            </KeyboardAvoidingView>
         </View>
     );
 }

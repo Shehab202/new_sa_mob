@@ -12,6 +12,8 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
 import notifee, { EventType } from "@notifee/react-native";
+import FastImage from 'react-native-fast-image';
+import { cdnImage } from '../../../Utils/HelperFunctions';
 
 const CarBrandList = (props) => {
     const navigation = useNavigation();
@@ -53,7 +55,7 @@ const CarBrandList = (props) => {
                 alignItems: 'center', justifyContent: 'center', paddingVertical: scale(12),
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(28)
             }}>
-                <Image source={{ uri: `${item.image}` }} equalSize={14} resizeMode="contain" />
+                <FastImage source={{ uri: cdnImage(`${item.image}`, 75, scaledWidth(40)) }} style={{ width: scaledWidth(14), height: scaledWidth(14) }} resizeMode="contain" defaultSource={Images.logoDefaultSmall} />
             </TouchableOpacity>
         );
     }

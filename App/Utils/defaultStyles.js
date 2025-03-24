@@ -77,12 +77,12 @@ export default {
         backgroundColor: "transparent",
         flexDirection: 'row',
     },
-    elevationGame: (opacity = 0.1, shadowColor = 'black', shadowRadius = 10) => {
+    elevationGame: (opacity = 0.1, shadowColor = 'black', shadowRadius = 6, shadowOffsetH = -6) => {
         return {
             shadowOpacity: Platform.OS === 'ios' && opacity > 0.3 ? opacity - 0.35 : opacity,
             shadowColor: shadowColor,
             shadowRadius: shadowRadius,
-            shadowOffset: { width: 0, height: 6 }
+            shadowOffset: { width: 0, height: shadowOffsetH }
         }
     },
     iosMargin: () => { 

@@ -133,15 +133,15 @@ const Home = (props) => {
         if (!sliderBenefits || sliderBenefits.length === 0) {
             return;
         }
-        let _data = sliderBenefits.map((item, index) => {
-            return (
-                <TouchableOpacity key={item.id} activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"} onPress={() => {
-                    goToRefrernce(item, navigation);
-                }}>
-                    <FastImage source={{ uri: `${item.image}` }} resizeMode="cover" style={{ alignSelf: "stretch", height: scaledHeight(18), borderRadius: 10, overflow: "hidden" }} defaultSource={Images.logoDefaultSmall} />
-                </TouchableOpacity>
-            );
-        });
+        // let _data = sliderBenefits.map((item, index) => {
+        //     return (
+        //         <TouchableOpacity key={item.id} activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"} onPress={() => {
+        //             goToRefrernce(item, navigation);
+        //         }}>
+        //             <FastImage source={{ uri: `${item.image}` }} resizeMode="cover" style={{ alignSelf: "stretch", height: scaledHeight(18), borderRadius: 10, overflow: "hidden" }} defaultSource={Images.logoDefaultSmall} />
+        //         </TouchableOpacity>
+        //     );
+        // });
 
         return (
             <View style={{
@@ -153,7 +153,7 @@ const Home = (props) => {
                     {_data}
                 </Swiper> */}
                 <CSwiper data={sliderBenefits} deepPath={true} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }}
-                    hidePagination overrideResizeMode="stretch" onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
+                    hidePagination overrideResizeMode="cover" onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
             </View>
         );
     }

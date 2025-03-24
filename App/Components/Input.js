@@ -9,6 +9,7 @@ import { Image } from "./Image";
 import Images from "../Assets/Images";
 import IonIcons from 'react-native-vector-icons/Ionicons';
 import { useSelector } from "react-redux";
+import { convertArabicToEnglishNumbers } from "../Utils/HelperFunctions";
 
 const Input = (props) => {
     const rtl = useSelector(state => state.lang.rtl);
@@ -72,7 +73,7 @@ const Input = (props) => {
             props.setTouched({ ...props.touched, [props.name]: true });
         }
         if (props.onChangeText) {
-            props.onChangeText(text);
+            props.onChangeText(props.keyboardType === 'number-pad' ? convertArabicToEnglishNumbers(text) : text);
         }
     }
 
@@ -88,6 +89,7 @@ const Input = (props) => {
                             props.customRef(r);
                         }
                     }}
+                        textContentType={props.keyboardType === 'password' ? "newPassword" : "none"}
                         style={[defaultStyles.input, { fontSize: responsiveFontSize(6.5), textAlign: rtl ? 'right' : 'left', textAlignVertical: 'center' }, props.style, Platform.OS === 'ios' ? { paddingVertical: scale(10) } : {}]} secureTextEntry={props.secureTextEntry} cursorColor={props.cursorColor ? props.cursorColor : "white"}
                         defaultValue={props.defaultValue} placeholder={props.placeholder} editable={!props.NoEdit} placeholderTextColor={defaultStyles.inputPlaceholderColor} keyboardType={props.keyboardType === 'password' || !props.keyboardType ? 'default' : props.keyboardType}
                         onChange={props.onChange} onChangeText={onChangeText} maxLength={props.maxLength} multiline={props.multiline} returnKeyType={props.returnKeyType ? props.returnKeyType : 'done'} />

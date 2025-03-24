@@ -11,7 +11,8 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
-import { goToRefrernce } from '../../../Utils/HelperFunctions';
+import { cdnImage, goToRefrernce } from '../../../Utils/HelperFunctions';
+import FastImage from 'react-native-fast-image';
 
 const BenefitsList = (props) => {
     const navigation = useNavigation();
@@ -37,7 +38,7 @@ const BenefitsList = (props) => {
                 style={{ width: scaledWidth(60), height: scaledHeight(18), borderRadius: 20, overflow: "hidden" }} onPress={() => {
                     goToRefrernce(item, navigation);
                 }}>
-                <Image source={{ uri: `${item.image}` }} resizeMode="cover" style={{ flex: 1, height: scaledHeight(18) }} />
+                <FastImage source={{ uri: cdnImage(`${item.image}`, 80, scaledWidth(60)) }} resizeMode="cover" style={{ flex: 1, height: scaledHeight(18) }} />
             </TouchableOpacity>
         );
     }
