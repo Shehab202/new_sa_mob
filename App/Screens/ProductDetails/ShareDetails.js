@@ -199,7 +199,7 @@ const ShareDetails = (props) => {
                     <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} onPress={() => {
                         share();
                     }} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
-                        {loadingShare ? <ActivityIndicator color={"black"} /> : <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={{ marginLeft: Platform.OS === 'ios' && !rtl ? scale(2) : -scale(2) }} />}
+                        {loadingShare ? <ActivityIndicator color={"black"} /> : <Icon name="share-outline" type="Ionicons" color={"black"} size={10} style={Platform.OS === 'ios' && !rtl ? { marginStart: scale(2) } : {}} />}
                     </TouchableOpacity>
                 </View>
             </View>

@@ -9,11 +9,12 @@ import colors from "../Utils/colors";
 import defaultStyles from "../Utils/defaultStyles";
 import FastImage from "react-native-fast-image";
 import Images from "../Assets/Images";
+import { cdnImage } from "../Utils/HelperFunctions";
 
 
 const Swiper = (props) => {
 
-    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath } = props;
+    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, alignment, useScrollView, loop } = props;
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const renderItem = (item, index) => {
@@ -22,8 +23,8 @@ const Swiper = (props) => {
                 onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
                 <FastImage
                     source={{
-                        uri: typeof item === 'object' ? item.image.includes('http') ? `${item.image}` : `${API_ENDPOINT1_ASSET}${item.image}`
-                            : item.includes('http') ? `${item}` : `${API_ENDPOINT1_ASSET}${item}`
+                        uri: typeof item === 'object' ? item.image.includes('http') ? cdnImage(`${item.image}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item.image}`, 90, scaledWidth(100))
+                            : item.includes('http') ? cdnImage(`${item}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item}`, 90, scaledWidth(100))
                     }} style={[props.itemStyle, { flex: 1, height: scaledHeight(props.height) }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} defaultSource={Images.logoDefaultSmall} />
             </TouchableOpacity>
         );
@@ -35,8 +36,16 @@ const Swiper = (props) => {
                 <Carousel sliderWidth={scaledWidth(overrideWidth ? overrideWidth : 100)} sliderHeight={scaledHeight(props.height)}
                     itemWidth={scaledWidth(overrideWidth ? overrideWidth : 100)} itemHeight={scaledHeight(props.height)}
                     data={data} renderItem={({ item }, index) => renderItem(item, index)}
-                    layout={'default'}
-                    autoplayDelay={1000} autoplayInterval={3000} loop={true} autoplay={true}
+                    // layout={'default'}
+                    ref={(r) => {
+                        if (props.reference) {
+                            props.reference(r);
+                        }
+                    }}
+                    firstItem={alignment ? alignment : 0}
+                    useScrollView={useScrollView}
+                    activeSlideAlignment={"start"}
+                    autoplayDelay={1000} autoplayInterval={3000} loop={typeof loop === 'boolean' ? loop : true} autoplay={typeof autoPlay === 'boolean' ? autoPlay : true}
                     onSnapToItem={(index) => {
                         setCurrentIndex(index);
                         props.setIndex ? props.setIndex(index) : null;

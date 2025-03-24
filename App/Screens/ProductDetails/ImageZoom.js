@@ -13,10 +13,25 @@ import { API_ENDPOINT } from '../../configs';
 import FastImage from 'react-native-fast-image';
 import { useNavigation } from '@react-navigation/native';
 import ImageViewer from 'react-native-image-zoom-viewer';
+import { cdnImage } from '../../Utils/HelperFunctions';
 
 const ImageZoom = (props) => {
-    const { image } = props.route.params ?? {};
+    const { images, initIndex } = props.route.params ?? {};
+    const [imagesUrl, setImagesUrl] = useState([]);
     const navigation = useNavigation();
+
+    useEffect(() => {
+        buildImageArray();
+    }, []);
+
+    const buildImageArray = () => {
+        let _images = [];
+        images.map((item) => {
+            _images.push({ url: item });
+        });
+        // console.log("IMAGES:::: ", _images);
+        setImagesUrl([..._images]);
+    }
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.9)" }}>
@@ -28,12 +43,19 @@ const ImageZoom = (props) => {
                 </TouchableOpacity>
             </View>
 
-            <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', marginBottom: scale(20), borderRadius: 15, overflow: "hidden" }}>
-                <ImageViewer imageUrls={[{ url: image }]} backgroundColor={"transparent"}
+            {imagesUrl.length > 0 ? <View style={{ flex: 1, alignSelf: "stretch", alignItems: 'center', justifyContent: 'center', marginBottom: scale(20), borderRadius: 15, overflow: "hidden" }}>
+                <ImageViewer imageUrls={imagesUrl} backgroundColor={"transparent"}
                     renderImage={(props) => <FastImage {...props} style={{ width: scaledWidth(90), flex: 1, borderRadius: 15 }} resizeMode="cover" defaultSource={Images.logoDefaultSmall} />}
-                    style={{ width: scaledWidth(90) }} menus={({ cancel, saveToLocal }) => <></>} saveToLocalByLongPress={false} renderIndicator={(currentIndex, allSize) => null}
+                    style={{ width: scaledWidth(90) }} menus={({ cancel, saveToLocal }) => <></>} saveToLocalByLongPress={false} useNativeDriver={true} enablePreload={true} index={initIndex}
+                    // renderIndicator={(currentIndex, allSize) => {
+                    //     return (
+                    //         <View style={{ alignSelf: 'stretch', alignItems: 'center', position: "absolute", zIndex: 9999, left: 0, right: 0, marginTop: scale(40) }}>
+                    //             <Text color="white" size={7}>{`${currentIndex}/${allSize}`}</Text>
+                    //         </View>
+                    //     );
+                    // }}
                     loadingRender={() => <FastImage style={{ width: scaledWidth(80), flex: 1, borderRadius: 20 }} resizeMode="contain" defaultSource={Images.logoDefaultSmall} />} />
-            </View>
+            </View> : null}
         </View>
     );
 }

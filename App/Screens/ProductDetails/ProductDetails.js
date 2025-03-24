@@ -138,7 +138,7 @@ const ProductDetails = (props) => {
     const renderIncExMessage = () => {
         if (data.include) {
             return (
-                <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8) }}>
+                <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), marginBottom: scale(4) }}>
                     {typeof data.include.name === 'object' ? rtl ? data.include.name.ar : data.include.name.en : data.include.name}
                 </Text>
             );
