@@ -781,7 +781,7 @@
         "notifDeletedSuccess": "تم حذف الاشعار بنجاح",
         "allowNotifSettings": "يجب إتاحة الإشعارات من الإعدادات",
         "paymentDetails": "بيانات الدفع",
-        "automaticPaymentMsg": "من فضلك قم بعملية السداد خلال 24 ساعة من الآن",
+        "automaticPaymentMsg": "من فضلك قم بعملية السداد الآن",
         "copy": "نسخ",
         "sadadNo": "رقم سداد",
         "paymentFailed": "عملية الدفع لم تتم بنجاح",

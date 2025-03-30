@@ -10,6 +10,7 @@
 		<string>applinks:syartak.page.link</string>
 		<string>applinks:sayartk-applepay.vercel.app</string>
 		<string>applinks:test.yourcar-d.com</string>
+		<string>applinks:oppwa.com</string>
 	</array>
 	<key>com.apple.developer.in-app-payments</key>
 	<array>

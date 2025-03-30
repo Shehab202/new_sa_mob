@@ -781,7 +781,7 @@
         "notifDeletedSuccess": "Notification deleted successfully",
         "allowNotifSettings": "Notifications has to be enabled from app settings",
         "paymentDetails": "Payment details",
-        "automaticPaymentMsg": "Please make your payment within 24 hour from now",
+        "automaticPaymentMsg": "Please make your payment now",
         "copy": "Copy",
         "sadadNo": "Sadad #",
         "paymentFailed": "Payment process failed",
