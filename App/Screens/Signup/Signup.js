@@ -29,6 +29,7 @@ const Signup = (props) => {
     const [showSecureNew, setShowSecureNew] = useState(true);
     const [active, setActive] = useState(false);
     const [password, setPassword] = useState('');
+    const [passBlurred, setPassBlurred] = useState(false);
 
     let validationSchema = yup.object({
         name: yup.string().required(`${t('name')} ${t('required')}`).min(3, `${t('nameValidation')}`),
@@ -109,8 +110,12 @@ const Signup = (props) => {
                                             <Input {...props} name="password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                 onChangeText={(text) => {
                                                     props.handleChange('password')(text);
+                                                    setPassBlurred(false);
                                                     setPassword(text);
-                                                }} keyboardType="password" onBlur={props.handleBlur('password')} placeholder={"*********"} secureTextEntry={showSecure} />
+                                                }} keyboardType="password" onBlur={() => {
+                                                    props.handleBlur('password');
+                                                    setPassBlurred(true);
+                                                }} placeholder={"*********"} secureTextEntry={showSecure} />
                                         </View>
                                         <TouchableOpacity activeOpacity={1} onPress={() => {
                                             setShowSecure(!showSecure);
@@ -119,7 +124,7 @@ const Signup = (props) => {
                                         </TouchableOpacity>
                                     </View>
                                     {/* {props.touched.password && props.errors.password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.password && props.errors.password}</Text> : null} */}
-                                    <PasswordCheckComp dark password={password} />
+                                    <PasswordCheckComp dark password={password} hide={passBlurred} />
 
                                     <View style={{
                                         alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "rgba(223, 223, 223, 0.2)",

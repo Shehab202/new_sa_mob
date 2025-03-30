@@ -14,18 +14,22 @@ import { cdnImage } from "../Utils/HelperFunctions";
 
 const Swiper = (props) => {
 
-    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, alignment, useScrollView, loop } = props;
+    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, alignment, useScrollView, loop, useNativeImage } = props;
     const [currentIndex, setCurrentIndex] = useState(0);
 
     const renderItem = (item, index) => {
         return (
             <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(100), alignSelf: 'center' }} key={index} disabled={deepPath ? !item.referenceType || item?.referenceType.id === "NONE" : false}
                 onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
+                {useNativeImage ? <Image source={{
+                    uri: typeof item === 'object' ? item.image.includes('http') ? cdnImage(`${item.image}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item.image}`, 90, scaledWidth(100))
+                        : item.includes('http') ? cdnImage(`${item}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item}`, 90, scaledWidth(100))
+                }} style={[props.itemStyle, { flex: 1, height: scaledHeight(props.height) }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} /> : 
                 <FastImage
                     source={{
                         uri: typeof item === 'object' ? item.image.includes('http') ? cdnImage(`${item.image}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item.image}`, 90, scaledWidth(100))
                             : item.includes('http') ? cdnImage(`${item}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item}`, 90, scaledWidth(100))
-                    }} style={[props.itemStyle, { flex: 1, height: scaledHeight(props.height) }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} defaultSource={Images.logoDefaultSmall} />
+                    }} style={[props.itemStyle, { flex: 1, height: scaledHeight(props.height) }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} defaultSource={Images.logoDefaultSmall} />}
             </TouchableOpacity>
         );
     }

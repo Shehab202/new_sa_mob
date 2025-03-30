@@ -33,7 +33,7 @@ const Image = (props) => {
     const renderLoading = () => {
         return (
             <View style={{ ...StyleSheet.absoluteFillObject, justifyContent: 'center', alignItems: 'center' }}>
-                <ActivityIndicator size={12} color={colors.textPrimary} />
+                {/* <ActivityIndicator size={12} color={colors.textPrimary} /> */}
             </View>
         );
     }

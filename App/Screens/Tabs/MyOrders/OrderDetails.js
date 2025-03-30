@@ -25,9 +25,10 @@ const OrderDetails = (props) => {
 
     const getData = () => {
         setLoading(true);
-        console.log("ID::: ", id);
+        // console.log("ID::: ", id);
         getCarOrderDetailApi(id).then(res => {
             setData(res.data);
+            console.log("RES DATA::: ", res.data);
             setLoading(false);
             setError(false);
         }).catch(error => {
@@ -52,12 +53,12 @@ const OrderDetails = (props) => {
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof data.car.name === 'object' ? rtl ? data.car.name.ar : data.car.name.en : data.car.name}</Text>
                     <View style={{ marginVertical: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.car.hasOffer ? data.car.priceAfterOffer : data.car.priceExchange).toFixed(2)}`}</Text>
-                        {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text> {`${parseFloat(data.car.priceExchange).toFixed(2)}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.car.hasOffer ? data.car.priceAfterOffer : data.car.priceExchange)}`}</Text>
+                        {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text> {`${parseInt(data.car.priceExchange)}`}</Text> : null}
                     </View>
                     {data.car.interiorColor && (data.car.interiorColor.code || data.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
-                        <View style={{ marginHorizontal: scale(2), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(2) }}>
+                        <View style={{ marginHorizontal: scale(2), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(2), borderColor: "#E9E9E9", borderWidth: 1 }}>
                             {data.car.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.car.interiorColor.code.includes('#') ? '' : '#'}${data.car.interiorColor.code}` }} /> : null}
                             <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
                             {data.car.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.car.interiorColor.code2.includes('#') ? '' : '#'}${data.car.interiorColor.code2}` }} /> : null}
@@ -163,15 +164,9 @@ const OrderDetails = (props) => {
                             <Text size={6.5} color={colors.textSecondary} style={{ lineHeight: lineScale(8.5) }}>{typeof data.payment.method.name === 'object' ? rtl ? data.payment.method.name.ar : data.payment.method.name.en : data.payment.method.name}</Text>
                         </View>
 
-                        {data.payment.method.type === 'AUTOMATIC' ? <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: scale(4) }}>
-                            <Text size={6.5} style={{ marginHorizontal: scale(6) }}>{data.payment.checkoutId}</Text>
-                            <TouchableOpacity style={{ }} activeOpacity={0.8} onPress={() => {
-                                Clipboard.setString(`${data.payment.checkoutId}`);
-                                ShowMessage(t('doneCopy'), 'info');
-                            }}>
-                                <Icon name="copy-outline" type="Ionicons" color="#808080" size={9} />
-                            </TouchableOpacity>
-                        </View> : null}
+                        {data.payment.method.type === 'AUTOMATIC' ? <Button title={t('paymentDetails')} size={6} color="white" elevation={2} onPress={() => {
+                            props.navigation.navigate('AutomaticReceiptModal', { id: data.id, payment: data.payment, inOrderDetails: true });
+                        }} backgroundColor={colors.buttonPrimary} style={{ borderWidth: 0, marginHorizontal: scale(6), paddingHorizontal: scale(12) }} radius={20} /> : null}
                     </View>
 
                     {renderManualPaymentInfo()}
@@ -188,27 +183,27 @@ const OrderDetails = (props) => {
                     <View style={{ alignSelf: 'stretch', paddingTop: scale(12), paddingBottom: scale(6), paddingHorizontal: scale(20) }}>
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.carOrderAdvance).toFixed(2)}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.carOrderAdvance)}`}</Text>
                         </View>
 
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.remainder).toFixed(2)}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.remainder)}`}</Text>
                         </View>
 
                         {data.payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.fastShipment).toFixed(2)}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.fastShipment)}`}</Text>
                         </View> : null}
 
                         {data.payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.promocodeValue).toFixed(2)}`}</Text>
+                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.promocodeValue)}`}</Text>
                         </View> : null}
 
                         <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                             <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Total Price')}</Text>
-                            <Text color={colors.textSecondary} bold size={7} style={{ lineHeight: lineScale(9) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseFloat(data.payment.finalPrice).toFixed(2)}`}</Text>
+                            <Text color={colors.textSecondary} bold size={7} style={{ lineHeight: lineScale(9) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.finalPrice)}`}</Text>
                         </View>
                     </View>
                 </View>

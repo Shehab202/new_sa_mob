@@ -61,13 +61,8 @@ const OrderConfirmedModal = (props) => {
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
                                 dispatch(refresh('orderList'));
                                 clearCart();
-                                // props.navigation.dispatch(
-                                //     StackActions.replace('Cart', { insideNav: true })
-                                // );
-                                // props.navigation.navigate('Cart', { insideNav: true });
                                 props.navigation.navigate('TabNavigation', {
                                     screen: 'MyOrders',
-                                    // params: { insideNav: true },
                                     initial: false,
                                 })
                             }} />

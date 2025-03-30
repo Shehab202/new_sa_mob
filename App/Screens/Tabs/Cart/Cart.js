@@ -126,16 +126,18 @@ const Cart = (props) => {
                 return;
             }
             else if (paymentMethod.type === 'AUTOMATIC') {
-                props.navigation.navigate('OrderDetails', { id: res.data.id });
+                props.navigation.navigate('AutomaticReceiptModal', { id: res.data.id, payment: res.data.payment });
+                // props.navigation.navigate('OrderDetails', { id: res.data.id });
                 setLoadingOrder(false);
-                dispatch(refresh('orderList'));
-                clearCart();
+                // dispatch(refresh('orderList'));
+                // clearCart();
                 return;
             }
             props.navigation.navigate('OrderConfirmedModal');
             setLoadingOrder(false);
         }).catch(error => {
-            ShowMessage(error, 'fail');
+            // ShowMessage(error, 'fail');
+            props.navigation.navigate('PaymentFailedModal');
             setLoadingOrder(false);
         });
     }

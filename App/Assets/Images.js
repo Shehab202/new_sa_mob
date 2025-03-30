@@ -18,6 +18,7 @@ export default Images = {
     logoBorder: require('./logoBorder.png'),
     carGif: require('./car.gif'),
     logoWithTextImg: require('./logoWithText.png'),
+    logoWithTextBlackImg: require('./logoWithTextBlack.png'),
     avatar: require('./avatar.png'),
     branches: require('./branches.png'),
     contact: require('./contact.png'),
@@ -125,4 +126,7 @@ export default Images = {
     splash: require('./splash.png'),
     infoGif: require('./infoGif.gif'),
     welcomeGif: require('./welcomeGif.gif'),
+    paymentFailedGif: require('./paymentFailed.gif'),
+    copyImg: require('./copy.png'),
+    goPayImg: require('./GoPay.png'),
 };

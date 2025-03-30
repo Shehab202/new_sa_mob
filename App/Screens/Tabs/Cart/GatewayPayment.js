@@ -48,23 +48,27 @@ const GatewayPayment = (props) => {
         setLoading(true);
         getCarOrderDetailApi(data.id).then(res => {
             console.log("CAR ORDER DETAILS:::: ", res);
-            if (res.data.payment.transactionCompleted) {
+            if (res.data.payment.transactionCompleted && res.data.status.id !== "PAYMENT_FAILED") {
                 setLoading(false);
                 props.navigation.navigate('OrderConfirmedModal', { fromGateway: true });
                 return;
             }
-            ShowMessage(res.data.status.name, 'fail');
-            setTimeout(() => {
-                setLoading(false);
-                props.navigation.pop();
-            }, 100);
+            // ShowMessage(res.data.status.name, 'fail');
+            // setTimeout(() => {
+            //     setLoading(false);
+            //     props.navigation.pop();
+            // }, 100);
+            setLoading(false);
+            props.navigation.navigate('PaymentFailedModal', { fromGateway: true });
         }).catch(error => {
             console.log("ERROR ORDER::: ", error);
-            ShowMessage(error, 'fail');
-            setTimeout(() => {
-                setLoading(false);
-                props.navigation.pop();
-            }, 100);
+            // ShowMessage(error, 'fail');
+            // setTimeout(() => {
+            //     setLoading(false);
+            //     props.navigation.pop();
+            // }, 100);
+            setLoading(false);
+            props.navigation.navigate('PaymentFailedModal', { fromGateway: true });
         })
     }
 

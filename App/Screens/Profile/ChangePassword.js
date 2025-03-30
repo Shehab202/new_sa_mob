@@ -29,6 +29,7 @@ const ChangePassword = (props) => {
     const [showSecure, setShowSecure] = useState(true);
     const [showSecureNew, setShowSecureNew] = useState(true);
     const [showSecureNewRepeat, setShowSecureNewRepeat] = useState(true);
+    const [passBlurred, setPassBlurred] = useState(false);
 
     let validationSchema = yup.object({
         current_password: yup.string().required(`${t('passwordV')} ${t('required1')}`),
@@ -85,8 +86,12 @@ const ChangePassword = (props) => {
                                     <Input {...props} name="new_password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                         onChangeText={(text) => {
                                             props.handleChange('new_password')(text);
+                                            setPassBlurred(false);
                                             setPassword(text);
-                                        }} onBlur={props.handleBlur('new_password')} placeholder={"*********"} cursorColor="black" style={{ color: "black" }}
+                                        }} onBlur={() => {
+                                            props.handleBlur('new_password');
+                                            setPassBlurred(true);
+                                        }} placeholder={"*********"} cursorColor="black" style={{ color: "black" }}
                                         keyboardType="password" secureTextEntry={showSecureNew} />
                                 </View>
                                 <TouchableOpacity activeOpacity={1} onPress={() => {
@@ -96,7 +101,7 @@ const ChangePassword = (props) => {
                                 </TouchableOpacity>
                             </View>
                             {/* {props.touched.new_password && props.errors.new_password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.new_password && props.errors.new_password}</Text> : null} */}
-                            <PasswordCheckComp password={password} />
+                            <PasswordCheckComp password={password} hide={passBlurred} />
 
                             <View style={{
                                 alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",

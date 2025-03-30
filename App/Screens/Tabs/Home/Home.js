@@ -152,8 +152,8 @@ const Home = (props) => {
                 {/* <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
                     {_data}
                 </Swiper> */}
-                <CSwiper data={sliderBenefits} deepPath={true} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }}
-                    hidePagination overrideResizeMode="cover" onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
+                <CSwiper data={sliderBenefits} useNativeImage deepPath={true} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }}
+                    hidePagination overrideResizeMode="stretch" onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
             </View>
         );
     }

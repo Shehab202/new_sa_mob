@@ -10,7 +10,7 @@ import Images from '../Assets/Images';
 import defaultStyles from '../Utils/defaultStyles';
 
 const PasswordCheckComp = (props) => {
-    const { password, dark } = props;
+    const { password, dark, hide } = props;
     const { t } = useTranslation();
 
     useEffect(() => {
@@ -33,7 +33,7 @@ const PasswordCheckComp = (props) => {
         else return { color: "#4caf50", grade: t('strong'), score: score };
     }
 
-    if (!password) {
+    if (!password || hide) {
         return;
     }
 

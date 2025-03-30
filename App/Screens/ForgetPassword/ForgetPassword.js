@@ -43,6 +43,7 @@ export const ForgetPassword = (props) => {
     const [time, setTime] = useState(120);
     const [showSecure, setShowSecure] = useState(true);
     const [showSecureNew, setShowSecureNew] = useState(true);
+    const [passBlurred, setPassBlurred] = useState(false);
     const ref = useBlurOnFulfill({ value, cellCount: 4 });
     const [fieldProps, getCellOnLayoutHandler] = useClearByFocusCell({
         value,
@@ -333,8 +334,12 @@ export const ForgetPassword = (props) => {
                                 <Input {...props} name="password" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                     onChangeText={(text) => {
                                         props.handleChange('password')(text);
+                                        setPassBlurred(false);
                                         setPassword(text);
-                                    }} keyboardType="password" onBlur={props.handleBlur('password')} placeholder={"*********"} secureTextEntry={showSecure} />
+                                    }} keyboardType="password" onBlur={() => {
+                                        props.handleBlur('password');
+                                        setPassBlurred(true);
+                                    }} placeholder={"*********"} secureTextEntry={showSecure} />
                             </View>
                             <TouchableOpacity activeOpacity={1} onPress={() => {
                                 setShowSecure(!showSecure);
@@ -344,7 +349,7 @@ export const ForgetPassword = (props) => {
                         </View>
                         <View style={{ alignSelf: 'stretch' }}>
                             {/* {props.touched.password && props.errors.password ? <Text color={colors.highlight} size={5.5} style={{ paddingHorizontal: scale(4) }}>{props.touched.password && props.errors.password}</Text> : null} */}
-                            <PasswordCheckComp dark password={password} />
+                            <PasswordCheckComp dark password={password} hide={passBlurred} />
                         </View>
 
                         <View style={{

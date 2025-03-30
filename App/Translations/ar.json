@@ -779,6 +779,15 @@
         "browseApp": "تصفح التطبيق",
         "suppliers": "مصدر الوارد",
         "notifDeletedSuccess": "تم حذف الاشعار بنجاح",
-        "allowNotifSettings": "يجب إتاحة الإشعارات من الإعدادات"
+        "allowNotifSettings": "يجب إتاحة الإشعارات من الإعدادات",
+        "paymentDetails": "بيانات الدفع",
+        "automaticPaymentMsg": "من فضلك قم بعملية السداد خلال 24 ساعة من الآن",
+        "copy": "نسخ",
+        "sadadNo": "رقم سداد",
+        "paymentFailed": "عملية الدفع لم تتم بنجاح",
+        "paymentFailedMsg": "يمكنك العودة إلى السلة والمحاولة مرة أخرى",
+        "fawtarNum": "رقم المفوتر",
+        "serviceProvider": "مزود الخدمة",
+        "goPay": "جو باي"
     }
 }
