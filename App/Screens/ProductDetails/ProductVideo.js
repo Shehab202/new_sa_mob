@@ -50,7 +50,7 @@ const ProductVideo = (props) => {
     return (
         <View style={{ alignSelf: 'stretch', marginTop: scale(6), marginHorizontal: scale(20), borderTopWidth: 1, borderTopColor: "#E9E9E9", paddingTop: scale(12) }}>
             <View style={{ height: scaledHeight(20), borderRadius: 20, alignSelf: 'stretch', overflow: "hidden" }}>
-                <WebView overScrollMode='never' source={{ uri: !videoId ? `${videoUrl}` : `https://www.youtube.com/embed/${videoId}` }} allowsFullscreenVideo={true} javaScriptEnabled={true} />
+                <WebView overScrollMode='never' style={{ opacity: 0.99 }} source={{ uri: !videoId ? `${videoUrl}` : `https://www.youtube.com/embed/${videoId}` }} allowsFullscreenVideo={true} javaScriptEnabled={true} />
             </View>
         </View>
     );

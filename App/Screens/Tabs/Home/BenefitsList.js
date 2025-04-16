@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, ImageBackground, ScrollView, TouchableOpacity, View } from 'react-native';
+import { FlatList, ImageBackground, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { Header, Icon, Image, Text } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
@@ -58,7 +58,7 @@ const BenefitsList = (props) => {
                 </View>
                 <Image source={Images.sparkle} equalSize={6} style={{ transform: [{ scaleX: -1 }] }} resizeMode="contain" />
             </View>
-            <View style={{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(19) }}>
+            <View style={[{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(19) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />

@@ -27,7 +27,7 @@ export const DEFAULT_RTL = true;
 export const PHONE_REG_EXP = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
 export const PASSWORD_REG_EXP = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
-export const GOOGLE_PLACES_APIKEY = 'AIzaSyAIPdQDlkHItPSXz1Vy2nyhbKIaV29qroY';
+export const GOOGLE_PLACES_APIKEY = 'AIzaSyDPaYmuMFOA35lxIe511DCKBObq4WSO4qE';
 export const GOOGLE_MAPS_GEOCODING = "https://maps.googleapis.com/maps/api/geocode/json";
 export const APPLINK = "https://yourcar-d.com/"
 // https://test.yourcar-d.com/

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, ImageBackground, ScrollView, TouchableOpacity, View } from 'react-native';
+import { FlatList, ImageBackground, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { Header, Icon, Image, Text } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
@@ -68,7 +68,7 @@ const NonSpecialList = (props) => {
                 </TouchableOpacity>
             </View>
 
-            <View style={{ alignSelf: 'stretch', height: scaledWidth(65) }}>
+            <View style={[{ alignSelf: 'stretch', height: scaledWidth(65) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
                     ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
