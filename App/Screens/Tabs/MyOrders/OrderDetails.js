@@ -1,8 +1,9 @@
 import Clipboard from '@react-native-clipboard/clipboard';
+import { StackActions } from '@react-navigation/native';
 import moment from 'moment';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, TouchableOpacity, View } from 'react-native';
+import { FlatList, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, Text } from '../../../Components';
@@ -16,8 +17,9 @@ import ShowMessage from '../../../Utils/ShowMessage';
 const OrderDetails = (props) => {
     const { t, i18n } = useTranslation();
     const { id } = props.route.params ?? {};
-    const { rtl } = useSelector((state) => ({
+    const { rtl, oldVersion } = useSelector((state) => ({
         rtl: state.lang.rtl,
+        oldVersion: state.network.oldVersion,
     }))
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState();
@@ -39,12 +41,20 @@ const OrderDetails = (props) => {
     }
 
     useEffect(() => {
+        if (oldVersion) {
+            props.navigation.dispatch(
+                StackActions.replace("UpdateNeeded")
+            );
+            return;
+        }
         getData();
     }, []);
 
     const renderVehicle = () => {
         return (
-            <View style={{
+            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                props.navigation.navigate("ProductDetails", { id: data.car.id });
+            }} style={{
                 borderWidth: 1, borderRadius: 20, borderColor: "#ECECEC", marginTop: scale(10),
                 paddingHorizontal: scale(5), paddingVertical: scale(5), flexDirection: 'row', alignItems: "center"
             }}>
@@ -65,7 +75,7 @@ const OrderDetails = (props) => {
                         </View>
                     </View> : null}
                 </View>
-            </View>
+            </TouchableOpacity>
         );
     }
 
@@ -113,6 +123,17 @@ const OrderDetails = (props) => {
         );
     }
 
+    const renderCancelReason = () => {
+        if (data.cancelReason) {
+            return (
+                <View style={{ marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, paddingTop: scale(4) }}>
+                    <Text bold color={colors.textSecondary} size={7}>{t('rejectReason')}</Text>
+                    <Text size={6} style={{}}>{data.cancelReason}</Text>
+                </View>
+            );
+        }
+    }
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
@@ -130,7 +151,7 @@ const OrderDetails = (props) => {
             </View>
 
             <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(12) }}>
-                <View style={{ flex: 1, paddingHorizontal: scale(20) }}>
+                <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: scale(20), paddingBottom: scale(10) }} showsVerticalScrollIndicator={false}>
                     <Text bold size={7}>{t('deliveryMethod')}</Text>
 
                     <View style={{
@@ -172,7 +193,9 @@ const OrderDetails = (props) => {
                     {renderManualPaymentInfo()}
 
                     {renderVehicle()}
-                </View>
+
+                    {renderCancelReason()}
+                </ScrollView>
                 <View style={{
                     alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
                     shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,

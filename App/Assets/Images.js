@@ -97,6 +97,8 @@ export default Images = {
     fuelTypeInfo: require('./fuelTypeInfo.png'),
     importTimeInfo: require('./importTimeInfo.png'),
     meterInfo: require('./meterInfo.png'),
+    hpInfo: require('./flash.png'),
+    batteryInfo: require('./battery.png'),
     modelInfo: require('./modelInfo.png'),
     roofInfo: require('./roofInfo.png'),
     seatInfo: require('./seatInfo.png'),

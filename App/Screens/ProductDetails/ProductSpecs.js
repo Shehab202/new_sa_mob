@@ -46,6 +46,7 @@ const ProductSpecs = (props) => {
                             {data.carStatus ? renderInfoRow(Images.statusInfo, t('status'), typeof data.carStatus.name === 'object' ? rtl ? data.carStatus.name.ar : data.carStatus.name.en : data.carStatus.name, true) : null}
                             {data.seats ? renderInfoRow(Images.seatInfo, t('seatType'), typeof data.seats.name === 'object' ? rtl ? data.seats.name.ar : data.seats.name.en : data.seats.name) : null}
                             {data.counter ? renderInfoRow(Images.meterInfo, t('speedometer'), `${data.counter} ${t('km')}`) : null}
+                            {data.horsePower ? renderInfoRow(Images.hpInfo, t('horsePower'), `${data.horsePower}`) : null}
                         </View>
                         <View style={{ alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: "#E9E9E9" }} />
                         <View style={{ flex: 1.15, paddingStart: scale(15) }}>
@@ -56,6 +57,7 @@ const ProductSpecs = (props) => {
                             {data.insurancePeriod ? renderInfoRow(Images.warrantyInfo, t('carWarranty'), typeof data.insurancePeriod === 'object' ? rtl ? data.insurancePeriod.ar : data.insurancePeriod.en : data.insurancePeriod) : null}
                             {data.supplier ? renderInfoRow(Images.importTimeInfo, t('carImportTime'), typeof data.supplier.name === 'object' ? rtl ? data.supplier.name.ar : data.supplier.name.en : data.supplier.name) : null}
                             {data.fuelType ? renderInfoRow(Images.fuelTypeInfo, t('fuelType'), typeof data.fuelType.name === 'object' ? rtl ? data.fuelType.name.ar : data.fuelType.name.en : data.fuelType.name) : null}
+                            {data.batteryRange ? renderInfoRow(Images.batteryInfo, t('batteryRange'), `${data.batteryRange}`) : null}
                         </View>
                     </View>
 

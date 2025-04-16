@@ -4,7 +4,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity,
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Text } from '../../../Components';
-import { API_ENDPOINT, API_PAYMENT, APPLINK, PHONE_REG_EXP } from '../../../configs';
+import { API_ENDPOINT1, API_PAYMENT, APPLINK, PHONE_REG_EXP, WEB_LINK } from '../../../configs';
 import { clearCart, setPaymentMethod } from '../../../Redux/cart';
 import { refresh } from '../../../Redux/list';
 import { createCarOrderApi, getCarForCartApi, getCarOrderDetailApi } from '../../../Utils/api';
@@ -26,22 +26,36 @@ const GatewayPayment = (props) => {
     const html =
         `<!DOCTYPE html>
         <html lang="en">
-        <script>
-            var wpwlOptions = {
-                style: "card",
-                locale: "${rtl ? "ar" : "en"}",
-            };
-        </script>
-        <script src="${API_PAYMENT}/v1/paymentWidgets.js?checkoutId=${data.payment.checkoutId}"></script>
+        <head>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+        </head>
+        <style>
+            body {
+                background-color: white;
+            }
+        </style>
         <body>
             <form
                 action="${APPLINK}"
                 class="paymentWidgets"
                 data-brands="${data.payment.method.gateway}"></form>
+            <script> 
+                {
+                    var wpwlOptions = {
+                        style: "card",
+                        locale: "${rtl ? "ar" : "en"}",
+                        applePay: {
+                            merchantIdentifier: "merchant.live.syartak",
+                    }
+                };
+
+                }
+            </script>
+            <script src="${API_PAYMENT}/v1/paymentWidgets.js?checkoutId=${data.payment.checkoutId}"></script>
         </body>
     </html>`;
 
-    console.log("HTML::: ", html);
+    // console.log("HTML::: ", html);
 
     const onPaymentSuccess = () => {
         setHideView(true);
@@ -77,11 +91,12 @@ const GatewayPayment = (props) => {
             <Header title={t('confirmPayment')} navigation={props.navigation} />
             <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, overflow: "hidden" }}>
                 {hideView ? null : <WebView style={{ flex: 1 }} javaScriptEnabled={true} originWhitelist={['*']}
+                    enableApplePay={true} useWebKit={true} automaticallyAdjustContentInsets={false}
                     renderLoading={<LottieLoading style={{ flex: 1 }} loading={loading} />}
-                    source={{ html: html }}
+                    source={{ uri: `${API_ENDPOINT1}/payment/form?checkoutId=${data.payment.checkoutId}&brands=${data.payment.method.gateway}&lang=${rtl ? "ar" : "en"}&redirectTo=${APPLINK}` }}
                     onNavigationStateChange={(event) => {
                         console.log("EVENT CHANGE:::: ", event);
-                        if (event.url.includes(APPLINK)) {
+                        if (event.url.includes(APPLINK) && !event.url.includes("redirectTo") && !event.url.includes('redirectUrl')) {
                             onPaymentSuccess();
                         }
                     }}

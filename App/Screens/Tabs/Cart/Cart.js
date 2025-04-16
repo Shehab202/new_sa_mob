@@ -119,7 +119,8 @@ const Cart = (props) => {
         setManualPaymentInfo();
         setLoadingOrder(true);
         createCarOrderApi(_data).then(res => {
-            console.log("ORDER::: ", res);
+            // console.log("ORDER::: ", res.data);
+            // console.log("CHECKOUT ID::: ", res.data.payment.checkoutId);
             if (paymentMethod.type === 'GATEWAY') {
                 props.navigation.navigate('GatewayPayment', { data: res.data });
                 setLoadingOrder(false);
@@ -136,6 +137,7 @@ const Cart = (props) => {
             props.navigation.navigate('OrderConfirmedModal');
             setLoadingOrder(false);
         }).catch(error => {
+            // console.log("ERRROOOO ", error);
             // ShowMessage(error, 'fail');
             props.navigation.navigate('PaymentFailedModal');
             setLoadingOrder(false);

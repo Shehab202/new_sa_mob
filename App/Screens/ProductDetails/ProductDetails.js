@@ -20,16 +20,18 @@ import { refresh } from '../../Redux/list';
 import ShowMessage from '../../Utils/ShowMessage';
 import { modifyCart } from '../../Redux/cart';
 import ProductVideo from './ProductVideo';
+import { StackActions } from '@react-navigation/native';
 
 const ProductDetails = (props) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();
     const { id, subPage } = props.route.params || {};
-    const { user, token, rtl, products } = useSelector((state) => ({
+    const { user, token, rtl, products, oldVersion } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
         products: state.cart.products,
+        oldVersion: state.network.oldVersion,
     }));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState();
@@ -39,6 +41,12 @@ const ProductDetails = (props) => {
     const [isSubbed, setIsSubbed] = useState(false);
 
     useEffect(() => {
+        if (oldVersion) {
+            props.navigation.dispatch(
+                StackActions.replace("UpdateNeeded")
+            );
+            return;
+        }
         getProductDetails();
     }, []);
 

@@ -469,6 +469,8 @@
         "transmission": "Transmission",
         "camera1": "Camera",
         "sunroof": "Sunroof",
+        "horsePower": "Horse power",
+        "batteryRange": "Battery range",
         "carImportTime": "Source of import",
         "carWarranty": "Warranty time",
         "years": "years",

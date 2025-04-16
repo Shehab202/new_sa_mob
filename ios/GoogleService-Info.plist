@@ -3,23 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com</string>
+	<string>209185463471-d1p5gd6u4r1reqdf0j0b56auusl9i8cr.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.1070974083078-npbga0mm381a51l2asrat3f6vannlrq9</string>
+	<string>com.googleusercontent.apps.209185463471-d1p5gd6u4r1reqdf0j0b56auusl9i8cr</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>1070974083078-4m7ff20tmn9qd75evs5a7h4tig4dtd9h.apps.googleusercontent.com</string>
+	<string>209185463471-45remg5pg2kat2chk4hd16i4924v8hkh.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyBlAsPZGhvrYvr2Qkqiru_V868J9wCh7HU</string>
+	<string>AIzaSyDg4i218rxbBjFV7gtLwy2OZCRMEGRB3_w</string>
 	<key>GCM_SENDER_ID</key>
-	<string>1070974083078</string>
+	<string>209185463471</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>org.ots.syartak</string>
 	<key>PROJECT_ID</key>
-	<string>syartak-9976b</string>
+	<string>yourcar-9c40f</string>
 	<key>STORAGE_BUCKET</key>
-	<string>syartak-9976b.appspot.com</string>
+	<string>yourcar-9c40f.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:1070974083078:ios:051f6ff2ff95faa5fd2387</string>
+	<string>1:209185463471:ios:c4349e6a69481f1df8c85a</string>
 </dict>
 </plist>

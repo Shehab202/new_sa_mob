@@ -9,6 +9,7 @@ const networkReducer = createSlice({
     initialState: {
         isConnected: true,
         version: '',
+        oldVersion: false,
     },
     reducers: {
         setIsConnected: (state, action) => {
@@ -16,6 +17,9 @@ const networkReducer = createSlice({
         },
         setVersion: (state, action) => {
           state.version = action.payload;
+        },
+        setOldVersion: (state, action) => {
+          state.oldVersion = action.payload;
         }
     }
 });
@@ -35,6 +39,7 @@ export const isOldVersion = async () => {
     let response = await VersionCheck.needUpdate();
     console.log("NEEDED::: ", response);
     store.dispatch(setVersion(response.currentVersion));
+    store.dispatch(setOldVersion(response.isNeeded));
     return response.isNeeded;
   }
   catch (error) {
@@ -42,5 +47,5 @@ export const isOldVersion = async () => {
   }
 }
 
-export const { setIsConnected, setVersion } = networkReducer.actions;
+export const { setIsConnected, setVersion, setOldVersion } = networkReducer.actions;
 export default networkReducer.reducer;

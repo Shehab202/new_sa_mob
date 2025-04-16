@@ -19,7 +19,7 @@
   if ([FIRApp defaultApp] == nil) {
       [FIRApp configure];
   }
-  [GMSServices provideAPIKey:@"AIzaSyAIPdQDlkHItPSXz1Vy2nyhbKIaV29qroY"];
+  [GMSServices provideAPIKey:@"AIzaSyDg4i218rxbBjFV7gtLwy2OZCRMEGRB3_w"];
 
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
   

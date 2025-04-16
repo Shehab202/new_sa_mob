@@ -24,15 +24,17 @@ import { goToRefrernce } from '../../../Utils/HelperFunctions';
 import Stories from '../../Stories/Stories';
 import { getAdsCategories } from '../../../Redux/slider';
 import FastImage from 'react-native-fast-image';
+import HomeVideo from './HomeVideo';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
-    const { sliderData, sliderBenefits, homeList, token, isConnected } = useSelector(state => ({
+    const { sliderData, sliderBenefits, homeList, token, isConnected, company } = useSelector(state => ({
         sliderData: state.slider.sliderData,
         sliderBenefits: state.slider.sliderBenefits,
         homeList: state.list.homeList,
         token: state.auth.token,
         isConnected: state.network.isConnected,
+        company: state.auth.company,
     }));
     const [categoriesList, setCategoriesList] = useState([]);
     const [benefits, setBenefits] = useState([]);
@@ -199,6 +201,13 @@ const Home = (props) => {
         );
     }
 
+    const renderHomeVideo = () => {
+        if (loading) return;
+        if (company && company.mobileVideo) {
+            return <HomeVideo videoUrl={company.mobileVideo} />
+        }
+    }
+
     if (!isConnected) {
         return (
             <View style={{
@@ -245,7 +254,7 @@ const Home = (props) => {
                                 </View>
 
                                 <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                                    <Text size={7} color={"white"}>{t('carSell')}</Text>
+                                    <Text size={7} color={"white"} style={{ lineHeight: lineScale(10) }}>{t('carSell')}</Text>
                                 </View>
 
                                 {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
@@ -261,6 +270,8 @@ const Home = (props) => {
                             {renderAdSwiper()}
 
                             {renderExtraServices()}
+
+                            {renderHomeVideo()}
 
                             <MostViewedList data={mostViewedCars} />
 

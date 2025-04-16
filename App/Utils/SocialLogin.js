@@ -60,13 +60,13 @@ export const googleLogin = async (onSuccess, onError) => {
     await GoogleSignin.configure({
       //scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
       webClientId:
-        '1070974083078-q87fbdnhs5qqegee4s7s8gvhpg5sb5st.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
+        '209185463471-32p2qpvclcslajjqmlbbntbj9robu1bh.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
       offlineAccess: true, // if you want to access Google API on behalf of the user FROM YOUR SERVER
       hostedDomain: '', // specifies a hosted domain restriction
       loginHint: '', // [iOS] The user's ID, or email address, to be prefilled in the authentication UI if possible. [See docs here](https://developers.google.com/identity/sign-in/ios/api/interface_g_i_d_sign_in.html#a0a68c7504c31ab0b728432565f6e33fd)
       forceConsentPrompt: true, // [Android] if you want to show the authorization prompt at each login.
       accountName: '', // [Android] specifies an account name on the device that should be used
-      iosClientId: '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com'
+      iosClientId: '209185463471-d1p5gd6u4r1reqdf0j0b56auusl9i8cr.apps.googleusercontent.com'
         // '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
     });
   } else if (Platform.OS === 'android') {
@@ -74,14 +74,14 @@ export const googleLogin = async (onSuccess, onError) => {
     await GoogleSignin.configure({
       //scopes: ['https://www.googleapis.com/auth/drive.readonly'], // what API you want to access on behalf of the user, default is email and profile
       webClientId:
-        '1070974083078-q87fbdnhs5qqegee4s7s8gvhpg5sb5st.apps.googleusercontent.com',
+        '209185463471-32p2qpvclcslajjqmlbbntbj9robu1bh.apps.googleusercontent.com',
       offlineAccess: true, // if you want to access Google API on behalf of the user FROM YOUR SERVER
       hostedDomain: '', // specifies a hosted domain restriction
       loginHint: '', // [iOS] The user's ID, or email address, to be prefilled in the authentication UI if possible. [See docs here](https://developers.google.com/identity/sign-in/ios/api/interface_g_i_d_sign_in.html#a0a68c7504c31ab0b728432565f6e33fd)
       forceConsentPrompt: true, // [Android] if you want to show the authorization prompt at each login.
       accountName: '', // [Android] specifies an account name on the device that should be used
       iosClientId:
-        '1070974083078-npbga0mm381a51l2asrat3f6vannlrq9.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
+        '209185463471-d1p5gd6u4r1reqdf0j0b56auusl9i8cr.apps.googleusercontent.com', // [iOS] optional, if you want to specify the client ID of type iOS (otherwise, it is taken from GoogleService-Info.plist)
     });
   }
   var userInfo = null;

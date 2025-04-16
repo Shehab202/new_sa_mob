@@ -37,7 +37,7 @@
       android:requestLegacyExternalStorage="true">
         <meta-data
           android:name="com.google.android.geo.API_KEY"
-          android:value="AIzaSyAIPdQDlkHItPSXz1Vy2nyhbKIaV29qroY"/>
+          android:value="AIzaSyDPaYmuMFOA35lxIe511DCKBObq4WSO4qE"/>
             
         <meta-data
           android:name="com.google.firebase.messaging.default_notification_icon"
@@ -63,7 +63,7 @@
               android:host="yourcar-d.com"
               android:pathPrefix="/car" />
         </intent-filter>
-        <intent-filter>
+        <intent-filter android:autoVerify="true">
           <action android:name="android.intent.action.VIEW" />
           <category android:name="android.intent.category.DEFAULT" />
           <category android:name="android.intent.category.BROWSABLE" />
@@ -72,7 +72,7 @@
               android:host="yourcar-d.com"
               android:pathPrefix="/orders" />
         </intent-filter>
-        <intent-filter android:autoVerify="true">
+        <!-- <intent-filter android:autoVerify="true">
           <action android:name="android.intent.action.VIEW" />
           <category android:name="android.intent.category.DEFAULT" />
           <category android:name="android.intent.category.BROWSABLE" />
@@ -89,7 +89,7 @@
             android:scheme="https"
             android:host="test.yourcar-d.com"
             android:pathPrefix="/orders" />
-        </intent-filter>
+        </intent-filter> -->
       </activity>
     </application>
 </manifest>

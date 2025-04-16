@@ -19,7 +19,7 @@ const Swiper = (props) => {
 
     const renderItem = (item, index) => {
         return (
-            <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(100), alignSelf: 'center' }} key={index} disabled={deepPath ? !item.referenceType || item?.referenceType.id === "NONE" : false}
+            <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(100), alignSelf: 'center' }} key={deepPath ? item.id : index} disabled={deepPath ? !item.referenceType || item?.referenceType.id === "NONE" : false}
                 onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
                 {useNativeImage ? <Image source={{
                     uri: typeof item === 'object' ? item.image.includes('http') ? cdnImage(`${item.image}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item.image}`, 90, scaledWidth(100))
@@ -37,8 +37,8 @@ const Swiper = (props) => {
     if (data && data.length > 0) {
         return (
             <>
-                <Carousel sliderWidth={scaledWidth(overrideWidth ? overrideWidth : 100)} sliderHeight={scaledHeight(props.height)}
-                    itemWidth={scaledWidth(overrideWidth ? overrideWidth : 100)} itemHeight={scaledHeight(props.height)}
+                <Carousel sliderWidth={Math.round(scaledWidth(overrideWidth ? overrideWidth : 100))} sliderHeight={scaledHeight(props.height)}
+                    itemWidth={Math.round(scaledWidth(overrideWidth ? overrideWidth : 100))} itemHeight={scaledHeight(props.height)}
                     data={data} renderItem={({ item }, index) => renderItem(item, index)}
                     // layout={'default'}
                     ref={(r) => {
@@ -49,7 +49,7 @@ const Swiper = (props) => {
                     firstItem={alignment ? alignment : 0}
                     useScrollView={useScrollView}
                     activeSlideAlignment={"start"}
-                    autoplayDelay={1000} autoplayInterval={3000} loop={typeof loop === 'boolean' ? loop : true} autoplay={typeof autoPlay === 'boolean' ? autoPlay : true}
+                    autoplayDelay={3000} autoplayInterval={3000} loop={typeof loop === 'boolean' ? loop : true} autoplay={typeof autoPlay === 'boolean' ? autoPlay : true}
                     onSnapToItem={(index) => {
                         setCurrentIndex(index);
                         props.setIndex ? props.setIndex(index) : null;
@@ -69,7 +69,7 @@ const Swiper = (props) => {
                     }} />}
                     inactiveDotElement={<View style={{
                         ...defaultStyles.circle(1.8),
-                        marginHorizontal: scale(2.8), backgroundColor: "rgba(46, 124, 190, 0.2)"
+                        marginHorizontal: scale(2.8), backgroundColor: "rgba(46, 124, 190, 0.4)"
                     }} />} />}
             </>
         );
