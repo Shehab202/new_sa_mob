@@ -11,7 +11,8 @@ const ImagePicker = (props) => {
     const options = {
         mediaType: 'photo',
         quality: 0.7,
-        presentationStyle: 'overCurrentContext'
+        presentationStyle: 'overCurrentContext',
+        selectionLimit: props.limit ? props.limit : 1,
     }
 
     const cameraFn = () => {
@@ -24,7 +25,7 @@ const ImagePicker = (props) => {
                 // display permission needed msg
             }
             else if (response.assets && response.assets.length > 0) {
-                props.onDone({
+                props.onDone(props.limit ? response.assets : {
                     uri: response.assets[0].uri,
                     type: response.assets[0].type ? response.assets[0].type : 'image/png',
                     name: response.assets[0].fileName ? response.assets[0].fileName : 'fileName',
@@ -42,7 +43,7 @@ const ImagePicker = (props) => {
                 // display permission needed msg
             }
             else if (response.assets && response.assets.length > 0) {
-                props.onDone({
+                props.onDone(props.limit ? response.assets : {
                     uri: response.assets[0].uri,
                     type: response.assets[0].type ? response.assets[0].type : 'image/png',
                     name: response.assets[0].fileName ? response.assets[0].fileName : 'fileName',

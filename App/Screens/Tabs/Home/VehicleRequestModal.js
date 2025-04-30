@@ -162,7 +162,7 @@ const VehicleRequestModal = (props) => {
             });
         }
         console.log("VALUES:::: ", form);
-        createCarRequestApi(values).then(res => {
+        createCarRequestApi(form).then(res => {
             // console.log("RES REQ:::: ", res);
             setLoading(false);
             props.navigation.navigate('RequestSuccessModal');

@@ -790,6 +790,9 @@
         "paymentFailedMsg": "يمكنك العودة إلى السلة والمحاولة مرة أخرى",
         "fawtarNum": "رقم المفوتر",
         "serviceProvider": "مزود الخدمة",
-        "goPay": "جو باي"
+        "goPay": "جو باي",
+        "carRentalRequest": "طلب إيجار سيارة",
+        "uploadDocument": "إرفاق مستندات",
+        "documentsRequired": "المستندات مطلوبة"
     }
 }

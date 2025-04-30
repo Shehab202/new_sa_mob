@@ -90,13 +90,14 @@ const GatewayPayment = (props) => {
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
             <Header title={t('confirmPayment')} navigation={props.navigation} />
             <View style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, overflow: "hidden" }}>
-                {hideView ? null : <WebView style={{ flex: 1 }} javaScriptEnabled={true} originWhitelist={['*']}
+                {hideView ? null : <WebView style={{ width: scaledWidth(90), alignSelf: 'center' }} showsVerticalScrollIndicator={false} javaScriptEnabled={true} originWhitelist={['*']}
                     enableApplePay={true} useWebKit={true} automaticallyAdjustContentInsets={false}
                     renderLoading={<LottieLoading style={{ flex: 1 }} loading={loading} />}
-                    source={{ uri: `${API_ENDPOINT1}/payment/form?checkoutId=${data.payment.checkoutId}&brands=${data.payment.method.gateway}&lang=${rtl ? "ar" : "en"}&redirectTo=${APPLINK}` }}
+                    source={{ uri: `${WEB_LINK}/api/payment/form?checkoutId=${data.payment.checkoutId}&brands=${data.payment.method.gateway}&language=${rtl ? "ar" : "en"}&redirectTo=${WEB_LINK}` }}
                     onNavigationStateChange={(event) => {
-                        console.log("EVENT CHANGE:::: ", event);
-                        if (event.url.includes(APPLINK) && !event.url.includes("redirectTo") && !event.url.includes('redirectUrl')) {
+                        console.log("EVENT CHANGE:::: ", event.url);
+                        if (event.url.includes(WEB_LINK) && !event.url.includes("redirectTo")
+                            && !event.url.includes('redirectUrl') && !event.url.includes('shopOrigin')) {
                             onPaymentSuccess();
                         }
                     }}

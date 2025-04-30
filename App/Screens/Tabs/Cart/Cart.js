@@ -33,9 +33,9 @@ const Cart = (props) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
     const [loadingOrder, setLoadingOrder] = useState(false);
-    const [manualPaymentInfo, setManualPaymentInfo] = useState();
     const [keybaordShow, setKeybaordShow] = useState(false);
     const [notes, setNotes] = useState('');
+    const [documents, setDocuments] = useState();
 
     const dispatch = useDispatch();
 
@@ -87,46 +87,46 @@ const Cart = (props) => {
         });
     }
 
-    const confirmOrder = () => {
+    const confirmOrder = (paymentMethodForced = null) => {
         if (deliveryType === 'HOME' && !address) {
             ShowMessage(t('plsChooseAddress'), 'info');
             setLoadingOrder(false);
             return;
         }
-        if (!paymentMethod) {
+        let pM = paymentMethod || paymentMethodForced;
+        if (!pM) {
             ShowMessage(t('plsChoosePaymentMethod'), 'info');
             setLoadingOrder(false);
             return;
         }
-        if (paymentMethod.type === 'MANUAL' && !manualPaymentInfo) {
-            dispatch(refresh(['formList']));
+        if (pM.type === 'MANUAL' && !documents) {
+            ShowMessage(t('documentsRequired'), 'info');
             setLoadingOrder(false);
             return;
         }
         let _data = { car: cartData.car.id };
-        _data.payment = { method: paymentMethod.id };
+        _data.payment = { method: pM.id };
         _data.shipment = { deliveryMethod: deliveryType, fastShipment: expressActivated };
         if (deliveryType === 'HOME') {
             _data.shipment = { ..._data.shipment, address: address.id };
         }
-        if (paymentMethod.type === 'MANUAL') {
-            _data.payment.manualPaymentInfo = manualPaymentInfo;
+        if (pM.type === 'MANUAL') {
+            _data.documents = documents;
         }
         if (notes) {
             _data.notes = notes;
         }
         console.log("DATA ORDER CREATE:::: ", _data);
-        setManualPaymentInfo();
         setLoadingOrder(true);
         createCarOrderApi(_data).then(res => {
             // console.log("ORDER::: ", res.data);
             // console.log("CHECKOUT ID::: ", res.data.payment.checkoutId);
-            if (paymentMethod.type === 'GATEWAY') {
+            if (pM.type === 'GATEWAY') {
                 props.navigation.navigate('GatewayPayment', { data: res.data });
                 setLoadingOrder(false);
                 return;
             }
-            else if (paymentMethod.type === 'AUTOMATIC') {
+            else if (pM.type === 'AUTOMATIC') {
                 props.navigation.navigate('AutomaticReceiptModal', { id: res.data.id, payment: res.data.payment });
                 // props.navigation.navigate('OrderDetails', { id: res.data.id });
                 setLoadingOrder(false);
@@ -137,7 +137,7 @@ const Cart = (props) => {
             props.navigation.navigate('OrderConfirmedModal');
             setLoadingOrder(false);
         }).catch(error => {
-            // console.log("ERRROOOO ", error);
+            console.log("ERRROOOO ", error);
             // ShowMessage(error, 'fail');
             props.navigation.navigate('PaymentFailedModal');
             setLoadingOrder(false);
@@ -241,6 +241,9 @@ const Cart = (props) => {
     }
 
     const renderShipmentMethod = () => {
+        if (cartData.car.deliveryMethod.id === 'SHOWROOM') {
+            return;
+        }
         return (
             <View style={{
                 marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
@@ -252,23 +255,23 @@ const Cart = (props) => {
                 </View>
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale(8) }}>
-                    {cartData.car.deliveryMethod.id !== 'BOTH' && cartData.car.deliveryMethod.id === 'SHOWROOM' ? null : <TouchableOpacity activeOpacity={0.8} style={{
+                    <TouchableOpacity activeOpacity={0.8} style={{
                         flex: 1, backgroundColor: deliveryType === 'HOME' ? colors.buttonPrimary : "#ECECEC",
                         alignItems: 'center', justifyContent: "center", borderRadius: 20, paddingTop: scale(8), paddingBottom: scale(6)
                     }} onPress={() => {
                         setDeliveryType("HOME");
                     }}>
                         <Text color={deliveryType === 'HOME' ? "white" : "#636270"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('deliverToHome')}</Text>
-                    </TouchableOpacity>}
-                    {cartData.car.deliveryMethod.id === 'BOTH' ? <View style={{ marginHorizontal: scale(2) }} /> : null}
-                    {cartData.car.deliveryMethod.id !== 'BOTH' && cartData.car.deliveryMethod.id === 'HOME' ? null : <TouchableOpacity activeOpacity={0.8} style={{
+                    </TouchableOpacity>
+                    {cartData.car.deliveryMethod.id === 'HOME' ? null : <View style={{ marginHorizontal: scale(2) }} />}
+                    {cartData.car.deliveryMethod.id === 'BOTH' ? <TouchableOpacity activeOpacity={0.8} style={{
                         flex: 1, backgroundColor: deliveryType === 'SHOWROOM' ? colors.buttonPrimary : "#ECECEC",
                         alignItems: 'center', justifyContent: "center", borderRadius: 20, paddingTop: scale(8), paddingBottom: scale(6)
                     }} onPress={() => {
                         setDeliveryType("SHOWROOM");
                     }}>
                         <Text color={deliveryType === 'SHOWROOM' ? "white" : "#636270"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('recieveFromShowRoom')}</Text>
-                    </TouchableOpacity>}
+                    </TouchableOpacity> : null}
                 </View>
 
                 {deliveryType === 'HOME' ? <TouchableOpacity activeOpacity={0.8} style={{
@@ -365,13 +368,11 @@ const Cart = (props) => {
                         {/* {renderExpressShipment()} */}
                         {renderShipmentMethod()}
                         <DiscountInput value={cartData.payment.promocodeValue} onConfirmPromo={(code) => setPromoCode(code)} />
-                        {renderNotes()}
-                        <PaymentMethods submitTransferFrom={(values) => {
-                            setManualPaymentInfo(values);
-                            setLoadingOrder(true);
-                            setTimeout(() => {
-                                confirmOrder();
-                            }, 150);
+                        {/* {renderNotes()} */}
+                        <PaymentMethods overrideConfirmOrder={(paymentMethod) => {
+                            confirmOrder(paymentMethod);
+                        }} submitTransferFrom={(docs) => {
+                            setDocuments(docs);
                         }} />
                     </ScrollView>
                     {keybaordShow ? null : <Receipt product={cartData.car} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {

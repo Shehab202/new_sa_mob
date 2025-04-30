@@ -790,6 +790,9 @@
         "paymentFailedMsg": "You can go back to cart and try again",
         "fawtarNum": "Receipt number",
         "serviceProvider": "Service provider",
-        "goPay": "Go Pay"
+        "goPay": "Go Pay",
+        "carRentalRequest": "Car rental request",
+        "uploadDocument": "Upload documents",
+        "documentsRequired": "Documents required"
     }
 }

@@ -47,6 +47,7 @@ export default Images = {
     facebook: require('./facebook.png'),
     google: require('./google.png'),
     apple: require('./apple.png'),
+    applePayWhite: require('./applePayWhite.png'), 
     lock: require('./lock.png'),
     phoneCode: require('./phoneCode.png'),
     bell: require('./bell.png'),

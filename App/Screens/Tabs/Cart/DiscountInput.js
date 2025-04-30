@@ -13,44 +13,47 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 const DiscountInput = (props) => {
     const { t } = useTranslation();
     const { value } = props;
-    const { discountCode } = useSelector(state => ({
+    const { discountCode, company } = useSelector(state => ({
         discountCode: state.cart.discountCode,
+        company: state.auth.company
     }))
     const [code, setCode] = useState();
     const [loading, setLoading] = useState(false);
 
-    return (
-        <View style={{
-            marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
-            borderTopWidth: 1, paddingTop: scale(8), alignItems: "center"
-        }}>
+    if (company && company.enablePromocodes) {
+        return (
             <View style={{
-                alignSelf: 'stretch', borderRadius: 30, borderWidth: 1, borderColor: "rgba(123, 158, 188, 0.45)", flexDirection: 'row', alignItems: "center",
-                backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(6)
+                marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
+                borderTopWidth: 1, paddingTop: scale(8), alignItems: "center"
             }}>
-                <Image source={Images.discountGif} equalSize={10} resizeMode="contain" />
-                <View style={{ flex: 1, paddingHorizontal: scale(4) }}>
-                    <Text color="#141513" size={7} style={{ lineHeight: lineScale(8.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('discountCode')}</Text>
-                    <Input name="discount" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
-                        onChangeText={(text) => { setCode(text) }} placeholder={t('discountCode')} cursorColor="black" style={{ color: "black" }} />
+                <View style={{
+                    alignSelf: 'stretch', borderRadius: 30, borderWidth: 1, borderColor: "rgba(123, 158, 188, 0.45)", flexDirection: 'row', alignItems: "center",
+                    backgroundColor: "white", paddingHorizontal: scale(10), marginTop: scale(6)
+                }}>
+                    <Image source={Images.discountGif} equalSize={10} resizeMode="contain" />
+                    <View style={{ flex: 1, paddingHorizontal: scale(4) }}>
+                        <Text color="#141513" size={7} style={{ lineHeight: lineScale(8.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('discountCode')}</Text>
+                        <Input name="discount" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                            onChangeText={(text) => { setCode(text) }} placeholder={t('discountCode')} cursorColor="black" style={{ color: "black" }} />
+                    </View>
+
+                    {discountCode ? <TouchableOpacity activeOpacity={0.8} style={{
+                        backgroundColor: "#7EA91A", alignItems: "center", justifyContent: "center",
+                        ...defaultStyles.circle(7)
+                    }} disabled={true} onPress={() => {
+
+                    }}>
+                        <Icon name="check" type="FontAwesome" color="white" size={8} />
+                    </TouchableOpacity> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary}
+                        style={{ paddingHorizontal: scale(20) }} loading={loading} onPress={() => {
+                            props.onConfirmPromo(code);
+                        }} />}
                 </View>
 
-                {discountCode ? <TouchableOpacity activeOpacity={0.8} style={{
-                    backgroundColor: "#7EA91A", alignItems: "center", justifyContent: "center",
-                    ...defaultStyles.circle(7)
-                }} disabled={true} onPress={() => {
-
-                }}>
-                    <Icon name="check" type="FontAwesome" color="white" size={8} />
-                </TouchableOpacity> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary}
-                    style={{ paddingHorizontal: scale(20) }} loading={loading} onPress={() => {
-                        props.onConfirmPromo(code);
-                    }} />}
+                {value ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')}`} <Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${value}`} {`${t('discountCodeMsg2')}`}</Text> : null}
             </View>
-
-            {value ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')}`} <Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${value}`} {`${t('discountCodeMsg2')}`}</Text> : null}
-        </View>
-    );
+        );
+    }
 }
 
 export default DiscountInput;

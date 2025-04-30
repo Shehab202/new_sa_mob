@@ -132,7 +132,7 @@ export const confirmCodeUpdatePhoneApi = async (data, session) => {
                     Authorization: `Bearer ${session}`,
                 }
             } : {});
-            // console.log("RESPONSE::: ", response);
+        // console.log("RESPONSE::: ", response);
         if (response.ok) {
             return response.data;
         }
@@ -677,7 +677,16 @@ export const getCarForCartApi = async (params) => {
 
 export const createCarOrderApi = async (data) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/car-orders`, data);
+        let formData = new FormData();
+        Object.keys(data).map(key => {
+            formData.append(`${key}`, key === 'documents' ? data[key] : JSON.stringify(data[key]));
+        });
+        console.log("FORM DATA:::: ", formData);
+        let response = await Api.post(`${API_ENDPOINT1}/car-orders`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }, transformRequest: (data, headers) => {
+                return formData;
+            }
+        });
         if (response.ok) {
             return response.data;
         }
@@ -714,9 +723,13 @@ export const getCarOrderDetailApi = async (id) => {
     }
 }
 
-export const createCarRequestApi = async (data) => {
+export const createCarRequestApi = async (formData) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/car-requests`, data, { headers: { 'Content-Type': 'multipart/form-data' } });
+        let response = await Api.post(`${API_ENDPOINT1}/car-requests`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }, transformRequest: (data, header) => {
+                return formData;
+            }
+        });
         if (response.ok) {
             return response.data;
         }
@@ -822,6 +835,32 @@ export const getAdCategories = async (params) => {
 export const getAdsOfCategory = async (params) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/ads`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getServiceCategories = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/service-categories`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const createServiceRequestApi = async (data) => {
+    try {
+        let response = await Api.post(`${API_ENDPOINT1}/service-orders`, data);
         if (response.ok) {
             return response.data;
         }

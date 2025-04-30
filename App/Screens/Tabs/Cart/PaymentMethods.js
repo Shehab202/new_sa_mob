@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
-import { Icon, Image, RadioButton, Text, Input, LottieLoading, Empty } from '../../../Components';
+import { Icon, Image, RadioButton, Text, Input, LottieLoading, Empty, ImagePicker } from '../../../Components';
 import { API_ENDPOINT, API_ENDPOINT1 } from '../../../configs';
 import { clearCart, setPaymentMethod } from '../../../Redux/cart';
 import { getPaymentMethodsApi } from '../../../Utils/api';
@@ -25,6 +25,8 @@ const PaymentMethods = (props) => {
     const [loading, setLoading] = useState(false);
     const [paymentMethods, setPaymentMethods] = useState(paymentMethodsStore ? paymentMethodsStore : []);
     const [error, setError] = useState(false);
+    const [imagePickerVisible, setImagePickerVisible] = useState(false);
+    const [images, setImages] = useState([]);
 
     const dispatch = useDispatch();
 
@@ -48,6 +50,16 @@ const PaymentMethods = (props) => {
         getPaymentMethodsIfError();
     }, []);
 
+    const getPaymentMethodsWithoutApplePay = () => {
+        let _data = [...paymentMethods];
+        let index = _data.findIndex(x => x.gateway === 'APPLEPAY');
+        if (index !== -1) {
+            _data.splice(index, 1);
+            return _data;
+        }
+        return paymentMethods;
+    }
+
     const renderPaymentDetails = () => {
         if (company?.paymentDetails && company.paymentDetails.length > 0) {
             let _bullets = company.paymentDetails.map((item, index) => {
@@ -70,8 +82,29 @@ const PaymentMethods = (props) => {
         return;
     }
 
+    const renderApplePay = () => {
+        let _applePay = paymentMethods.find(x => x.gateway === 'APPLEPAY');
+        if (_applePay) {
+            return (
+                <TouchableOpacity activeOpacity={0.8} style={{
+                    alignSelf: "stretch", alignItems: "center", justifyContent: "center", borderRadius: 5, backgroundColor: "black",
+                    marginTop: scale(10), marginHorizontal: scale(2)
+                }} onPress={() => {
+                    setChosenMethod(_applePay);
+                    dispatch(setPaymentMethod(_applePay));
+                    props.overrideConfirmOrder(_applePay);
+                }}>
+                    <Image source={Images.applePayWhite} style={{ width: scaledWidth(14), height: scaledHeight(5) }} resizeMode="contain" />
+                </TouchableOpacity>
+            );
+        }
+    }
+
     const Row = (item) => {
         // console.log("PAYMENTS METHODS:::: ", item);
+        if (item.gateway === 'APPLEPAY') {
+            return;
+        }
         return (
             <TouchableOpacity style={{
                 borderColor: chosenMethod.id === item.id ? "black" : "#ECECEC", borderWidth: Platform.OS === 'ios' ? chosenMethod.id === item.id ? 1 : 0 : 1, borderRadius: 10,
@@ -89,6 +122,81 @@ const PaymentMethods = (props) => {
         );
     }
 
+    const renderBankTransferDetails = () => {
+        if (chosenMethod.id && chosenMethod.type === 'MANUAL' && chosenMethod.props.length > 0) {
+            return (
+                <View style={{ alignSelf: 'stretch' }}>
+                    <View style={{ alignSelf: "stretch" }}>
+                        {chosenMethod.props[0] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                            {`${chosenMethod.props[0].label} : ${chosenMethod.props[0].value}`}
+                        </Text> : null}
+                        {chosenMethod.props[1] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                            {`${chosenMethod.props[1].label} : ${chosenMethod.props[1].value}`}
+                        </Text> : null}
+                        {chosenMethod.props[2] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                            {`${chosenMethod.props[2].label} : ${chosenMethod.props[2].value}`}
+                        </Text> : null}
+                        {chosenMethod.props[3] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                            {`${chosenMethod.props[3].label} : ${chosenMethod.props[3].value}`}
+                        </Text> : null}
+                    </View>
+                    <View style={{ alignSelf: 'stretch', marginBottom: scale(10) }}>
+                        <TouchableOpacity activeOpacity={0.8} style={{
+                            alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2", flex: 1, paddingVertical: scale(10),
+                            backgroundColor: "white", paddingHorizontal: scale(10), flexDirection: 'row', alignItems: "center", marginTop: scale(6),
+                            ...defaultStyles.elevationGame(0.1, "black", 10, 4)
+                        }} onPress={() => {
+                            setImagePickerVisible(true);
+                        }}>
+                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('uploadDocument')}</Text>
+                        </TouchableOpacity>
+                        {renderImages()}
+                    </View>
+                    <ImagePicker visible={imagePickerVisible} dismiss={() => {
+                        setImagePickerVisible(false);
+                    }} onDone={(res) => {
+                        console.log("RES::::: ", res);
+                        setImages([res]);
+                        props.submitTransferFrom(res);
+                        setImagePickerVisible(false);
+                    }} />
+                </View>
+            );
+        }
+    }
+
+    const renderImages = () => {
+        if (images.length > 0) {
+            let _images = images.map((item, index) => {
+                return (
+                    <View key={index} style={{ padding: scale(6) }}>
+                        <TouchableOpacity activeOpacity={0.8} style={{
+                            position: 'absolute', top: 0, left: 0, zIndex: 101,
+                            backgroundColor: colors.highlight, alignItems: 'center', justifyContent: 'center', ...defaultStyles.circle(5)
+                        }} onPress={() => {
+                            let _images = [...images];
+                            _images.splice(index, 1);
+                            // setImages([..._images]);
+                            // props.submitTransferFrom([..._images]);
+                            setImages([]);
+                            props.submitTransferFrom();
+
+                        }}>
+                            <Icon name="close" type="AntDesign" color="white" size={7} />
+                        </TouchableOpacity>
+                        <Image source={{ uri: item.uri }} style={{ borderRadius: 10, overflow: "hidden" }} resizeMode="stretch" equalSize={12} />
+                    </View>
+                );
+            });
+            return (
+                <View style={{ flexDirection: 'row', flexWrap: "wrap", marginTop: scale(6) }}>
+                    {_images}
+                </View>
+            )
+        }
+        return;
+    }
+
     return (
         <View style={{
             marginTop: scale(10), borderTopColor: "#E9E9E9", marginHorizontal: scale(20),
@@ -98,29 +206,15 @@ const PaymentMethods = (props) => {
 
             {renderPaymentDetails()}
 
+            {renderApplePay()}
+
             <FlatList style={{ flex: 1, minHeight: scaledHeight(22) }} contentContainerStyle={{ marginTop: scale(12), marginBottom: scale(10) }}
                 numColumns={3} ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}
-                data={paymentMethods} keyExtractor={item => item.id}
+                data={getPaymentMethodsWithoutApplePay()} keyExtractor={item => item.id}
                 renderItem={({ item }) => Row(item)} showsVerticalScrollIndicator={false}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} />
 
-            {chosenMethod.id && chosenMethod.type === 'MANUAL' && chosenMethod.props.length > 0 ? <View style={{ alignSelf: "stretch" }}>
-                {chosenMethod.props[0] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                    {`${chosenMethod.props[0].label} : ${chosenMethod.props[0].value}`}
-                </Text> : null}
-                {chosenMethod.props[1] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                    {`${chosenMethod.props[1].label} : ${chosenMethod.props[1].value}`}
-                </Text> : null}
-                {chosenMethod.props[2] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                    {`${chosenMethod.props[2].label} : ${chosenMethod.props[2].value}`}
-                </Text> : null}
-                {chosenMethod.props[3] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                    {`${chosenMethod.props[3].label} : ${chosenMethod.props[3].value}`}
-                </Text> : null}
-            </View> : null}
-            {chosenMethod.id && chosenMethod.type === 'MANUAL' ? <TransferForm submitTransferFrom={(values) => {
-                submitTransferFrom(values);
-            }} /> : null}
+            {renderBankTransferDetails()}
         </View>
     );
 }

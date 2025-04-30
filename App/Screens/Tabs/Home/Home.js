@@ -12,7 +12,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import BenefitsList from './BenefitsList';
 import CarsInShipmentList from './CarsInShipmentList';
-import { getAppFeaturesApi, getCarBrandsApi, getCategoriesApi, getProductsApi, getSpecialListApi } from '../../../Utils/api';
+import { getAppFeaturesApi, getCarBrandsApi, getCategoriesApi, getProductsApi, getServiceCategories, getSpecialListApi } from '../../../Utils/api';
 import InteriorColorList from './InteriorColorList';
 import CarBrandList from './CarBrandList';
 import MostViewedList from './MostViewedList';
@@ -25,6 +25,7 @@ import Stories from '../../Stories/Stories';
 import { getAdsCategories } from '../../../Redux/slider';
 import FastImage from 'react-native-fast-image';
 import HomeVideo from './HomeVideo';
+import ServicesList from './ServicesList';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -43,17 +44,8 @@ const Home = (props) => {
     const [interiorColorCars, setInteriorColorCars] = useState([]);
     const [mostViewedCars, setMostViewedCars] = useState([]);
     const [nonSpecialList, setNonSpecialList] = useState([]);
+    const [serviceCategsList, setServiceCategsList] = useState([]);
     const [loading, setLoading] = useState(false);
-
-    const handleDeepLink = async () => {
-        const link = await Linking.getInitialURL();
-
-        if (link === null) {
-            return;
-        }
-
-        // Alert.alert(link);
-    }
 
     useEffect(() => {
         console.log("TOKEN::: ", token);
@@ -74,9 +66,9 @@ const Home = (props) => {
         try {
             setLoading(true);
             getAdsCategories();
-            const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes] = await Promise.all([
+            const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes, serviceCategsRes] = await Promise.all([
                 getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({ type: "IMPORT" }), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-                getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 })]);
+                getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 }), getServiceCategories({})]);
             console.log("SHIPMENT:::: ", categoriesRes.data);
             if (categoriesRes && categoriesRes.data) {
                 setCategoriesList(categoriesRes.data);
@@ -99,6 +91,9 @@ const Home = (props) => {
             }
             if (specialListRes && specialListRes.data) {
                 setNonSpecialList(specialListRes.data);
+            }
+            if (serviceCategsRes && serviceCategsRes.data) {
+                setServiceCategsList(serviceCategsRes.data);
             }
             setLoading(false);
         }
@@ -160,44 +155,30 @@ const Home = (props) => {
         );
     }
 
-    const renderExtraServices = () => {
+    const renderRequestVehicleBuy = () => {
         return (
-            <View style={{
-                alignSelf: 'stretch', backgroundColor: "#EBEBEB", borderRadius: 20,
-                marginTop: scale(14), paddingHorizontal: scale(20),
-                paddingBottom: scale(10), paddingTop: scale(10)
+            <TouchableOpacity activeOpacity={0.8} style={{
+                alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(10),
+                paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
+                backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
+            }} onPress={() => {
+                if (!token) {
+                    props.navigation.navigate('LoginModal');
+                    return;
+                }
+                props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
+                // props.navigation.navigate('WelcomeModal');
             }}>
-                <Text bold size={7} style={{ lineHeight: lineScale(9) }}>{t('extraServices')}</Text>
-                <View style={{ flexDirection: 'row', alignSelf: 'stretch', justifyContent: "space-between", paddingTop: scale(6) }}>
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                        props.navigation.navigate('ServiceUnavailableModal');
-                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <FastImage source={Images.accessories} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
-                        <Text size={6}>{t('ACCESSORIES')}</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                        props.navigation.navigate('ServiceUnavailableModal');
-                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <FastImage source={Images.spareParts} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
-                        <Text size={6}>{t('SPARE_PARTS')}</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                        props.navigation.navigate('ServiceUnavailableModal');
-                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <FastImage source={Images.maintenance} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
-                        <Text size={6}>{t('MAINTENANCE')}</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                        props.navigation.navigate('ServiceUnavailableModal');
-                    }} style={{ alignSelf: "stretch", alignItems: "center" }}>
-                        <FastImage source={Images.carWash} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
-                        <Text size={6}>{t('WASH_POLISH_PROTECT')}</Text>
-                    </TouchableOpacity>
+                <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
+                    <FastImage source={Images.carRequest} style={{ width: scaledWidth(7), height: scaledWidth(7) }} resizeMode="contain" />
                 </View>
-            </View>
+
+                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
+                    <Text size={7} color={"white"} style={{ lineHeight: lineScale(10) }}>{t('carSell')}</Text>
+                </View>
+
+                {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
+            </TouchableOpacity>
         );
     }
 
@@ -237,28 +218,7 @@ const Home = (props) => {
 
                             <CategoryList data={categoriesList} />
 
-                            <TouchableOpacity activeOpacity={0.8} style={{
-                                alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),
-                                paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
-                                backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
-                            }} onPress={() => {
-                                if (!token) {
-                                    props.navigation.navigate('LoginModal');
-                                    return;
-                                }
-                                props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
-                                // props.navigation.navigate('WelcomeModal');
-                            }}>
-                                <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
-                                    <FastImage source={Images.carRequest} style={{ width: scaledWidth(7), height: scaledWidth(7) }} resizeMode="contain" />
-                                </View>
-
-                                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                                    <Text size={7} color={"white"} style={{ lineHeight: lineScale(10) }}>{t('carSell')}</Text>
-                                </View>
-
-                                {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
-                            </TouchableOpacity>
+                            {renderHomeVideo()}
 
                             <BenefitsList data={benefits} />
                             <CarsInShipmentList data={shipmentCars} />
@@ -269,9 +229,9 @@ const Home = (props) => {
 
                             {renderAdSwiper()}
 
-                            {renderExtraServices()}
+                            {renderRequestVehicleBuy()}
 
-                            {renderHomeVideo()}
+                            <ServicesList data={serviceCategsList} />
 
                             <MostViewedList data={mostViewedCars} />
 
