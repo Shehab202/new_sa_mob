@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
+import FastImage from 'react-native-fast-image';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Text } from '../../../Components';
 import { API_ENDPOINT, PHONE_REG_EXP } from '../../../configs';
-import { clearCart, setPaymentMethod } from '../../../Redux/cart';
+import { clearCart, modifyCart, setPaymentMethod } from '../../../Redux/cart';
 import { refresh } from '../../../Redux/list';
-import { createCarOrderApi, getCarForCartApi } from '../../../Utils/api';
+import { addCarToCartApi, createCarOrderApi, getCarForCartApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
+import { cdnImage } from '../../../Utils/HelperFunctions';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 import ShowMessage from '../../../Utils/ShowMessage';
 import DiscountInput from './DiscountInput';
@@ -19,23 +21,27 @@ import Receipt from './Receipt';
 const Cart = (props) => {
     const { t, i18n } = useTranslation();
     const { insideNav } = props.route.params || {};
-    const { products, rtl, paymentMethod, company } = useSelector(state => ({
-        products: state.cart.products,
+    const { cartData, cartOptions, rtl, paymentMethod, company } = useSelector(state => ({
+        cartData: state.cart.cartDetails,
+        cartOptions: state.cart.cartOptions,
         rtl: state.lang.rtl,
         paymentMethod: state.cart.paymentMethod,
-        company: state.auth.company
+        company: state.auth.company,
     }));
     const [expressActivated, setExpressActivated] = useState(false);
     const [promoCode, setPromoCode] = useState('');
+    const [promoCodeLoading, setPromoCodeLoading] = useState(false);
     const [deliveryType, setDeliveryType] = useState('HOME');
     const [address, setAddress] = useState();
-    const [cartData, setCartData] = useState();
+    // const [cartData, setCartData] = useState();
+    // const [cartOptions, setCartOptions] = useState();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
     const [loadingOrder, setLoadingOrder] = useState(false);
     const [keybaordShow, setKeybaordShow] = useState(false);
     const [notes, setNotes] = useState('');
     const [documents, setDocuments] = useState();
+    const [addons, setAddons] = useState(cartOptions && cartOptions.addons ? cartOptions.addons ?? [] : []);
 
     const dispatch = useDispatch();
 
@@ -59,32 +65,47 @@ const Cart = (props) => {
     }, []);
 
     useEffect(() => {
-        if (products.length > 0) {
-            getCarForCart();
+        if (cartData.car) {
+            editCart();
         }
-    }, [products, expressActivated, promoCode]);
+    }, [expressActivated, promoCode, addons]);
 
-    const getCarForCart = () => {
-        if (!cartData)
-            setLoading(true);
-        let params = {};
+    const editCart = async () => {
+        let body = { car: cartData.car.id };
         if (expressActivated) {
-            params.fastShipment = true;
+            body.fastShipment = true;
+        }
+        else {
+            body.fastShipment = false;
         }
         if (promoCode) {
-            params.promocode = promoCode;
+            setPromoCodeLoading(true);
+            body.promocode = promoCode;
         }
-        getCarForCartApi(params).then(res => {
-            setCartData(res.data);
-            console.log("CAR CART::::: ", res.data);
-            setDeliveryType(res.data.car.deliveryMethod.id === 'BOTH' ? "HOME" : res.data.car.deliveryMethod.id);
+        else {
+            if (cartOptions.promocode)
+                setPromoCodeLoading(true);
+            body.promocode = null;
+        }
+        if (addons.length > 0) {
+            body.addons = addons;
+        }
+        else {
+            body.addons = [];
+        }
+        try {
+            let res = await modifyCart(body);
+            setDeliveryType(res.data.cartDetails.car.deliveryMethod.id === 'BOTH' ? "HOME" : res.data.cartDetails.car.deliveryMethod.id);
             setLoading(false);
+            setPromoCodeLoading(false);
             setError(false);
-        }).catch(error => {
-            console.log("ERROR CART::: ", error);
-            setError(true);
+        }
+        catch (error) {
+            console.log("ERROR ADD CART::: ", error);
+            ShowMessage(error, 'fail');
+            setPromoCodeLoading(false);
             setLoading(false);
-        });
+        }
     }
 
     const confirmOrder = (paymentMethodForced = null) => {
@@ -134,7 +155,7 @@ const Cart = (props) => {
                 // clearCart();
                 return;
             }
-            props.navigation.navigate('OrderConfirmedModal');
+            props.navigation.navigate('OrderConfirmedModal', { bankTransfer: pM.type === "MANUAL" });
             setLoadingOrder(false);
         }).catch(error => {
             console.log("ERRROOOO ", error);
@@ -154,7 +175,7 @@ const Cart = (props) => {
                 marginHorizontal: scale(20), borderWidth: 1, borderRadius: 20, borderColor: "#ECECEC",
                 paddingHorizontal: scale(5), paddingVertical: scale(5), flexDirection: 'row', alignItems: "center"
             }}>
-                <Image source={{ uri: `${cartData.car.image}` }} resizeMode="cover"
+                <FastImage source={{ uri: cdnImage(cartData.car.image, 80, scaledWidth(38)) }} resizeMode="cover"
                     style={{ borderRadius: 15, overflow: "hidden", width: scaledWidth(38), height: scaledWidth(30) }} />
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof cartData.car.name === 'object' ? cartData.car.name[lang()] : cartData.car.name}</Text>
@@ -163,7 +184,7 @@ const Cart = (props) => {
                         {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(cartData.car.priceExchange)}`}</Text> : null}
                     </View>
                     {cartData.car.interiorColor && (cartData.car.interiorColor.code || cartData.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
-                        <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
+                        <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 7 : 8.5) }}>{`${t('color')}: `}</Text>
                         <View style={{ marginHorizontal: scale(4), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(3), borderColor: "#E9E9E9", borderWidth: 1 }}>
                             {cartData.car.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code.includes('#') ? '' : '#'}${cartData.car.interiorColor.code}` }} /> : null}
                             <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
@@ -327,7 +348,7 @@ const Cart = (props) => {
         );
     }
 
-    if (products.length === 0 || !cartData) {
+    if (!cartData.car || !cartData) {
         return (
             <View style={{
                 flex: 1, backgroundColor: colors.statusBarPrimary
@@ -367,7 +388,7 @@ const Cart = (props) => {
                         {renderVehicle()}
                         {/* {renderExpressShipment()} */}
                         {renderShipmentMethod()}
-                        <DiscountInput value={cartData.payment.promocodeValue} onConfirmPromo={(code) => setPromoCode(code)} />
+                        <DiscountInput value={cartData.payment.promocodeValue} loading={promoCodeLoading} onConfirmPromo={(code) => setPromoCode(code)} />
                         {/* {renderNotes()} */}
                         <PaymentMethods overrideConfirmOrder={(paymentMethod) => {
                             confirmOrder(paymentMethod);
@@ -375,8 +396,10 @@ const Cart = (props) => {
                             setDocuments(docs);
                         }} />
                     </ScrollView>
-                    {keybaordShow ? null : <Receipt product={cartData.car} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {
+                    {keybaordShow ? null : <Receipt product={cartData.car} cartOptions={cartOptions} loading={loadingOrder} payment={cartData.payment} confirmOrder={() => {
                         confirmOrder();
+                    }} onChangeAddons={(addons) => {
+                        setAddons(addons);
                     }} />}
                 </View>
             </KeyboardAvoidingView>

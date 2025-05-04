@@ -1,3 +1,4 @@
+import Clipboard from '@react-native-clipboard/clipboard';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
@@ -10,6 +11,7 @@ import { getPaymentMethodsApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import ShowMessage from '../../../Utils/ShowMessage';
 import TransferForm from './TransferForm';
 
 const PaymentMethods = (props) => {
@@ -130,12 +132,28 @@ const PaymentMethods = (props) => {
                         {chosenMethod.props[0] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
                             {`${chosenMethod.props[0].label} : ${chosenMethod.props[0].value}`}
                         </Text> : null}
-                        {chosenMethod.props[1] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                            {`${chosenMethod.props[1].label} : ${chosenMethod.props[1].value}`}
-                        </Text> : null}
-                        {chosenMethod.props[2] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                            {`${chosenMethod.props[2].label} : ${chosenMethod.props[2].value}`}
-                        </Text> : null}
+                        {chosenMethod.props[1] ? <View style={{ alignSelf: 'stretch', flexDirection: 'row' }}>
+                            <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                                {`${chosenMethod.props[1].label} : ${chosenMethod.props[1].value}`}
+                            </Text>
+                            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                                Clipboard.setString(`${chosenMethod.props[1].value}`);
+                                ShowMessage(t('doneCopy'), 'info');
+                            }} style={{ marginHorizontal: scale(6) }}>
+                                <Icon name="copy-outline" type="Ionicons" color="#808080" size={8} />
+                            </TouchableOpacity>
+                        </View> : null}
+                        {chosenMethod.props[2] ? <View style={{ alignSelf: 'stretch', flexDirection: 'row' }}>
+                            <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
+                                {`${chosenMethod.props[2].label} : ${chosenMethod.props[2].value}`}
+                            </Text>
+                            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                                Clipboard.setString(`${chosenMethod.props[2].value}`);
+                                ShowMessage(t('doneCopy'), 'info');
+                            }} style={{ marginHorizontal: scale(6) }}>
+                                <Icon name="copy-outline" type="Ionicons" color="#808080" size={8} />
+                            </TouchableOpacity>
+                        </View> : null}
                         {chosenMethod.props[3] ? <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
                             {`${chosenMethod.props[3].label} : ${chosenMethod.props[3].value}`}
                         </Text> : null}

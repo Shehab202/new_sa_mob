@@ -15,7 +15,7 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 const Receipt = (props) => {
     const { t } = useTranslation();
     const navigation = useNavigation();
-    const { product, payment, loading, confirmOrder } = props;
+    const { product, payment, loading, confirmOrder, cartOptions, onChangeAddons } = props;
     const { rtl } = useSelector((state) => ({
         rtl: state.lang.rtl,
     }));
@@ -31,6 +31,37 @@ const Receipt = (props) => {
         }
     };
 
+    const calculatePrice = (amount, type) => {
+        if (type === 'PERCENTAGE') {
+            return product.priceAfterOffer * amount / 100;
+        }
+        return amount;
+    }
+
+    const renderAddons = () => {
+        let _addons = cartOptions.addons.map(item => {
+            let addon = product.addons.find(x => x.id === item);
+            if (addon) {
+                return (
+                    <View key={`${item}`} style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                        <View style={{ alignSelf: 'stretch', flexDirection: 'row', flex: 1 }}>
+                            <View style={{ marginTop: scale(Platform.OS === 'ios' ? 8 : 6), backgroundColor: colors.buttonPrimary, ...defaultStyles.circle(2) }} />
+                            <View style={{ marginHorizontal: scale(2) }} />
+                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{addon.name}</Text>
+                        </View>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(calculatePrice(addon.amount, addon.type))}`}</Text>
+                    </View>
+                );
+            }
+            return;
+        });
+        return (
+            <View style={{ marginTop: scale(6), alignSelf: 'stretch' }}>
+                {_addons}
+            </View>
+        );
+    }
+
     const renderDetails = () => {
         if (!showDetails) {
             return;
@@ -39,32 +70,65 @@ const Receipt = (props) => {
             <View style={{ alignSelf: 'stretch', marginTop: scale(10) }}>
                 <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingBottom: scale(6), flexDirection: 'row' }}>
                     <View style={{ flex: 1 }}>
-                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Total Price')}</Text>
+                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carValue')}</Text>
                         {renderIncExMessage()}
                     </View>
-                    <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.finalPrice)}`}</Text>
+                    <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.priceAfterOffer)}`}</Text>
                 </View>
 
+                {cartOptions.addons && cartOptions.addons.length > 0 ? <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
+                    <View style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', justifyContent: "space-between" }}>
+                        <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(9) }}>{t('addons')}</Text>
+                        <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                            navigation.navigate("AddonsModal", {
+                                car: product, onConfirm: (addons) => {
+                                    onChangeAddons(addons);
+                                    navigation.pop();
+                                }
+                            })
+                        }} style={{
+                            alignItems: 'center', justifyContent: 'center', backgroundColor: "#EEEEEE", borderRadius: 15, paddingHorizontal: scale(8),
+                            paddingVertical: scale(2), flexDirection: 'row',
+                        }}>
+                            <Icon name="edit" type="MaterialIcons" color={"#636270"} size={8} />
+                            <View style={{ marginHorizontal: scale(2) }} />
+                            <Text color="#636270" size={6.5} style={{ lineHeight: lineScale(9) }}>{t('edit')}</Text>
+                        </TouchableOpacity>
+                    </View>
+
+                    {renderAddons()}
+                </View> : null}
+
                 <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
+                    {payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.fastShipment)}`}</Text>
+                    </View> : null}
+
+                    <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('totalCarValue')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.priceAfterAddons)}`}</Text>
+                    </View>
+
+                    {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.promocodeValue)}`}</Text>
+                    </View> : null}
+
+                    {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
+                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('totalAfterDiscount')}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.priceAfterDiscount)}`}</Text>
+                    </View> : null}
+
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
                     </View>
 
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.remainder)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.remainder)}`}</Text>
                     </View>
-
-                    {payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.fastShipment)}`}</Text>
-                    </View> : null}
-
-                    {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                        <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                        <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.promocodeValue)}`}</Text>
-                    </View> : null}
                 </View>
             </View>
         );

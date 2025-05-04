@@ -132,4 +132,5 @@ export default Images = {
     paymentFailedGif: require('./paymentFailed.gif'),
     copyImg: require('./copy.png'),
     goPayImg: require('./GoPay.png'),
+    starGif: require('./star.gif'),
 };

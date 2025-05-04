@@ -2,8 +2,8 @@
 // export const API_SOKET = '';
 
 export const API_ENDPOINT = 'https://www.yourcar-d.com/Sayartk-Backend';
-export const API_ENDPOINT1 = 'https://api.yourcar-d.com/api';
-export const API_ENDPOINT1_ASSET = 'https://api.yourcar-d.com';
+export const API_ENDPOINT1 = 'https://test-api.yourcar-d.com/api';
+export const API_ENDPOINT1_ASSET = 'https://test-api.yourcar-d.com';
 // https://test-api.yourcar-d.com/api
 // https://api.yourcar-d.com/api
 
@@ -13,15 +13,15 @@ export const API_ENDPOINT1_ASSET = 'https://api.yourcar-d.com';
 // http://apis-test.195.35.56.151.sslip.io/api New test API
 // http://apis.195.35.56.151.sslip.io/api New production API
 
-export const API_SOKET = 'wss://api.yourcar-d.com';
+export const API_SOKET = 'wss://test-api.yourcar-d.com';
 // wss://test-api.yourcar-d.com
 // wss://api.yourcar-d.com
 export const API_PAYMENT = 'https://oppwa.com';
 // https://eu-test.oppwa.com
 // https://oppwa.com
-export const WEB_LINK = 'https://www.yourcar-d.com';
+export const WEB_LINK = 'https://www.test.yourcar-d.com';
 // https://www.test.yourcar-d.com
-// https://www.yourcar-d.com
+// https://www.yourcar-d.comß
 export const DEFAULT_RTL = true;
 
 export const PHONE_REG_EXP = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
@@ -29,7 +29,7 @@ export const PASSWORD_REG_EXP = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[
 
 export const GOOGLE_PLACES_APIKEY = 'AIzaSyDPaYmuMFOA35lxIe511DCKBObq4WSO4qE';
 export const GOOGLE_MAPS_GEOCODING = "https://maps.googleapis.com/maps/api/geocode/json";
-export const APPLINK = "https://yourcar-d.com/";
+export const APPLINK = "https://test.yourcar-d.com/";
 // https://test.yourcar-d.com/
 // https://yourcar-d.com/
 

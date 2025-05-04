@@ -13,6 +13,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import { parsePagedQueryData } from '../../../Utils/HelperFunctions';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 import ShowMessage from '../../../Utils/ShowMessage';
+import ReceiptOrderDetails from './ReceiptOrderDetails';
 
 const OrderDetails = (props) => {
     const { t, i18n } = useTranslation();
@@ -67,7 +68,7 @@ const OrderDetails = (props) => {
                         {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text> {`${parseInt(data.car.priceExchange)}`}</Text> : null}
                     </View>
                     {data.car.interiorColor && (data.car.interiorColor.code || data.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
-                        <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('color')}: `}</Text>
+                        <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 6.5 : 8.5) }}>{`${t('color')}: `}</Text>
                         <View style={{ marginHorizontal: scale(2), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(2), borderColor: "#E9E9E9", borderWidth: 1 }}>
                             {data.car.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${data.car.interiorColor.code.includes('#') ? '' : '#'}${data.car.interiorColor.code}` }} /> : null}
                             <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
@@ -196,40 +197,8 @@ const OrderDetails = (props) => {
 
                     {renderCancelReason()}
                 </ScrollView>
-                <View style={{
-                    alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),
-                    shadowOpacity: Platform.OS === 'ios' ? 0.3 : 0.6,
-                    shadowColor: '#000000',
-                    shadowRadius: 10,
-                    shadowOffset: { width: 0, height: 4 }, borderWidth: Platform.OS === 'ios' ? 0 : 1, borderColor: "rgba(0, 0, 0, 0.11)",
-                }}>
-                    <View style={{ alignSelf: 'stretch', paddingTop: scale(12), paddingBottom: scale(6), paddingHorizontal: scale(20) }}>
-                        <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.carOrderAdvance)}`}</Text>
-                        </View>
 
-                        <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.remainder)}`}</Text>
-                        </View>
-
-                        {data.payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}><Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.fastShipment)}`}</Text>
-                        </View> : null}
-
-                        {data.payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                            <Text color="#717171" size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text color={"#717171"} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.promocodeValue)}`}</Text>
-                        </View> : null}
-
-                        <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
-                            <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Total Price')}</Text>
-                            <Text color={colors.textSecondary} bold size={7} style={{ lineHeight: lineScale(9) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.payment.finalPrice)}`}</Text>
-                        </View>
-                    </View>
-                </View>
+                <ReceiptOrderDetails product={data} cartOptions={data.payment.addons} payment={data.payment} />
             </View>
         </View>
     );

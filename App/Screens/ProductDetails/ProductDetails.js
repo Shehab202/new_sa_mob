@@ -18,7 +18,7 @@ import SimilarProducts from './SimilarProducts';
 import CarProductItem from '../../Components/CarProductItem';
 import { refresh } from '../../Redux/list';
 import ShowMessage from '../../Utils/ShowMessage';
-import { modifyCart } from '../../Redux/cart';
+import { handleAddToCart, modifyCart } from '../../Redux/cart';
 import ProductVideo from './ProductVideo';
 import { StackActions } from '@react-navigation/native';
 
@@ -26,11 +26,10 @@ const ProductDetails = (props) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();
     const { id, subPage } = props.route.params || {};
-    const { user, token, rtl, products, oldVersion } = useSelector((state) => ({
+    const { user, token, rtl, oldVersion } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
-        products: state.cart.products,
         oldVersion: state.network.oldVersion,
     }));
     const [loading, setLoading] = useState(false);
@@ -113,30 +112,8 @@ const ProductDetails = (props) => {
         }
     }
 
-    const addToCart = async () => {
-        if (!user.id) {
-            props.navigation.navigate('LoginModal');
-            return;
-        }
-        if (products.length > 0 && products[0].id === data.id) {
-            ShowMessage(t('productExists'), 'info');
-            return;
-        }
-        if (products.length > 0 && products[0].id !== data.id) {
-            props.navigation.navigate('AddToCartSuccessModal', {
-                replace: true, addOnConfirm: async () => {
-                    let response = await modifyCart([data], data.priceAfterOffer);
-                    if (response) {
-                        props.navigation.navigate('AddToCartSuccessModal');
-                    }
-                }
-            });
-            return;
-        }
-        let response = await modifyCart([data], data.priceAfterOffer);
-        if (response) {
-            props.navigation.navigate('AddToCartSuccessModal');
-        }
+    const handleCartOptions = async () => {
+        handleAddToCart(data);
     }
 
     const lang = () => {
@@ -226,6 +203,30 @@ const ProductDetails = (props) => {
         );
     }
 
+    const renderAddonsTitle = () => {
+        if (data.addons && data.addons.length > 0) {
+            return (
+                <View style={{
+                    borderTopWidth: 1, borderBottomWidth: 1, borderColor: "#E9E9E9", paddingTop: scale(6), paddingBottom: scale(8),
+                    flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20)
+                }}>
+                    <Image source={Images.starGif} equalSize={7} />
+                    <Text size={7}>{t('benefitFrom')}</Text>
+                    <TouchableOpacity activeOpacity={0.8} style={{ marginHorizontal: scale(2) }} onPress={() => {
+                        props.navigation.navigate('AddonsModal', {
+                            car: data, unavailable: subPage || data.status && data.status.id !== 'AVAILABLE', onConfirm: (addons) => {
+                                props.navigation.pop();
+                                handleAddToCart(data, addons);
+                            }
+                        });
+                    }}>
+                        <Text size={7} bold line color={colors.textSecondary}>{t('addons1')}</Text>
+                    </TouchableOpacity>
+                </View>
+            );
+        }
+    }
+
     const renderAction = () => {
         if (subPage || data.status && data.status.id !== 'AVAILABLE') {
             return (
@@ -244,7 +245,7 @@ const ProductDetails = (props) => {
             <>
                 <Button title={t('orderNow')} size={7.5} color="white" elevation={2} backgroundColor={colors.buttonPrimary} radius={20}
                     style={{ flex: 1, paddingVertical: 0, borderWidth: 0, paddingTop: scale(4), paddingBottom: scale(6) }} onPress={() => {
-                        addToCart();
+                        handleCartOptions();
                     }} />
                 <View style={{ marginHorizontal: scale(4) }} />
 
@@ -299,6 +300,7 @@ const ProductDetails = (props) => {
                         {renderInstallment()}
                         {renderShipmentInfo()}
                         {renderColors()}
+                        {renderAddonsTitle()}
                         <ShareDetails id={data.id} shareData={{ model: data.model, name: data.name, priceAfterOffer: data.priceAfterOffer, image: data.image }}
                             views={data.numberOfViews} isFav={data.favorite} />
                         <ProductSpecs data={data} />

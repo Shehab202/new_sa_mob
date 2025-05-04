@@ -6,7 +6,7 @@ import Icon from './Icon';
 
 const RadioButton = (props) => {
 
-    const { style, active, circle, borderRadius, innerBorderRadius, size, innerSize,
+    const { style, active, circle, borderRadius, innerBorderRadius, size, innerSize, inActiveBorderColor,
         borderColor, innerColor, backgroundColor, disabled, onPress, check, borderWidth, toggle, } = props;
 
     const [isActive, setIsActive] = useState(active);
@@ -15,21 +15,21 @@ const RadioButton = (props) => {
     let _innerSize = innerSize || 3.8;
 
     useEffect(() => {
-        if (!disabled) {
-            setIsActive(active);
-        }
+        setIsActive(active);
     }, [active]);
 
     return (
         <TouchableOpacity style={[{
-            borderRadius: borderRadius || 6, borderWidth: borderWidth || 1.5, borderColor: isActive ? borderColor ? borderColor : colors.buttonPrimary : '#D0D0D0',
+            borderRadius: borderRadius || 6, borderWidth: borderWidth || 1.5, borderColor: isActive ? borderColor ? borderColor : colors.buttonPrimary : inActiveBorderColor ? inActiveBorderColor : '#D0D0D0',
             alignItems: 'center', justifyContent: 'center', width: scaledWidth(_size), height: scaledWidth(_size), overflow: "hidden",
         }, circle && { width: scaledWidth(_size), height: scaledWidth(_size), borderRadius: scaledWidth(_size) / 2, borderWidth: borderWidth || 1 }, backgroundColor && { backgroundColor: backgroundColor }, style]}
             disabled={disabled} onPress={() => {
                 if (!toggle) {
                     setIsActive(!isActive);
                 }
-                onPress(!isActive);
+                if (onPress) {
+                    onPress(!isActive);
+                }
             }}>
             {isActive ? <View style={[{
                 width: scaledWidth(_innerSize), height: scaledWidth(_innerSize), alignSelf: 'center', backgroundColor: innerColor ? innerColor : colors.textTriary,

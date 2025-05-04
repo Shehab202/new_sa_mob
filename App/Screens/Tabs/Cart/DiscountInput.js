@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Platform, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import Images from '../../../Assets/Images';
 import { Icon, Image, RadioButton, Text, Input, Button } from '../../../Components';
@@ -12,13 +12,13 @@ import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/resp
 
 const DiscountInput = (props) => {
     const { t } = useTranslation();
-    const { value } = props;
+    const { value, loading } = props;
     const { discountCode, company } = useSelector(state => ({
         discountCode: state.cart.discountCode,
         company: state.auth.company
     }))
     const [code, setCode] = useState();
-    const [loading, setLoading] = useState(false);
+    const inpRef = useRef();
 
     if (company && company.enablePromocodes) {
         return (
@@ -34,17 +34,28 @@ const DiscountInput = (props) => {
                     <View style={{ flex: 1, paddingHorizontal: scale(4) }}>
                         <Text color="#141513" size={7} style={{ lineHeight: lineScale(8.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('discountCode')}</Text>
                         <Input name="discount" containerStyle={{ alignSelf: 'stretch', flex: 1 }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
+                            customRef={r => inpRef.current = r}
                             onChangeText={(text) => { setCode(text) }} placeholder={t('discountCode')} cursorColor="black" style={{ color: "black" }} />
                     </View>
 
-                    {discountCode ? <TouchableOpacity activeOpacity={0.8} style={{
-                        backgroundColor: "#7EA91A", alignItems: "center", justifyContent: "center",
-                        ...defaultStyles.circle(7)
-                    }} disabled={true} onPress={() => {
+                    {value ? <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <TouchableOpacity activeOpacity={0.8} style={{
+                            backgroundColor: "#7EA91A", alignItems: "center", justifyContent: "center",
+                            ...defaultStyles.circle(7)
+                        }} disabled={true} onPress={() => {
 
-                    }}>
-                        <Icon name="check" type="FontAwesome" color="white" size={8} />
-                    </TouchableOpacity> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary}
+                        }}>
+                            <Icon name="check" type="FontAwesome" color="white" size={8} />
+                        </TouchableOpacity>
+                        <View style={{ marginHorizontal: scale(4) }} />
+                        <TouchableOpacity activeOpacity={0.8} style={{ alignItems: "center", justifyContent: "center" }} onPress={() => {
+                            inpRef.current.clear();
+                            setCode('');
+                            props.onConfirmPromo(null);
+                        }}>
+                            {loading ? <ActivityIndicator color={"black"} /> : <Icon name="closecircleo" type="AntDesign" color={"black"} size={10} />}
+                        </TouchableOpacity>
+                    </View> : <Button title={t('activate')} radius={20} size={6} color="white" backgroundColor={colors.buttonPrimary}
                         style={{ paddingHorizontal: scale(20) }} loading={loading} onPress={() => {
                             props.onConfirmPromo(code);
                         }} />}

@@ -664,7 +664,7 @@ export const getAppFAQApi = async (params) => {
 
 export const getCarForCartApi = async (params) => {
     try {
-        let response = await Api.post(`${API_ENDPOINT1}/cart/prepare`, params);
+        let response = await Api.get(`${API_ENDPOINT1}/cart/prepare`, params);
         if (response.ok) {
             return response.data;
         }

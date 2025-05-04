@@ -7,7 +7,7 @@ import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, 
 import { API_ENDPOINT1, API_PAYMENT, APPLINK, PHONE_REG_EXP, WEB_LINK } from '../../../configs';
 import { clearCart, setPaymentMethod } from '../../../Redux/cart';
 import { refresh } from '../../../Redux/list';
-import { createCarOrderApi, getCarForCartApi, getCarOrderDetailApi } from '../../../Utils/api';
+import { createCarOrderApi, getCarOrderDetailApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';

@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { Text, Image, Icon, Button } from '../Components';
 import ShowMessage from '../Utils/ShowMessage';
 import { API_ENDPOINT, APPLINK } from '../configs';
-import { modifyCart } from "../Redux/cart";
+import { handleAddToCart, modifyCart } from "../Redux/cart";
 import { refresh } from "../Redux/list";
 import axios from 'axios';
 import Share from 'react-native-share';
@@ -39,13 +39,10 @@ const CarProductItem = props => {
     const navigation = useNavigation();
     const { t, i18n } = useTranslation();
     const dispatch = useDispatch();
-    const { user, token, rtl, cartPrice, cartProducts, cartCount, company } = useSelector((state) => ({
+    const { user, token, rtl, company } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
-        cartPrice: state.cart.price,
-        cartProducts: state.cart.products,
-        cartCount: state.cart.productsCount,
         company: state.auth.company,
     }));
 
@@ -53,7 +50,6 @@ const CarProductItem = props => {
     const [loadingFav, setLoadingFav] = useState(false);
     const [modalLoginVisible, setModalLoginVisible] = useState(false);
     const [loadingShare, setLoadingShare] = useState(false);
-    const [inCart, setInCart] = useState(false);
     const [modalRemoveFromCart, setModalRemoveFromCart] = useState(false);
     const [modalWarningVisible, setModalWarningVisible] = useState(false);
     const [modalExistCartVisible, setModalExistCartVisible] = useState(false);
@@ -73,14 +69,6 @@ const CarProductItem = props => {
     useEffect(() => {
         setFav(props.fav ? props.fav : data.favorite);
     }, [data]);
-
-    useEffect(() => {
-        if (cartProducts.findIndex(x => x.id === (data.id ? data.id : data._id)) !== -1) {
-            setInCart(true);
-        } else {
-            setInCart(false);
-        }
-    }, [cartProducts]);
 
     let share = async () => {
         setLoadingShare(true);
@@ -127,30 +115,8 @@ const CarProductItem = props => {
             });
     };
 
-    const addToCart = async () => {
-        if (!user.id) {
-            navigation.navigate('LoginModal');
-            return;
-        }
-        if (cartProducts.length > 0 && cartProducts[0].id === data.id) {
-            ShowMessage(t('productExists'), 'info');
-            return;
-        }
-        if (cartProducts.length > 0 && cartProducts[0].id !== data.id) {
-            navigation.navigate('AddToCartSuccessModal', {
-                replace: true, addOnConfirm: async () => {
-                    let response = await modifyCart([data], data.priceAfterOffer);
-                    if (response) {
-                        navigation.navigate('AddToCartSuccessModal');
-                    }
-                }
-            });
-            return;
-        }
-        let response = await modifyCart([data], data.priceAfterOffer);
-        if (response) {
-            navigation.navigate('AddToCartSuccessModal');
-        }
+    const handleCartOptions = async () => {
+        handleAddToCart(data);
     }
 
     let addRemoveFav = (isFav = false) => {
@@ -327,7 +293,7 @@ const CarProductItem = props => {
     const renderReserveButton = () => {
         return (
             <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
-                addToCart();
+                handleCartOptions();
             }}>
                 <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type.id === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
                 <View style={{ marginHorizontal: scale(2) }} />

@@ -12,8 +12,8 @@ import defaultStyles from '../Utils/defaultStyles';
 
 export const TabButton = (props) => {
     const { route, focused, imgActive, imgInactive, text, showBadge } = props;
-    const { products } = useSelector(state => ({
-        products: state.cart.products,
+    const { productsCount } = useSelector(state => ({
+        productsCount: state.cart.productsCount,
     }))
 
     return (
@@ -24,7 +24,7 @@ export const TabButton = (props) => {
             }}>
                 <Image source={focused ? imgActive : imgInactive} style={{ width: scaledWidth(6), height: scaledWidth(6) }} />
             </View>
-            {products.length > 0 && showBadge ? <View style={{ position: "absolute", right: scaledWidth(4), top: scaledWidth(1), backgroundColor: colors.textSecondary, ...defaultStyles.circle(2.5) }} /> : null}
+            {productsCount > 0 && showBadge ? <View style={{ position: "absolute", right: scaledWidth(4), top: scaledWidth(1), backgroundColor: colors.textSecondary, ...defaultStyles.circle(2.5) }} /> : null}
             <Text color={focused ? colors.textSecondary : "#222224"} size={6}>{text}</Text>
         </View>
     );

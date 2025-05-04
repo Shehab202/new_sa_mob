@@ -38,18 +38,6 @@ export const initInternetConnection = async () => {
   });
 }
 
-export const updateInternetConnection = async (state) => {
-  console.log("state.isConnected", state)
-  if (typeof state.isConnected !== 'boolean' || typeof state.isInternetReachable !== 'boolean') {
-    store.dispatch(setIsConnected(true));
-    return;
-  }
-  if (state.isConnected && !store.getState().network.isConnected) {
-    reinitializeIfGotConnection();
-  }
-  store.dispatch(setIsConnected(state.isConnected));
-}
-
 export const isOldVersion = async () => {
   try {
     let response = await VersionCheck.needUpdate();

@@ -53,6 +53,7 @@ import ImageZoom from '../Screens/ProductDetails/ImageZoom';
 import AutomaticReceiptModal from '../Screens/Tabs/Cart/AutomaticReceiptModal';
 import PaymentFailedModal from '../Screens/Tabs/Cart/PaymentFailedModal';
 import ServiceRequestModal from '../Screens/Tabs/Home/ServiceRequestModal';
+import AddonsModal from '../Screens/ProductDetails/AddonsModal';
 
 const Stack = createNativeStackNavigator();
 
@@ -111,6 +112,7 @@ const AppScreenNavigation = (props) => {
             <Stack.Screen name="Story" component={Story} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ImageZoom" component={ImageZoom} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
             <Stack.Screen name="ServiceRequestModal" component={ServiceRequestModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
+            <Stack.Screen name="AddonsModal" component={AddonsModal} options={{ ...defaultStyles.statusBarPrimary, ...defaultStyles.modalOptions }} />
         </Stack.Navigator>
     );
 }

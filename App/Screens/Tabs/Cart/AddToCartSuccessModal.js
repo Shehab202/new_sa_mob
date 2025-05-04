@@ -10,7 +10,7 @@ import { StackActions } from '@react-navigation/native';
 
 const AddToCartSuccessModal = (props) => {
     const { t, i18n } = useTranslation();
-    const { replace, addOnConfirm } = props.route.params ?? {}
+    const { replace, addOnConfirm, edit } = props.route.params ?? {}
 
     return (
         <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
@@ -38,7 +38,7 @@ const AddToCartSuccessModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
                         {replace ? null : <Image source={Images.trackSuccessGif} equalSize={27} resizeMode="contain" />}
-                        <Text size={8} bold style={{ textAlign: "center", paddingTop: scale(6), lineHeight: lineScale(10), marginHorizontal: scale(20) }}>{replace ? t('addedToCart1') : t('addedToCart')}</Text>
+                        <Text size={8} bold style={{ textAlign: "center", paddingTop: scale(6), lineHeight: lineScale(10), marginHorizontal: scale(20) }}>{edit ? t('addedToCart2') : replace ? t('addedToCart1') : t('addedToCart')}</Text>
                         <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(50) }}>{replace ? t('addedToCartMsg1') : t('addedToCartMsg')}</Text>
                     </View>
 
@@ -53,7 +53,6 @@ const AddToCartSuccessModal = (props) => {
                             style={{ alignSelf: 'stretch', paddingTop: scale(Platform.OS === 'ios' ? 8 : 6), paddingBottom: scale(8), borderWidth: 0, marginHorizontal: scale(20), marginVertical: scale(12) }} onPress={() => {
                                 if (replace) {
                                     addOnConfirm();
-                                    props.navigation.pop();
                                     return;
                                 }
                                 props.navigation.dispatch(

@@ -189,7 +189,8 @@ const Home = (props) => {
         }
     }
 
-    if (!isConnected) {
+    if (!isConnected && categoriesList.length === 0 && benefits.length === 0 && shipmentCars.length === 0 && interiorColorCars.length === 0
+        && mostViewedCars.length === 0 && carBrands.length === 0 && nonSpecialList.length === 0 && serviceCategsList.length === 0) {
         return (
             <View style={{
                 flex: 1, backgroundColor: colors.statusBarPrimary

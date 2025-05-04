@@ -13,7 +13,7 @@ import { clearCart } from "../../../Redux/cart";
 
 const OrderConfirmedModal = (props) => {
     const { t, i18n } = useTranslation();
-    const { fromGateway } = props.route.params || {};
+    const { fromGateway, bankTransfer } = props.route.params || {};
     const dispatch = useDispatch();
 
     return (
@@ -46,7 +46,7 @@ const OrderConfirmedModal = (props) => {
                 }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14) }}>
                         <Image source={Images.trackSuccessGif} equalSize={27} resizeMode="contain" />
-                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10), textAlign: "center", paddingHorizontal: scale(10) }}>{t('orderConfirmed')}</Text>
+                        <Text size={8} bold style={{ paddingTop: scale(6), lineHeight: lineScale(10), textAlign: "center", paddingHorizontal: scale(10) }}>{bankTransfer ? t('bankTransferCheck') : t('orderConfirmed')}</Text>
                         <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(50) }}>{t('orderConfirmedMsg')}</Text>
                     </View>
 

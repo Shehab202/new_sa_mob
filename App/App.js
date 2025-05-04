@@ -6,7 +6,7 @@ import { Provider } from 'react-redux';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import appsFlyer from 'react-native-appsflyer';
 import { getLang } from './Redux/lang';
-import { initInternetConnection, updateInternetConnection, isOldVersion } from './Redux/network';
+import { initInternetConnection, isOldVersion } from './Redux/network';
 import { setLangHeader } from './Utils/api';
 import { DEFAULT_RTL } from './configs';
 import i18n from "i18next";
@@ -17,12 +17,10 @@ import { autoLogin, getInstallmentMethods, getPaymentMethods } from './Redux/aut
 import { getAdsCategories, getSlider, getSliderBenefits } from './Redux/slider';
 import MainStackNavigation from './Navigation/MainStackNavigation';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { useNetInfo } from "@react-native-community/netinfo";
 
 const App = () => {
     const [initialScreen, setInitialScreen] = useState('');
     const client = new QueryClient();
-    const netInfo = useNetInfo();
 
     const initializeAppFlyer = () => {
         appsFlyer.initSdk(
@@ -43,10 +41,6 @@ const App = () => {
     useEffect(() => {
         startApp();
     }, []);
-
-    useEffect(() => {
-        updateInternetConnection(netInfo);
-    }, [netInfo]);
 
     const startApp = async () => {
         initInternetConnection();
