@@ -51,12 +51,12 @@ const BenefitsList = (props) => {
         <View style={{ alignSelf: 'stretch' }}>
             <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
 
-            <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", marginHorizontal: scale(20), marginTop: scale(6) }}>
-                <Image source={Images.sparkle} equalSize={6} resizeMode="contain" />
-                <View style={{ flex: 1 }}>
-                    <Text size={7} bold style={{ textAlign: "center" }}>{t('importBenefit')}</Text>
+            <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", marginHorizontal: scale(20) }}>
+                {/* <Image source={Images.sparkle} equalSize={6} resizeMode="contain" /> */}
+                <View style={{ flex: 1, marginTop: scale(2) }}>
+                    <Text size={7.5} bold style={{ textAlign: "center" }}>{t('importBenefit')}</Text>
                 </View>
-                <Image source={Images.sparkle} equalSize={6} style={{ transform: [{ scaleX: -1 }] }} resizeMode="contain" />
+                {/* <Image source={Images.sparkle} equalSize={6} style={{ transform: [{ scaleX: -1 }] }} resizeMode="contain" /> */}
             </View>
             <View style={[{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(19) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}

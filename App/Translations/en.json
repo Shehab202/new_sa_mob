@@ -616,7 +616,7 @@
         "sureLogout": "Are you sure you want to logout from the app",
         "continueRegsterData": "Continue account data",
         "readTerms": "I have read and accepted the ",
-        "importBenefit": "Advantages of importing a car from outside Saudi Arabia with \"Your Car Different\"",
+        "importBenefit": "Why import is different with \"Your Car Different\"",
         "try10Days": "Try 10 days for free",
         "renewAndReady": "We renew and prepare it",
         "try10DaysText": "Try the car for 10 days and if you don't like it, you can return it for any reason and get a refund",
@@ -797,12 +797,15 @@
         "documentsRequired": "Copy of transfer receipt required",
         "bankTransferCheck": "Transfer data is being reviewed",
         "addons": "Additional services",
+        "addonsOptional": "Optional additional services",
         "benefitFrom": "You can benefit from",
         "addons1": "Additional services",
         "totalWithAddons": "Total price including additional services",
         "edit": "Edit",
         "carValue": "Vehicle value",
         "totalCarValue": "Total vehicle value",
-        "totalAfterDiscount": "Total value of vehicle after discount"
+        "totalAfterDiscount": "Total value of vehicle after discount",
+        "deviceFiles": "Device files",
+        "optional": "(Optional)"
     }
 }

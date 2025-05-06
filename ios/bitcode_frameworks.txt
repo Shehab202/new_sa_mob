@@ -1,0 +1,12 @@
+Pods/OpenSSL-Universal/Frameworks/OpenSSL.xcframework/ios-arm64_armv7/OpenSSL.framework/OpenSSL
+Pods/Flipper-DoubleConversion/Frameworks/double-conversion.xcframework/ios-arm64_armv7/double-conversion.framework/double-conversion
+Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework/ios-arm64_x86_64-maccatalyst/hermes.framework/hermes
+Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework/ios-arm64/hermes.framework/hermes
+Pods/Flipper-Glog/Frameworks/glog.xcframework/ios-arm64_armv7/glog.framework/glog
+Pods/GoogleSignIn/Frameworks/GoogleSignIn.framework/GoogleSignIn
+./Pods/OpenSSL-Universal/Frameworks/OpenSSL.xcframework/ios-arm64_armv7/OpenSSL.framework/OpenSSL
+./Pods/Flipper-DoubleConversion/Frameworks/double-conversion.xcframework/ios-arm64_armv7/double-conversion.framework/double-conversion
+./Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework/ios-arm64_x86_64-maccatalyst/hermes.framework/hermes
+./Pods/hermes-engine/destroot/Library/Frameworks/universal/hermes.xcframework/ios-arm64/hermes.framework/hermes
+./Pods/Flipper-Glog/Frameworks/glog.xcframework/ios-arm64_armv7/glog.framework/glog
+./Pods/GoogleSignIn/Frameworks/GoogleSignIn.framework/GoogleSignIn

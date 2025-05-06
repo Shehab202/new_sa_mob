@@ -133,4 +133,5 @@ export default Images = {
     copyImg: require('./copy.png'),
     goPayImg: require('./GoPay.png'),
     starGif: require('./star.gif'),
+    homeBanner: require('./homeBanner.jpeg'),
 };

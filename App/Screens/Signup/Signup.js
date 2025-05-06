@@ -93,7 +93,7 @@ const Signup = (props) => {
                                         paddingHorizontal: scale(10), marginTop: scale(12)
                                     }}>
                                         <View style={{ flex: 1 }}>
-                                            <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{t('email')}</Text>
+                                            <Text color="white" size={6.5} style={{ lineHeight: lineScale(7.5), paddingTop: scale(8), paddingHorizontal: scale(4) }}>{`${t('email')} ${t('optional')}`}</Text>
                                             <Input {...props} name="email" containerStyle={{ alignSelf: 'stretch' }} inputStyle={{ paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 }}
                                                 onChangeText={props.handleChange('email')} keyboardType="email-address" onBlur={props.handleBlur('email')} placeholder={"username@mail.com"} />
                                         </View>

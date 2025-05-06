@@ -514,6 +514,9 @@ PODS:
     - React
   - react-native-date-picker (5.0.7):
     - React-Core
+  - react-native-document-picker (10.1.2):
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
   - react-native-fetch-blob (0.10.6):
     - React-Core
   - react-native-geolocation (2.0.2):
@@ -738,6 +741,7 @@ DEPENDENCIES:
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
   - react-native-appsflyer (from `../node_modules/react-native-appsflyer`)
   - react-native-date-picker (from `../node_modules/react-native-date-picker`)
+  - "react-native-document-picker (from `../node_modules/@react-native-documents/picker`)"
   - react-native-fetch-blob (from `../node_modules/react-native-fetch-blob`)
   - "react-native-geolocation (from `../node_modules/@react-native-community/geolocation`)"
   - react-native-geolocation-service (from `../node_modules/react-native-geolocation-service`)
@@ -872,6 +876,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-appsflyer"
   react-native-date-picker:
     :path: "../node_modules/react-native-date-picker"
+  react-native-document-picker:
+    :path: "../node_modules/@react-native-documents/picker"
   react-native-fetch-blob:
     :path: "../node_modules/react-native-fetch-blob"
   react-native-geolocation:
@@ -1016,6 +1022,7 @@ SPEC CHECKSUMS:
   React-logger: a3f6ca0d018749852a2a6f07c154bfc6fcd4195a
   react-native-appsflyer: 37a0053df435bb76c330c5c15488dca29a3baa9b
   react-native-date-picker: 06a4d96ab525a163c7a90bccd68833d136b0bb13
+  react-native-document-picker: bfa5090d85eb8cf3a9fe68a806d7e89664d4099d
   react-native-fetch-blob: 0cbdf9764c75d9438c162427395f4bc35a857d5a
   react-native-geolocation: c956aeb136625c23e0dce0467664af2c437888c9
   react-native-geolocation-service: c0efb872258ed9240f1003a70fca9e9757e5c785
@@ -1063,6 +1070,6 @@ SPEC CHECKSUMS:
   Yoga: 135109c9b8c5d1a8af3a58d21cd4c7aa7f3bf555
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 375fa745f962e8a75ac03ba4819393f816f92073
+PODFILE CHECKSUM: ba5d14f92b2c9890feb89271ea7f4700b464e07c
 
 COCOAPODS: 1.15.2

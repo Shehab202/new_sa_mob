@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, Linking } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, Linking, ActivityIndicator } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -49,7 +49,7 @@ const ProductVideo = (props) => {
 
     return (
         <View style={{ alignSelf: 'stretch', marginTop: scale(6), marginHorizontal: scale(20), borderTopWidth: 1, borderTopColor: "#E9E9E9", paddingTop: scale(12) }}>
-            <View style={{ height: scaledHeight(20), borderRadius: 20, alignSelf: 'stretch', overflow: "hidden" }}>
+            <View style={{ height: scaledHeight(25), borderRadius: 20, alignSelf: 'stretch', overflow: "hidden" }}>
                 <WebView overScrollMode='never' style={{ opacity: 0.99 }} source={{ uri: !videoId ? `${videoUrl}` : `https://www.youtube.com/embed/${videoId}` }} allowsFullscreenVideo={true} javaScriptEnabled={true} />
             </View>
         </View>

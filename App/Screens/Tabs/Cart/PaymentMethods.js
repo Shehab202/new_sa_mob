@@ -170,7 +170,7 @@ const PaymentMethods = (props) => {
                         </TouchableOpacity>
                         {renderImages()}
                     </View>
-                    <ImagePicker visible={imagePickerVisible} dismiss={() => {
+                    <ImagePicker pdfPicker visible={imagePickerVisible} dismiss={() => {
                         setImagePickerVisible(false);
                     }} onDone={(res) => {
                         console.log("RES::::: ", res);

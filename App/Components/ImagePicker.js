@@ -4,6 +4,7 @@ import { Modal, View, TouchableOpacity, TouchableWithoutFeedback } from 'react-n
 import { Text, Button } from "../Components";
 import { scale } from "../Utils/responsiveUtils";
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
+import { pick, types } from '@react-native-documents/picker';
 
 const ImagePicker = (props) => {
     const { t, i18n } = useTranslation();
@@ -52,6 +53,23 @@ const ImagePicker = (props) => {
         });
     }
 
+    const pdfFileFn = async () => {
+        try {
+            const response = await pick({
+                type: [types.pdf],
+            });
+            console.log("PICK RESULT::: ", response);
+            props.onDone(props.limit ? response : {
+                uri: response[0].uri,
+                type: response[0].type ? response[0].type : 'application/pdf',
+                name: response[0].name ? response[0].name : 'pdfFile',
+            });
+        }
+        catch(error) {
+            console.log("OPEN FILE ERROR::: ", error);
+        } 
+    }
+
 
     return (
         <Modal visible={props.visible} animationType="none" transparent={true}>
@@ -69,6 +87,11 @@ const ImagePicker = (props) => {
                         <Button size={7} title={t('libraryChoice')} style={{ paddingHorizontal: 0, paddingVertical: 0, marginTop: scale(5) }} onPress={() => {
                             galleryFn();
                         }} />
+                        {props.pdfPicker ? <View style={{ marginHorizontal: scale(10), borderBottomColor: '#F2F2F2', borderBottomWidth: 1.5 }} /> : null}
+                        {props.pdfPicker ? <Button size={7} title={t('deviceFiles')} style={{ paddingHorizontal: 0, paddingVertical: 0, marginTop: scale(5) }} onPress={() => {
+                            // galleryFn();
+                            pdfFileFn();
+                        }} /> : null}
                         <View style={{ alignSelf: 'flex-end' }}>
                             <Button size={7} title={t('CANCEL')} style={{ paddingHorizontal: 0, paddingVertical: 0 }} onPress={() => {
                                 props.dismiss();

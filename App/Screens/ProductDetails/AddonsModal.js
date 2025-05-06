@@ -65,7 +65,7 @@ const AddonsModal = (props) => {
                 setAddedServices([..._addons]);
             }}>
                 <RadioButton disabled active={addedServices.find(x => x === item.id)} borderRadius={7} borderColor={colors.textSecondary} inActiveBorderColor={"#808080"} size={5.5} innerSize={3.8} innerColor={colors.textSecondary} />
-                <View style={{ paddingStart: scale(6), flex: 1, justifyContent: 'center' }}>
+                <View style={{ paddingHorizontal: scale(6), flex: 1, justifyContent: 'center' }}>
                     <Text size={6.5} numberOfLines={2} style={{ lineHeight: lineScale(9) }}>{item.name}</Text>
                 </View>
                 <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(9.5) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text>{` ${parseInt(calculatePrice(item.amount, item.type))}`}</Text>
@@ -135,7 +135,7 @@ const AddonsModal = (props) => {
                         {renderVehicle()}
 
                         <View style={{ alignSelf: 'stretch', borderBottomWidth: 1, maxHeight: scaledHeight(40), borderColor: "#E9E9E9", paddingTop: scale(5), marginHorizontal: scale(20) }}>
-                            <Text size={7} bold>{t('addons')}</Text>
+                            <Text size={7} bold>{t('addonsOptional')}</Text>
                             <FlatList contentContainerStyle={{ marginTop: scale(8), paddingBottom: scale(18) }} style={{ alignSelf: 'stretch' }} data={car.addons}
                                 ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />} showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
                                 renderItem={({ item }) => Row(item)} />
