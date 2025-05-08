@@ -14,7 +14,7 @@ const HomeVideo = (props) => {
     const [videoId, setVideoId] = useState('');
 
     useEffect(() => {
-        // getVideoId();
+        getVideoId();
     }, []);
 
     const getVideoId = () => {
@@ -39,16 +39,15 @@ const HomeVideo = (props) => {
         }
     }
 
-    // if (!videoUrl) {
-    //     return;
-    // }
+    if (!videoUrl) {
+        return;
+    }
 
     return (
         <View style={{ alignSelf: 'stretch', marginTop: scale(10), marginHorizontal: scale(20), borderTopWidth: 1, borderTopColor: "#E9E9E9", paddingTop: scale(12) }}>
             <View style={{ height: scaledHeight(25), borderRadius: 20, alignSelf: 'stretch', overflow: "hidden" }}>
-                {/* <WebView overScrollMode='never' style={{ opacity: 0.99 }} source={{ uri: !videoId ? `${videoUrl}` : `https://www.youtube.com/embed/${videoId}` }} allowsFullscreenVideo={true} javaScriptEnabled={true}
-                    startInLoadingState={true} renderLoading={() => <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={"black"} /></View>} /> */}
-                <Image source={Images.homeBanner} style={{ flex: 1, height: scaledHeight(25) }} resizeMode="stretch" />
+                <WebView overScrollMode='never' style={{ opacity: 0.99 }} source={{ uri: !videoId ? `${videoUrl}` : `https://www.youtube.com/embed/${videoId}` }} allowsFullscreenVideo={true} javaScriptEnabled={true}
+                    startInLoadingState={true} renderLoading={() => <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={"black"} /></View>} />
             </View>
         </View>
     );

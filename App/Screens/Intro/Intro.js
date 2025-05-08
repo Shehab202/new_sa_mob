@@ -88,10 +88,10 @@ const Intro = (props) => {
                 </TouchableOpacity>
             </View>
 
-            <Image source={Images.carGif} style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, zIndex: -2 }} resizeMode="contain" />
+            <Image source={Images.carGif} style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, zIndex: -2 }} resizeMode="cover" />
 
-            <LinearGradient colors={["rgba(255,255,255,0)", "#FFFFFF"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 0.5 }}
-                style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: scaledHeight(38), zIndex: -1 }} />
+            {/* <LinearGradient colors={["rgba(255,255,255,0)", "#FFFFFF"]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 0.5 }}
+                style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: scaledHeight(38), zIndex: -1 }} /> */}
 
             <View style={{ flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: scale(20), paddingBottom: scaledHeight(17) }}>
 
