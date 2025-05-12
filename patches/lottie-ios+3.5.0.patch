@@ -1,0 +1,13 @@
+diff --git a/node_modules/lottie-ios/lottie-ios.podspec b/node_modules/lottie-ios/lottie-ios.podspec
+index 2a8c1a6..1ce54c7 100644
+--- a/node_modules/lottie-ios/lottie-ios.podspec
++++ b/node_modules/lottie-ios/lottie-ios.podspec
+@@ -8,7 +8,7 @@
+ 
+ Pod::Spec.new do |s|
+   s.name             = 'lottie-ios'
+-  s.version          = '3.5.0'
++  s.version          = '3.4.0'
+   s.summary          = 'A library to render native animations from bodymovin json'
+ 
+   s.description = <<-DESC

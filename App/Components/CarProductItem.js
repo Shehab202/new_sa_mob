@@ -10,7 +10,7 @@ import { handleAddToCart, modifyCart } from "../Redux/cart";
 import { refresh } from "../Redux/list";
 import axios from 'axios';
 import Share from 'react-native-share';
-import RNFetchBlob from 'react-native-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 import { ActivityIndicator, Platform, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -74,12 +74,12 @@ const CarProductItem = props => {
         setLoadingShare(true);
         let filePath = null;
         const configOptions = { fileCache: true };
-        RNFetchBlob.config(configOptions)
+        ReactNativeBlobUtil.config(configOptions)
             .fetch('GET', `${data.image}`)
             .then(resp => {
                 setLoadingShare(false);
                 filePath = resp.path();
-                RNFetchBlob.fs
+                ReactNativeBlobUtil.fs
                     .readFile(filePath, 'base64')
                     .then(async newData => {
                         let base64Data = `data:image/png;base64,` + newData;

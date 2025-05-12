@@ -16,7 +16,7 @@ import { addFavoriteApi, removeFavoriteApi } from '../../Utils/api';
 import { refresh } from '../../Redux/list';
 import { useNavigation } from '@react-navigation/native';
 import Share from 'react-native-share';
-import RNFetchBlob from 'react-native-fetch-blob';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 
 const ShareDetails = (props) => {
     const { t } = useTranslation();
@@ -54,11 +54,11 @@ const ShareDetails = (props) => {
         setLoadingShare(true);
         let filePath = null;
         const configOptions = { fileCache: true };
-        RNFetchBlob.config(configOptions)
+        ReactNativeBlobUtil.config(configOptions)
             .fetch('GET', `${shareData.image}`)
             .then(resp => {
                 filePath = resp.path();
-                RNFetchBlob.fs
+                ReactNativeBlobUtil.fs
                     .readFile(filePath, 'base64')
                     .then(async newData => {
                         let base64Data = `data:image/png;base64,` + newData;
