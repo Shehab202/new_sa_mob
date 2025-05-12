@@ -34,7 +34,8 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
       android:screenOrientation="portrait"
-      android:requestLegacyExternalStorage="true">
+      android:requestLegacyExternalStorage="true"
+      android:supportsRtl="true">
         <meta-data
           android:name="com.google.android.geo.API_KEY"
           android:value="AIzaSyDPaYmuMFOA35lxIe511DCKBObq4WSO4qE"/>

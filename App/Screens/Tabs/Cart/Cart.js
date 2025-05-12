@@ -11,7 +11,7 @@ import { refresh } from '../../../Redux/list';
 import { addCarToCartApi, createCarOrderApi, getCarForCartApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
-import { cdnImage } from '../../../Utils/HelperFunctions';
+import { cdnImage, parseNum } from '../../../Utils/HelperFunctions';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 import ShowMessage from '../../../Utils/ShowMessage';
 import DiscountInput from './DiscountInput';
@@ -180,14 +180,14 @@ const Cart = (props) => {
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof cartData.car.name === 'object' ? cartData.car.name[lang()] : cartData.car.name}</Text>
                     <View style={{ marginVertical: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseInt(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange)}`}</Text>
-                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(cartData.car.priceExchange)}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(cartData.car.hasOffer ? cartData.car.priceAfterOffer : cartData.car.priceExchange))}`}</Text>
+                        {cartData.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(cartData.car.priceExchange))}`}</Text> : null}
                     </View>
                     {cartData.car.interiorColor && (cartData.car.interiorColor.code || cartData.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 7 : 8.5) }}>{`${t('color')}: `}</Text>
                         <View style={{ marginHorizontal: scale(4), width: scaledWidth(8), borderRadius: 20, overflow: "hidden", flexDirection: 'row', height: scaledHeight(1.7), marginTop: scale(3), borderColor: "#E9E9E9", borderWidth: 1 }}>
                             {cartData.car.interiorColor.code ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code.includes('#') ? '' : '#'}${cartData.car.interiorColor.code}` }} /> : null}
-                            <View style={{ borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
+                            <View style={{ borderWidth: 0, borderRightWidth: 1, borderRightColor: "white", backgroundColor: "white" }} />
                             {cartData.car.interiorColor.code2 ? <View style={{ flex: 1, overflow: "hidden", backgroundColor: `${cartData.car.interiorColor.code2.includes('#') ? '' : '#'}${cartData.car.interiorColor.code2}` }} /> : null}
                         </View>
                     </View> : null}
@@ -230,7 +230,7 @@ const Cart = (props) => {
                             <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{`${t('fastShipmentMsg')} ${company?.airShipment.fromPeriod} ${t('to')} ${company?.airShipment.toPeriod} ${t('days')}`}</Text>
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{"+ "}<Text color={colors.textSecondary} size={7.2} currency>{"SAR"}</Text>{` ${company?.airShipment.additionalCosts}`}</Text>
+                            <Text color={colors.textSecondary} size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{"+ "}<Text color={colors.textSecondary} size={7.2} currency>{"SAR"}</Text>{` ${parseNum.format(company?.airShipment.additionalCosts)}`}</Text>
                             <RadioButton circle toggle active={expressActivated} borderColor={colors.textSecondary} size={5} innerSize={3.5} innerColor={expressActivated ? colors.textSecondary : "white"} onPress={(val) => {
                                 setExpressActivated(!expressActivated);
                             }} style={{ marginHorizontal: scale(6) }} />

@@ -38,7 +38,7 @@ const ServiceUnavailableModal = (props) => {
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(10) }}>
                         <Image source={Images.logoGif} equalSize={25} resizeMode="contain" />
                         <Text size={8} bold style={{ paddingTop: scale(6), textAlign: 'center' }}>{t('serviceUnavailable')}</Text>
-                        <Text size={7} color="#636270" style={{ textAlign: 'center' }}>{t('followUsAndWeWillNotify')}</Text>
+                        <Text size={7} color="#636270" style={{ textAlign: 'center', marginHorizontal: scale(10) }}>{t('followUsAndWeWillNotify')}</Text>
                     </View>
                 </View>
             </View>

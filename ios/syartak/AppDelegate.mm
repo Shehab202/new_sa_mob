@@ -14,47 +14,32 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-  self.moduleName = @"syartak";
-  
   if ([FIRApp defaultApp] == nil) {
       [FIRApp configure];
   }
+  self.moduleName = @"syartak";
   [GMSServices provideAPIKey:@"AIzaSyDg4i218rxbBjFV7gtLwy2OZCRMEGRB3_w"];
-
-  RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
   
-  [super application:application didFinishLaunchingWithOptions:launchOptions];
+  BOOL appLaunched = [super application:application didFinishLaunchingWithOptions:launchOptions];
+    if (!appLaunched) {
+      return NO;
+    }
   [RNSplashScreen show];
-//  return [super application:application didFinishLaunchingWithOptions:launchOptions];
-//  for (NSString* family in [UIFont familyNames])
-//  {
-//      NSLog(@"%@", family);
-//
-//      for (NSString* name in [UIFont fontNamesForFamilyName: family])
-//      {
-//          NSLog(@"Family name:  %@", name);
-//      }
-//  }
-  return YES;
+  return appLaunched;
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
+{
+  return [self bundleURL];
+}
+
+- (NSURL *)bundleURL
 {
 #if DEBUG
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index"];
 #else
   return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
 #endif
-}
-
-/// This method controls whether the `concurrentRoot`feature of React18 is turned on or off.
-///
-/// @see: https://reactjs.org/blog/2022/03/29/react-v18.html
-/// @note: This requires to be rendering on Fabric (i.e. on the New Architecture).
-/// @return: `true` if the `concurrentRoot` feature is enabled. Otherwise, it returns `false`.
-- (BOOL)concurrentRootEnabled
-{
-  return true;
 }
 
 // Add this inside `@implementation AppDelegate` above `@end`:

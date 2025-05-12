@@ -16,6 +16,7 @@ import Images from '../../Assets/Images';
 import { addCarOffersApi } from '../../Utils/api';
 import ShowMessage from '../../Utils/ShowMessage';
 import { refresh } from '../../Redux/list';
+import { parseNum } from '../../Utils/HelperFunctions';
 
 const TrackOffersModal = (props) => {
     const { i18n, t } = useTranslation();
@@ -474,7 +475,7 @@ const TrackOffersModal = (props) => {
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('priceFrom')}</Text>
-                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeFrom ? rangeFrom : t('choosePrice')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeFrom ? <Text color={"#636270"} size={7} currency>{"SAR"}</Text> : null} {rangeFrom ? parseNum.format(rangeFrom) : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
                     {rangeFrom ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeFrom(); setRangeToData(getPriceToArray()); }}>
@@ -495,7 +496,7 @@ const TrackOffersModal = (props) => {
                 }}>
                     <View style={{ flex: 1, justifyContent: "center" }}>
                         <Text size={7} style={{ lineHeight: lineScale(9) }}>{t('priceTo')}</Text>
-                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeTo ? rangeTo : t('choosePrice')}</Text>
+                        <Text color="#636270" size={6} style={{ lineHeight: lineScale(8) }}>{rangeTo ? <Text color={"#636270"} size={7} currency>{"SAR"}</Text> : null} {rangeTo ? parseNum.format(rangeTo) : t('choosePrice')}</Text>
                     </View>
                     <Icon name="keyboard-arrow-down" type="MaterialIcons" color={colors.textSecondary} size={11} />
                     {rangeTo ? <TouchableOpacity activeOpacity={0.8} onPress={() => { setRangeTo(); setRangeFromData(getPriceFromArray()); }}>

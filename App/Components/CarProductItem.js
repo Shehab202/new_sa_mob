@@ -22,7 +22,7 @@ import defaultStyles from '../Utils/defaultStyles';
 import Switch from './Switch';
 import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, removeFavoriteApi } from '../Utils/api';
 import FastImage from 'react-native-fast-image';
-import { cdnImage } from '../Utils/HelperFunctions';
+import { cdnImage, parseNum } from '../Utils/HelperFunctions';
 
 const CarProductItem = props => {
     const {
@@ -333,9 +333,9 @@ const CarProductItem = props => {
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
                 <View style={{ flex: 1 }}>
-                    <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)}`}</Text>
+                    <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange))}`}</Text>
                     {data.hasOffer ?
-                        <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(data.priceExchange)}`}</Text> : null}
+                        <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(data.priceExchange))}`}</Text> : null}
                     {renderIncExMessage()}
                 </View>
                 {renderAction()}

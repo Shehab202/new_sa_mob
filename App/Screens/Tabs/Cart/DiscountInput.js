@@ -8,6 +8,7 @@ import { API_ENDPOINT } from '../../../configs';
 import { clearCart } from '../../../Redux/cart';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
+import { parseNum } from '../../../Utils/HelperFunctions';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 
 const DiscountInput = (props) => {
@@ -61,7 +62,7 @@ const DiscountInput = (props) => {
                         }} />}
                 </View>
 
-                {value ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')}`} <Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${value}`} {`${t('discountCodeMsg2')}`}</Text> : null}
+                {value ? <Text color={colors.textSecondary} size={7} style={{ lineHeight: lineScale(9), marginTop: scale(8), textAlign: 'center' }}>{`${t('discountCodeMsg1')}`} <Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(value)}`} {`${t('discountCodeMsg2')}`}</Text> : null}
             </View>
         );
     }

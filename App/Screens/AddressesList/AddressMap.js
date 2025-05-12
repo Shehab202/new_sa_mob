@@ -84,9 +84,9 @@ const AddressMap = (props) => {
                         setMapReady(true);
                     }, 400);
                 }}>
-                <MapView.Marker tracksViewChanges={mapReady ? false : true} key={1} coordinate={{ latitude: location.lat, longitude: location.long }}>
+                <Marker tracksViewChanges={mapReady ? false : true} key={1} coordinate={{ latitude: location.lat, longitude: location.long }}>
                     <Image source={Images.mapPinRed} equalSize={7} resizeMode="contain" />
-                </MapView.Marker>
+                </Marker>
             </MapView>
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
                 if (mapRef.current) {

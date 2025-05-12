@@ -4,7 +4,6 @@ import { FlatList, ImageBackground, Platform, ScrollView, TouchableOpacity, View
 import { Header, Icon, Image, Text } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
-import Swiper from 'react-native-swiper';
 import { useSelector } from 'react-redux';
 import { API_ENDPOINT } from '../../../configs';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
@@ -43,7 +42,7 @@ const CarsInShipmentList = (props) => {
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
                     <View style={{ paddingHorizontal: scale(3) }} />
                     <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary, ...defaultStyles.circle(6) }}>
-                        <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" reverse size={9} />
+                        <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" reverse={true} size={9} />
                     </View>
                 </TouchableOpacity>
             </View>
@@ -51,7 +50,7 @@ const CarsInShipmentList = (props) => {
             <View style={[{ alignSelf: 'stretch', marginTop: scale(6), height: scaledHeight(40) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem shipment expand />}
-                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
+                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} removeClippedSubviews={false} />
             </View>
 
             {fromSearch ? <View style={{ alignSelf: 'stretch', marginTop: scale(12), marginBottom: scale(8), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} /> : null}

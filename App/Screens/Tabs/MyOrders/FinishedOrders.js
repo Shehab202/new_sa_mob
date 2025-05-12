@@ -57,7 +57,7 @@ const FinishedOrders = (props) => {
                 }} />}
                 ListEmptyComponent={ordersData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptyOrders} text={t('noOrdersFound')} subText={t('browseCarToAddOrders')} />}
                 onEndReachedThreshold={0.2} ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
-                data={parsePagedQueryData(ordersData)} renderItem={({ item }) => <OrderRow data={item} />}
+                data={parsePagedQueryData(ordersData)} renderItem={({ item }) => <OrderRow data={item} />} removeClippedSubviews={false}
                 ListFooterComponent={ordersData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null} />
         </View>
     );

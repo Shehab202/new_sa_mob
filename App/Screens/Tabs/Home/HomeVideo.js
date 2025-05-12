@@ -6,7 +6,6 @@ import Images from '../../../Assets/Images';
 import { Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../../Components';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
-// import Video from 'react-native-video';
 import WebView from 'react-native-webview';
 
 const HomeVideo = (props) => {

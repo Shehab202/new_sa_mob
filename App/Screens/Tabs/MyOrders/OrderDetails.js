@@ -10,7 +10,7 @@ import { Button, Empty, Header, Icon, Image, Input, LottieLoading, Text } from '
 import { getCarOrderDetailApi, getCarOrdersApi } from '../../../Utils/api';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
-import { parsePagedQueryData } from '../../../Utils/HelperFunctions';
+import { parseNum, parsePagedQueryData } from '../../../Utils/HelperFunctions';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 import ShowMessage from '../../../Utils/ShowMessage';
 import ReceiptOrderDetails from './ReceiptOrderDetails';
@@ -64,8 +64,8 @@ const OrderDetails = (props) => {
                 <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: scale(10) }}>
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof data.car.name === 'object' ? rtl ? data.car.name.ar : data.car.name.en : data.car.name}</Text>
                     <View style={{ marginVertical: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseInt(data.car.hasOffer ? data.car.priceAfterOffer : data.car.priceExchange)}`}</Text>
-                        {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text> {`${parseInt(data.car.priceExchange)}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(data.car.hasOffer ? data.car.priceAfterOffer : data.car.priceExchange))}`}</Text>
+                        {data.car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(data.car.priceExchange))}`}</Text> : null}
                     </View>
                     {data.car.interiorColor && (data.car.interiorColor.code || data.car.interiorColor.code2) ? <View style={{ flexDirection: 'row' }}>
                         <Text color={colors.textFourth} size={6.5} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 6.5 : 8.5) }}>{`${t('color')}: `}</Text>
@@ -88,7 +88,7 @@ const OrderDetails = (props) => {
                         {`${t('transfererName')} : ${data.payment.manualPaymentInfo.name}`}
                     </Text>
                     <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
-                        {`${t('The amount')}`} {":"} <Text color={"#141513"} size={7.2} currency>{"SAR"}</Text> {`${data.payment.manualPaymentInfo.price}`}
+                        {`${t('The amount')}`} {":"} <Text color={"#141513"} size={7.2} currency>{"SAR"}</Text> {`${parseNum.format(data.payment.manualPaymentInfo.price)}`}
                     </Text>
                     <Text size={6.5} color="#141513" style={{ lineHeight: lineScale(8.5) }}>
                         {`${t('bankName')} : ${data.payment.manualPaymentInfo.bankName}`}

@@ -9,6 +9,7 @@ import { refresh } from '../../Redux/list';
 import { deleteCarOffersApi, getAddressesListApi } from '../../Utils/api';
 import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
+import { parseNum } from '../../Utils/HelperFunctions';
 import { lineScale, responsiveFontSize, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import ShowMessage from '../../Utils/ShowMessage';
 
@@ -79,13 +80,13 @@ const RequestRow = (props) => {
             {item.fromPrice ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
                 <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('priceFrom')}</Text>
                 <View>
-                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}><Text color={colors.textFourth} size={8.2} currency>{"SAR"}</Text> {`${item.fromPrice}`}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}><Text color={colors.textFourth} size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(item.fromPrice)}`}</Text>
                 </View>
             </View> : null}
             {item.toPrice ? <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: "space-between", alignItems: 'center' }}>
                 <Text color={colors.textFourth} size={7} style={{ lineHeight: lineScale(9) }}>{t('priceTo')}</Text>
                 <View>
-                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}><Text color={colors.textFourth} size={8.2} currency>{"SAR"}</Text> {`${item.toPrice}`}</Text>
+                    <Text color={colors.textFourth} size={7} style={{ flex: 1, textAlign: 'right', lineHeight: lineScale(9) }}><Text color={colors.textFourth} size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(item.toPrice)}`}</Text>
                 </View>
             </View> : null}
             <TouchableOpacity disabled={loading} activeOpacity={0.8} style={{

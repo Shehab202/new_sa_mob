@@ -4,7 +4,6 @@ import { ImageBackground, RefreshControl, ScrollView, TouchableOpacity, View, Li
 import { Header, Icon, Image, Text, Swiper as CSwiper, Empty } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
-import Swiper from 'react-native-swiper';
 import { useSelector } from 'react-redux';
 import { API_ENDPOINT } from '../../../configs';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
@@ -130,26 +129,14 @@ const Home = (props) => {
         if (!sliderBenefits || sliderBenefits.length === 0) {
             return;
         }
-        // let _data = sliderBenefits.map((item, index) => {
-        //     return (
-        //         <TouchableOpacity key={item.id} activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"} onPress={() => {
-        //             goToRefrernce(item, navigation);
-        //         }}>
-        //             <FastImage source={{ uri: `${item.image}` }} resizeMode="cover" style={{ alignSelf: "stretch", height: scaledHeight(18), borderRadius: 10, overflow: "hidden" }} defaultSource={Images.logoDefaultSmall} />
-        //         </TouchableOpacity>
-        //     );
-        // });
 
         return (
             <View style={{
                 marginHorizontal: scale(20), marginTop: scale(10), backgroundColor: "rgba(46, 124, 190, 0.18)", borderRadius: 20,
-                alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingTop: scale(2)
+                alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingTop: scale(2), overflow: "hidden"
             }}>
                 <Text color={colors.textSecondary} bold size={6} style={{ marginBottom: scale(4) }}>{t('benefitsToBuy')}</Text>
-                {/* <Swiper style={{ overflow: "hidden" }} height={scaledHeight(18)} loop={true} autoplay={true} showsPagination={false} scrollEnabled={true}>
-                    {_data}
-                </Swiper> */}
-                <CSwiper data={sliderBenefits} useNativeImage deepPath={true} overrideWidth={90} height={18} itemStyle={{ borderRadius: 15, marginHorizontal: scale(20) }}
+                <CSwiper data={sliderBenefits} useNativeImage overrideWidth={90} deepPath={true} height={18} itemStyle={{ borderRadius: 15 }}
                     hidePagination overrideResizeMode="stretch" onItemPressed={(item) => goToRefrernce(item, props.navigation)} />
             </View>
         );
@@ -209,8 +196,8 @@ const Home = (props) => {
         }}>
             <Header imgBig noBack search fixed notif />
             <ScrollView style={{ flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}
-                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} tintColor={"white"} style={Platform.OS === 'ios' ? { backgroundColor: colors.statusBarPrimary } : {}} onRefresh={() => getAllListsData()} />}>
-                <View style={{ flex: 1, flexGrow: 1, backgroundColor: colors.statusBarPrimary }}>
+                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} tintColor={"black"} style={Platform.OS === 'ios' ? { backgroundColor: colors.statusBarPrimary } : {}} onRefresh={() => getAllListsData()} />}>
+                <View style={{ flex: 1, flexGrow: 1, backgroundColor: colors.statusBarPrimary, paddingTop: scale(6) }}>
                     {renderSwiperData()}
 
                     <View style={{ flex: 1, flexGrow: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20, marginTop: scale(6), paddingBottom: scale(20) }}>

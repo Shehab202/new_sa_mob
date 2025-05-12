@@ -89,7 +89,7 @@ const Brands = (props) => {
             <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, paddingHorizontal: scale(15), marginTop: scale(4) }}>
                 <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1 }}
                     contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
-                    data={data} keyExtractor={(item) => item.id}
+                    data={data} keyExtractor={(item) => item.id} removeClippedSubviews={false}
                     ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />}
                     renderItem={({ item }) => Row(item)} numColumns={2}
                     onEndReachedThreshold={0.2}

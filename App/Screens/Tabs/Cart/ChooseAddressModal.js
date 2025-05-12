@@ -53,7 +53,7 @@ const ChooseAddressModal = (props) => {
                                     chosenAddress(address);
                                     props.navigation.pop();
                                 }} />
-                            )} data={addresses.length > 0 ? addresses : []}
+                            )} data={addresses.length > 0 ? addresses : []} removeClippedSubviews={false}
                             // ListEmptyComponent={<View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "center" }}><Text color={"#636270"} size={6}>{t('noResultsFound')}</Text></View>}
                             ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}
                             ListFooterComponent={

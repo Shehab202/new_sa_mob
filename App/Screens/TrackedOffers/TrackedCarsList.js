@@ -48,7 +48,7 @@ const TrackedCarsList = (props) => {
                 data={data} keyExtractor={(item) => item.id}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noOffersFound')} subText={t('browseCarToAddOffers')} image={Images.emptyOffers} />}
                 renderItem={({ item }) => <CarProductItem data={item.car} subPage={item.id} />}
-                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
+                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} removeClippedSubviews={false} />
         </View>
     );
 }

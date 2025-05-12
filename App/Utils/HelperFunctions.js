@@ -100,3 +100,5 @@ export const convertArabicToEnglishNumbers = (text) => {
 export const cdnImage = (image, quality = 75, width = 100) => {
     return new URL(`/cdn-cgi/image/width=${width},quality=${quality},format=auto/${image}`, WEB_LINK).href;
 }
+
+export const parseNum = new Intl.NumberFormat("en", {});

@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 import { Icon, Image, RadioButton, Text, Input, LottieLoading, Empty, Button } from '../../../Components';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
+import { parseNum } from '../../../Utils/HelperFunctions';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
 
 const ReceiptOrderDetails = (props) => {
@@ -43,7 +44,7 @@ const ReceiptOrderDetails = (props) => {
                         <View style={{ marginHorizontal: scale(2) }} />
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{item.addon[0].name}</Text>
                     </View>
-                    <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(calculatePrice(item.amount, item.type))}`}</Text>
+                    <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(calculatePrice(item.amount, item.type)))}`}</Text>
                 </View>
             );
         });
@@ -65,7 +66,7 @@ const ReceiptOrderDetails = (props) => {
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carValue')}</Text>
                         {renderIncExMessage()}
                     </View>
-                    <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.priceAfterOffer)}`}</Text>
+                    <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.priceAfterOffer))}`}</Text>
                 </View>
 
                 {cartOptions && cartOptions.length > 0 ? <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
@@ -79,32 +80,32 @@ const ReceiptOrderDetails = (props) => {
                 <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
                     {payment.fastShipment ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('fastShipmentCost')}</Text>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.fastShipment)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.fastShipment))}`}</Text>
                     </View> : null}
 
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('totalCarValue')}</Text>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.priceAfterAddons)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.priceAfterAddons))}`}</Text>
                     </View>
 
                     {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('discountValue')}</Text>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.promocodeValue)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}>{"-"} <Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.promocodeValue))}`}</Text>
                     </View> : null}
 
                     {payment.promocodeValue ? <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('totalAfterDiscount')}</Text>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.priceAfterDiscount)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.priceAfterDiscount))}`}</Text>
                     </View> : null}
 
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('carAdvancePayment')}</Text>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.carOrderAdvance))}`}</Text>
                     </View>
 
                     <View style={{ flexDirection: 'row', alignSelf: "stretch", justifyContent: "space-between" }}>
                         <Text color="#141513" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('remainingPrice')}</Text>
-                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseInt(payment.remainder)}`}</Text>
+                        <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.remainder))}`}</Text>
                     </View>
                 </View>
             </View>
@@ -135,7 +136,7 @@ const ReceiptOrderDetails = (props) => {
             <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale(10), marginBottom: scale(10) }}>
                 <View style={{ flex: 1, }}>
                     <Text bold size={7} color="#141513" style={{ lineHeight: lineScale(9) }}>{t('carAdvancePayment')}</Text>
-                    <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
+                    <Text bold size={8} color={colors.textSecondary} style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.carOrderAdvance))}`}</Text>
                 </View>
                 {/* <View style={{ alignSelf: 'stretch', justifyContent: "center" }}>
                     <Button title={t('confirmPay')} radius={25} size={7.5} color="white" backgroundColor={colors.buttonPrimary} elevation={2} loading={loading}

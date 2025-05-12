@@ -13,6 +13,7 @@ import RNRestart from 'react-native-restart';
 import { setInitialized, updateUser } from '../../Redux/auth';
 import { updateProfileApi } from '../../Utils/api';
 import defaultStyles from '../../Utils/defaultStyles';
+import FastImage from "react-native-fast-image";
 
 const Intro = (props) => {
     const { rtl } = useSelector((state) => state.lang);
@@ -67,7 +68,7 @@ const Intro = (props) => {
 
     return (
         <View style={{
-            flex: 1, backgroundColor: "white", ...defaultStyles.iosPadding()
+            flex: 1, ...defaultStyles.iosPadding()
         }}>
 
             <LinearGradient colors={["#000000", "rgba(0,0,0,0)"]} start={{ x: 0, y: Platform.OS === 'ios' ? 0.2 : 0 }} end={{ x: 0, y: 1 }}

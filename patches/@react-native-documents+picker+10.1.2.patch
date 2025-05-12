@@ -1,12 +1,12 @@
 diff --git a/node_modules/@react-native-documents/picker/android/build.gradle b/node_modules/@react-native-documents/picker/android/build.gradle
-index 536f07e..e432ef9 100644
+index 536f07e..0b4942b 100644
 --- a/node_modules/@react-native-documents/picker/android/build.gradle
 +++ b/node_modules/@react-native-documents/picker/android/build.gradle
 @@ -1,6 +1,6 @@
  buildscript {
      // Buildscript is evaluated before everything else so we can't use getExtOrDefault
 -    def kotlin_version = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : project.properties["DocumentPicker_kotlinVersion"]
-+    def kotlin_version = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : "1.7.20"
++    def kotlin_version = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : "1.9.25"
  
      repositories {
          google()
@@ -24,7 +24,7 @@ index 536f07e..e432ef9 100644
      //noinspection GradleDynamicVersion
      implementation 'com.facebook.react:react-native:+' // from node_modules
 -    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.7.20"
++    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.25"
      implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1"
  }
 diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/255f7ed0effc3d10cd4b5b66814ba077/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/255f7ed0effc3d10cd4b5b66814ba077/results.bin
@@ -146,263 +146,25 @@ diff --git a/node_modules/@react-native-documents/picker/android/build/.transfor
 new file mode 100644
 index 0000000..601f245
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/255f7ed0effc3d10cd4b5b66814ba077/transformed/desugar_graph.bin differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/results.bin
-new file mode 100644
-index 0000000..5ff383e
---- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/results.bin
-@@ -0,0 +1 @@
-+o/debug
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/BuildConfig.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/BuildConfig.dex
-new file mode 100644
-index 0000000..68a6bf4
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/BuildConfig.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/CopyDestination$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/CopyDestination$Companion.dex
-new file mode 100644
-index 0000000..02b2d42
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/CopyDestination$Companion.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/CopyDestination.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/CopyDestination.dex
-new file mode 100644
-index 0000000..cc72bcf
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/CopyDestination.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex
-new file mode 100644
-index 0000000..d01d5be
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex
-new file mode 100644
-index 0000000..ebf2bbd
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex
-new file mode 100644
-index 0000000..bd1135b
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex
-new file mode 100644
-index 0000000..824e9bf
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex
-new file mode 100644
-index 0000000..495fdf0
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations.dex
-new file mode 100644
-index 0000000..4aebd89
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/FileOperations.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IntentFactory.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IntentFactory.dex
-new file mode 100644
-index 0000000..f58eea7
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IntentFactory.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex
-new file mode 100644
-index 0000000..fb0725c
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IsKnownTypeImpl.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IsKnownTypeImpl.dex
-new file mode 100644
-index 0000000..493477c
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/IsKnownTypeImpl.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex
-new file mode 100644
-index 0000000..6dbdcaf
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex
-new file mode 100644
-index 0000000..db83e5f
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex
-new file mode 100644
-index 0000000..5f5f5a1
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter.dex
-new file mode 100644
-index 0000000..f00467e
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/MetadataGetter.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex
-new file mode 100644
-index 0000000..d056357
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PickOptions.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PickOptions.dex
-new file mode 100644
-index 0000000..ee6585a
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PickOptions.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PickOptionsKt.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PickOptionsKt.dex
-new file mode 100644
-index 0000000..fa1578f
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PickOptionsKt.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PromiseWrapper.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PromiseWrapper.dex
-new file mode 100644
-index 0000000..f4eaa14
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/PromiseWrapper.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex
-new file mode 100644
-index 0000000..62fe4b2
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex
-new file mode 100644
-index 0000000..83f3f33
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex
-new file mode 100644
-index 0000000..2e9ed90
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex
-new file mode 100644
-index 0000000..85c8e4e
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex
-new file mode 100644
-index 0000000..2c06f47
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule.dex
-new file mode 100644
-index 0000000..1462462
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerModule.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex
-new file mode 100644
-index 0000000..c12ff45
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/debug/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/desugar_graph.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/desugar_graph.bin
-new file mode 100644
-index 0000000..601f245
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/46422a01971d47fb51f71a869718ca26/transformed/desugar_graph.bin differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/48d09e0426258b101931e5a326e9e577/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/48d09e0426258b101931e5a326e9e577/results.bin
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/d46ee62ecb726e98aecdcee585c3585d/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/d46ee62ecb726e98aecdcee585c3585d/results.bin
 new file mode 100644
 index 0000000..1ed65e0
 --- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/48d09e0426258b101931e5a326e9e577/results.bin
++++ b/node_modules/@react-native-documents/picker/android/build/.transforms/d46ee62ecb726e98aecdcee585c3585d/results.bin
 @@ -0,0 +1 @@
 +i/
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/results.bin
-new file mode 100644
-index 0000000..9e53e72
---- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/results.bin
-@@ -0,0 +1 @@
-+o/release
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/desugar_graph.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/desugar_graph.bin
-new file mode 100644
-index 0000000..601f245
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/desugar_graph.bin differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/BuildConfig.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/BuildConfig.dex
-new file mode 100644
-index 0000000..1b3c09f
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/BuildConfig.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/CopyDestination$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/CopyDestination$Companion.dex
-new file mode 100644
-index 0000000..c257f60
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/CopyDestination$Companion.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/CopyDestination.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/CopyDestination.dex
-new file mode 100644
-index 0000000..b136435
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/CopyDestination.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex
-new file mode 100644
-index 0000000..2adb865
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex
-new file mode 100644
-index 0000000..71339f0
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex
-new file mode 100644
-index 0000000..d8df08b
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex
-new file mode 100644
-index 0000000..d17175f
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex
-new file mode 100644
-index 0000000..222cc71
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations.dex
-new file mode 100644
-index 0000000..7831645
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/FileOperations.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IntentFactory.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IntentFactory.dex
-new file mode 100644
-index 0000000..ddae9c4
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IntentFactory.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex
-new file mode 100644
-index 0000000..63cbb9c
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl.dex
-new file mode 100644
-index 0000000..01f338b
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex
-new file mode 100644
-index 0000000..8e31147
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex
-new file mode 100644
-index 0000000..e336c57
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex
-new file mode 100644
-index 0000000..09d190b
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter.dex
-new file mode 100644
-index 0000000..2322674
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/MetadataGetter.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex
-new file mode 100644
-index 0000000..b24d08c
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PickOptions.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PickOptions.dex
-new file mode 100644
-index 0000000..29c15c6
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PickOptions.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PickOptionsKt.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PickOptionsKt.dex
-new file mode 100644
-index 0000000..ccf2344
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PickOptionsKt.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PromiseWrapper.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PromiseWrapper.dex
-new file mode 100644
-index 0000000..751088d
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/PromiseWrapper.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex
-new file mode 100644
-index 0000000..1c4bef4
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex
-new file mode 100644
-index 0000000..102d1ff
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex
-new file mode 100644
-index 0000000..6754713
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex
-new file mode 100644
-index 0000000..d79b12f
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex
-new file mode 100644
-index 0000000..daa5394
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule.dex
-new file mode 100644
-index 0000000..515a93b
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex
-new file mode 100644
-index 0000000..fb654bc
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/85fac1fba95b9c3171b3edf1e4680e8c/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/results.bin
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/results.bin
 new file mode 100644
 index 0000000..6e09b8c
 --- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/results.bin
++++ b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/results.bin
 @@ -0,0 +1 @@
 +o/out
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/AndroidManifest.xml b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/AndroidManifest.xml
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/AndroidManifest.xml b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/AndroidManifest.xml
 new file mode 100644
 index 0000000..b9f9b31
 --- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/AndroidManifest.xml
++++ b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/AndroidManifest.xml
 @@ -0,0 +1,9 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -414,21 +176,21 @@ index 0000000..b9f9b31
 +
 +</manifest>
 \ No newline at end of file
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/META-INF/com/android/build/gradle/aar-metadata.properties b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/META-INF/com/android/build/gradle/aar-metadata.properties
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/META-INF/com/android/build/gradle/aar-metadata.properties b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/META-INF/com/android/build/gradle/aar-metadata.properties
 new file mode 100644
 index 0000000..8c9c699
 --- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/META-INF/com/android/build/gradle/aar-metadata.properties
++++ b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/META-INF/com/android/build/gradle/aar-metadata.properties
 @@ -0,0 +1,4 @@
 +aarFormatVersion=1.0
 +aarMetadataVersion=1.0
 +minCompileSdk=1
 +minAndroidGradlePluginVersion=1.0.0
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/R.txt b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/R.txt
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/R.txt b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/R.txt
 new file mode 100644
 index 0000000..7c9d30e
 --- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/R.txt
++++ b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/R.txt
 @@ -0,0 +1,1953 @@
 +int anim abc_fade_in 0x0
 +int anim abc_fade_out 0x0
@@ -2383,21 +2145,14 @@ index 0000000..7c9d30e
 +int styleable ViewStubCompat_android_inflatedId 1
 +int styleable ViewStubCompat_android_layout 2
 +int xml rn_dev_preferences 0x0
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/jars/classes.jar b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/jars/classes.jar
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/jars/classes.jar b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/jars/classes.jar
 new file mode 100644
-index 0000000..20fc49d
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/jars/classes.jar differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/jars/libs/R.jar b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/jars/libs/R.jar
+index 0000000..bbefdbc
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/jars/classes.jar differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/jars/libs/R.jar b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/jars/libs/R.jar
 new file mode 100644
 index 0000000..de524d2
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/adb0b2f3e094d69a4e2cbb500d5b61fa/transformed/out/jars/libs/R.jar differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/d537bcc47f33b28fab6a994dce51fa29/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/d537bcc47f33b28fab6a994dce51fa29/results.bin
-new file mode 100644
-index 0000000..1ed65e0
---- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/.transforms/d537bcc47f33b28fab6a994dce51fa29/results.bin
-@@ -0,0 +1 @@
-+i/
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/dda2cbe36ca755bb6a9f9c426b24a673/transformed/out/jars/libs/R.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/ef089338c355fd911ddb85119d2b2952/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/ef089338c355fd911ddb85119d2b2952/results.bin
 new file mode 100644
 index 0000000..1ed65e0
@@ -2405,6 +2160,125 @@ index 0000000..1ed65e0
 +++ b/node_modules/@react-native-documents/picker/android/build/.transforms/ef089338c355fd911ddb85119d2b2952/results.bin
 @@ -0,0 +1 @@
 +i/
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/results.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/results.bin
+new file mode 100644
+index 0000000..9e53e72
+--- /dev/null
++++ b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/results.bin
+@@ -0,0 +1 @@
++o/release
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/desugar_graph.bin b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/desugar_graph.bin
+new file mode 100644
+index 0000000..601f245
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/desugar_graph.bin differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/BuildConfig.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/BuildConfig.dex
+new file mode 100644
+index 0000000..1b3c09f
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/BuildConfig.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/CopyDestination$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/CopyDestination$Companion.dex
+new file mode 100644
+index 0000000..b29cb99
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/CopyDestination$Companion.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/CopyDestination.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/CopyDestination.dex
+new file mode 100644
+index 0000000..f544b1a
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/CopyDestination.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex
+new file mode 100644
+index 0000000..e4d96d0
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex
+new file mode 100644
+index 0000000..fd4c8cb
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex
+new file mode 100644
+index 0000000..0995bd1
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex
+new file mode 100644
+index 0000000..b5faccd
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex
+new file mode 100644
+index 0000000..0193fff
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations.dex
+new file mode 100644
+index 0000000..fae1610
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/FileOperations.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IntentFactory.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IntentFactory.dex
+new file mode 100644
+index 0000000..bd0e411
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IntentFactory.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex
+new file mode 100644
+index 0000000..6ecdcb2
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl.dex
+new file mode 100644
+index 0000000..0dd2ff1
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/IsKnownTypeImpl.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex
+new file mode 100644
+index 0000000..a536f00
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex
+new file mode 100644
+index 0000000..22fe381
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex
+new file mode 100644
+index 0000000..31cf40b
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter.dex
+new file mode 100644
+index 0000000..2efd3ee
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/MetadataGetter.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex
+new file mode 100644
+index 0000000..b24d08c
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PickOptions.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PickOptions.dex
+new file mode 100644
+index 0000000..9c77dff
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PickOptions.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PickOptionsKt.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PickOptionsKt.dex
+new file mode 100644
+index 0000000..5784083
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PickOptionsKt.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PromiseWrapper.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PromiseWrapper.dex
+new file mode 100644
+index 0000000..751088d
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/PromiseWrapper.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex
+new file mode 100644
+index 0000000..edbb275
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex
+new file mode 100644
+index 0000000..c7cbde4
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex
+new file mode 100644
+index 0000000..a23f2cf
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex
+new file mode 100644
+index 0000000..40f00ee
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex
+new file mode 100644
+index 0000000..13ba3b6
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule.dex
+new file mode 100644
+index 0000000..5519987
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerModule.dex differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex
+new file mode 100644
+index 0000000..fb654bc
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/.transforms/efcba9f29e04c89fcf90319f8992707d/transformed/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.dex differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/generated/source/buildConfig/debug/com/reactnativedocumentpicker/BuildConfig.java b/node_modules/@react-native-documents/picker/android/build/generated/source/buildConfig/debug/com/reactnativedocumentpicker/BuildConfig.java
 new file mode 100644
 index 0000000..e496ff4
@@ -2523,9 +2397,13 @@ index 0000000..22ef0e1
 +  "elementType": "File"
 +}
 \ No newline at end of file
+diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/aar_main_jar/debug/classes.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/aar_main_jar/debug/classes.jar
+new file mode 100644
+index 0000000..03c025b
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/aar_main_jar/debug/classes.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/aar_main_jar/release/classes.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/aar_main_jar/release/classes.jar
 new file mode 100644
-index 0000000..20fc49d
+index 0000000..bbefdbc
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/aar_main_jar/release/classes.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/aar_metadata/debug/aar-metadata.properties b/node_modules/@react-native-documents/picker/android/build/intermediates/aar_metadata/debug/aar-metadata.properties
 new file mode 100644
@@ -2563,6 +2441,9 @@ index 0000000..9e26dfe
 @@ -0,0 +1 @@
 +{}
 \ No newline at end of file
+diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/annotations_typedef_file/debug/typedefs.txt b/node_modules/@react-native-documents/picker/android/build/intermediates/annotations_typedef_file/debug/typedefs.txt
+new file mode 100644
+index 0000000..e69de29
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/annotations_typedef_file/release/typedefs.txt b/node_modules/@react-native-documents/picker/android/build/intermediates/annotations_typedef_file/release/typedefs.txt
 new file mode 100644
 index 0000000..e69de29
@@ -2572,7 +2453,7 @@ index 0000000..93803a8
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/compile_library_classes_jar/debug/classes.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/compile_library_classes_jar/release/classes.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/compile_library_classes_jar/release/classes.jar
 new file mode 100644
-index 0000000..8002743
+index 0000000..ddff036
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/compile_library_classes_jar/release/classes.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/compile_r_class_jar/debug/R.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/compile_r_class_jar/debug/R.jar
 new file mode 100644
@@ -6502,15 +6383,19 @@ index 0000000..7c9d30e
 +int xml rn_dev_preferences 0x0
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/full_jar/release/full.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/full_jar/release/full.jar
 new file mode 100644
-index 0000000..55d76c0
+index 0000000..35d30b8
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/full_jar/release/full.jar differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug-mergeJavaRes/merge-state b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug-mergeJavaRes/merge-state
+new file mode 100644
+index 0000000..66885d9
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug-mergeJavaRes/merge-state differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
 new file mode 100644
-index 0000000..41a51f1
+index 0000000..74ec5c3
 --- /dev/null
 +++ b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
 @@ -0,0 +1 @@
-+#Tue May 06 21:58:34 EEST 2025
++#Tue May 06 21:04:29 EET 2025
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
 new file mode 100644
 index 0000000..f186526
@@ -6580,11 +6465,11 @@ index 0000000..f76335e
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/release-mergeJavaRes/merge-state differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/release/packageReleaseResources/compile-file-map.properties b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/release/packageReleaseResources/compile-file-map.properties
 new file mode 100644
-index 0000000..e700472
+index 0000000..6262b5c
 --- /dev/null
 +++ b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/release/packageReleaseResources/compile-file-map.properties
 @@ -0,0 +1 @@
-+#Tue May 06 20:33:04 EET 2025
++#Tue May 06 21:05:29 EET 2025
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/release/packageReleaseResources/merger.xml b/node_modules/@react-native-documents/picker/android/build/intermediates/incremental/release/packageReleaseResources/merger.xml
 new file mode 100644
 index 0000000..fd7c772
@@ -6632,7 +6517,7 @@ index 0000000..896927f
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/library_java_res/debug/res.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/library_java_res/release/res.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/library_java_res/release/res.jar
 new file mode 100644
-index 0000000..4c733ba
+index 0000000..4c0b8b3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/library_java_res/release/res.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/lint_model_metadata/release/lint-model-metadata.properties b/node_modules/@react-native-documents/picker/android/build/intermediates/lint_model_metadata/release/lint-model-metadata.properties
 new file mode 100644
@@ -6645,7 +6530,7 @@ index 0000000..ea3482e
 \ No newline at end of file
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/local_aar_for_lint/release/out.aar b/node_modules/@react-native-documents/picker/android/build/intermediates/local_aar_for_lint/release/out.aar
 new file mode 100644
-index 0000000..4ad44bb
+index 0000000..05dd289
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/local_aar_for_lint/release/out.aar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/local_only_symbol_list/debug/R-def.txt b/node_modules/@react-native-documents/picker/android/build/intermediates/local_only_symbol_list/debug/R-def.txt
 new file mode 100644
@@ -6697,9 +6582,13 @@ index 0000000..e100499
 +7-->/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/AndroidManifest.xml
 +8
 +9</manifest>
+diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/merged_java_res/debug/feature-react-native-documents_picker.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/merged_java_res/debug/feature-react-native-documents_picker.jar
+new file mode 100644
+index 0000000..707871c
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/merged_java_res/debug/feature-react-native-documents_picker.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/merged_java_res/release/feature-react-native-documents_picker.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/merged_java_res/release/feature-react-native-documents_picker.jar
 new file mode 100644
-index 0000000..10fa970
+index 0000000..aefc716
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/merged_java_res/release/feature-react-native-documents_picker.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml b/node_modules/@react-native-documents/picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml
 new file mode 100644
@@ -6913,7 +6802,7 @@ index 0000000..e0b8ccc
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/debug/com/reactnativedocumentpicker/RNDocumentPickerPackage.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/META-INF/react-native-documents_picker_release.kotlin_module b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/META-INF/react-native-documents_picker_release.kotlin_module
 new file mode 100644
-index 0000000..eff99bf
+index 0000000..004ff98
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/META-INF/react-native-documents_picker_release.kotlin_module differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/BuildConfig.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/BuildConfig.class
 new file mode 100644
@@ -6921,63 +6810,63 @@ index 0000000..9e9c2c1
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/BuildConfig.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/CopyDestination$Companion.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/CopyDestination$Companion.class
 new file mode 100644
-index 0000000..b5a885c
+index 0000000..19bce6f
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/CopyDestination$Companion.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/CopyDestination.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/CopyDestination.class
 new file mode 100644
-index 0000000..f8ae5f6
+index 0000000..1fec27b
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/CopyDestination.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.class
 new file mode 100644
-index 0000000..96c5dbf
+index 0000000..eecdc61
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.class
 new file mode 100644
-index 0000000..604f5fe
+index 0000000..f73a093
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.class
 new file mode 100644
-index 0000000..38635d7
+index 0000000..981d482
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.class
 new file mode 100644
-index 0000000..7a987c3
+index 0000000..b12b6f3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.class
 new file mode 100644
-index 0000000..694d972
+index 0000000..60f2be5
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations.class
 new file mode 100644
-index 0000000..50f8681
+index 0000000..22e3b69
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/FileOperations.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IntentFactory.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IntentFactory.class
 new file mode 100644
-index 0000000..f5fea26
+index 0000000..bb42bd1
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IntentFactory.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.class
 new file mode 100644
-index 0000000..69a2123
+index 0000000..460a3b5
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IsKnownTypeImpl.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IsKnownTypeImpl.class
 new file mode 100644
-index 0000000..2313aa6
+index 0000000..9b20963
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/IsKnownTypeImpl.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.class
 new file mode 100644
-index 0000000..93ea2f2
+index 0000000..15b32d9
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.class
 new file mode 100644
-index 0000000..240e70f
+index 0000000..98a97bf
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.class
 new file mode 100644
-index 0000000..a48cd5d
+index 0000000..7c0e0ec
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter.class
 new file mode 100644
-index 0000000..0743cb2
+index 0000000..92a4d60
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/MetadataGetter.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.class
 new file mode 100644
@@ -6985,11 +6874,11 @@ index 0000000..d50576a
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/NativeDocumentPickerSpec.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PickOptions.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PickOptions.class
 new file mode 100644
-index 0000000..42c202f
+index 0000000..4c18408
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PickOptions.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PickOptionsKt.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PickOptionsKt.class
 new file mode 100644
-index 0000000..7345922
+index 0000000..314ab1b
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PickOptionsKt.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PromiseWrapper.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PromiseWrapper.class
 new file mode 100644
@@ -6997,27 +6886,27 @@ index 0000000..c11eebf
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/PromiseWrapper.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.class
 new file mode 100644
-index 0000000..21c237b
+index 0000000..6dfb432
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.class
 new file mode 100644
-index 0000000..830198e
+index 0000000..7a49869
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.class
 new file mode 100644
-index 0000000..b49e330
+index 0000000..32398ff
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.class
 new file mode 100644
-index 0000000..3c9e209
+index 0000000..bb867a3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.class
 new file mode 100644
-index 0000000..cbb2ff3
+index 0000000..3fefec3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule.class
 new file mode 100644
-index 0000000..9b921d3
+index 0000000..9f56102
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerModule.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.class b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.class
 new file mode 100644
@@ -7025,7 +6914,7 @@ index 0000000..812bacd
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_dir/release/com/reactnativedocumentpicker/RNDocumentPickerPackage.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_jar/release/classes.jar b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_jar/release/classes.jar
 new file mode 100644
-index 0000000..e093de0
+index 0000000..38bae3b
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/runtime_library_classes_jar/release/classes.jar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/symbol_list_with_package_name/debug/package-aware-r.txt b/node_modules/@react-native-documents/picker/android/build/intermediates/symbol_list_with_package_name/debug/package-aware-r.txt
 new file mode 100644
@@ -9931,10 +9820,10 @@ index 0000000..9361f4c
 +styleable ViewBackgroundHelper android_background backgroundTint backgroundTintMode
 +styleable ViewStubCompat android_id android_inflatedId android_layout
 +xml rn_dev_preferences
-diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/build-history.bin b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/build-history.bin
+diff --git a/node_modules/@react-native-documents/picker/android/build/intermediates/variant_model/debug/out b/node_modules/@react-native-documents/picker/android/build/intermediates/variant_model/debug/out
 new file mode 100644
-index 0000000..42bea7e
-Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/build-history.bin differ
+index 0000000..0c4eecb
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/intermediates/variant_model/debug/out differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab
 new file mode 100644
 index 0000000..23e7bb1
@@ -10310,26 +10199,11 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin
 new file mode 100644
-index 0000000..dd0c3cc
+index 0000000..c2adbf8
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin differ
-diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/dirty-sources.txt b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/dirty-sources.txt
-new file mode 100644
-index 0000000..e9b339d
---- /dev/null
-+++ b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/dirty-sources.txt
-@@ -0,0 +1,8 @@
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/MetadataGetter.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/DocumentMetadataBuilder.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/IsKnownTypeImpl.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/FileOperations.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/RNDocumentPickerModule.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/PickOptions.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/CopyDestination.kt
-+/Users/mac/projects/sayartk-mobile/node_modules/@react-native-documents/picker/android/src/main/java/com/reactnativedocumentpicker/IntentFactory.kt
-\ No newline at end of file
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/local-state/build-history.bin b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/local-state/build-history.bin
 new file mode 100644
-index 0000000..e89c72c
+index 0000000..b4b3ac3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileDebugKotlin/local-state/build-history.bin differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/inputs/source-to-output.tab
 new file mode 100644
@@ -10517,7 +10391,7 @@ index 0000000..6f677df
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at
 new file mode 100644
-index 0000000..f42384b
+index 0000000..510a548
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i
 new file mode 100644
@@ -10706,12 +10580,16 @@ index 0000000..131e265
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/last-build.bin b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/last-build.bin
 new file mode 100644
-index 0000000..fe37f44
+index 0000000..cd1df2f
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/cacheable/last-build.bin differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/local-state/build-history.bin b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/local-state/build-history.bin
 new file mode 100644
-index 0000000..05b4110
+index 0000000..63cb576
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/kotlin/compileReleaseKotlin/local-state/build-history.bin differ
+diff --git a/node_modules/@react-native-documents/picker/android/build/outputs/aar/react-native-documents_picker-debug.aar b/node_modules/@react-native-documents/picker/android/build/outputs/aar/react-native-documents_picker-debug.aar
+new file mode 100644
+index 0000000..0d930ea
+Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/outputs/aar/react-native-documents_picker-debug.aar differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/outputs/logs/manifest-merger-debug-report.txt b/node_modules/@react-native-documents/picker/android/build/outputs/logs/manifest-merger-debug-report.txt
 new file mode 100644
 index 0000000..90a0952
@@ -10780,7 +10658,7 @@ index 0000000..5c7781b
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/compileReleaseJavaWithJavac/previous-compilation-data.bin b/node_modules/@react-native-documents/picker/android/build/tmp/compileReleaseJavaWithJavac/previous-compilation-data.bin
 new file mode 100644
-index 0000000..e8fa655
+index 0000000..6e13c23
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/compileReleaseJavaWithJavac/previous-compilation-data.bin differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/debug/META-INF/react-native-documents_picker_debug.kotlin_module b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/debug/META-INF/react-native-documents_picker_debug.kotlin_module
 new file mode 100644
@@ -10880,97 +10758,97 @@ index 0000000..850c224
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/debug/com/reactnativedocumentpicker/RNDocumentPickerModule.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/META-INF/react-native-documents_picker_release.kotlin_module b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/META-INF/react-native-documents_picker_release.kotlin_module
 new file mode 100644
-index 0000000..eff99bf
+index 0000000..004ff98
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/META-INF/react-native-documents_picker_release.kotlin_module differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/CopyDestination$Companion.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/CopyDestination$Companion.class
 new file mode 100644
-index 0000000..b5a885c
+index 0000000..19bce6f
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/CopyDestination$Companion.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/CopyDestination.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/CopyDestination.class
 new file mode 100644
-index 0000000..f8ae5f6
+index 0000000..1fec27b
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/CopyDestination.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.class
 new file mode 100644
-index 0000000..96c5dbf
+index 0000000..eecdc61
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/DocumentMetadataBuilder.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.class
 new file mode 100644
-index 0000000..604f5fe
+index 0000000..f73a093
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFile$copyStreamToFile$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.class
 new file mode 100644
-index 0000000..38635d7
+index 0000000..981d482
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.class
 new file mode 100644
-index 0000000..7a987c3
+index 0000000..b12b6f3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2$copyJobs$1$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.class
 new file mode 100644
-index 0000000..694d972
+index 0000000..60f2be5
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations$copyFilesToLocalStorage$2.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations.class
 new file mode 100644
-index 0000000..50f8681
+index 0000000..22e3b69
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/FileOperations.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IntentFactory.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IntentFactory.class
 new file mode 100644
-index 0000000..f5fea26
+index 0000000..bb42bd1
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IntentFactory.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.class
 new file mode 100644
-index 0000000..69a2123
+index 0000000..460a3b5
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IsKnownTypeImpl$Companion.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IsKnownTypeImpl.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IsKnownTypeImpl.class
 new file mode 100644
-index 0000000..2313aa6
+index 0000000..9b20963
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/IsKnownTypeImpl.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.class
 new file mode 100644
-index 0000000..93ea2f2
+index 0000000..15b32d9
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$getMetadataForUri$2.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.class
 new file mode 100644
-index 0000000..240e70f
+index 0000000..98a97bf
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.class
 new file mode 100644
-index 0000000..a48cd5d
+index 0000000..7c0e0ec
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter$processPickedFileUris$2.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter.class
 new file mode 100644
-index 0000000..0743cb2
+index 0000000..92a4d60
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/MetadataGetter.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/PickOptions.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/PickOptions.class
 new file mode 100644
-index 0000000..42c202f
+index 0000000..4c18408
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/PickOptions.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/PickOptionsKt.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/PickOptionsKt.class
 new file mode 100644
-index 0000000..7345922
+index 0000000..314ab1b
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/PickOptionsKt.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.class
 new file mode 100644
-index 0000000..21c237b
+index 0000000..6dfb432
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$Companion.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.class
 new file mode 100644
-index 0000000..830198e
+index 0000000..7a49869
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$activityEventListener$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.class
 new file mode 100644
-index 0000000..b49e330
+index 0000000..32398ff
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$keepLocalCopy$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.class
 new file mode 100644
-index 0000000..3c9e209
+index 0000000..bb867a3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$processFilePickerResult$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.class
 new file mode 100644
-index 0000000..cbb2ff3
+index 0000000..3fefec3
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule$writeDocuments$1.class differ
 diff --git a/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule.class b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule.class
 new file mode 100644
-index 0000000..9b921d3
+index 0000000..9f56102
 Binary files /dev/null and b/node_modules/@react-native-documents/picker/android/build/tmp/kotlin-classes/release/com/reactnativedocumentpicker/RNDocumentPickerModule.class differ

@@ -26,11 +26,11 @@ const ProductSlider = (props) => {
     const navigation = useNavigation();
 
     const directionForDummies = (inverse = false) => {
-        if (Platform.OS === 'ios') {
-            if (!rtl) return rtl;
-            return inverse;
-        }
-        else return rtl;
+        // if (Platform.OS === 'ios') {
+        //     if (!rtl) return rtl;
+        //     return inverse;
+        // }
+        return rtl;
     }
 
     const renderImage = (item, index) => {
@@ -38,7 +38,12 @@ const ProductSlider = (props) => {
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
                 setCurrent(item);
                 setCurrentIndex(index);
-                swiperRef.current.snapToItem(directionForDummies() ? props.images.length - 1 - index : index, true);
+                swiperRef.current.scrollToIndex({
+                    index: index,
+                    animated: true,
+                    viewOffset: 0,
+                    viewPosition: 0.5
+                });
             }}>
                 {/* <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" /> */}
                 <FastImage source={{ uri: cdnImage(`${item}`, 75, scaledWidth(30)), priority: FastImage.priority.high }} style={{ height: scaledHeight(8), width: scaledWidth(25), borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }}
@@ -51,7 +56,7 @@ const ProductSlider = (props) => {
         if (status && status.id !== 'AVAILABLE') {
             return (
                 <View style={{
-                    position: 'absolute', top: scale(10), right: scale(10), alignItems: 'center', justifyContent: 'center',
+                    position: 'absolute', top: scale(10), right: scale(30), alignItems: 'center', justifyContent: 'center',
                     backgroundColor: colors.highlight, borderRadius: 20, paddingHorizontal: scale(10), zIndex: 501
                 }}>
                     <Text color={"white"} size={6} style={{ lineHeight: lineScale(8) }}>{typeof status.name === 'object' ? rtl ? status.name.ar : status.name.en : status.name}</Text>
@@ -65,7 +70,7 @@ const ProductSlider = (props) => {
     }
 
     return (
-        <View style={{ alignSelf: "stretch", paddingHorizontal: scale(20) }}>
+        <View style={{ alignSelf: "stretch", }}>
             <View style={{ alignSelf: "stretch", alignItems: 'center', marginBottom: scale(8) }}>
                 {renderVehicleState()}
                 {/* <TouchableOpacity activeOpacity={1} onPress={() => {
@@ -86,23 +91,28 @@ const ProductSlider = (props) => {
                     itemStyle={{ borderRadius: 15, overflow: "hidden", borderWidth: 1, borderColor: "white", marginHorizontal: scale(20) }} />
                 {/* <FastImage source={{ uri: cdnImage(`${props.images[currentIndex]}`, 90, scaledWidth(90)), priority: FastImage.priority.high }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1, height: scaledHeight(30) }} defaultSource={Images.logoDefaultSmall} resizeMode="cover" /> */}
                 {/* </TouchableOpacity> */}
-                <View style={{ position: "absolute", bottom: scale(10), right: scale(8), backgroundColor: "rgba(0, 0, 0, 0.3)", borderRadius: 20, paddingHorizontal: scale(14) }}>
+                <View style={{ position: "absolute", bottom: scale(10), right: scale(28), backgroundColor: "rgba(0, 0, 0, 0.3)", borderRadius: 20, paddingHorizontal: scale(14) }}>
                     <Text color="white" size={6.5} style={{ lineHeight: lineScale(10) }}>{`${currentIndex + 1}/${props.images.length}`}</Text>
                 </View>
             </View>
 
-            <View style={[{ alignSelf: "stretch" }, props.images.length > 3 ? {} : { alignItems: "center" }]}>
-                <FlatList data={props.images} style={{}} nestedScrollEnabled={true} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />}
+            <View style={[{ alignSelf: "stretch", paddingHorizontal: scale(20) }, props.images.length > 3 ? {} : { alignItems: "center" }]}>
+                <FlatList data={props.images} style={{}} nestedScrollEnabled={true} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />} removeClippedSubviews={false}
                     renderItem={({ item, index }) => renderImage(item, index)} contentContainerStyle={[Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }, { paddingHorizontal: scale(2), height: scaledHeight(8) }]} ref={carouselRef} />
                 {currentIndex === props.images.length - 1 ? null : <TouchableOpacity style={{ position: "absolute", right: scale(6), top: scaledHeight(2), zIndex: 201, backgroundColor: colors.textSecondary, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(7) }}
                     activeOpacity={0.8} onPress={() => {
                         carouselRef.current.scrollToIndex({
-                            index: rtl && Platform.OS === "ios" ? props.images.length - 1 - (currentIndex + 1) : currentIndex + 1,
+                            index: currentIndex + 1,
                             animated: true,
                             viewOffset: 0,
                             viewPosition: 0.5
                         });
-                        directionForDummies() ? swiperRef.current.snapToPrev(true) : swiperRef.current.snapToNext(true);
+                        swiperRef.current.scrollToIndex({
+                            index: currentIndex + 1,
+                            animated: true,
+                            viewOffset: 0,
+                            viewPosition: 0.5
+                        });
                         setCurrent(props.images[currentIndex + 1]);
                         setCurrentIndex(currentIndex + 1);
                     }}>
@@ -112,12 +122,17 @@ const ProductSlider = (props) => {
                 {currentIndex === 0 ? null : <TouchableOpacity style={{ position: "absolute", left: scale(6), top: scaledHeight(2), zIndex: 201, backgroundColor: colors.textSecondary, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(7) }}
                     activeOpacity={0.8} onPress={() => {
                         carouselRef.current.scrollToIndex({
-                            index: rtl && Platform.OS === "ios" ? props.images.length - 1 - (currentIndex - 1) : currentIndex - 1,
+                            index: currentIndex - 1,
                             animated: true,
                             viewOffset: 0,
                             viewPosition: 0.5
                         });
-                        directionForDummies() ? swiperRef.current.snapToNext(true) : swiperRef.current.snapToPrev(true);
+                        swiperRef.current.scrollToIndex({
+                            index: currentIndex - 1,
+                            animated: true,
+                            viewOffset: 0,
+                            viewPosition: 0.5
+                        });
                         setCurrent(props.images[currentIndex - 1]);
                         setCurrentIndex(currentIndex - 1);
                     }}>

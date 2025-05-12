@@ -65,7 +65,7 @@ const InstallmentModal = (props) => {
                     <View style={{ alignSelf: 'stretch', marginBottom: scale(6), height: scaledHeight(11) }}>
                         <FlatList data={installmentMethods} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                             contentContainerStyle={{ paddingHorizontal: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => renderRow(item)}
-                            ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
+                            ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} removeClippedSubviews={false} />
                     </View>
                     <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20) }}>
                         {currentMethod.description ? <Text size={6.5} color="#636270" style={{ lineHeight: lineScale(9) }}>{currentMethod.description}</Text> : null}

@@ -8,7 +8,7 @@ import defaultStyles from "../../Utils/defaultStyles";
 import { lineScale, scale, scaledHeight, scaledWidth } from "../../Utils/responsiveUtils";
 import { StackActions } from '@react-navigation/native';
 import { useDispatch, useSelector } from "react-redux";
-import { cdnImage } from "../../Utils/HelperFunctions";
+import { cdnImage, parseNum } from "../../Utils/HelperFunctions";
 import FastImage from "react-native-fast-image";
 
 const AddonsModal = (props) => {
@@ -68,7 +68,7 @@ const AddonsModal = (props) => {
                 <View style={{ paddingHorizontal: scale(6), flex: 1, justifyContent: 'center' }}>
                     <Text size={6.5} numberOfLines={2} style={{ lineHeight: lineScale(9) }}>{item.name}</Text>
                 </View>
-                <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(9.5) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text>{` ${parseInt(calculatePrice(item.amount, item.type))}`}</Text>
+                <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(9.5) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(calculatePrice(item.amount, item.type)))}`}</Text>
             </TouchableOpacity>
         );
     }
@@ -98,8 +98,8 @@ const AddonsModal = (props) => {
                     <Text bold size={7} style={{ lineHeight: lineScale(10) }}>{typeof car.name === 'object' ? car.name[lang()] : car.name}</Text>
                     <Text size={6} color={colors.textTriary} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 6 : 8) }}>{`${t('adNo')}: ${car.advNumber}`}</Text>
                     <View style={{ marginTop: scale(4) }}>
-                        <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 7 : 8.5) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseInt(car.hasOffer ? car.priceAfterOffer : car.priceExchange)}`}</Text>
-                        {car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 6 : 8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(car.priceExchange)}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 7 : 8.5) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(car.hasOffer ? car.priceAfterOffer : car.priceExchange))}`}</Text>
+                        {car.hasOffer ? <Text color={colors.textTriary} size={6} style={{ lineHeight: lineScale(Platform.OS === 'ios' ? 6 : 8), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(car.priceExchange))}`}</Text> : null}
                     </View>
                     {renderIncExMessage()}
                 </View>
@@ -138,12 +138,12 @@ const AddonsModal = (props) => {
                             <Text size={7} bold>{t('addonsOptional')}</Text>
                             <FlatList contentContainerStyle={{ marginTop: scale(8), paddingBottom: scale(18) }} style={{ alignSelf: 'stretch' }} data={car.addons}
                                 ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />} showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
-                                renderItem={({ item }) => Row(item)} />
+                                renderItem={({ item }) => Row(item)} removeClippedSubviews={false} />
                         </View>
 
                         {servicesPrices > 0 ? <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', marginTop: scale(2) }}>
                             <Text size={7} bold>{t('totalWithAddons')}</Text>
-                            <Text color={colors.textSecondary} size={9} bold style={{ lineHeight: lineScale(11.5) }}><Text color={colors.textSecondary} size={10.2} currency>{"SAR"}</Text>{` ${parseInt(car.priceAfterOffer + servicesPrices)}`}</Text>
+                            <Text color={colors.textSecondary} size={9} bold style={{ lineHeight: lineScale(11.5) }}><Text color={colors.textSecondary} size={10.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(car.priceAfterOffer + servicesPrices))}`}</Text>
                         </View> : null}
                     </View>
 

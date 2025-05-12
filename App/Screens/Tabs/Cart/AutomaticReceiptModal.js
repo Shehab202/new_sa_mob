@@ -12,6 +12,7 @@ import { refresh } from "../../../Redux/list";
 import { clearCart } from "../../../Redux/cart";
 import Clipboard from "@react-native-clipboard/clipboard";
 import ShowMessage from "../../../Utils/ShowMessage";
+import { parseNum } from "../../../Utils/HelperFunctions";
 
 const AutomaticReceiptModal = (props) => {
     const { t, i18n } = useTranslation();
@@ -79,7 +80,7 @@ const AutomaticReceiptModal = (props) => {
                                     paddingTop: scale(4), paddingBottom: scale(6), paddingHorizontal: scale(25), alignItems: 'center'
                                 }}>
                                     <Text size={7.5}>{t('The amount')}</Text>
-                                    <Text size={8} bold style={{ lineHeight: lineScale(11) }}><Text size={10} currency>{"SAR"}</Text> {`${parseInt(payment.carOrderAdvance)}`}</Text>
+                                    <Text size={8} bold style={{ lineHeight: lineScale(11) }}><Text size={10} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.carOrderAdvance))}`}</Text>
                                 </View>
                             </View>
 

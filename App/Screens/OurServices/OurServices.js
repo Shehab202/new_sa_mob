@@ -56,7 +56,7 @@ const OurServices = (props) => {
             <Image source={Images.logoBorder} equalSize={28} style={{ alignSelf: 'center' }} resizeMode="contain" />
             <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1, backgroundColor: "white", marginTop: scale(14), borderTopRightRadius: 20, borderTopLeftRadius: 20 }}
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
-                data={data} keyExtractor={(item) => item.id}
+                data={data} keyExtractor={(item) => item.id} removeClippedSubviews={false}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} renderItem={({ item, index }) => renderRow(item, index)}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(12), marginHorizontal: scale(20), borderTopWidth: 1, borderTopColor: "#E9E9E9" }} />} />
         </View>

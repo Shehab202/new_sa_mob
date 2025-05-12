@@ -17,6 +17,7 @@ import { autoLogin, getInstallmentMethods, getPaymentMethods } from './Redux/aut
 import { getAdsCategories, getSlider, getSliderBenefits } from './Redux/slider';
 import MainStackNavigation from './Navigation/MainStackNavigation';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { enableScreens } from 'react-native-screens';
 
 const App = () => {
     const [initialScreen, setInitialScreen] = useState('');
@@ -39,6 +40,7 @@ const App = () => {
     }
 
     useEffect(() => {
+        enableScreens(false);
         startApp();
     }, []);
 

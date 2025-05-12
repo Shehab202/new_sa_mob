@@ -7,6 +7,7 @@ import colors from '../../Utils/colors';
 import { lineScale, scale, scaledHeight } from '../../Utils/responsiveUtils';
 import { useTranslation } from 'react-i18next';
 import defaultStyles from '../../Utils/defaultStyles';
+import { parseNum } from '../../Utils/HelperFunctions';
 
 const FilterRowItem = (props) => {
     const { t } = useTranslation();
@@ -40,7 +41,7 @@ const FilterRowItem = (props) => {
                 setActive(true);
                 onCheck(checked && (isPrice ? checked === data : checked.id === data.id) ? data : data);
             }} />
-            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{isPrice ? data === 999999999 ? `${t('moreThan')} ${company.priceFilters[company.priceFilters.length - 1]}` : data : typeof data[getPropName()] === 'object' ? rtl ? data[getPropName()].ar : data[getPropName()].en : data[getPropName()]}</Text>
+            <Text color={active ? colors.textSecondary : "#636270"} size={6.5} style={{ paddingHorizontal: scale(8), lineHeight: lineScale(10) }}>{isPrice && data !== 999999999 ? <Text color={active ? colors.textSecondary : "#636270"} size={8.2} currency>{"SAR"} </Text> : null}{isPrice ? data === 999999999 ? `${t('moreThan')} ${parseNum.format(company.priceFilters[company.priceFilters.length - 1])}` : parseNum.format(data) : typeof data[getPropName()] === 'object' ? rtl ? data[getPropName()].ar : data[getPropName()].en : data[getPropName()]}</Text>
         </TouchableOpacity>
     );
 }

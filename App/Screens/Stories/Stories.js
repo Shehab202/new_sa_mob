@@ -23,7 +23,7 @@ const Stories = (props) => {
                 <View style={[{ alignSelf: "stretch", height: scaledWidth(24) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                     <FlatList data={adsCategory} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                         contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <SegmentCircle adCategory={item} />}
-                        ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
+                        ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} removeClippedSubviews={false} />
                 </View>
             </View>
         );

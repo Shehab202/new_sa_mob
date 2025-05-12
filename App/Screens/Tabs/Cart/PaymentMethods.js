@@ -229,7 +229,7 @@ const PaymentMethods = (props) => {
             <FlatList style={{ flex: 1, minHeight: scaledHeight(22) }} contentContainerStyle={{ marginTop: scale(12), marginBottom: scale(10) }}
                 numColumns={3} ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}
                 data={getPaymentMethodsWithoutApplePay()} keyExtractor={item => item.id}
-                renderItem={({ item }) => Row(item)} showsVerticalScrollIndicator={false}
+                renderItem={({ item }) => Row(item)} showsVerticalScrollIndicator={false} removeClippedSubviews={false}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} />
 
             {renderBankTransferDetails()}

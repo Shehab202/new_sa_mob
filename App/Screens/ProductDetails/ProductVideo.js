@@ -10,7 +10,6 @@ import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import { API_ENDPOINT } from '../../configs';
-import Video from 'react-native-video';
 import WebView from 'react-native-webview';
 
 const ProductVideo = (props) => {

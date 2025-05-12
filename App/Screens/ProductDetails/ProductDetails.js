@@ -21,6 +21,7 @@ import ShowMessage from '../../Utils/ShowMessage';
 import { handleAddToCart, modifyCart } from '../../Redux/cart';
 import ProductVideo from './ProductVideo';
 import { StackActions } from '@react-navigation/native';
+import { parseNum } from '../../Utils/HelperFunctions';
 
 const ProductDetails = (props) => {
     const { t } = useTranslation();
@@ -137,8 +138,8 @@ const ProductDetails = (props) => {
                     <Text bold size={8} style={{ lineHeight: lineScale(10) }}>{typeof data.name === 'object' ? data.name[lang()] : data.name}</Text>
                     <Text size={6} color={colors.textTriary} style={{ lineHeight: lineScale(8), paddingTop: scale(2) }}>{`${t('adNo')}: ${data.advNumber}`}</Text>
                     <View style={{ flexDirection: 'row', alignItems: "center" }}>
-                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text>{` ${parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange)}`}</Text>
-                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseInt(data.priceExchange)}`}</Text> : null}
+                        <Text color={colors.textSecondary} size={8} bold style={{ lineHeight: lineScale(11) }}><Text color={colors.textSecondary} size={9.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange))}`}</Text>
+                        {data.hasOffer ? <Text color={colors.textTriary} size={6.5} style={{ paddingHorizontal: scale(5), lineHeight: lineScale(9.5), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(data.priceExchange))}`}</Text> : null}
                     </View>
                     {renderIncExMessage()}
                 </View>
@@ -182,7 +183,7 @@ const ProductDetails = (props) => {
         return (
             <View style={{
                 borderTopWidth: 1, borderBottomWidth: 1, borderColor: "#E9E9E9", paddingTop: scale(8), paddingBottom: scale(10),
-                flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20)
+                flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20),
             }}>
                 {data.exteriorColor && data.exteriorColor.code ? <View style={{ alignSelf: 'stretch' }}>
                     <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('extColor')}</Text>
@@ -207,11 +208,11 @@ const ProductDetails = (props) => {
         if (data.addons && data.addons.length > 0) {
             return (
                 <View style={{
-                    borderTopWidth: 1, borderBottomWidth: 1, borderColor: "#E9E9E9", paddingTop: scale(6), paddingBottom: scale(8),
+                    borderBottomWidth: 1, borderColor: "#E9E9E9", paddingTop: scale(6), paddingBottom: scale(8),
                     flexDirection: 'row', alignItems: "center", marginHorizontal: scale(20)
                 }}>
-                    <Image source={Images.starGif} equalSize={7} />
-                    <Text size={7}>{t('benefitFrom')}</Text>
+                    {/* <Image source={Images.starGif} equalSize={7} /> */}
+                    {/* <Text size={7}>{t('benefitFrom')}</Text> */}
                     <TouchableOpacity activeOpacity={0.8} style={{ marginHorizontal: scale(2) }} onPress={() => {
                         props.navigation.navigate('AddonsModal', {
                             car: data, unavailable: subPage || data.status && data.status.id !== 'AVAILABLE', onConfirm: (addons) => {

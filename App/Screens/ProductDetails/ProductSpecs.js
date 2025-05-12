@@ -48,7 +48,7 @@ const ProductSpecs = (props) => {
                             {data.counter ? renderInfoRow(Images.meterInfo, t('speedometer'), `${data.counter} ${t('km')}`) : null}
                             {data.horsePower ? renderInfoRow(Images.hpInfo, t('horsePower'), `${data.horsePower}`) : null}
                         </View>
-                        <View style={{ alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: "#E9E9E9" }} />
+                        <View style={{ alignSelf: 'stretch', borderRightWidth: 1, borderLeftWidth: 0, borderRightColor: "#E9E9E9" }} />
                         <View style={{ flex: 1.15, paddingStart: scale(15) }}>
                             {data.cylindersNumber ? renderInfoRow(Images.cylinderInfo, t('cylinders'), data.cylindersNumber) : null}
                             {data.transmission ? renderInfoRow(Images.transmissionInfo, t('transmission'), typeof data.transmission.name === 'object' ? rtl ? data.transmission.name.ar : data.transmission.name.en : data.transmission.name, true) : null}

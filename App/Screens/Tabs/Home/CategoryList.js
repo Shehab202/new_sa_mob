@@ -4,7 +4,6 @@ import { FlatList, ImageBackground, Platform, ScrollView, TouchableOpacity, View
 import { Header, Icon, Image, Text } from '../../../Components';
 import { TabButton } from '../../../Navigation/TabButton';
 import colors from '../../../Utils/colors';
-import Swiper from 'react-native-swiper';
 import { useSelector } from 'react-redux';
 import { API_ENDPOINT } from '../../../configs';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
@@ -41,10 +40,10 @@ const CategoryList = (props) => {
 
     return (
         <View style={{ alignSelf: 'stretch' }}>
-            <View style={[{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(16) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
+            <View style={[{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(16) }, Platform.OS === 'ios' ? {} : { alignItems: "center" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} renderItem={({ item }) => renderRow(item)}
-                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
+                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} removeClippedSubviews={false} />
             </View>
         </View>
     );
