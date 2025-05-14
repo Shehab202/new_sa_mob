@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { store } from './Redux/store';
 import { Provider } from 'react-redux';
@@ -40,7 +40,9 @@ const App = () => {
     }
 
     useEffect(() => {
-        enableScreens(false);
+        if (Platform.OS === 'ios') {
+            enableScreens(false);
+        }
         startApp();
     }, []);
 

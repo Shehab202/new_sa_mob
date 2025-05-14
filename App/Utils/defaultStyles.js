@@ -3,6 +3,7 @@ import colors from "./colors";
 import { responsiveFontSize, scale, scaledHeight, scaledWidth } from "./responsiveUtils";
 import { Platform } from 'react-native';
 import { SafeAreaView, SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TEST_RELEASE } from "../configs";
 
 export default {
     statusBarPrimary: {
@@ -86,7 +87,7 @@ export default {
         }
     },
     iosMargin: () => { 
-        if (Platform.OS === 'ios') {
+        if (Platform.OS === 'ios' && !TEST_RELEASE) {
             const insets = useSafeAreaInsets();
             return { marginTop: insets.top };
         }

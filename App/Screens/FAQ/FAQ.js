@@ -42,7 +42,7 @@ const FAQ = (props) => {
             <Header title={t('commonQuestions')} />
             <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
-                data={data} keyExtractor={(item) => item.id} removeClippedSubviews={false}
+                data={data} keyExtractor={(item) => item.id}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} renderItem={({ item }) => <Row item={item} activeId={activeId} pressed={(id) => setActiveId(id)} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
         </View>

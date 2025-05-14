@@ -66,7 +66,7 @@ const ArrangeFilterModal = (props) => {
                     <View style={{ alignSelf: 'stretch', justifyContent: 'center', paddingBottom: scale(14), paddingTop: scale(4) }}>
                         <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10) }}>{t('Arrangement')}</Text>
                         <FlatList showsVerticalScrollIndicator={false} data={types} renderItem={({ item, index }) => renderRow(item, index)}
-                            keyExtractor={item => item.id} contentContainerStyle={{ alignSelf: 'stretch' }} removeClippedSubviews={false} />
+                            keyExtractor={item => item.id} contentContainerStyle={{ alignSelf: 'stretch' }} />
                     </View>
 
                     <View style={{

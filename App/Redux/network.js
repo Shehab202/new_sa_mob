@@ -25,16 +25,28 @@ const networkReducer = createSlice({
 });
 
 export const initInternetConnection = async () => {
-  NetInfo.addEventListener(state => {
-    console.log("state.isConnected", state)
-    if (typeof state.isConnected !== 'boolean' || typeof state.isInternetReachable !== 'boolean') {
-      store.dispatch(setIsConnected(true));
-      return;
+  NetInfo.addEventListener(async state => {
+    try {
+      console.log("state.isConnected", state)
+      if (typeof state.isConnected !== 'boolean' || typeof state.isInternetReachable !== 'boolean') {
+        let isConnected = await recheckInternetConnection();
+        store.dispatch(isConnected);
+        return;
+      }
+      if (state.isConnected && !store.getState().network.isConnected) {
+        reinitializeIfGotConnection();
+        return;
+      }
+      if (!state.isConnected) {
+        let isConnected = await recheckInternetConnection();
+        store.dispatch(isConnected);
+        return;
+      }
+      store.dispatch(setIsConnected(state.isConnected));
     }
-    if (state.isConnected && !store.getState().network.isConnected) {
-      reinitializeIfGotConnection();
+    catch (error) {
+      console.log("ERROR FETCHING INTERNET STATUS::::: ");
     }
-    store.dispatch(setIsConnected(state.isConnected));
   });
 }
 
@@ -45,6 +57,16 @@ export const isOldVersion = async () => {
     store.dispatch(setVersion(response.currentVersion));
     store.dispatch(setOldVersion(response.isNeeded));
     return response.isNeeded;
+  }
+  catch (error) {
+    return false;
+  }
+}
+
+export const recheckInternetConnection = async () => {
+  try {
+    const response = await fetch('https://clients3.google.com/generate_204');
+    return response.status === 204;
   }
   catch (error) {
     return false;

@@ -55,7 +55,7 @@ const ListModal = (props) => {
     }
 
     return (
-        <KeyboardAvoidingView style={{ flex: 1, alignSelf: "stretch" }} removeClippedSubviews={false} enabled={Platform.OS === 'ios'} behavior="padding">
+        <KeyboardAvoidingView style={{ flex: 1, alignSelf: "stretch" }} enabled={Platform.OS === 'ios'} behavior="padding">
             <View style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.7)" }}>
                 <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => {
                     props.navigation.pop();
@@ -91,7 +91,7 @@ const ListModal = (props) => {
                             </View> : null}
                             <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), alignSelf: "stretch" }}
                                 contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                                ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                                ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                                     {showAll ? <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={type} onCheck={(val) => {
                                         setType(val);
                                     }} /> : null}

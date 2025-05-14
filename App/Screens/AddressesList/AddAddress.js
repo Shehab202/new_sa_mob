@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, KeyboardAvoidingView, ActivityIndicator } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform, KeyboardAvoidingView, ActivityIndicator, BackHandler } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Button, Empty, Header, Icon, Image, Input, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -18,6 +18,7 @@ import { API_ENDPOINT, API_ENDPOINT1, PHONE_REG_EXP } from '../../configs';
 import CountryPicker, { Flag } from 'react-native-country-picker-modal';
 import { appendAddress, updateAddressStorage } from '../../Redux/address';
 import libphonenumbers from 'libphonenumbers';
+import { useIsFocused } from '@react-navigation/native';
 
 const AddAddress = (props) => {
     const { t } = useTranslation();
@@ -36,6 +37,7 @@ const AddAddress = (props) => {
     const [countryModal, setCountryModal] = useState({ countryCode: 'SA', cca2: '966', flag: 'flag-sa' });
     const [countryModalVisible, setCountryModalVisible] = useState(false);
     const [phoneEdit, setPhoneEdit] = useState('');
+    const [isFocused, setIsFocused] = useState(true);
 
     const country = useQuery(['getCountry'], getCountryFn);
     const city = useQuery(['getCity', countryId], () => getCityFn(countryId));
@@ -45,7 +47,19 @@ const AddAddress = (props) => {
         if (edit) {
             getPhoneCodeAndCCA2();
         }
+        BackHandler.addEventListener("hardwareBackPress", onBackPress);
+        return () => {
+            BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+        }
     }, []);
+
+    const onBackPress = () => {
+        setIsFocused(false);
+        setTimeout(() => {
+            props.navigation.goBack();
+        }, 70);
+        return true;
+    }
 
     const getPhoneCodeAndCCA2 = () => {
         try {
@@ -141,7 +155,9 @@ const AddAddress = (props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
-            <Header title={edit ? t('Edit address') : t('Add a new address')} />
+            <Header title={edit ? t('Edit address') : t('Add a new address')} overrideBack={() => {
+                onBackPress();
+            }} />
             <KeyboardAvoidingView style={{ flex: 1 }} enabled={Platform.OS === 'ios'} behavior="padding">
                 <View style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}>
 
@@ -155,9 +171,9 @@ const AddAddress = (props) => {
                         {form => (
                             <>
                                 <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-                                    <AddressMap edit={edit} location={location} onLocationChange={(location) => {
+                                    {isFocused ? <AddressMap edit={edit} location={location} onLocationChange={(location) => {
                                         setLocation(location);
-                                    }} />
+                                    }} /> : null}
                                     <View style={{ flex: 1, alignSelf: "stretch", marginHorizontal: scale(20), paddingBottom: scale(6) }}>
                                         <View style={{
                                             alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, borderColor: "#E2E2E2",

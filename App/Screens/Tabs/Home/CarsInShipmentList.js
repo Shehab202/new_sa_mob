@@ -50,7 +50,7 @@ const CarsInShipmentList = (props) => {
             <View style={[{ alignSelf: 'stretch', marginTop: scale(6), height: scaledHeight(40) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} style={{ flex: 1 }} renderItem={({ item }) => <CarProductItem data={item} homeItem shipment expand />}
-                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} removeClippedSubviews={false} />
+                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
 
             {fromSearch ? <View style={{ alignSelf: 'stretch', marginTop: scale(12), marginBottom: scale(8), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} /> : null}

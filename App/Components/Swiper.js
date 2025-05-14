@@ -14,19 +14,21 @@ import { useSelector } from "react-redux";
 const Swiper = (props) => {
     const { width } = Dimensions.get('window');
     const AUTO_SCROLL_INTERVAL = 3000;
-    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, alignment, useScrollView, loop, useNativeImage } = props;
+    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, alignment, useScrollView, loop, useNativeImage, stopListeningToChanges } = props;
     const { rtl } = useSelector((state) => ({
         rtl: state.lang.rtl,
     }));
     const scrollX = useRef(new Animated.Value(0)).current;
     const flatListRef = useRef(null);
-    const [currentIndex, setCurrentIndex] = useState(rtl ? data.length - 1 : 0);
+    // const [currentIndex, setCurrentIndex] = useState(rtl ? data.length - 1 : 0);
+    const [currentIndex, setCurrentIndex] = useState(0);
     const isAutoScroll = useRef(false);
 
     useEffect(() => {
         if (autoPlay || typeof autoPlay !== 'boolean') {
             const interval = setInterval(() => {
-                const nextIndex = rtl ? currentIndex === 0 ? data.length - 1 : currentIndex - 1 : (currentIndex + 1) % data.length;
+                // const nextIndex = rtl ? currentIndex === 0 ? data.length - 1 : currentIndex - 1 : (currentIndex + 1) % data.length;
+                const nextIndex = (currentIndex + 1) % data.length;
                 scrollToIndex(nextIndex);
             }, AUTO_SCROLL_INTERVAL);
             return () => clearInterval(interval);
@@ -35,21 +37,30 @@ const Swiper = (props) => {
 
     const scrollToIndex = (index) => {
         isAutoScroll.current = true;
-        flatListRef.current?.scrollToIndex({ index: rtl ? data.length - 1 - index : index, animated: true });
+        flatListRef.current?.scrollToIndex({ index: index, animated: true, viewPosition: 0.5 });
+        setTimeout(() => {
+            isAutoScroll.current = false;
+        }, 600);
         setCurrentIndex(index);
         props.setIndex ? props.setIndex(index) : null;
     };
 
-    const onMomentumScrollEnd = (e) => {
-        if (isAutoScroll.current) {
-            isAutoScroll.current = false;
-            return;
+    const viewabilityConfig = useRef({
+        viewAreaCoveragePercentThreshold: 50,
+    }).current;
+
+    const onViewableItemsChanged = useRef(({ viewableItems }) => {
+        if (stopListeningToChanges?.current) return;
+        if (isAutoScroll.current) return;
+        if (viewableItems.length > 0) {
+            setCurrentIndex(viewableItems[0].index);
+            props.setIndex ? props.setIndex(viewableItems[0].index, data.length) : null;
         }
-        const offsetX = e.nativeEvent.contentOffset.x;
-        const rawIndex = Math.round(offsetX / scaledWidth(overrideWidth ? overrideWidth : 100));
-        setCurrentIndex(rawIndex);
-        props.setIndex ? props.setIndex(rawIndex) : null;
-    };
+    }).current;
+
+    const isActiveDot = (index) => {
+        return rtl ? index === data.length - 1 - currentIndex : index === currentIndex;
+    }
 
     const renderItem = (item, index) => {
         return (
@@ -80,18 +91,18 @@ const Swiper = (props) => {
                             props.reference(r);
                         }
                     }} data={data} renderItem={({ item, index }) => renderItem(item, index)} keyExtractor={(_, index) => index.toString()}
-                    onScroll={Animated.event(
-                        [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-                        { useNativeDriver: false }
+                    getItemLayout={(data, index) => (
+                        { length: Math.round(scaledWidth(overrideWidth ? overrideWidth : 100)), offset: Math.round(scaledWidth(overrideWidth ? overrideWidth : 100)) * index, index }
                     )}
                     snapToInterval={scaledWidth(overrideWidth ? overrideWidth : 100)}
                     decelerationRate="fast"
-                    onMomentumScrollEnd={onMomentumScrollEnd}
+                    onViewableItemsChanged={onViewableItemsChanged}
+                    viewabilityConfig={viewabilityConfig}
                     scrollEventThrottle={16} />
                 {hidePagination ? null : <View style={{ marginTop: scale(8), marginBottom: scale(5), alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', flexDirection: rtl ? "row-reverse" : 'row' }}>
                     {data.map((_, i) => {
                         return (
-                            <View style={{ ...defaultStyles.circle(1.8), marginHorizontal: scale(2.8), backgroundColor: i === currentIndex ? colors.textSecondary : "rgba(46, 124, 190, 0.4)" }} />
+                            <View style={{ ...defaultStyles.circle(1.8), marginHorizontal: scale(2.8), backgroundColor: isActiveDot(i) ? colors.textSecondary : "rgba(46, 124, 190, 0.4)" }} />
                         )
                     })}
                 </View>}

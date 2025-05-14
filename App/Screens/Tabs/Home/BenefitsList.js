@@ -60,7 +60,7 @@ const BenefitsList = (props) => {
             <View style={[{ alignSelf: 'stretch', marginTop: scale(8), height: scaledHeight(19) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
                 <FlatList data={data} showsHorizontalScrollIndicator={false} horizontal={true} keyExtractor={(item) => item.id}
                     contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} renderItem={({ item }) => renderRow(item)}
-                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} removeClippedSubviews={false} />
+                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
         </View>
     );

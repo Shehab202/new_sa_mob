@@ -63,7 +63,7 @@ const Favorite = (props) => {
             <Header titleBig={t('favLong')} noBack notif />
             <FlatList data={data} style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }} showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ flexGrow: 1, marginTop: scale(10), paddingBottom: scale(20), ...defaultStyles.iosBottomMargin() }} keyExtractor={(item) => item.id}
-                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} removeClippedSubviews={false}
+                ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
                 renderItem={({ item }) => <CarProductItem data={item} padding fromFavPage />}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noCarsFound')} subText={t('browseAndChooseCar')} image={Images.emptyFav} />} />
         </View>

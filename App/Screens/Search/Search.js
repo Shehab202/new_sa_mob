@@ -239,7 +239,7 @@ const Search = (props) => {
                     data={parsePagedQueryData(searchData)} renderItem={({ item }) => <CarProductItem data={item} padding />}
                     ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
                     ListFooterComponent={searchData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null}
-                    removeClippedSubviews={false}
+                    removeClippedSubviews={true}
                 />
                 {renderRequestButton()}
             </View>

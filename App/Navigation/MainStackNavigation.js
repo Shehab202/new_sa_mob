@@ -10,6 +10,11 @@ import Intro from '../Screens/Intro/Intro';
 import AppScreenNavigation from './AppScreenNavigation';
 import linking from '../DeepLinking';
 import { navigationRef } from './NavigationRef';
+import { TEST_RELEASE } from '../configs';
+import { View } from 'react-native';
+import Text from '../Components/Text';
+import { lineScale } from '../Utils/responsiveUtils';
+import { store } from '../Redux/store';
 
 const Stack = createNativeStackNavigator();
 
@@ -21,6 +26,9 @@ const MainStackNavigation = (props) => {
 
     return (
         <NavigationContainer linking={linking} ref={navigationRef}>
+            {TEST_RELEASE ? <View style={{ alignSelf: 'stretch', backgroundColor: "gray", alignItems: 'center', justifyContent: 'center', ...defaultStyles.iosPadding() }}>
+                <Text color={"white"} size={6.5} style={{ lineHeight: lineScale(9) }}>{`${store.getState().network.version}${TEST_RELEASE}`}</Text>
+            </View> : null}
             <Stack.Navigator initialRouteName={props.actionText}>
                 <Stack.Screen name="AppScreenNavigation" component={AppScreenNavigation} options={defaultStyles.statusBarPrimary} />
                 <Stack.Screen name="UpdateNeeded" component={UpdateNeeded} options={defaultStyles.statusBarPrimary} />

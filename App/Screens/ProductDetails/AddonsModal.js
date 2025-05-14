@@ -138,7 +138,7 @@ const AddonsModal = (props) => {
                             <Text size={7} bold>{t('addonsOptional')}</Text>
                             <FlatList contentContainerStyle={{ marginTop: scale(8), paddingBottom: scale(18) }} style={{ alignSelf: 'stretch' }} data={car.addons}
                                 ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />} showsVerticalScrollIndicator={false} keyExtractor={item => item.id}
-                                renderItem={({ item }) => Row(item)} removeClippedSubviews={false} />
+                                renderItem={({ item }) => Row(item)} />
                         </View>
 
                         {servicesPrices > 0 ? <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', marginTop: scale(2) }}>

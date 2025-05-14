@@ -74,7 +74,7 @@ const Notifications = (props) => {
             <Header title={t('Notifications')} />
             <FlatList keyExtractor={(item) => item.id} data={notifications} style={{ flex: 1, backgroundColor: "white", borderTopLeftRadius: 20, borderTopRightRadius: 20 }} showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ flexGrow: 1, marginTop: scale(14), ...defaultStyles.iosBottomMargin() }}
-                renderItem={({ item }) => <NotifRow item={item} />} removeClippedSubviews={false}
+                renderItem={({ item }) => <NotifRow item={item} />}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noNotifsFound')} subText={t('pleaseTryAgain')} image={Images.emptyNotif} />}
                 onEndReachedThreshold={0.2}
                 onEndReached={(d) => {

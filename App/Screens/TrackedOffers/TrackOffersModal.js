@@ -190,6 +190,7 @@ const TrackOffersModal = (props) => {
         addCarOffersApi(_values).then(res => {
             setLoading(false);
             console.log("RES::: ", res);
+            props.navigation.pop();
             props.navigation.navigate('TrackOfferSuccessModal');
             dispatch(refresh(['subList']));
         }).catch(error => {

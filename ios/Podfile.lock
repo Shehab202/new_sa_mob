@@ -1820,7 +1820,7 @@ PODS:
     - React-Core
   - RNPermissions (3.10.1):
     - React-Core
-  - RNScreens (4.10.0):
+  - RNScreens (4.2.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2317,7 +2317,7 @@ SPEC CHECKSUMS:
   RNGoogleSignin: ad866d4c4af2651e36801dd3b7771d7715353499
   RNNotifee: 4a6ee5c7deaf00e005050052d73ee6315dff7ec9
   RNPermissions: 5e08318ae6682d36d2e1310d1209c700011e8b1e
-  RNScreens: 17e17e8daec5b2c10e9d34f7c06731cc25b5195a
+  RNScreens: 7a4d1005c75a3f895aa51497be0d1b38d09b22e8
   RNShare: d5c4942230bdfb55e3a4c86b2300adf7fe8b50c9
   RNSnackbar: be3333a21a453ccc272f41a8add5a71f7d44dfcd
   RNSVG: 76d7cafaaa603fbbcb05aff928653e720251f483

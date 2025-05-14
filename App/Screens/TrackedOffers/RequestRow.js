@@ -31,6 +31,7 @@ const RequestRow = (props) => {
             dispatch(refresh(['subList']));
             ShowMessage(t('followOfferCanceled'), 'success');
         }).catch(error => {
+            console.log("ERROR:::: ", error);
             ShowMessage(error, 'fail');
             setLoading(false);
         });

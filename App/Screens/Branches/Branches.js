@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList } from 'react-native';
+import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, BackHandler } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import Images from '../../Assets/Images';
 import { Empty, Header, Image, LottieLoading, RadioButton, Switch, Text } from '../../Components';
@@ -23,10 +23,23 @@ const Branches = (props) => {
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
+    const [isFocused, setIsfocused] = useState(true);
 
     useEffect(() => {
         loadData();
+        BackHandler.addEventListener("hardwareBackPress", onBackPress);
+        return () => {
+            BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+        }
     }, []);
+
+    const onBackPress = () => {
+        setIsfocused(false);
+        setTimeout(() => {
+            props.navigation.goBack();
+        }, 70);
+        return true;
+    }
 
     const loadData = () => {
         setLoading(true);
@@ -57,11 +70,13 @@ const Branches = (props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
-            <Header title={t('Our branches')} />
+            <Header title={t('Our branches')} overrideBack={() => {
+                onBackPress();
+            }} />
             <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1, backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20 }}
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14), paddingBottom: scale(10), ...defaultStyles.iosBottomMargin() }}
-                data={data} keyExtractor={(item) => item.id} removeClippedSubviews={false}
-                ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} renderItem={({ item }) => <Row item={item} pressed={(id) => {
+                data={data} keyExtractor={(item) => item.id}
+                ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noResultsFound')} />} renderItem={({ item }) => <Row item={item} itemIsFocused={isFocused} pressed={(id) => {
                     setActiveId(id);
                 }} activeId={activeId} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />

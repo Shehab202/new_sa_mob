@@ -30,7 +30,7 @@ const AddressesList = (props) => {
                     contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14) }}
                     data={addresses ? addresses : []} keyExtractor={(item) => item.id}
                     ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noAddressesFound')} subText={t('addAddressesToView')} image={Images.emptyAddresses} />}
-                    renderItem={({ item }) => <Row item={item} />} removeClippedSubviews={false}
+                    renderItem={({ item }) => <Row item={item} />}
                     ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />
                 <View style={{
                     alignSelf: 'stretch', elevation: 2, backgroundColor: "white", ...defaultStyles.iosBottomMargin(),

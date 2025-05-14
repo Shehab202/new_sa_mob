@@ -229,7 +229,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!brandOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterInput onChange={(text) => setBrandText(text)} value={brandText} />
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={brandId} onCheck={(val) => {
                             setBrandId(val);
@@ -283,7 +283,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!classOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterInput onChange={(text) => setClassText(text)} value={classText} />
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={classId} onCheck={(val) => {
                             setClassId(val);
@@ -328,7 +328,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!typeOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={type} onCheck={(val) => {
                             setType(val);
                         }} />
@@ -437,7 +437,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!strTypeOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={strTypeId} onCheck={(val) => {
                             setStrTypeId(val);
                         }} />
@@ -476,7 +476,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!statusOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    nestedScrollEnabled={true} removeClippedSubviews={false}
+                    nestedScrollEnabled={true}
                     renderItem={({ item, index }) => (
                         <FilterRowItem data={item} index={index} checked={status} onCheck={(val) => {
                             setStatus(val);
@@ -508,7 +508,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!extColorOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterInput onChange={(text) => setExtColorText(text)} value={extColorText} />
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={extColorId} onCheck={(val) => {
                             setExtColorId(val);
@@ -548,7 +548,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!inColorOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterInput onChange={(text) => setInColorText(text)} value={inColorText} />
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={inColorId} onCheck={(val) => {
                             setInColorId(val);
@@ -588,7 +588,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!cityOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={cityId} onCheck={(val) => {
                             setCityId(val);
                         }} />
@@ -627,7 +627,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!carTagsOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={carTagsId} onCheck={(val) => {
                             setCarTagsId(val);
                         }} />
@@ -666,7 +666,7 @@ const FilterModal = (props) => {
                 </TouchableOpacity>
                 {!supplierOpen ? null : <FlatList showsVerticalScrollIndicator={false} style={{ maxHeight: scaledHeight(25), backgroundColor: "#F4F5F7", borderTopColor: "#DFDFDF", borderTopWidth: 1 }}
                     contentContainerStyle={{ paddingHorizontal: scale(10), paddingTop: scale(6), paddingBottom: scale(10) }} keyExtractor={item => item.id}
-                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }} removeClippedSubviews={false}>
+                    ListHeaderComponent={<View style={{ alignSelf: 'stretch' }}>
                         <FilterRowItem data={{ id: -1, name: t('all') }} index={-1} checked={supplierId} onCheck={(val) => {
                             setSupplierId(val);
                         }} />
@@ -829,7 +829,7 @@ const FilterModal = (props) => {
                         <Text bold size={8} style={{ textAlign: 'center', alignSelf: "center", lineHeight: lineScale(10), paddingBottom: scale(6) }}>{t('advancedSearch')}</Text>
                         <KeyboardAvoidingView style={{ alignSelf: "stretch" }} behavior={Platform.OS === 'ios' ? "padding" : "height"}>
                             <ScrollView showsVerticalScrollIndicator={false} style={{ alignSelf: "stretch", maxHeight: Platform.OS === 'ios' ? scaledHeight(65) : scaledHeight(75) }}
-                                contentContainerStyle={{ marginTop: scale(6), paddingBottom: scale(12) }} removeClippedSubviews={false}>
+                                contentContainerStyle={{ marginTop: scale(6), paddingBottom: scale(12) }}>
                                 {renderBrands()}
                                 {renderClass()}
                                 {renderType()}

@@ -27,11 +27,12 @@ const ProductDetails = (props) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();
     const { id, subPage } = props.route.params || {};
-    const { user, token, rtl, oldVersion } = useSelector((state) => ({
+    const { user, token, rtl, oldVersion, isConnected } = useSelector((state) => ({
         user: state.auth.user,
         token: state.auth.token,
         rtl: state.lang.rtl,
         oldVersion: state.network.oldVersion,
+        isConnected: state.network.isConnected,
     }));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState();
@@ -305,7 +306,7 @@ const ProductDetails = (props) => {
                         <ShareDetails id={data.id} shareData={{ model: data.model, name: data.name, priceAfterOffer: data.priceAfterOffer, image: data.image }}
                             views={data.numberOfViews} isFav={data.favorite} />
                         <ProductSpecs data={data} />
-                        <ProductVideo videoUrl={data.video} />
+                        {!isConnected ? null : <ProductVideo videoUrl={data.video} />}
                         <SimilarProducts data={similarData} />
                     </View>
                 </ScrollView>

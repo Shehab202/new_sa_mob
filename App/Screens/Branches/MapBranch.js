@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -24,9 +24,9 @@ const MapBranch = (props) => {
                 }} onMapReady={() => {
                     setMapReady(true);
                 }}>
-                <Marker coordinate={{ latitude: lat, longitude: long }}>
+                {mapReady ? <Marker coordinate={{ latitude: lat, longitude: long }}>
                     <Image source={Images.mapPinRed} equalSize={7} resizeMode="contain" />
-                </Marker>
+                </Marker> : null}
             </MapView>
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
                 if (mapRef.current) {
@@ -41,7 +41,6 @@ const MapBranch = (props) => {
             </TouchableOpacity>
         </View>
     );
-
 }
 
 export default MapBranch;

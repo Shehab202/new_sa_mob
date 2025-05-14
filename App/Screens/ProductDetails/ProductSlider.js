@@ -20,6 +20,7 @@ const ProductSlider = (props) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const carouselRef = useRef();
     const swiperRef = useRef();
+    const thumbnailActivatedRef = useRef(false);
     const { rtl } = useSelector(state => ({
         rtl: state.lang.rtl,
     }));
@@ -36,6 +37,7 @@ const ProductSlider = (props) => {
     const renderImage = (item, index) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                thumbnailActivatedRef.current = true;
                 setCurrent(item);
                 setCurrentIndex(index);
                 swiperRef.current.scrollToIndex({
@@ -44,6 +46,9 @@ const ProductSlider = (props) => {
                     viewOffset: 0,
                     viewPosition: 0.5
                 });
+                setTimeout(() => {
+                    thumbnailActivatedRef.current = false;
+                }, 600);
             }}>
                 {/* <Image source={{ uri: `${item}` }} height={8} width={25} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }} resizeMode="cover" /> */}
                 <FastImage source={{ uri: cdnImage(`${item}`, 75, scaledWidth(30)), priority: FastImage.priority.high }} style={{ height: scaledHeight(8), width: scaledWidth(25), borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: currentIndex === index ? colors.textSecondary : "white" }}
@@ -78,15 +83,17 @@ const ProductSlider = (props) => {
                 }}> */}
                 <Swiper data={props.images} reference={(r) => swiperRef.current = r} hidePagination loop={false} height={30} autoPlay={false} onItemPressed={(item) => {
                     navigation.navigate('ImageZoom', { images: props.images, initIndex: currentIndex });
-                }} useScrollView={true} alignment={directionForDummies() ? props.images.length - 1 : 0}
-                    setIndex={(index) => {
+                }} stopListeningToChanges={thumbnailActivatedRef}
+                    setIndex={(index, length) => {
                         carouselRef.current.scrollToIndex({
-                            index: directionForDummies(true) ? props.images.length - 1 - index : index,
+                            // index: directionForDummies(true) ? props.images.length - 1 - index : index,
+                            index: index,
                             animated: true,
                             viewOffset: 0,
                             viewPosition: 0.5
                         });
-                        setCurrentIndex(directionForDummies() ? props.images.length - 1 - index : index);
+                        // setCurrentIndex(directionForDummies() ? props.images.length - 1 - index : index);
+                        setCurrentIndex(index);
                     }}
                     itemStyle={{ borderRadius: 15, overflow: "hidden", borderWidth: 1, borderColor: "white", marginHorizontal: scale(20) }} />
                 {/* <FastImage source={{ uri: cdnImage(`${props.images[currentIndex]}`, 90, scaledWidth(90)), priority: FastImage.priority.high }} style={{ borderRadius: 10, overflow: "hidden", borderWidth: 1, borderColor: "white", flex: 1, height: scaledHeight(30) }} defaultSource={Images.logoDefaultSmall} resizeMode="cover" /> */}
@@ -97,7 +104,7 @@ const ProductSlider = (props) => {
             </View>
 
             <View style={[{ alignSelf: "stretch", paddingHorizontal: scale(20) }, props.images.length > 3 ? {} : { alignItems: "center" }]}>
-                <FlatList data={props.images} style={{}} nestedScrollEnabled={true} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />} removeClippedSubviews={false}
+                <FlatList data={props.images} style={{}} nestedScrollEnabled={true} showsHorizontalScrollIndicator={false} horizontal={true} ItemSeparatorComponent={<View style={{ marginHorizontal: scale(2.5) }} />}
                     renderItem={({ item, index }) => renderImage(item, index)} contentContainerStyle={[Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }, { paddingHorizontal: scale(2), height: scaledHeight(8) }]} ref={carouselRef} />
                 {currentIndex === props.images.length - 1 ? null : <TouchableOpacity style={{ position: "absolute", right: scale(6), top: scaledHeight(2), zIndex: 201, backgroundColor: colors.textSecondary, alignItems: 'center', justifyContent: "center", ...defaultStyles.circle(7) }}
                     activeOpacity={0.8} onPress={() => {

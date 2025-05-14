@@ -45,7 +45,7 @@ const TrackedRequestsList = (props) => {
         }}>
             <FlatList showsVerticalScrollIndicator={false} style={{ flex: 1 }}
                 contentContainerStyle={{ flexGrow: 1, paddingTop: scale(14) }}
-                data={data} keyExtractor={(item) => item.id} removeClippedSubviews={false}
+                data={data} keyExtractor={(item) => item.id}
                 ListEmptyComponent={loading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty text={t('noOffersFound')} subText={t('browseCarToAddOffers')} image={Images.emptyOffers} />}
                 renderItem={({ item }) => <RequestRow item={item} />}
                 ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />} />

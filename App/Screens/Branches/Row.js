@@ -29,9 +29,9 @@ const Row = props => {
                 borderColor: "#DEDEDF", borderWidth: 1, alignSelf: "stretch", paddingHorizontal: scale(8),
                 backgroundColor: "white", paddingVertical: scale(8), borderBottomLeftRadius: 20, borderBottomRightRadius: 20
             }}>
-                <View style={{ borderRadius: 10, borderWidth: 1, borderColor: "#E8E8E8", height: scaledHeight(25), overflow: "hidden" }}>
+                {props.itemIsFocused ? <View style={{ borderRadius: 10, borderWidth: 1, borderColor: "#E8E8E8", height: scaledHeight(25), overflow: "hidden" }}>
                     <MapBranch lat={item.lat} long={item.long} />
-                </View>
+                </View> : null}
 
                 <View style={{ alignSelf: 'stretch', marginTop: scale(8) }}>
                     {item.landlinePhone ? <TouchableOpacity activeOpacity={0.8} onPress={() => { }} style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row' }}>

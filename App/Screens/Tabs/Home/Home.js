@@ -170,14 +170,15 @@ const Home = (props) => {
     }
 
     const renderHomeVideo = () => {
-        if (loading) return;
+        if (loading || !isConnected) return;
         if (company && company.mobileVideo) {
             return <HomeVideo videoUrl={company.mobileVideo} />
         }
     }
 
-    if (!isConnected && categoriesList.length === 0 && benefits.length === 0 && shipmentCars.length === 0 && interiorColorCars.length === 0
-        && mostViewedCars.length === 0 && carBrands.length === 0 && nonSpecialList.length === 0 && serviceCategsList.length === 0) {
+    if (!isConnected) {
+        // !isConnected && categoriesList.length === 0 && benefits.length === 0 && shipmentCars.length === 0 && interiorColorCars.length === 0
+        // && mostViewedCars.length === 0 && carBrands.length === 0 && nonSpecialList.length === 0 && serviceCategsList.length === 0
         return (
             <View style={{
                 flex: 1, backgroundColor: colors.statusBarPrimary
@@ -196,7 +197,7 @@ const Home = (props) => {
         }}>
             <Header imgBig noBack search fixed notif />
             <ScrollView style={{ flex: 1, backgroundColor: Platform.OS === 'ios' ? "white" : colors.statusBarPrimary }} showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}
-                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} tintColor={"black"} style={Platform.OS === 'ios' ? { backgroundColor: colors.statusBarPrimary } : {}} onRefresh={() => getAllListsData()} />}>
+                refreshControl={!isConnected ? null : <RefreshControl refreshing={loading} tintColor={"white"} style={Platform.OS === 'ios' ? { backgroundColor: colors.statusBarPrimary } : {}} onRefresh={() => getAllListsData()} />}>
                 <View style={{ flex: 1, flexGrow: 1, backgroundColor: colors.statusBarPrimary, paddingTop: scale(6) }}>
                     {renderSwiperData()}
 
