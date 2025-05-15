@@ -11,7 +11,7 @@ import { refresh } from "../Redux/list";
 import axios from 'axios';
 import Share from 'react-native-share';
 import ReactNativeBlobUtil from 'react-native-blob-util';
-import { ActivityIndicator, Platform, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Platform, TouchableWithoutFeedback, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,6 +23,7 @@ import Switch from './Switch';
 import { addFavoriteApi, addSubscriptionApi, deleteSubscriptionApi, removeFavoriteApi } from '../Utils/api';
 import FastImage from 'react-native-fast-image';
 import { cdnImage, parseNum } from '../Utils/HelperFunctions';
+import { RectButton, TouchableOpacity } from 'react-native-gesture-handler';
 
 const CarProductItem = props => {
     const {
@@ -176,7 +177,7 @@ const CarProductItem = props => {
 
     const renderShare = () => {
         return (
-            <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} style={{
+            <RectButton enabled={!loadingShare} underlayColor={"rgba(0,0,0,0.9)"} style={{
                 alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
                 borderColor: "#E4E4E4", marginTop: scale(6), ...defaultStyles.circle(7),
             }}
@@ -184,13 +185,13 @@ const CarProductItem = props => {
                     share();
                 }}>
                 {loadingShare ? <ActivityIndicator color="#1A1A1A" /> : <Icon name="share-outline" type="Ionicons" color="#1A1A1A" size={7} />}
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 
     const renderFav = () => {
         return (
-            <TouchableOpacity disabled={loadingFav} activeOpacity={0.8} style={{
+            <RectButton enabled={!loadingFav} underlayColor={"rgba(0,0,0,0.9)"} style={{
                 alignItems: 'center', justifyContent: 'center', backgroundColor: "#F3F3F3", borderWidth: 1,
                 borderColor: "#E4E4E4", ...defaultStyles.circle(7),
             }} onPress={() => {
@@ -201,7 +202,7 @@ const CarProductItem = props => {
                 addRemoveFav(fav);
             }}>
                 {loadingFav ? <ActivityIndicator color={"black"} /> : fav ? <Icon name="heart" type="AntDesign" color={colors.highlight} size={6.5} /> : <Icon name="hearto" type="AntDesign" color={"#1A1A1A"} size={6.5} />}
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 
@@ -281,24 +282,24 @@ const CarProductItem = props => {
 
     const renderTrackOffer = () => {
         return (
-            <View style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(6), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
+            <TouchableOpacity activeOpacity={1} onPress={() => { }} style={{ borderWidth: 1, borderColor: "#D8D8D8", borderRadius: 20, paddingHorizontal: scale(6), paddingVertical: scale(2), flexDirection: 'row', alignItems: 'center' }}>
                 <Switch disabled={loadingSub} reducedSize onPress={() => {
                     addRemoveSubscription(!isSubbed);
                 }} active={isSubbed} />
                 <Text size={6.5} color={colors.textTriary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8.5) }}>{t('followedOffers')}</Text>
-            </View>
+            </TouchableOpacity>
         );
     }
 
     const renderReserveButton = () => {
         return (
-            <Button style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4) }} radius={20} backgroundColor={colors.buttonPrimary} onPress={() => {
+            <RectButton underlayColor={"rgba(0,0,0,0.9)"} style={{ flexDirection: 'row', alignItems: "center", paddingHorizontal: scale(20), paddingBottom: scale(1), paddingTop: scale(4), borderRadius: Platform.OS === 'ios' ? 15 : 20 }} backgroundColor={colors.buttonPrimary} onPress={() => {
                 handleCartOptions();
             }}>
                 <Text color="white" size={6.5} style={{ lineHeight: lineScale(8.5) }}>{data.category.type.id === 'CARS_FOR_SALE' ? t('reserveNow') : t('orderNow')}</Text>
                 <View style={{ marginHorizontal: scale(2) }} />
                 <Icon name="arrowleft" type="AntDesign" size={7} reverse color="white" />
-            </Button>
+            </RectButton>
         );
     }
 
@@ -310,18 +311,18 @@ const CarProductItem = props => {
             return renderTrackOffer();
         }
         if (subPage) {
-            return <TouchableOpacity activeOpacity={0.8} onPress={() => {
+            return <RectButton underlayColor={"rgba(0,0,0,0.9)"} onPress={() => {
                 addRemoveSubscription(false);
             }} disabled={loadingSub} style={{ borderRadius: 20, paddingHorizontal: scale(4), paddingVertical: scale(2), backgroundColor: "#EDEDED", alignItems: 'center' }}>
                 {loadingSub ? <ActivityIndicator color={colors.textSecondary} /> : <Text size={6} color={colors.textSecondary} style={{ paddingHorizontal: scale(6), lineHeight: lineScale(8) }}>{t('stopTrackingOffer')}</Text>}
-            </TouchableOpacity>
+            </RectButton>
         }
         return renderReserveButton();
     }
 
     return (
-        <TouchableOpacity activeOpacity={0.8} onPress={() => {
-            navigation.push("ProductDetails", { id: data.id, subPage: subPage });
+        <RectButton underlayColor={"rgba(0,0,0,0.9)"} onPress={() => {
+            navigation.navigate("ProductDetails", { id: data.id, subPage: subPage });
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)
@@ -332,7 +333,7 @@ const CarProductItem = props => {
             {renderInfo()}
             <View style={{ alignSelf: 'stretch', borderTopColor: "#E3E3E3", borderTopWidth: 1, marginTop: scale(8), marginBottom: scale(4), marginHorizontal: scale(5) }} />
             <View style={{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: scale(2), marginHorizontal: scale(5) }}>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, paddingEnd: scale(4) }}>
                     <Text color={colors.textSecondary} size={7.5} bold style={{ lineHeight: lineScale(10) }}><Text color={colors.textSecondary} size={8.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange))}`}</Text>
                     {data.hasOffer ?
                         <Text color={colors.textTriary} size={6.5} style={{ lineHeight: lineScale(8.5), textDecorationLine: 'line-through' }}><Text color={colors.textTriary} size={7.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(data.priceExchange))}`}</Text> : null}
@@ -340,7 +341,7 @@ const CarProductItem = props => {
                 </View>
                 {renderAction()}
             </View>
-        </TouchableOpacity>
+        </RectButton>
     );
 };
 

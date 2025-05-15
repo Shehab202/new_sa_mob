@@ -10,11 +10,12 @@ import FastImage from "react-native-fast-image";
 import Images from "../Assets/Images";
 import { cdnImage } from "../Utils/HelperFunctions";
 import { useSelector } from "react-redux";
+import { RectButton } from 'react-native-gesture-handler';
 
 const Swiper = (props) => {
     const { width } = Dimensions.get('window');
     const AUTO_SCROLL_INTERVAL = 3000;
-    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, alignment, useScrollView, loop, useNativeImage, stopListeningToChanges } = props;
+    const { data, overrideWidth, hidePagination, overrideResizeMode, deepPath, autoPlay, pressable, useNativeImage, stopListeningToChanges } = props;
     const { rtl } = useSelector((state) => ({
         rtl: state.lang.rtl,
     }));
@@ -65,7 +66,7 @@ const Swiper = (props) => {
     const renderItem = (item, index) => {
         return (
             <View style={{ alignSelf: 'stretch', alignItems: 'center', width: scaledWidth(overrideWidth ? overrideWidth : 100) }}>
-                <TouchableOpacity activeOpacity={0.8} style={{ width: scaledWidth(overrideWidth ? overrideWidth : 100), height: scaledHeight(props.height) }} key={deepPath ? item.id : index} disabled={deepPath ? !item.referenceType || item?.referenceType.id === "NONE" : false}
+                <RectButton underlayColor={"rgba(0,0,0,0.9)"} style={{ width: scaledWidth(overrideWidth ? overrideWidth : 100), height: scaledHeight(props.height) }} key={deepPath ? item.id : index} enabled={pressable ? true : deepPath ? (!item.referenceType || item?.referenceType.id === "NONE") ? false : true : false}
                     onPress={() => props.onItemPressed ? props.onItemPressed(item) : null}>
                     {useNativeImage ? <Image source={{
                         uri: typeof item === 'object' ? item.image.includes('http') ? cdnImage(`${item.image}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item.image}`, 90, scaledWidth(100))
@@ -76,7 +77,7 @@ const Swiper = (props) => {
                                 uri: typeof item === 'object' ? item.image.includes('http') ? cdnImage(`${item.image}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item.image}`, 90, scaledWidth(100))
                                     : item.includes('http') ? cdnImage(`${item}`, 90, scaledWidth(100)) : cdnImage(`${API_ENDPOINT1_ASSET}${item}`, 90, scaledWidth(100))
                             }} style={[props.itemStyle, { flex: 1, height: scaledHeight(props.height) }]} resizeMode={overrideResizeMode ? overrideResizeMode : "cover"} defaultSource={Images.logoDefaultSmall} />}
-                </TouchableOpacity>
+                </RectButton>
             </View>
         );
     }

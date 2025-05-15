@@ -80,24 +80,6 @@ export const changeProfileInfoApi = async (values) => {
     }
 }
 
-export const getChatApi = async (page = 1) => {
-    try {
-        let response = await Api.get(`${API_ENDPOINT}/chat?page=${page}`);
-        return response;
-    } catch (error) {
-        throw new Error(error);
-    }
-}
-
-export const sendMessageApi = async (data) => {
-    try {
-        let response = await Api.post(`${API_ENDPOINT}/chat`, data);
-        return response;
-    } catch (error) {
-        throw new Error(error);
-    }
-}
-
 export const forgetPasswordByPhoneApi = async (data) => {
     try {
         let response = await Api.post(`${API_ENDPOINT1}/auth/forgot-password`, data);

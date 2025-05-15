@@ -4,7 +4,7 @@ import { store } from "./store";
 const listReducer = createSlice({
     name: 'list',
     initialState: {
-        chatList: false
+        orderList: false
     },
     reducers: {
         refresh: (state, action) => {

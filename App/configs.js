@@ -1,7 +1,7 @@
 // export const API_ENDPOINT = '';
 // export const API_SOKET = '';
-
-export const TEST_RELEASE = `.v4_${DEVELOPMENT ? "Test" : "Prod"}`;
+// .v6_${DEVELOPMENT ? "Test" : "Prod"}
+export const TEST_RELEASE = ``;
 export const DEVELOPMENT = false;
 
 export const API_ENDPOINT = 'https://www.yourcar-d.com/Sayartk-Backend';

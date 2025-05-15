@@ -11,6 +11,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
 import CarProductItem from '../../../Components/CarProductItem';
+import { RectButton } from 'react-native-gesture-handler';
 
 const InteriorColorList = (props) => {
     const navigation = useNavigation();
@@ -31,7 +32,7 @@ const InteriorColorList = (props) => {
                     <Text size={6.5} color={"#5C5C5C"} style={{ lineHeight: lineScale(7.5), marginTop: scale(4) }}>{t('groupOfCars')}</Text>
                 </View>
 
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                <RectButton underlayColor={"white"} rippleColor="white" onPress={() => {
                     navigation.navigate("Search", { name: t('interiorColorOffers'), filterByFlag: "interiorColorDeals" });
                 }} style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
@@ -39,7 +40,7 @@ const InteriorColorList = (props) => {
                     <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary, ...defaultStyles.circle(6) }}>
                         <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" reverse size={9} />
                     </View>
-                </TouchableOpacity>
+                </RectButton>
             </View>
 
             <View style={[{ alignSelf: 'stretch', marginTop: scale(6), height: scaledHeight(35) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>

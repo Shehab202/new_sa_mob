@@ -12,6 +12,7 @@ import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
 import { cdnImage } from '../../../Utils/HelperFunctions';
+import { RectButton } from 'react-native-gesture-handler';
 
 const NonSpecialList = (props) => {
     const navigation = useNavigation();
@@ -27,7 +28,7 @@ const NonSpecialList = (props) => {
 
     const renderRow = (item) => {
         return (
-            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+            <RectButton rippleColor="white" underlayColor={"white"} activeOpacity={0.8} onPress={() => {
                 navigation.navigate("Search", { name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, bannerImage: item.cover, tags: item.id });
             }} style={{
                 alignItems: 'center', justifyContent: 'center', width: scaledWidth(50)
@@ -42,7 +43,7 @@ const NonSpecialList = (props) => {
                 }}>
                     <Text bold size={6} style={{ lineHeight: lineScale(8) }} numberOfLines={1}>{typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name}</Text>
                 </View>
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 
@@ -56,7 +57,7 @@ const NonSpecialList = (props) => {
                     <Text size={6.5} color={"#5C5C5C"} style={{ lineHeight: lineScale(7.5), marginTop: scale(4) }}>{t('groupOfCars')}</Text>
                 </View>
 
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                <RectButton rippleColor="white" underlayColor={"white"} activeOpacity={0.8} onPress={() => {
                     navigation.navigate("Category", { name: t('notSpecialCategory') });
                 }} style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
@@ -64,7 +65,7 @@ const NonSpecialList = (props) => {
                     <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary, ...defaultStyles.circle(6) }}>
                         <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" reverse size={9} />
                     </View>
-                </TouchableOpacity>
+                </RectButton>
             </View>
 
             <View style={[{ alignSelf: 'stretch', height: scaledWidth(65) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>

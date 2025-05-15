@@ -25,6 +25,7 @@ import { getAdsCategories } from '../../../Redux/slider';
 import FastImage from 'react-native-fast-image';
 import HomeVideo from './HomeVideo';
 import ServicesList from './ServicesList';
+import { RectButton } from 'react-native-gesture-handler';
 
 const Home = (props) => {
     const { t, i18n } = useTranslation();
@@ -114,14 +115,14 @@ const Home = (props) => {
 
     const renderContactCircleButton = () => {
         return (
-            <TouchableOpacity activeOpacity={0.8} style={{
+            <RectButton underlayColor={"rgba(0,0,0,0.9)"} style={{
                 alignItems: 'center', justifyContent: 'center', position: 'absolute', bottom: scaledHeight(3), zIndex: 501,
                 right: scale(20), backgroundColor: colors.statusBarPrimary, borderWidth: 1, borderColor: "white", ...defaultStyles.circle(13)
             }} onPress={() => {
                 props.navigation.navigate('HomeContactModal');
             }}>
                 <FastImage source={Images.contactFloat} style={{ width: scaledWidth(8), height: scaledWidth(8) }} resizeMode="contain" />
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 
@@ -144,7 +145,7 @@ const Home = (props) => {
 
     const renderRequestVehicleBuy = () => {
         return (
-            <TouchableOpacity activeOpacity={0.8} style={{
+            <RectButton underlayColor={"rgba(0,0,0,0.9)"} style={{
                 alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(10),
                 paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
                 backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
@@ -165,7 +166,7 @@ const Home = (props) => {
                 </View>
 
                 {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 

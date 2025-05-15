@@ -13,6 +13,8 @@ import { useNavigation } from '@react-navigation/native';
 import notifee, { EventType } from "@notifee/react-native";
 import FastImage from 'react-native-fast-image';
 import { cdnImage } from '../../../Utils/HelperFunctions';
+import { RectButton } from 'react-native-gesture-handler';
+import ShowMessage from '../../../Utils/ShowMessage';
 
 const CarBrandList = (props) => {
     const navigation = useNavigation();
@@ -22,24 +24,24 @@ const CarBrandList = (props) => {
     const onDisplayNotification = async () => {
         // Request permissions (required for iOS)
         await notifee.requestPermission()
-    
+
         // Create a channel (required for Android)
         const channelId = await notifee.createChannel({
-          id: 'default1',
-          name: 'Default Channel',
+            id: 'default1',
+            name: 'Default Channel',
         });
-    
+
         // Display a notification
         await notifee.displayNotification({
-          title: 'Notification Title',
-          body: 'Main body content of the notification',
-          android: {
-            channelId,
-            smallIcon: 'ic_notification', // optional, defaults to 'ic_launcher'.
-            // pressAction is needed if you want the notification to open the app when pressed
-          },
+            title: 'Notification Title',
+            body: 'Main body content of the notification',
+            android: {
+                channelId,
+                smallIcon: 'ic_notification', // optional, defaults to 'ic_launcher'.
+                // pressAction is needed if you want the notification to open the app when pressed
+            },
         });
-      }
+    }
 
     if (!data || data.length === 0) {
         return;
@@ -47,7 +49,7 @@ const CarBrandList = (props) => {
 
     const renderRow = (item) => {
         return (
-            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+            <RectButton underlayColor={"rgba(0,0,0,0.9)"} onPress={() => {
                 navigation.navigate("Search", { name: item.name, brandImage: item.image, brandId: item.id });
                 // onDisplayNotification();
             }} style={{
@@ -55,7 +57,7 @@ const CarBrandList = (props) => {
                 backgroundColor: "white", borderRadius: 10, borderWidth: 1, borderColor: "#ECECEC", width: scaledWidth(28)
             }}>
                 <FastImage source={{ uri: cdnImage(`${item.image}`, 75, scaledWidth(40)) }} style={{ width: scaledWidth(14), height: scaledWidth(14) }} resizeMode="contain" defaultSource={Images.logoDefaultSmall} />
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 
@@ -69,7 +71,7 @@ const CarBrandList = (props) => {
                     <Text size={6.5} color={"#5C5C5C"} style={{ lineHeight: lineScale(7.5), marginTop: scale(4) }}>{t('groupOfCars')}</Text>
                 </View>
 
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                <RectButton underlayColor={"white"} rippleColor="white" onPress={() => {
                     navigation.navigate("Brands", { name: t('brands') });
                 }} style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text color={colors.textSecondary} size={6}>{t('showAll')}</Text>
@@ -77,7 +79,7 @@ const CarBrandList = (props) => {
                     <View style={{ alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary, ...defaultStyles.circle(6) }}>
                         <Icon name="keyboard-arrow-left" type="MaterialIcons" color="white" reverse size={9} />
                     </View>
-                </TouchableOpacity>
+                </RectButton>
             </View>
 
             <View style={[{ alignSelf: 'stretch', marginTop: scale(6), height: scaledHeight(9) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>

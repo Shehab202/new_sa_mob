@@ -13,6 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import notifee, { EventType } from "@notifee/react-native";
 import FastImage from 'react-native-fast-image';
 import { cdnImage } from '../../../Utils/HelperFunctions';
+import { RectButton } from 'react-native-gesture-handler';
 
 const ServicesList = (props) => {
     const navigation = useNavigation();
@@ -28,7 +29,7 @@ const ServicesList = (props) => {
 
     const renderRow = (item) => {
         return (
-            <TouchableOpacity activeOpacity={0.8} onPress={() => {
+            <RectButton rippleColor="#EBEBEB" underlayColor={"#EBEBEB"} activeOpacity={0.8} onPress={() => {
                 if (item.active) {
                     if (!token) {
                         navigation.navigate('LoginModal');
@@ -41,7 +42,7 @@ const ServicesList = (props) => {
             }} style={{ alignSelf: "stretch", alignItems: "center", minWidth: scaledWidth(20) }}>
                 <FastImage source={{ uri: cdnImage(item.image, 80) }} style={{ width: scaledWidth(18), height: scaledWidth(18) }} resizeMode="contain" />
                 <Text size={6}>{item.name}</Text>
-            </TouchableOpacity>
+            </RectButton>
         );
     }
 

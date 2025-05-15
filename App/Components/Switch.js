@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Animated, View, TouchableOpacity } from 'react-native';
 import { useSelector } from "react-redux";
 import { scale, scaledHeight, scaledWidth } from "../Utils/responsiveUtils";
+import { RectButton } from 'react-native-gesture-handler';
 
 const Switch = (props) => {
     const rtl = useSelector(state => state.lang.rtl);
@@ -30,11 +31,11 @@ const Switch = (props) => {
     }
 
     return (
-        <TouchableOpacity activeOpacity={1}
+        <RectButton underlayColor={"rgba(0,0,0,0.9)"}
             style={{
                 width: scaledWidth(TRACK_LENGTH), height: scaledWidth(reducedSize ? 5 : 5.5), borderRadius: scaledWidth(reducedSize ? 5 : 5.5) / 2, justifyContent: 'center',
                 backgroundColor: props.active ? "#2E7CBE" : "rgba(156, 156, 156, 0.27)",
-            }} disabled={props.disabled} onPress={() => { props.onPress() }}>
+            }} enabled={props.disabled ? false : true} onPress={() => { props.onPress() }}>
             <Animated.View style={{
                 width: scaledWidth(BALL_SIZE), height: scaledWidth(BALL_SIZE), borderRadius: scaledWidth(BALL_SIZE) / 2,
                 backgroundColor: props.active ? "white" : "rgb(156, 156, 156)",
@@ -42,7 +43,7 @@ const Switch = (props) => {
             }}>
 
             </Animated.View>
-        </TouchableOpacity>
+        </RectButton>
     );
 }
 

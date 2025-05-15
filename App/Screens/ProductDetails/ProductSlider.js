@@ -26,14 +26,6 @@ const ProductSlider = (props) => {
     }));
     const navigation = useNavigation();
 
-    const directionForDummies = (inverse = false) => {
-        // if (Platform.OS === 'ios') {
-        //     if (!rtl) return rtl;
-        //     return inverse;
-        // }
-        return rtl;
-    }
-
     const renderImage = (item, index) => {
         return (
             <TouchableOpacity activeOpacity={0.8} onPress={() => {
@@ -83,16 +75,14 @@ const ProductSlider = (props) => {
                 }}> */}
                 <Swiper data={props.images} reference={(r) => swiperRef.current = r} hidePagination loop={false} height={30} autoPlay={false} onItemPressed={(item) => {
                     navigation.navigate('ImageZoom', { images: props.images, initIndex: currentIndex });
-                }} stopListeningToChanges={thumbnailActivatedRef}
+                }} pressable stopListeningToChanges={thumbnailActivatedRef}
                     setIndex={(index, length) => {
                         carouselRef.current.scrollToIndex({
-                            // index: directionForDummies(true) ? props.images.length - 1 - index : index,
                             index: index,
                             animated: true,
                             viewOffset: 0,
                             viewPosition: 0.5
                         });
-                        // setCurrentIndex(directionForDummies() ? props.images.length - 1 - index : index);
                         setCurrentIndex(index);
                     }}
                     itemStyle={{ borderRadius: 15, overflow: "hidden", borderWidth: 1, borderColor: "white", marginHorizontal: scale(20) }} />

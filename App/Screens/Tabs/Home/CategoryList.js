@@ -11,6 +11,7 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
 import { cdnImage } from '../../../Utils/HelperFunctions';
+import { RectButton } from 'react-native-gesture-handler';
 
 const CategoryList = (props) => {
     const navigation = useNavigation();
@@ -24,11 +25,11 @@ const CategoryList = (props) => {
         return (
             <View style={{ alignSelf: 'stretch', borderRadius: 20, height: scaledHeight(15), overflow: "hidden" }}>
                 <ImageBackground source={{ uri: cdnImage(`${item.image}`, 80, scaledWidth(60)) }} style={{ backgroundColor: colors.textFourth, width: scaledWidth(45), flex: 1, overflow: "hidden" }} resizeMode="stretch">
-                    <TouchableOpacity activeOpacity={0.8} onPress={() => {
+                    <RectButton underlayColor={"rgba(0,0,0,0.9)"} onPress={() => {
                         navigation.navigate('Search', { category: item.id, type: item.type.id, name: typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name, filterByFlag: item.filterByFlag })
-                    }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(10), paddingBottom: scale(6) }}>
+                    }} style={{ flex: 1, justifyContent: "flex-end", paddingHorizontal: scale(25), paddingBottom: scale(6) }}>
                         <Text color="white" size={7} style={{ lineHeight: lineScale(8), textAlign: 'center' }}>{typeof item.name === 'object' ? rtl ? item.name.ar : item.name.en : item.name}</Text>
-                    </TouchableOpacity>
+                    </RectButton>
                 </ImageBackground>
             </View>
         );

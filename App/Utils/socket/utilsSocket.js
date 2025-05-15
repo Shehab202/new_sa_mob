@@ -23,22 +23,7 @@ export const openUtilsSocket = () => {
     socketUtils.on('connect', () => { console.log("CONNECTED TO SOCKET::::::::::::::::") });
 
     socketUtils.on("error", (error) => {
-        // revert to classic upgrade
         console.log("CONNECTION ERROR WITH SOCKET::::::: ", error);
-        // console.log("CONNECTION ERROR WITH SOCKET::::::: ", error.req);
-        // console.log("CONNECTION ERROR WITH SOCKET::::::: ", error.code);
-        // console.log("CONNECTION ERROR WITH SOCKET::::::: ", error.context);
-        // socketUtils.io.opts.transports = ["polling", "websocket"];
-    });
-
-    socketUtils.on('NewUser', data => {
-        // store.dispatch(updateUser(data));
-    });
-
-    socketUtils.on('Company', data => {
-        console.log("COMPANY::::::: ", data);
-        // store.dispatch(setCompany(data.company ? data.company : data));
-        // AsyncStorage.setItem('company', JSON.stringify(data.company ? data.company : data));
     });
 
     socketUtils.on('unread-notifications', data => {
@@ -47,11 +32,6 @@ export const openUtilsSocket = () => {
 
     socketUtils.on('order status', data => {
         store.dispatch(refresh(['orderList']));
-    });
-
-    socketUtils.on('ChangeOrderStatus', data => {
-        console.log('ChangeOrderStatus ChangeOrderStatus ', data);
-        // store.dispatch(setOrder(data.order));
     });
 
     socketUtils.on('LogOut', data => {

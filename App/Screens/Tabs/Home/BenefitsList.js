@@ -12,6 +12,7 @@ import Images from '../../../Assets/Images';
 import { useNavigation } from '@react-navigation/native';
 import { cdnImage, goToRefrernce } from '../../../Utils/HelperFunctions';
 import FastImage from 'react-native-fast-image';
+import { RectButton } from 'react-native-gesture-handler';
 
 const BenefitsList = (props) => {
     const navigation = useNavigation();
@@ -33,12 +34,14 @@ const BenefitsList = (props) => {
         //     </View>
         // );
         return (
-            <TouchableOpacity activeOpacity={0.8} disabled={!item.referenceType || item?.referenceType.id === "NONE"}
-                style={{ width: scaledWidth(60), height: scaledHeight(18), borderRadius: 20, overflow: "hidden" }} onPress={() => {
+            <RectButton underlayColor={"white"} rippleColor={"white"} enabled={!item.referenceType || item?.referenceType.id === "NONE" ? false : true}
+                style={{ }} onPress={() => {
                     goToRefrernce(item, navigation);
                 }}>
-                <FastImage source={{ uri: cdnImage(`${item.image}`, 80, scaledWidth(60)) }} resizeMode="cover" style={{ flex: 1, height: scaledHeight(18) }} />
-            </TouchableOpacity>
+                <View style={{ width: scaledWidth(60), height: scaledHeight(18), borderRadius: 20, overflow: "hidden" }}>
+                    <FastImage source={{ uri: cdnImage(`${item.image}`, 80, scaledWidth(60)) }} resizeMode="cover" style={{ flex: 1, height: scaledHeight(18) }} />
+                </View>
+            </RectButton>
         );
     }
 
