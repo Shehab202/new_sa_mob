@@ -224,7 +224,7 @@ const Search = (props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.statusBarPrimary }}>
-            <Header title={name ? name : ""} />
+            <Header title={name ? name : ""} styledText type={type} />
             {renderBrandImage()}
             {renderInput()}
             {renderFilters()}

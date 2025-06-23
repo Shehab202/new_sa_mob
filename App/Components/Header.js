@@ -16,7 +16,23 @@ const Header = (props) => {
         token: state.auth.token,
     }));
     const navigation = useNavigation();
-    const { titleBig, imgBig, title, noBack, search, notif, fixed } = props;
+    const { titleBig, imgBig, title, noBack, search, notif, fixed, styledText, type } = props;
+
+    const styleText = (text, type) => {
+        let _styledText = "";
+        if (type === 'CARS_FOR_SALE') {
+            let index = text.indexOf(rtl ? "للبيع" : "sale");
+            if (index === -1) return text;
+            _styledText = text.substr(0, index + (rtl ? 5 : 4)) + "\n" + text.substr(index + (rtl ? 5 : 4));
+            return _styledText;
+        }
+        else {
+            let index = text.indexOf(rtl ? "للإستيراد" : "import");
+            if (index === -1) return text;
+            _styledText = text.substr(0, index + (rtl ? 9 : 6)) + "\n" + text.substr(index + (rtl ? 9 : 6));
+            return _styledText;
+        }
+    }
 
     const renderRight = () => {
         return (
@@ -77,7 +93,7 @@ const Header = (props) => {
         }}>
             {renderRight()}
             <View style={{ alignItems: 'center', justifyContent: 'center', flex: 0.6 }}>
-                {title ? <Text size={8} bold color="white" style={{ textAlign: "center" }}>{title}</Text> : null}
+                {title ? <Text size={8} bold color="white" style={{ textAlign: "center" }}>{styledText ? styleText(title, type) : title}</Text> : null}
             </View>
             {renderLeft()}
         </View>

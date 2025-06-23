@@ -94,6 +94,7 @@ const Cart = (props) => {
             body.addons = [];
         }
         try {
+            // console.log("BODY CART::: ", body);
             let res = await modifyCart(body);
             setDeliveryType(res.data.cartDetails.car.deliveryMethod.id === 'BOTH' ? "HOME" : res.data.cartDetails.car.deliveryMethod.id);
             setLoading(false);
@@ -209,7 +210,7 @@ const Cart = (props) => {
     }
 
     const renderExpressShipment = () => {
-        if (cartData.car.category.type.id === 'CARS_FOR_IMPORT') {
+        if (cartData.car.fastShipment && company.airShipment && company.airShipment.additionalCosts) {
             return (
                 <View style={{
                     marginTop: scale(10), marginHorizontal: scale(20), borderTopColor: "#E9E9E9",
@@ -386,7 +387,7 @@ const Cart = (props) => {
                     <ScrollView style={{ flex: 1, paddingTop: scale(10) }} contentContainerStyle={{ paddingBottom: scale(10) }}
                         showsVerticalScrollIndicator={false}>
                         {renderVehicle()}
-                        {/* {renderExpressShipment()} */}
+                        {renderExpressShipment()}
                         {renderShipmentMethod()}
                         <DiscountInput value={cartData.payment.promocodeValue} loading={promoCodeLoading} onConfirmPromo={(code) => setPromoCode(code)} />
                         {/* {renderNotes()} */}

@@ -76,7 +76,7 @@ const PaymentMethods = (props) => {
             });
 
             return (
-                <View style={{ marginTop: scale(5), alignSelf: "stretch" }}>
+                <View style={{ marginBottom: scale(10), paddingHorizontal: scale(4), paddingVertical: scale(4), borderColor: "#2E7CBE", borderWidth: 1, borderRadius: 20, alignSelf: "stretch" }}>
                     {_bullets}
                 </View>
             );
@@ -217,16 +217,14 @@ const PaymentMethods = (props) => {
 
     return (
         <View style={{
-            marginTop: scale(10), borderTopColor: "#E9E9E9", marginHorizontal: scale(20),
-            borderTopWidth: 1, paddingTop: scale(8), alignSelf: 'stretch'
+            marginTop: scale(10), marginHorizontal: scale(20),
+            paddingTop: scale(6), alignSelf: 'stretch'
         }}>
-            <Text bold size={8} style={{ lineHeight: lineScale(10), textAlign: 'center' }}>{t('choosePaymentMethod')}</Text>
-
             {renderPaymentDetails()}
-
+            <Text bold size={8} style={{ lineHeight: lineScale(10), textAlign: 'center' }}>{t('choosePaymentMethod')}</Text>
             {renderApplePay()}
 
-            <FlatList style={{ flex: 1, minHeight: scaledHeight(22) }} contentContainerStyle={{ marginTop: scale(12), marginBottom: scale(10) }}
+            <FlatList style={{ flex: 1, minHeight: scaledHeight(22) }} contentContainerStyle={{ marginTop: scale(10), marginBottom: scale(10) }}
                 numColumns={3} ItemSeparatorComponent={<View style={{ marginVertical: scale(4) }} />}
                 data={getPaymentMethodsWithoutApplePay()} keyExtractor={item => item.id}
                 renderItem={({ item }) => Row(item)} showsVerticalScrollIndicator={false}
