@@ -90,7 +90,7 @@ const PaymentMethods = (props) => {
             return (
                 <TouchableOpacity activeOpacity={0.8} style={{
                     alignSelf: "stretch", alignItems: "center", justifyContent: "center", borderRadius: 5, backgroundColor: "black",
-                    marginTop: scale(10), marginHorizontal: scale(2)
+                    marginTop: scale(10), marginHorizontal: scale(2), paddingVertical: scale(3)
                 }} onPress={() => {
                     setChosenMethod(_applePay);
                     dispatch(setPaymentMethod(_applePay));
