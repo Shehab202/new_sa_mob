@@ -606,6 +606,9 @@ const FilterModal = (props) => {
     }
 
     let renderCarTags = () => {
+        if (!carTags.data || (carTags.data && carTags.data.length === 0)) {
+            return;
+        }
         return (
             <View style={{
                 marginHorizontal: scale(24), backgroundColor: carTagsOpen ? "#ECECEC" : "white", overflow: "hidden",

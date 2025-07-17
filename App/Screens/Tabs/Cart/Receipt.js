@@ -76,9 +76,9 @@ const Receipt = (props) => {
                     <Text size={7} style={{ lineHeight: lineScale(9) }}><Text size={8.2} currency>{"SAR"}</Text> {`${parseNum.format(parseInt(payment.priceAfterOffer))}`}</Text>
                 </View>
 
-                {cartOptions.addons && cartOptions.addons.length > 0 ? <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(6), paddingBottom: scale(4) }}>
+                {product.addons && product.addons.length > 0 ? <View style={{ borderBottomColor: "#E9E9E9", borderBottomWidth: 1, paddingTop: scale(8), paddingBottom: scale(4) }}>
                     <View style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', justifyContent: "space-between" }}>
-                        <View style={{ alignSelf: 'stretch', flex: 1 }}>
+                        <View style={{ alignSelf: 'stretch', flex: 1, justifyContent: "center" }}>
                             <Text color={colors.textSecondary} size={7} bold style={{ lineHeight: lineScale(9) }}>{t('addons')}</Text>
                         </View>
                         <TouchableOpacity activeOpacity={0.8} onPress={() => {
