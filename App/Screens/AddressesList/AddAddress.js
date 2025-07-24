@@ -144,7 +144,7 @@ const AddAddress = (props) => {
                 dispatch(appendAddress(res.data));
                 setLoading(false);
                 ShowMessage(t('Done add address successfully'), 'success');
-                props.navigation.pop();
+                onBackPress();
             }).catch(error => {
                 console.log("ERROR::: ", error);
                 ShowMessage(error, 'fail');

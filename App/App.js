@@ -4,7 +4,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { store } from './Redux/store';
 import { Provider } from 'react-redux';
 import { QueryClient, QueryClientProvider } from 'react-query';
-import appsFlyer from 'react-native-appsflyer';
+// import appsFlyer from 'react-native-appsflyer';
+    // "react-native-appsflyer": "^6.14.3",
 import { getLang } from './Redux/lang';
 import { initInternetConnection, isOldVersion } from './Redux/network';
 import { setLangHeader } from './Utils/api';
@@ -68,7 +69,7 @@ const App = () => {
         }
 
         const [userExist, slider, sliderBenefits, payment, installment] = await Promise.all([autoLogin(), getSlider(), getSliderBenefits(), getPaymentMethods(), getInstallmentMethods()]);
-        initializeAppFlyer();
+        // initializeAppFlyer();
 
         setInitialScreen(store.getState().auth.init ? "AppScreenNavigation" : "Intro");
     }

@@ -10,6 +10,7 @@ import colors from '../../Utils/colors';
 import defaultStyles from '../../Utils/defaultStyles';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../Utils/responsiveUtils';
 import { API_ENDPOINT } from '../../configs';
+import { convertMileToKm } from '../../Utils/HelperFunctions';
 
 const ProductSpecs = (props) => {
     const { t } = useTranslation();
@@ -45,7 +46,7 @@ const ProductSpecs = (props) => {
                             {data.structureType ? renderInfoRow(Images.structureInfo, t('structureType'), typeof data.structureType.name === 'object' ? rtl ? data.structureType.name.ar : data.structureType.name.en : data.structureType.name, true) : null}
                             {data.carStatus ? renderInfoRow(Images.statusInfo, t('status'), typeof data.carStatus.name === 'object' ? rtl ? data.carStatus.name.ar : data.carStatus.name.en : data.carStatus.name, true) : null}
                             {data.seats ? renderInfoRow(Images.seatInfo, t('seatType'), typeof data.seats.name === 'object' ? rtl ? data.seats.name.ar : data.seats.name.en : data.seats.name) : null}
-                            {data.counter ? renderInfoRow(Images.meterInfo, t('speedometer'), `${data.counter} ${t('km')}`) : null}
+                            {data.counter ? renderInfoRow(Images.meterInfo, t('speedometer'), `${convertMileToKm(data.counter, data.counterType.id)} ${t('km')}`) : null}
                             {data.horsePower ? renderInfoRow(Images.hpInfo, t('horsePower'), `${data.horsePower}`) : null}
                         </View>
                         <View style={{ alignSelf: 'stretch', borderRightWidth: 1, borderLeftWidth: 0, borderRightColor: "#E9E9E9" }} />

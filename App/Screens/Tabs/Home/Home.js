@@ -68,7 +68,7 @@ const Home = (props) => {
             getAdsCategories();
             const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes, serviceCategsRes] = await Promise.all([
                 getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({ type: "IMPORT" }), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-                getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 }), getServiceCategories({})]);
+                getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 }), getServiceCategories({ active: true })]);
             console.log("SHIPMENT:::: ", categoriesRes.data);
             if (categoriesRes && categoriesRes.data) {
                 setCategoriesList(categoriesRes.data);
@@ -143,33 +143,6 @@ const Home = (props) => {
         );
     }
 
-    const renderRequestVehicleBuy = () => {
-        return (
-            <RectButton underlayColor={"rgba(0,0,0,0.9)"} style={{
-                alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(10),
-                paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
-                backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
-            }} onPress={() => {
-                if (!token) {
-                    props.navigation.navigate('LoginModal');
-                    return;
-                }
-                props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
-                // props.navigation.navigate('WelcomeModal');
-            }}>
-                <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(9.5) }}>
-                    <FastImage source={Images.carRequest} style={{ width: scaledWidth(7), height: scaledWidth(7) }} resizeMode="contain" />
-                </View>
-
-                <View style={{ flex: 1, paddingHorizontal: scale(10), justifyContent: "center" }}>
-                    <Text size={7} color={"white"} style={{ lineHeight: lineScale(10) }}>{t('carSell')}</Text>
-                </View>
-
-                {<Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />}
-            </RectButton>
-        );
-    }
-
     const renderHomeVideo = () => {
         if (loading || !isConnected) return;
         if (company && company.mobileVideo) {
@@ -218,8 +191,6 @@ const Home = (props) => {
                             <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
 
                             {renderAdSwiper()}
-
-                            {renderRequestVehicleBuy()}
 
                             <ServicesList data={serviceCategsList} />
 

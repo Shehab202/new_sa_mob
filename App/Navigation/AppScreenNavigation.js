@@ -25,7 +25,7 @@ import FilterModal from '../Screens/Search/FilterModal';
 import ListModal from '../Screens/Search/ListModal';
 import ProductDetails from '../Screens/ProductDetails/ProductDetails';
 import ShipmentModal from '../Screens/ProductDetails/ShipmentModal';
-import VehicleRequestModal from '../Screens/Tabs/Home/VehicleRequestModal';
+import VehicleRequestModal from '../Screens/Tabs/More/VehicleRequestModal';
 import AddressesList from '../Screens/AddressesList/AddressesList';
 import AddAddress from '../Screens/AddressesList/AddAddress';
 import TrackedOffers from '../Screens/TrackedOffers/TrackedOffers';

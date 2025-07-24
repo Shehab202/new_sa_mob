@@ -143,7 +143,7 @@ const AddonsModal = (props) => {
 
                         {servicesPrices > 0 ? <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', marginTop: scale(2) }}>
                             <Text size={7} bold>{t('totalWithAddons')}</Text>
-                            <Text color={colors.textSecondary} size={9} bold style={{ lineHeight: lineScale(11.5) }}><Text color={colors.textSecondary} size={10.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(car.priceAfterOffer + servicesPrices))}`}</Text>
+                            <Text color={colors.textSecondary} size={9} bold style={{ lineHeight: lineScale(11.5) }}><Text color={colors.textSecondary} size={10.2} currency>{"SAR"}</Text>{` ${parseNum.format(parseInt(Number(car.priceAfterOffer) + servicesPrices))}`}</Text>
                         </View> : null}
                     </View>
 

@@ -12,6 +12,7 @@ import Share from 'react-native-share';
 import { WEB_LINK } from '../../../configs';
 import { CommonActions } from '@react-navigation/native';
 import FastImage from 'react-native-fast-image';
+import { RectButton } from 'react-native-gesture-handler';
 
 const More = (props) => {
     const { t, i18n } = useTranslation();
@@ -27,6 +28,33 @@ const More = (props) => {
         console.log("USER:::: ", user);
         console.log("TOKEN::: ", token);
     }, []);
+
+    const renderRequestVehicleBuy = () => {
+        return (
+            <RectButton underlayColor={"rgba(0,0,0,0.9)"} style={{
+                alignSelf: "stretch", borderRadius: 20 + scale(5), paddingHorizontal: scale(5), marginTop: scale(8),
+                paddingVertical: scale(4), flexDirection: 'row', alignItems: "center", justifyContent: "space-between",
+                backgroundColor: colors.statusBarPrimary, marginHorizontal: scale(20),
+            }} onPress={() => {
+                // if (!token) {
+                //     props.navigation.navigate('LoginModal');
+                //     return;
+                // }
+                props.navigation.navigate('VehicleRequestModal', { requestType: "SELL" });
+                // props.navigation.navigate('WelcomeModal');
+            }}>
+                <View style={{ backgroundColor: "white", alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>
+                    <FastImage source={Images.carRequest} style={{ width: scaledWidth(7), height: scaledWidth(7) }} resizeMode="contain" />
+                </View>
+
+                <View style={{ flex: 1, paddingHorizontal: scale(15), justifyContent: "center" }}>
+                    <Text size={7} color={"white"} style={{ lineHeight: lineScale(10) }}>{t('carSell')}</Text>
+                </View>
+
+                <Icon name="arrow-back-ios" type="MaterialIcons" color={colors.textSecondary} size={8} reverse style={{ paddingHorizontal: scale(10) }} />
+            </RectButton>
+        );
+    }
 
     const share = () => {
         Share.open({
@@ -102,6 +130,7 @@ const More = (props) => {
             <View style={{ flex: 1, marginTop: scale(14), backgroundColor: "white", borderTopRightRadius: 20, borderTopLeftRadius: 20, }}>
                 <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}
                     contentContainerStyle={{ paddingTop: scale(3) }}>
+                    {token ? renderRequestVehicleBuy() : null}
                     {token ? <OptionRow image={Images.track} text={t('trackOffers')} onPress={() => props.navigation.navigate('TrackedOffers')} /> : null}
                     {token ? <OptionRow image={Images.location} text={t('addresses')} onPress={() => props.navigation.navigate('AddressesList')} /> : null}
                     <OptionRow image={Images.settings} text={t('Settings')} small onPress={() => props.navigation.navigate('Settings')} />

@@ -95,7 +95,7 @@ const CarProductItem = props => {
                                 ` "${data.model}"` +
                                 '\n' +
                                 t('thePrice') +
-                                ` ${parseInt(data.priceAfterOffer)} ${t('EG')} ` +
+                                ` ${parseNum.format(parseInt(data.hasOffer ? data.priceAfterOffer : data.priceExchange))} ${t('EG')} ` +
                                 t('through1') +
                                 '\n' + `${APPLINK}car/${data.id}`,
                             subject: 'Share Link',
@@ -322,7 +322,7 @@ const CarProductItem = props => {
 
     return (
         <RectButton underlayColor={"rgba(0,0,0,0.9)"} onPress={() => {
-            navigation.navigate("ProductDetails", { id: data.id, subPage: subPage });
+            navigation.push("ProductDetails", { id: data.id, subPage: subPage });
         }} style={[{
             alignSelf: 'stretch', borderWidth: 1, borderColor: "#DFDFDF", borderRadius: 15,
             paddingHorizontal: scale(5), paddingVertical: scale(4)

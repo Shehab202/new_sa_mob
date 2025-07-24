@@ -7335,11 +7335,6 @@ react-is@^18.3.1:
   resolved "https://registry.npmjs.org/react-is/-/react-is-18.3.1.tgz"
   integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
 
-react-native-appsflyer@^6.14.3:
-  version "6.14.3"
-  resolved "https://registry.npmjs.org/react-native-appsflyer/-/react-native-appsflyer-6.14.3.tgz"
-  integrity sha512-phdECchf+CT9lm4MnQfV4b6XxYhpf6NL818Ounyyiyw/N7CSfkhkTzj0uqA7SoQkMPwmTeZNh4bUD1oJpqox5g==
-
 react-native-blob-util@^0.21.2:
   version "0.21.2"
   resolved "https://registry.npmjs.org/react-native-blob-util/-/react-native-blob-util-0.21.2.tgz"

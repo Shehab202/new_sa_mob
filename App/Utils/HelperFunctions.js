@@ -97,6 +97,14 @@ export const convertArabicToEnglishNumbers = (text) => {
     );
 }
 
+export const convertMileToKm = (counter, typeId) => {
+    if (typeId === 'MILE') {
+        const calculatedCounter = counter * 1.6 + 1000;
+        return parseInt(Math.ceil(calculatedCounter / 1000) * 1000);
+    }
+    return parseInt(counter);
+}
+
 export const cdnImage = (image, quality = 75, width = 100) => {
     return new URL(`/cdn-cgi/image/width=${width},quality=${quality},format=auto/${image}`, WEB_LINK).href;
 }

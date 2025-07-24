@@ -10,7 +10,7 @@ import Intro from '../Screens/Intro/Intro';
 import AppScreenNavigation from './AppScreenNavigation';
 import linking from '../DeepLinking';
 import { navigationRef } from './NavigationRef';
-import { TEST_RELEASE } from '../configs';
+import { DEVELOPMENT, TEST_RELEASE } from '../configs';
 import { View } from 'react-native';
 import Text from '../Components/Text';
 import { lineScale } from '../Utils/responsiveUtils';
@@ -32,7 +32,7 @@ const MainStackNavigation = (props) => {
                 console.log("WARNINIG::::: ", action);
                 // ShowMessage("ERROR NAVIGATION");
             }}>
-                {TEST_RELEASE ? <View style={{ alignSelf: 'stretch', backgroundColor: "gray", alignItems: 'center', justifyContent: 'center', ...defaultStyles.iosPadding() }}>
+                {TEST_RELEASE && DEVELOPMENT ? <View style={{ alignSelf: 'stretch', backgroundColor: "gray", alignItems: 'center', justifyContent: 'center', ...defaultStyles.iosPadding() }}>
                     <Text color={"white"} size={6.5} style={{ lineHeight: lineScale(9) }}>{`${store.getState().network.version}${TEST_RELEASE}`}</Text>
                 </View> : null}
                 <Stack.Navigator initialRouteName={props.actionText}>

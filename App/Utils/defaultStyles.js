@@ -87,7 +87,7 @@ export default {
         }
     },
     iosMargin: () => { 
-        if (Platform.OS === 'ios' && !TEST_RELEASE) {
+        if ((Platform.OS === 'ios' || (Platform.OS === 'android' && Platform.Version > 34)) && !TEST_RELEASE) {
             const insets = useSafeAreaInsets();
             return { marginTop: insets.top };
         }
@@ -101,7 +101,7 @@ export default {
         return {};
     },
     iosBottomMargin: () => {
-        if (Platform.OS === 'ios') {
+        if (Platform.OS === 'ios' || (Platform.OS === 'android' && Platform.Version > 34)) {
             const insets = useSafeAreaInsets();
             return { paddingBottom: insets.bottom - scaledHeight(1) };
         }

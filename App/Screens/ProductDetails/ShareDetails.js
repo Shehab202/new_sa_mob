@@ -17,6 +17,7 @@ import { refresh } from '../../Redux/list';
 import { useNavigation } from '@react-navigation/native';
 import Share from 'react-native-share';
 import ReactNativeBlobUtil from 'react-native-blob-util';
+import { parseNum } from '../../Utils/HelperFunctions';
 
 const ShareDetails = (props) => {
     const { t } = useTranslation();
@@ -50,7 +51,7 @@ const ShareDetails = (props) => {
         return rtl ? "ar" : "en";
     }
 
-    const share = async (whatsApp = false) => {
+    const share = async () => {
         setLoadingShare(true);
         let filePath = null;
         const configOptions = { fileCache: true };
@@ -63,55 +64,29 @@ const ShareDetails = (props) => {
                     .then(async newData => {
                         let base64Data = `data:image/png;base64,` + newData;
                         setLoadingShare(false);
-                        if (whatsApp) {
-                            await Share.shareSingle({
-                                title: '',
-                                message:
-                                    t('orderYourCar') +
-                                    ' - ' +
-                                    `${typeof shareData.name === 'object' ? shareData.name[lang] : shareData.name}` +
-                                    ' - ' +
-                                    t('model') +
-                                    ` "${shareData.model}"` +
-                                    '\n' +
-                                    t('thePrice') +
-                                    ` ${parseInt(shareData.priceAfterOffer)} ${t('EG')} ` +
-                                    t('through1') +
-                                    '\n' + `${APPLINK}car/${id}`,
-                                subject: 'Share Link',
-                                url: base64Data,
-                                social: Share.Social.WHATSAPP,
-                                whatsAppNumber: "201118912155"
-                            }).catch(error => {
-                                // user didn't share
-                                console.log("SHARE ERROR::: ", error);
-                                setLoadingShare(false);
-                            });
-                        }
-                        else {
-                            await Share.open({
-                                title: '',
-                                message:
-                                    t('orderYourCar') +
-                                    ' - ' +
-                                    `${typeof shareData.name === 'object' ? shareData.name[lang] : shareData.name}` +
-                                    ' - ' +
-                                    t('model') +
-                                    ` "${shareData.model}"` +
-                                    '\n' +
-                                    t('thePrice') +
-                                    ` ${parseInt(shareData.priceAfterOffer)} ${t('EG')} ` +
-                                    t('through1') +
-                                    '\n' + `${APPLINK}car/${id}`,
-                                subject: 'Share Link',
-                                url: base64Data,
-                            }).catch(error => {
-                                // user didn't share
-                                console.log("SHARE ERROR::: ", error);
-                                setLoadingShare(false);
-                            });
-                        }
-                    })
+                        await Share.open({
+                            title: '',
+                            message:
+                                t('orderYourCar') +
+                                ' - ' +
+                                `${typeof shareData.name === 'object' ? shareData.name[lang] : shareData.name}` +
+                                ' - ' +
+                                t('model') +
+                                ` "${shareData.model}"` +
+                                '\n' +
+                                t('thePrice') +
+                                ` ${parseNum.format(parseInt(shareData.hasOffer ? shareData.priceAfterOffer : shareData.priceExchange))} ${t('EG')} ` +
+                                t('through1') +
+                                '\n' + `${APPLINK}car/${id}`,
+                            subject: 'Share Link',
+                            url: base64Data,
+                        }).catch(error => {
+                            // user didn't share
+                            console.log("SHARE ERROR::: ", error);
+                            setLoadingShare(false);
+                        });
+                    }
+                    )
                     .catch(error => {
                         console.log("SHARE ERROR::: ", error);
                         setLoadingShare(false);
@@ -189,13 +164,6 @@ const ShareDetails = (props) => {
                 </View>
                 <View style={{ marginHorizontal: scale(6) }} />
                 <View style={{ flexDirection: "row", alignItems: "center", }}>
-                    {/* <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}
-                        onPress={() => {
-                            share(true);
-                        }}>
-                        {loadingShare ? <ActivityIndicator color={"black"} /> : <Image source={Images.whatsGreen} equalSize={7} resizeMode="contain" />}
-                    </TouchableOpacity> */}
-                    {/* <View style={{ marginHorizontal: scale(3) }} /> */}
                     <TouchableOpacity disabled={loadingShare} activeOpacity={0.8} onPress={() => {
                         share();
                     }} style={{ borderColor: "#CECECE", borderWidth: 1, alignItems: "center", justifyContent: "center", ...defaultStyles.circle(10) }}>

@@ -11,6 +11,7 @@ import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
+import com.zoho.salesiqembed.ZohoSalesIQ
 
 class MainApplication : Application(), ReactApplication {
 
@@ -35,6 +36,7 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+    ZohoSalesIQ.init(this, "tSLRIdo%2BWo5oSH4sa82i6KYrDNyXsIo9BSqWTyTw79C%2BvSHYwNrSAOoJoOgGTOIu", "1zezfAlpY2B%2Fm%2Bcl%2FMrlh5g5BS1erA3%2FeJSDyfLMPsJ4QgvXoEq%2FiP2Xdy%2BAjFkkEGTKtkK%2FYpIj%2BF7yfTV6n1IoJ50heCvf5QD8TimAOd0%3D" );
     SoLoader.init(this, OpenSourceMergedSoMapping)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       // If you opted-in for the New Architecture, we load the native entry point for this app.

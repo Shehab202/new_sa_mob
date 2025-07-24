@@ -303,7 +303,10 @@ const ProductDetails = (props) => {
                         {renderShipmentInfo()}
                         {renderColors()}
                         {renderAddonsTitle()}
-                        <ShareDetails id={data.id} shareData={{ model: data.model, name: data.name, priceAfterOffer: data.priceAfterOffer, image: data.image }}
+                        <ShareDetails id={data.id} shareData={{
+                            model: data.model, name: data.name, priceAfterOffer: data.priceAfterOffer,
+                            hasOffer: data.hasOffer, priceExchange: data.priceExchange, image: data.image
+                        }}
                             views={data.numberOfViews} isFav={data.favorite} />
                         <ProductSpecs data={data} />
                         {!isConnected ? null : <ProductVideo videoUrl={data.video} />}
