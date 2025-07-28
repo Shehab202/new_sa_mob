@@ -1,6 +1,6 @@
 import React, { Component, useEffect, useState } from 'react';
 import { Text, Button, Image, Icon, RadioButton, Input, ImagePicker } from '../../../Components';
-import { connect, useSelector } from 'react-redux';
+import { connect, useDispatch, useSelector } from 'react-redux';
 import { Platform, View, ScrollView, TouchableOpacity, FlatList, ActivityIndicator, TouchableWithoutFeedback, KeyboardAvoidingView } from 'react-native';
 import { useQuery, useQueryClient } from 'react-query';
 import axios from 'axios';
@@ -14,6 +14,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { createCarRequestApi } from '../../../Utils/api';
 import ShowMessage from '../../../Utils/ShowMessage';
+import { refresh } from '../../../Redux/list';
 
 const VehicleRequestModal = (props) => {
     const { i18n, t } = useTranslation();
@@ -36,6 +37,8 @@ const VehicleRequestModal = (props) => {
     const [imagePickerVisible, setImagePickerVisible] = useState(false);
     const [images, setImages] = useState([]);
     const [loading, setLoading] = useState(false);
+    
+    const dispatch = useDispatch();
 
     let validationSchema = yup.object({
         brand: yup.string().required(`${t('brand')} ${t('required1')}`),
@@ -166,6 +169,7 @@ const VehicleRequestModal = (props) => {
             // console.log("RES REQ:::: ", res);
             setLoading(false);
             props.navigation.navigate('RequestSuccessModal');
+            dispatch(refresh([requestType === 'SELL' ? 'sellReqList' : requestType === 'BUY' ? 'buyReqList' : 'importReqList']));
         }).catch(error => {
             setLoading(false);
             ShowMessage(error, 'fail');

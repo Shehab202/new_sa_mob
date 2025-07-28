@@ -240,7 +240,8 @@ const Login = (props) => {
                             setLoadingSocial(false);
                             ShowMessage(t('error'), 'fail');
                         })
-                    }} disabled={loadingSocial || loading} style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }}>
+                    }} disabled={loadingSocial || loading} style={[{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4) },
+                    Platform.OS === 'ios' ? { ...defaultStyles.circle(12) } : { flex: 1, marginHorizontal: scale(20), borderRadius: 22, paddingTop: scale(12), paddingBottom: scale(12) }]}>
                         {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.google} equalSize={6} resizeMode="contain" />}
                     </TouchableOpacity>
                 </View>

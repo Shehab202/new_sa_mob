@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Platform, TouchableOpacity, View } from 'react-native';
 import Images from '../../../Assets/Images';
@@ -6,67 +6,47 @@ import { Empty, Header, Icon, Input, Text } from '../../../Components';
 import colors from '../../../Utils/colors';
 import defaultStyles from '../../../Utils/defaultStyles';
 import { scale } from '../../../Utils/responsiveUtils';
+import BuyOrders from './BuyOrders';
+import CategoryRow from './CategoryRow';
 import CurrentOrders from './CurrentOrders';
 import FinishedOrders from './FinishedOrders';
+import VehicleSellRequests from './VehicleSellRequests';
+import VehicleSpecialRequests from './VehicleSpecialRequests';
 
 const MyOrders = (props) => {
     const { t, i18n } = useTranslation();
-    const [isCurrent, setIsCurrent] = useState(true);
-    const [searchText, setSearchText] = useState('');
-    const [type, setType] = useState({ name: t('allOrders'), id: 1, value: "" });
+    const [activeTab, setActiveTab] = useState({ id: 1, name: t('buyOrders') });
+    const listRef = useRef();
+
     return (
         <View style={{
             flex: 1, backgroundColor: colors.statusBarPrimary
         }}>
             <Header titleBig={t('My ordersLong')} noBack notif />
-            <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "space-between", flexDirection: 'row', paddingHorizontal: scale(20) }}>
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                    isCurrent ? null : setIsCurrent(true);
-                }} style={{
-                    flex: 1, alignItems: "center", justifyContent: 'center', borderRadius: 20, backgroundColor: isCurrent ? colors.buttonPrimary : colors.whiteOpacity,
-                    paddingBottom: scale(5), paddingTop: scale(Platform.OS === 'ios' ? 5 : 2),
-                }}>
-                    <Text color={isCurrent ? "white" : "#C0C0C0"} size={6.5}>{t('myCurrentOrders')}</Text>
-                </TouchableOpacity>
-                <View style={{ marginHorizontal: scale(3) }} />
-                <TouchableOpacity activeOpacity={0.8} onPress={() => {
-                    !isCurrent ? null : setIsCurrent(false);
-                }} style={{
-                    flex: 1, alignItems: "center", justifyContent: 'center', borderRadius: 20, backgroundColor: !isCurrent ? colors.buttonPrimary : colors.whiteOpacity,
-                    paddingBottom: scale(5), paddingTop: scale(Platform.OS === 'ios' ? 5 : 2),
-                }}>
-                    <Text color={isCurrent ? "#C0C0C0" : "white"} size={6.5}>{t('myFinishedOrders')}</Text>
-                </TouchableOpacity>
-            </View>
-
-            <View style={{ alignSelf: 'stretch', alignItems: 'center', justifyContent: "space-between", flexDirection: 'row', paddingHorizontal: scale(20), paddingTop: scale(10) }}>
-                <Input containerStyle={{ flex: 1 }} placeholder={t('searchWithOrderId')} inputStyle={{
-                    backgroundColor: colors.whiteOpacity, borderWidth: 1, borderColor: 'rgba(223, 223, 223, 0.2)', borderRadius: 20,
-                    paddingHorizontal: scale(8)
-                }} startIcon={<Icon name="search" type="Feather" color="white" size={10} />}
-                    onChangeText={(text) => {
-                        setSearchText(text);
-                    }} />
-                {isCurrent ? <View style={{ marginHorizontal: scale(3) }} /> : null}
-                {isCurrent ? <TouchableOpacity style={{
-                    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary,
-                    ...defaultStyles.circle(10)
-                }} activeOpacity={0.8} onPress={() => {
-                    props.navigation.navigate('FilterOrderModal', {
-                        arrange: type, onApply: (type) => {
-                            setType(type);
+            <View style={[{ alignSelf: 'stretch', marginBottom: scale(10) }, Platform.OS === 'ios' ? {} : { alignItems: "flex-start" }]}>
+                <FlatList data={[{ id: 1, name: t('buyOrders') }, { id: 2, name: t('specialOrders') }, { id: 3, name: t('vehicleSellOrders') }]} showsHorizontalScrollIndicator={false}
+                    horizontal={true} keyExtractor={(item) => item.id} ref={listRef}
+                    contentContainerStyle={{ paddingEnd: scale(20), paddingStart: scale(20) }} renderItem={({ item }) => <CategoryRow item={item} activeId={activeTab.id} setActive={(tab) => {
+                        setActiveTab(tab);
+                        if (listRef.current) {
+                            listRef.current.scrollToIndex({
+                                index: tab.id - 1,
+                                animated: true,
+                                viewOffset: 0,
+                                viewPosition: 0.5
+                            });
                         }
-                    })
-                }}>
-                    <Icon name="filter" type="FontAwesome" color="white" size={10} />
-                </TouchableOpacity> : null}
+                    }} />}
+                    ItemSeparatorComponent={<View style={{ marginHorizontal: scale(4) }} />} />
             </View>
-
-            <View style={{ flex: 1, display: isCurrent ? "flex" : "none" }}>
-                <CurrentOrders text={searchText} type={type} />
+            <View style={{ flex: 1, display: activeTab.id === 1 ? "flex" : "none" }}>
+                <BuyOrders />
             </View>
-            <View style={{ flex: 1, display: !isCurrent ? "flex" : "none" }}>
-                <FinishedOrders text={searchText} />
+            <View style={{ flex: 1, display: activeTab.id === 2 ? "flex" : "none" }}>
+                <VehicleSpecialRequests />
+            </View>
+            <View style={{ flex: 1, display: activeTab.id === 3 ? "flex" : "none" }}>
+                <VehicleSellRequests />
             </View>
         </View>
     );

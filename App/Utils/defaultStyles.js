@@ -94,7 +94,7 @@ export default {
         return {};
     },
     iosPadding: () => {
-        if (Platform.OS === 'ios') {
+        if (Platform.OS === 'ios' || (Platform.OS === 'android' && Platform.Version > 34)) {
             const insets = useSafeAreaInsets();
             return { paddingTop: insets.top };
         }

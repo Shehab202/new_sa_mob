@@ -50,7 +50,7 @@ const Search = (props) => {
     }, [searchList]);
 
     const loadData = () => {
-        getProductsApi({ limit: 7, inShipping: true }).then(res => {
+        getProductsApi({ limit: 7, inShipping: true, active: true }).then(res => {
             setShipmentList(res.data);
         });
     }
@@ -63,7 +63,7 @@ const Search = (props) => {
     });
 
     async function getProductsFn(text, arrange, filterParams, page) {
-        let params = { search: text, page: page };
+        let params = { search: text, page: page, active: true };
         // if (user && user.id) {
         //     params.userId = user.id;
         // }

@@ -25,7 +25,7 @@ const Category = (props) => {
 
     const loadData = () => {
         setLoading(true);
-        getSpecialListApi({ limit: 100 }).then(res => {
+        getSpecialListApi({ limit: 100, active: true }).then(res => {
             setData(res.data);
             // console.log("RESULT BRANCHES:::: ", res.data);
             setLoading(false);

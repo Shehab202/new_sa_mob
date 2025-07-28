@@ -67,8 +67,8 @@ const Home = (props) => {
             setLoading(true);
             getAdsCategories();
             const [categoriesRes, appFeaturesRes, shipmentCarsRes, interiorColorRes, mostViewedRes, carBrandsRes, specialListRes, serviceCategsRes] = await Promise.all([
-                getCategoriesApi({ showAtHome: true }), getAppFeaturesApi({ type: "IMPORT" }), getProductsApi({ limit: 7, inShipping: true }), getProductsApi({ interiorColorDeals: true, limit: 7 }),
-                getProductsApi({ sort: "high_views", limit: 7 }), getCarBrandsApi({ limit: 10, showAtHome: true }), getSpecialListApi({ limit: 7 }), getServiceCategories({ active: true })]);
+                getCategoriesApi({ showAtHome: true, active: true }), getAppFeaturesApi({ type: "IMPORT", active: true }), getProductsApi({ limit: 7, inShipping: true, active: true }), getProductsApi({ active: true, interiorColorDeals: true, limit: 7 }),
+                getProductsApi({ sort: "high_views", limit: 7, active: true }), getCarBrandsApi({ limit: 10, showAtHome: true, active: true }), getSpecialListApi({ limit: 7, active: true }), getServiceCategories({ active: true })]);
             console.log("SHIPMENT:::: ", categoriesRes.data);
             if (categoriesRes && categoriesRes.data) {
                 setCategoriesList(categoriesRes.data);

@@ -1,8 +1,8 @@
 // export const API_ENDPOINT = '';
 // export const API_SOKET = '';
 // .v6_${DEVELOPMENT ? "Test" : "Prod"}
-export const TEST_RELEASE = ``; //v2-Test
-export const DEVELOPMENT = false;
+export const TEST_RELEASE = `v3-Test`;
+export const DEVELOPMENT = true;
 
 export const API_ENDPOINT = 'https://www.yourcar-d.com/Sayartk-Backend';
 export const API_ENDPOINT1 = DEVELOPMENT ? 'https://test-api.yourcar-d.com/api' : 'https://api.yourcar-d.com/api';

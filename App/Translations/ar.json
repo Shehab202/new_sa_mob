@@ -805,6 +805,13 @@
         "totalCarValue": "إجمالي قيمة السيارة",
         "totalAfterDiscount": "إجمالي قيمة السيارة بعد الخصم",
         "deviceFiles": "ملفات الجهاز",
-        "optional": "(اختياري)"
+        "optional": "(اختياري)",
+        "buyOrders": "طلبات شراء السيارات",
+        "specialOrders": "طلبات خاصة",
+        "vehicleSellOrders": "طلبات بيع السيارات",
+        "buyRequest1": "طلب شراء خاص",
+        "importRequest1": "طلب استيراد خاص",
+        "attachedPhotos": "الصور المرفقة",
+        "requestCancelled": "تم الغاء الطلب"
     }
 }

@@ -74,7 +74,7 @@ const ProductDetails = (props) => {
     }
 
     const getSimilarProducts = (brand) => {
-        getProductsApi({ similar: id, limit: 10 }).then(res => {
+        getProductsApi({ similar: id, limit: 10, active: true }).then(res => {
             setSimilarData(res.data);
         }).catch(error => {
 

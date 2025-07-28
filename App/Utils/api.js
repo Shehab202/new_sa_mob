@@ -29,9 +29,9 @@ export const getCompanyDataApi = async () => {
     }
 }
 
-export const getHomeSliderApi = async () => {
+export const getHomeSliderApi = async (params) => {
     try {
-        let response = await Api.get(`${API_ENDPOINT1}/slider?type=MOBILE`);
+        let response = await Api.get(`${API_ENDPOINT1}/slider?type=MOBILE`, params);
         return response;
     }
     catch (error) {
@@ -631,6 +631,19 @@ export const getAppServicesApi = async (params) => {
     }
 }
 
+export const getAppFAQCatsApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/faq-categories`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
 export const getAppFAQApi = async (params) => {
     try {
         let response = await Api.get(`${API_ENDPOINT1}/faq`, params);
@@ -712,6 +725,33 @@ export const createCarRequestApi = async (formData) => {
                 return formData;
             }
         });
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const getCarRequestsApi = async (params) => {
+    try {
+        let response = await Api.get(`${API_ENDPOINT1}/car-requests`, params);
+        if (response.ok) {
+            return response.data;
+        }
+        throw response.data;
+    }
+    catch (error) {
+        throw error;
+    }
+}
+
+export const deleteCarRequestApi = async (id, body) => {
+    try {
+        let response = await Api.put(`${API_ENDPOINT1}/car-requests/${id}/cancel`, body);
+        console.log("RESPONSE::: ", response);
         if (response.ok) {
             return response.data;
         }

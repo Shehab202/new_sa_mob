@@ -806,6 +806,13 @@
         "totalCarValue": "Total vehicle value",
         "totalAfterDiscount": "Total value of vehicle after discount",
         "deviceFiles": "Device files",
-        "optional": "(Optional)"
+        "optional": "(Optional)",
+        "buyOrders": "Car orders",
+        "specialOrders": "Special requests",
+        "vehicleSellOrders": "Car sell requests",
+        "buyRequest1": "Requests to buy",
+        "importRequest1": "Import requests",
+        "attachedPhotos": "Attached photos",
+        "requestCancelled": "Request cancelled successfully"
     }
 }

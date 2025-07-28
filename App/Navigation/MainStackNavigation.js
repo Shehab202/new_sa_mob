@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import SplashScreen from 'react-native-splash-screen';
@@ -17,10 +17,13 @@ import { lineScale } from '../Utils/responsiveUtils';
 import { store } from '../Redux/store';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import ShowMessage from '../Utils/ShowMessage';
+import * as Clarity from '@microsoft/react-native-clarity';
 
 const Stack = createNativeStackNavigator();
 
 const MainStackNavigation = (props) => {
+
+    const routeNameRef = useRef();
 
     useEffect(() => {
         SplashScreen.hide();
@@ -31,6 +34,22 @@ const MainStackNavigation = (props) => {
             <NavigationContainer linking={linking} ref={navigationRef} onUnhandledAction={(action) => {
                 console.log("WARNINIG::::: ", action);
                 // ShowMessage("ERROR NAVIGATION");
+            }} onReady={() => {
+                routeNameRef.current = navigationRef.getCurrentRoute().name;
+                const clarityConfig = {
+                    logLevel: Clarity.LogLevel.Verbose
+                };
+
+                Clarity.initialize('skc1cagj2l', clarityConfig);
+                Clarity.setCurrentScreenName(routeNameRef.current);
+            }} onStateChange={() => {
+                const previousRouteName = routeNameRef.current;
+                const currentRouteName = navigationRef.getCurrentRoute().name;
+
+                if (previousRouteName !== currentRouteName) {
+                    routeNameRef.current = currentRouteName;
+                    Clarity.setCurrentScreenName(currentRouteName);
+                }
             }}>
                 {TEST_RELEASE && DEVELOPMENT ? <View style={{ alignSelf: 'stretch', backgroundColor: "gray", alignItems: 'center', justifyContent: 'center', ...defaultStyles.iosPadding() }}>
                     <Text color={"white"} size={6.5} style={{ lineHeight: lineScale(9) }}>{`${store.getState().network.version}${TEST_RELEASE}`}</Text>

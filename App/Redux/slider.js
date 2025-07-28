@@ -43,7 +43,7 @@ const sliderReducer = createSlice({
 export const getSliderBenefits = async () => {
     store.dispatch(setLoadingSliderBenefits({ loadingSliderBenefits: true, errorSliderBenefits: false }));
     try {
-        let res = await getAppFeaturesApi({ type: "SALE" });
+        let res = await getAppFeaturesApi({ type: "SALE", active: true });
         if (res && res.data) {
             store.dispatch(setSliderBenefits(res.data));
             return;
@@ -61,7 +61,7 @@ export const getSliderBenefits = async () => {
 export const getSlider = async flag => {
     store.dispatch(setLoadingSlider({ loading: true, error: false }));
     try {
-        let res = await getHomeSliderApi();
+        let res = await getHomeSliderApi({ active: true });
         console.log("SLIDER HOME:::: ", res.data);
         if (res && res.data) {
             store.dispatch(setSlider(res.data.data));
@@ -78,8 +78,8 @@ export const getSlider = async flag => {
 
 export const getAdsCategories = async () => {
     try {
-        let adsCategoriesResponse = await getAdCategories({ limit: 100 });
-        let adsResponse = await getAdsOfCategory({ limit: 200 });
+        let adsCategoriesResponse = await getAdCategories({ limit: 100, active: true });
+        let adsResponse = await getAdsOfCategory({ limit: 200, active: true });
         console.log("ADS CATEGORIES::: ", adsCategoriesResponse.data);
         console.log("ADS RESPONSE::: ", adsResponse.data);
         let adsCategories = [...adsCategoriesResponse.data];
