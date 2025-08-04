@@ -115,14 +115,14 @@ const VehicleSellRequestRow = (props) => {
             <View style={{ borderTopWidth: 1, borderTopColor: "#EFEFEF", marginTop: scale(8), paddingTop: scale(6) }}>
                 <View style={{ alignSelf: 'stretch', alignItems: 'center', flexDirection: 'row', justifyContent: "space-between" }}>
                     <Text bold size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('details')}</Text>
-                    {item.status.id === 'CANCELLED' ? null : <TouchableOpacity style={{
+                    {/* {item.status.id === 'CANCELLED' ? null : <TouchableOpacity style={{
                         borderRadius: 20, paddingHorizontal: scale(12), backgroundColor: colors.textSecondary,
                         alignItems: 'center', justifyContent: 'center', paddingTop: scale(6)
                     }} activeOpacity={0.8} onPress={() => {
                         deleteVehicleSellRequest();
                     }}>
                         {loading ? <ActivityIndicator color={"white"} size={responsiveFontSize(9)} style={{ paddingBottom: scale(4) }} /> : <Text color={"white"} size={6.5} style={{ lineHeight: lineScale(8.5) }}>{t('Cancelling order')}</Text>}
-                    </TouchableOpacity>}
+                    </TouchableOpacity>} */}
                 </View>
 
                 <View style={{ alignSelf: 'stretch', marginTop: scale(6) }}>

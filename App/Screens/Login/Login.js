@@ -240,14 +240,23 @@ const Login = (props) => {
                             setLoadingSocial(false);
                             ShowMessage(t('error'), 'fail');
                         })
-                    }} disabled={loadingSocial || loading} style={[{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4) },
-                    Platform.OS === 'ios' ? { ...defaultStyles.circle(12) } : { flex: 1, marginHorizontal: scale(20), borderRadius: 22, paddingTop: scale(12), paddingBottom: scale(12) }]}>
-                        {loadingSocial ? <ActivityIndicator color={"white"} /> : <Image source={Images.google} equalSize={6} resizeMode="contain" />}
+                    }} disabled={loadingSocial || loading} style={[Platform.OS === 'ios' ? { backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(12) }
+                        : {
+                            flex: 1, marginTop: scale(10), borderWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.24)",
+                            marginHorizontal: scale(20), borderRadius: scale(22), paddingBottom: scale(5), paddingTop: scale(5)
+                        }]}>
+                        {loadingSocial ? <ActivityIndicator color={"white"} style={Platform.OS === 'ios' ? {} : { paddingVertical: scale(10) }} /> : Platform.OS === 'ios' ? <Image source={Images.google} equalSize={6} resizeMode="contain" />
+                            : <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: 'center', alignItems: 'center' }}>
+                                <View style={{ backgroundColor: colors.whiteOpacity, alignItems: 'center', justifyContent: "center", marginHorizontal: scale(4), ...defaultStyles.circle(10) }}>
+                                    <Image source={Images.google} equalSize={5.5} resizeMode="contain" />
+                                </View>
+                                <Text color="white" size={8} style={{ paddingHorizontal: scale(4), paddingBottom: scale(6) }}>{t('loginByGoogle')}</Text>
+                            </View>}
                     </TouchableOpacity>
                 </View>
 
                 <Button style={{
-                    marginTop: scale(16), borderWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.24)", paddingBottom: scale(8),
+                    marginTop: scale(12), borderWidth: 1.5, borderColor: "rgba(255, 255, 255, 0.24)", paddingBottom: scale(8),
                     paddingTop: scale(8), flexDirection: 'row', marginHorizontal: scale(20)
                 }} disabled={loadingSocial || loading} radius={22} onPress={() => {
                     // console.log("TMP VERIFY::: ", tmpVerify);

@@ -38,7 +38,7 @@ const CurrentOrders = (props) => {
         }
         try {
             let response = await getCarOrdersApi(params);
-            console.log("RESPONSE:::: ", response);
+            console.log("RESPONSE CURRENT ORDERS:::: ", response);
             if (response.data) {
                 setPageCount(response.pageCount);
                 return response.data;
@@ -60,7 +60,7 @@ const CurrentOrders = (props) => {
                 }} />}
                 ListEmptyComponent={ordersData.isLoading ? <LottieLoading style={{ flex: 1 }} loading={true} /> : <Empty image={Images.emptyOrders} text={t('noOrdersFound')} subText={t('browseCarToAddOrders')} />}
                 onEndReachedThreshold={0.2} ItemSeparatorComponent={<View style={{ marginVertical: scale(5) }} />}
-                data={parsePagedQueryData(ordersData)} renderItem={({ item }) => <OrderRow data={item} />}
+                data={parsePagedQueryData(ordersData)} renderItem={({ item }) => <OrderRow data={item} />} onEndReached={(d) => ordersData.fetchNextPage()}
                 ListFooterComponent={ordersData.isFetchingNextPage ? <LottieLoading loading={true} style={{ alignSelf: "stretch" }} lottieStyle={{ width: scaledWidth(100), height: scaledHeight(12) }} /> : null} />
         </View>
     );

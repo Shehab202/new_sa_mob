@@ -81,7 +81,9 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 43
-        versionName "1.3.0"
+        // DON'T FORGET to change it in splash screen and storyboard
+        versionName "1.3.0" // DON'T FORGET to change it in splash screen and storyboard
+        // DON'T FORGET to change it in splash screen and storyboard
     }
     signingConfigs {
         debug {

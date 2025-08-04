@@ -813,6 +813,7 @@
         "buyRequest1": "Requests to buy",
         "importRequest1": "Import requests",
         "attachedPhotos": "Attached photos",
-        "requestCancelled": "Request cancelled successfully"
+        "requestCancelled": "Request cancelled successfully",
+        "loginByGoogle": "Sign up with Google"
     }
 }

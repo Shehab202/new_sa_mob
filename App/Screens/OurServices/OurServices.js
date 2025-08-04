@@ -22,7 +22,7 @@ const OurServices = (props) => {
 
     const loadData = () => {
         setLoading(true);
-        getAppServicesApi().then(res => {
+        getAppServicesApi({ limit: 100 }).then(res => {
             setData(res.data);
             setLoading(false);
         }).catch(error => {

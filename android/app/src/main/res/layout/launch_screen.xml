@@ -18,4 +18,15 @@
         android:cropToPadding="false"
         android:scaleType="centerInside"
         android:src="@drawable/splashgif" />
+
+    <TextView
+        android:id="@+id/version_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="v1.3.0"
+        android:textSize="16sp"
+        android:textColor="#FFFFFF"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="35dp"/>
 </RelativeLayout>

@@ -38,7 +38,7 @@ const FAQ = (props) => {
 
     const loadFaqCats = () => {
         setLoadingCats(true);
-        getAppFAQCatsApi({ active: true }).then(res => {
+        getAppFAQCatsApi({ active: true, limit: 100 }).then(res => {
             setFaqCatsData([{ id: -1, name: t('all'), active: true }, ...res.data]);
             setLoadingCats(false);
         }).catch(error => {
@@ -49,7 +49,7 @@ const FAQ = (props) => {
     const loadData = () => {
         setLoading(true);
         setData([]);
-        getAppFAQApi(faqCatId !== -1 ? { category: faqCatId, active: true } : { active: true }).then(res => {
+        getAppFAQApi(faqCatId !== -1 ? { category: faqCatId, active: true, limit: 100 } : { active: true, limit: 100 }).then(res => {
             setData(res.data);
             setLoading(false);
         }).catch(error => {

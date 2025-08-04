@@ -8,9 +8,11 @@ import defaultStyles from '../../../Utils/defaultStyles';
 import { scale } from '../../../Utils/responsiveUtils';
 import CurrentOrders from './CurrentOrders';
 import FinishedOrders from './FinishedOrders';
+import { useNavigation } from '@react-navigation/native';
 
 const BuyOrders = (props) => {
     const { t, i18n } = useTranslation();
+    const navigation = useNavigation();
     const [isCurrent, setIsCurrent] = useState(true);
     const [searchText, setSearchText] = useState('');
     const [type, setType] = useState({ name: t('allOrders'), id: 1, value: "" });
@@ -49,9 +51,9 @@ const BuyOrders = (props) => {
                 {isCurrent ? <View style={{ marginHorizontal: scale(3) }} /> : null}
                 {isCurrent ? <TouchableOpacity style={{
                     alignItems: 'center', justifyContent: 'center', backgroundColor: colors.textSecondary,
-                    ...defaultStyles.circle(10)
+                    ...defaultStyles.circle(9)
                 }} activeOpacity={0.8} onPress={() => {
-                    props.navigation.navigate('FilterOrderModal', {
+                    navigation.navigate('FilterOrderModal', {
                         arrange: type, onApply: (type) => {
                             setType(type);
                         }

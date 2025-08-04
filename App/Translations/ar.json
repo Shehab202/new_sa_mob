@@ -812,6 +812,7 @@
         "buyRequest1": "طلب شراء خاص",
         "importRequest1": "طلب استيراد خاص",
         "attachedPhotos": "الصور المرفقة",
-        "requestCancelled": "تم الغاء الطلب"
+        "requestCancelled": "تم الغاء الطلب",
+        "loginByGoogle": "التسجيل من خلال جوجل"
     }
 }

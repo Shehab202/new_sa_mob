@@ -1,10 +1,11 @@
 import React, { useState, useEffect, act } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TouchableOpacity, View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
+import { View, ScrollView, I18nManager, FlatList, Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { Empty, Header, Icon, Image, LottieLoading, RadioButton, Switch, Text } from '../../../Components';
 import colors from '../../../Utils/colors';
 import { lineScale, scale, scaledHeight, scaledWidth } from '../../../Utils/responsiveUtils';
+import { RectButton, TouchableOpacity } from 'react-native-gesture-handler';
 
 const CategoryRow = (props) => {
     const { t, i18n } = useTranslation();
