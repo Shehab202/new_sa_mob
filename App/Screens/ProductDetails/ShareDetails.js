@@ -124,7 +124,7 @@ const ShareDetails = (props) => {
     };
 
     return (
-        <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20), paddingTop: scale(12), paddingBottom: scale(8) }}>
+        <View style={{ alignSelf: 'stretch', paddingHorizontal: scale(20), paddingTop: scale(8), paddingBottom: scale(8) }}>
             <View style={{ flexDirection: 'row', alignSelf: 'stretch', alignItems: 'center' }}>
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: "center", justifyContent: "space-between" }}>
                     <Text bold size={7.5} style={{ lineHeight: lineScale(9.5) }}>{t('shareAd')}</Text>
@@ -152,8 +152,8 @@ const ShareDetails = (props) => {
                     <View style={{ alignItems: 'center', justifyContent: "center", backgroundColor: "white", ...defaultStyles.circle(10) }}>
                         <Icon name="link" type="AntDesign" color={colors.textSecondary} size={9} />
                     </View>
-                    <View style={{ flex: 1, paddingHorizontal: scale(6) }}>
-                        <Text size={6.5} color="#636270" style={{ lineHeight: lineScale(9) }} numberOfLines={1}>{link}</Text>
+                    <View style={{ flex: 1, paddingStart: scale(4) }}>
+                        <Text size={6.5} color="#636270" style={{ textAlign: "right", lineHeight: lineScale(9) }} numberOfLines={1}>{link}</Text>
                     </View>
                     <TouchableOpacity style={{ paddingHorizontal: scale(6) }} activeOpacity={0.8} onPress={() => {
                         Clipboard.setString(link);

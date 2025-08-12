@@ -103,7 +103,7 @@ export default {
     iosBottomMargin: () => {
         if (Platform.OS === 'ios' || (Platform.OS === 'android' && Platform.Version > 34)) {
             const insets = useSafeAreaInsets();
-            return { paddingBottom: insets.bottom - scaledHeight(1) };
+            return { paddingBottom: insets.bottom };
         }
         return {};
     },

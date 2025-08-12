@@ -13,7 +13,7 @@ import { API_ENDPOINT } from '../../configs';
 import WebView from 'react-native-webview';
 
 const ProductVideo = (props) => {
-    const { videoUrl } = props;
+    const { videoUrl, isConnected } = props;
     const [videoId, setVideoId] = useState('');
 
     useEffect(() => {
@@ -21,7 +21,7 @@ const ProductVideo = (props) => {
     }, []);
 
     const getVideoId = () => {
-        if (!videoUrl) {
+        if (!videoUrl || !isConnected) {
             return;
         }
         // console.log("VIDEO URL:::: ", videoUrl);
@@ -42,7 +42,7 @@ const ProductVideo = (props) => {
         }
     }
 
-    if (!videoUrl) {
+    if (!videoUrl || !isConnected) {
         return;
     }
 

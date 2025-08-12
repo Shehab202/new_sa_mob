@@ -474,6 +474,8 @@
         "years": "سنوات",
         "year": "سنة",
         "warrantyCoverage": "تغطية الضمان",
+        "warrantyCoverage1": "تغطية الضمان",
+        "warranty": "الضمان",
         "additionalSpecs": "المواصفات",
         "videos": "الفيديوهات",
         "reserve": "حجز",
@@ -813,6 +815,15 @@
         "importRequest1": "طلب استيراد خاص",
         "attachedPhotos": "الصور المرفقة",
         "requestCancelled": "تم الغاء الطلب",
-        "loginByGoogle": "التسجيل من خلال جوجل"
+        "loginByGoogle": "التسجيل من خلال جوجل",
+        "contactToReserve": "تواصل معنا للحجز",
+        "inspection": "تقرير الفحص",
+        "inspectionReport": "فحص السيارة الشامل",
+        "detailsDesc": "كل المعلومات المهمة عن السيارة بالتفصيل",
+        "specsDesc": "تعرف على أبرز مواصفات السيارة والتقنيات المتوفرة",
+        "warrantyDesc": "يشمل معلومات الضمان المتوفر على السيارة",
+        "descriptionDesc": "التفاصيل والمميزات المهمة عن السيارة",
+        "inspectionDesc": "نختار سيارتنا المستعملة وفق معايير دقيقة ونعرض فقط الأفضل",
+        "similarDesc": "مجموعة منوعة من السيارات"
     }
 }

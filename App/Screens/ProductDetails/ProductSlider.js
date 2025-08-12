@@ -67,7 +67,7 @@ const ProductSlider = (props) => {
     }
 
     return (
-        <View style={{ alignSelf: "stretch", }}>
+        <View style={{ alignSelf: "stretch", backgroundColor: "black", paddingBottom: scale(10) }}>
             <View style={{ alignSelf: "stretch", alignItems: 'center', marginBottom: scale(8) }}>
                 {renderVehicleState()}
                 {/* <TouchableOpacity activeOpacity={1} onPress={() => {

@@ -475,6 +475,8 @@
         "years": "years",
         "year": "year",
         "warrantyCoverage": "Warranty",
+        "warrantyCoverage1": "Warranty coverage",
+        "warranty": "Warranty",
         "additionalSpecs": "Specs",
         "videos": "Videos",
         "reserve": "Reserve",
@@ -814,6 +816,15 @@
         "importRequest1": "Import requests",
         "attachedPhotos": "Attached photos",
         "requestCancelled": "Request cancelled successfully",
-        "loginByGoogle": "Sign up with Google"
+        "loginByGoogle": "Sign up with Google",
+        "contactToReserve": "Contact us to reserve",
+        "inspection": "Inspection",
+        "inspectionReport": "Full vehicle inspection",
+        "detailsDesc": "All important information about the vehicle in detail",
+        "specsDesc": "Learn about the vehicle's most prominent specifications and available technologies",
+        "warrantyDesc": "Includes information on the warranty available on the vehicle",
+        "descriptionDesc": "Important details and features about the vehicle",
+        "inspectionDesc": "We select our used vehicles according to strict criteria and offer only the best",
+        "similarDesc": "A variety of vehicles"
     }
 }

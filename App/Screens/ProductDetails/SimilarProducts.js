@@ -25,11 +25,10 @@ const SimilarProducts = (props) => {
         <View style={{ alignSelf: 'stretch' }}>
             <View style={{ alignSelf: 'stretch', marginTop: scale(12), borderTopColor: "#E9E9E9", borderTopWidth: 1, marginHorizontal: scale(20) }} />
 
-            <View style={{ alignSelf: 'stretch', alignItems: 'center', marginHorizontal: scale(20), marginTop: scale(4), flexDirection: 'row' }}>
-                <View style={{ flex: 1 }}>
-                    <Text bold size={7.5}>{t('similarVehicles')}</Text>
-                    <Text size={6.5} color={"#5C5C5C"} style={{ lineHeight: lineScale(7.5), marginTop: scale(4) }}>{t('groupOfCars')}</Text>
-                </View>
+            <View style={{ alignSelf: 'stretch', alignItems: 'center', marginHorizontal: scale(20) }}>
+                <Image source={Images.similarGrad} width={10} height={6} />
+                <Text color={colors.textSecondary} size={8} bold style={{ marginTop: -scale(30) }}>{t('similarVehicles')}</Text>
+                <Text color="#5C5C5C" size={6.5} style={{ lineHeight: lineScale(8.5), marginTop: scale(2) }}>{t('similarDesc')}</Text>
             </View>
 
             <View style={{ alignSelf: 'stretch', alignItems: "flex-start", marginTop: scale(6), height: scaledHeight(35) }}>
